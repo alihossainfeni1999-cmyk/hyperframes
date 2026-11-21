@@ -2,14 +2,30 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1920, height=1080" />
+    <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      /* Placeholders: replace all three with the film's own palette and display face. */
+      @font-face {
+        font-family: "Caveat";
+        src: url("assets/fonts/Caveat.ttf") format("truetype");
+        font-weight: 400 700;
+      }
+      @font-face {
+        font-family: "Nunito";
+        src: url("assets/fonts/Nunito.ttf") format("truetype");
+        font-weight: 200 1000;
+      }
       :root {
-        --ground: #000;
-        --ink: #ffffff;
-        --font-display: sans-serif;
+        --ground: #fff1dc;
+        --ink: #2b2118;
+        --pink: #ff5c9a;
+        --pink-soft: #ff9ebb;
+        --choc: #7b4a2d;
+        --wood: #c9824f;
+        --butter: #ffd166;
+        --sky: #bde7f5;
+        --font-display: "Caveat", cursive;
+        --font-caption: "Nunito", sans-serif;
       }
       * {
         margin: 0;
@@ -19,24 +35,51 @@
       html,
       body {
         margin: 0;
-        width: 1920px;
-        height: 1080px;
+        width: 1080px;
+        height: 1920px;
         overflow: hidden;
         background: var(--ground);
       }
       #root {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-display);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
       }
-      #title {
-        color: var(--ink);
-        font-size: 72px;
-        font-weight: 600;
-        letter-spacing: -0.03em;
+      .scene {
+        position: absolute;
+        inset: 0;
+      }
+      .scene svg {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      .hand {
+        font-family: var(--font-display);
+        font-weight: 700;
+      }
+      .cap {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .cap span {
+        position: absolute;
+        left: 120px;
+        width: 660px;
+        top: 1166px;
+        text-align: center;
+        white-space: nowrap;
+        font-family: var(--font-caption);
+        font-weight: 900;
+        font-size: 52px;
+        line-height: 1.1;
+        color: #ffffff;
+        -webkit-text-stroke: 10px var(--ink);
+        paint-order: stroke fill;
       }
     </style>
   </head>
@@ -45,15 +88,307 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="10"
-      data-width="1920"
-      data-height="1080"
+      data-duration="14.9"
+      data-width="1080"
+      data-height="1920"
     >
-      <h1 id="title" class="clip" data-start="0" data-duration="10" data-track-index="0">Title</h1>
+      <!-- Shared hand-drawn wobble filter (static, deterministic) -->
+      <svg width="0" height="0" style="position: absolute">
+        <defs>
+          <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" />
+            <feDisplacementMap in="SourceGraphic" scale="5" />
+          </filter>
+        </defs>
+      </svg>
+
+      <!-- ============ SHOT 1: Bakery, the perfect cake (0 – 8.9s) ============ -->
+      <div id="scene1" class="scene clip" data-start="0" data-duration="8.9" data-track-index="0">
+        <svg viewBox="0 0 1080 1920">
+          <g id="cam1">
+            <g filter="url(#wobble)">
+              <!-- Wall with stripes -->
+              <rect x="0" y="0" width="1080" height="1160" fill="#fff1dc" />
+              <g fill="#fbe3c4">
+                <rect x="40" y="0" width="40" height="1160" />
+                <rect x="200" y="0" width="40" height="1160" />
+                <rect x="360" y="0" width="40" height="1160" />
+                <rect x="520" y="0" width="40" height="1160" />
+                <rect x="680" y="0" width="40" height="1160" />
+                <rect x="840" y="0" width="40" height="1160" />
+                <rect x="1000" y="0" width="40" height="1160" />
+              </g>
+
+              <!-- Bread shelf -->
+              <rect x="560" y="630" width="440" height="22" rx="6" fill="#a86b43" stroke="#2b2118" stroke-width="5" />
+              <ellipse cx="640" cy="600" rx="58" ry="32" fill="#e5a35c" stroke="#2b2118" stroke-width="5" />
+              <ellipse cx="770" cy="604" rx="50" ry="28" fill="#d9914a" stroke="#2b2118" stroke-width="5" />
+              <ellipse cx="900" cy="598" rx="62" ry="34" fill="#e5a35c" stroke="#2b2118" stroke-width="5" />
+              <path d="M612 592 l14 -14 M640 594 l14 -14 M668 596 l14 -14" stroke="#2b2118" stroke-width="4" stroke-linecap="round" />
+              <path d="M872 590 l14 -14 M900 592 l14 -14 M928 594 l14 -14" stroke="#2b2118" stroke-width="4" stroke-linecap="round" />
+
+              <!-- Floor -->
+              <rect x="0" y="1400" width="1080" height="520" fill="#f3d3a8" />
+              <g stroke="#e2b987" stroke-width="5">
+                <line x1="0" y1="1560" x2="1080" y2="1560" />
+                <line x1="0" y1="1740" x2="1080" y2="1740" />
+                <line x1="180" y1="1400" x2="140" y2="1920" />
+                <line x1="540" y1="1400" x2="540" y2="1920" />
+                <line x1="900" y1="1400" x2="940" y2="1920" />
+              </g>
+            </g>
+
+            <!-- Hanging sign -->
+            <g transform="translate(540,0)">
+              <g id="sign">
+                <line x1="-300" y1="0" x2="-300" y2="310" stroke="#2b2118" stroke-width="6" />
+                <line x1="300" y1="0" x2="300" y2="310" stroke="#2b2118" stroke-width="6" />
+                <rect x="-390" y="300" width="780" height="180" rx="22" fill="#ffd166" stroke="#2b2118" stroke-width="8" filter="url(#wobble)" />
+                <text x="0" y="430" text-anchor="middle" class="hand" font-size="120" fill="#2b2118">Hadley's Bakery</text>
+              </g>
+            </g>
+
+            <!-- Mrs. Hadley (behind the counter) -->
+            <g transform="translate(250,0)">
+              <g id="hadley">
+                <circle cx="0" cy="640" r="32" fill="#7a4b2a" stroke="#2b2118" stroke-width="5" />
+                <circle cx="0" cy="712" r="64" fill="#ffe3c7" stroke="#2b2118" stroke-width="7" />
+                <circle cx="-22" cy="702" r="7" fill="#2b2118" />
+                <circle cx="22" cy="702" r="7" fill="#2b2118" />
+                <circle cx="-38" cy="728" r="10" fill="#ffb3c7" />
+                <circle cx="38" cy="728" r="10" fill="#ffb3c7" />
+                <path d="M-22 734 Q0 754 22 734" fill="none" stroke="#2b2118" stroke-width="6" stroke-linecap="round" />
+                <line x1="0" y1="776" x2="0" y2="1120" stroke="#2b2118" stroke-width="9" stroke-linecap="round" />
+                <path d="M-62 860 L62 860 L84 1120 L-84 1120 Z" fill="#ff9ebb" stroke="#2b2118" stroke-width="6" stroke-linejoin="round" />
+                <path d="M-40 980 L40 980" stroke="#2b2118" stroke-width="5" stroke-linecap="round" />
+                <path d="M0 820 L-92 950" stroke="#2b2118" stroke-width="9" stroke-linecap="round" />
+                <g id="arm">
+                  <path d="M0 820 L150 900 L196 960" fill="none" stroke="#2b2118" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+                  <polygon points="172,930 226,918 236,1012" fill="#ffffff" stroke="#2b2118" stroke-width="6" stroke-linejoin="round" />
+                  <circle cx="236" cy="1014" r="9" fill="#ff5c9a" />
+                </g>
+              </g>
+            </g>
+
+            <!-- The cake -->
+            <g transform="translate(620,0)">
+              <g id="cake">
+                <g id="tier1">
+                  <rect x="-185" y="1012" width="370" height="142" rx="16" fill="#7b4a2d" stroke="#2b2118" stroke-width="7" />
+                  <path d="M-185 1030 Q-160 1062 -135 1030 Q-110 1066 -85 1030 Q-60 1060 -35 1030 Q-10 1066 15 1030 Q40 1060 65 1030 Q90 1066 115 1030 Q140 1060 165 1030 L185 1030 L185 1020 L-185 1020 Z" fill="#ff9ebb" stroke="#2b2118" stroke-width="4" />
+                </g>
+                <g id="tier2">
+                  <rect x="-142" y="892" width="284" height="124" rx="14" fill="#8a5535" stroke="#2b2118" stroke-width="7" />
+                  <path d="M-142 908 Q-120 936 -98 908 Q-76 940 -54 908 Q-32 936 -10 908 Q12 940 34 908 Q56 936 78 908 Q100 940 122 908 L142 908 L142 900 L-142 900 Z" fill="#ff9ebb" stroke="#2b2118" stroke-width="4" />
+                </g>
+                <g id="tier3">
+                  <rect x="-102" y="790" width="204" height="106" rx="12" fill="#7b4a2d" stroke="#2b2118" stroke-width="7" />
+                  <path d="M-102 806 Q-82 832 -62 806 Q-42 836 -22 806 Q-2 832 18 806 Q38 836 58 806 Q78 832 98 806 L102 806 L102 798 L-102 798 Z" fill="#ff9ebb" stroke="#2b2118" stroke-width="4" />
+                  <rect x="-9" y="726" width="18" height="66" rx="4" fill="#6fc6e8" stroke="#2b2118" stroke-width="5" />
+                  <ellipse id="flame" cx="0" cy="708" rx="13" ry="22" fill="#ffc24b" stroke="#2b2118" stroke-width="4" />
+                </g>
+                <!-- GUS, piped in pink -->
+                <text id="g1" x="-78" y="1124" text-anchor="middle" class="hand" font-size="104" fill="#ff5c9a" stroke="#ffffff" stroke-width="3">G</text>
+                <text id="g2" x="0" y="1124" text-anchor="middle" class="hand" font-size="104" fill="#ff5c9a" stroke="#ffffff" stroke-width="3">U</text>
+                <text id="g3" x="78" y="1124" text-anchor="middle" class="hand" font-size="104" fill="#ff5c9a" stroke="#ffffff" stroke-width="3">S</text>
+              </g>
+              <!-- Tier count badges -->
+              <g id="b1"><circle cx="0" cy="1090" r="40" fill="#ffd166" stroke="#2b2118" stroke-width="6" /><text x="0" y="1114" text-anchor="middle" class="hand" font-size="70" fill="#2b2118">1</text></g>
+              <g id="b2"><circle cx="0" cy="962" r="40" fill="#ffd166" stroke="#2b2118" stroke-width="6" /><text x="0" y="986" text-anchor="middle" class="hand" font-size="70" fill="#2b2118">2</text></g>
+              <g id="b3"><circle cx="0" cy="850" r="40" fill="#ffd166" stroke="#2b2118" stroke-width="6" /><text x="0" y="874" text-anchor="middle" class="hand" font-size="70" fill="#2b2118">3</text></g>
+            </g>
+
+            <!-- Counter (in front of Mrs. Hadley) -->
+            <g filter="url(#wobble)">
+              <rect x="-20" y="1150" width="1120" height="40" fill="#e0a06d" stroke="#2b2118" stroke-width="7" />
+              <rect x="-20" y="1188" width="1120" height="216" fill="#c9824f" stroke="#2b2118" stroke-width="7" />
+              <line x1="270" y1="1188" x2="270" y2="1404" stroke="#2b2118" stroke-width="5" />
+              <line x1="810" y1="1188" x2="810" y2="1404" stroke="#2b2118" stroke-width="5" />
+            </g>
+
+            <!-- "Perfect" sparkles -->
+            <g id="sp1" transform="translate(420,800)"><path d="M0 -40 L10 -10 L40 0 L10 10 L0 40 L-10 10 L-40 0 L-10 -10 Z" fill="#ffd166" stroke="#2b2118" stroke-width="4" /></g>
+            <g id="sp2" transform="translate(905,860)"><path d="M0 -34 L9 -9 L34 0 L9 9 L0 34 L-9 9 L-34 0 L-9 -9 Z" fill="#ffd166" stroke="#2b2118" stroke-width="4" /></g>
+            <g id="sp3" transform="translate(760,640)"><path d="M0 -28 L8 -8 L28 0 L8 8 L0 28 L-8 8 L-28 0 L-8 -8 Z" fill="#ffffff" stroke="#2b2118" stroke-width="4" /></g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- ============ SHOT 2: The pigeon on the sill (8.5 – 14.9s) ============ -->
+      <div id="scene2" class="scene clip" data-start="8.5" data-duration="6.4" data-track-index="1">
+        <svg viewBox="0 0 1080 1920">
+          <g filter="url(#wobble)">
+            <rect x="0" y="0" width="1080" height="1920" fill="#fff1dc" />
+            <g fill="#fbe3c4">
+              <rect x="40" y="0" width="40" height="1920" />
+              <rect x="1000" y="0" width="40" height="1920" />
+            </g>
+            <!-- Window -->
+            <rect x="140" y="250" width="800" height="870" rx="10" fill="#bde7f5" stroke="#8b5a3c" stroke-width="26" />
+            <circle cx="790" cy="420" r="70" fill="#ffe08a" />
+            <g fill="#ffffff">
+              <ellipse cx="330" cy="420" rx="90" ry="36" />
+              <ellipse cx="400" cy="400" rx="70" ry="40" />
+              <ellipse cx="640" cy="660" rx="100" ry="34" />
+              <ellipse cx="710" cy="640" rx="60" ry="34" />
+            </g>
+            <line x1="540" y1="250" x2="540" y2="1120" stroke="#8b5a3c" stroke-width="18" />
+            <line x1="140" y1="690" x2="940" y2="690" stroke="#8b5a3c" stroke-width="18" />
+            <!-- Sill -->
+            <rect x="100" y="1110" width="880" height="54" rx="8" fill="#a86b43" stroke="#2b2118" stroke-width="7" />
+            <!-- Flower pot -->
+            <path d="M210 1110 L330 1110 L312 1010 L228 1010 Z" fill="#e07a4f" stroke="#2b2118" stroke-width="6" />
+            <line x1="270" y1="1010" x2="270" y2="930" stroke="#3f9a5b" stroke-width="7" />
+            <line x1="245" y1="1010" x2="225" y2="950" stroke="#3f9a5b" stroke-width="7" />
+            <circle cx="270" cy="918" r="22" fill="#ff5c9a" stroke="#2b2118" stroke-width="5" />
+            <circle cx="222" cy="940" r="18" fill="#ffd166" stroke="#2b2118" stroke-width="5" />
+          </g>
+
+          <!-- Dennis the pigeon (feet on the sill) -->
+          <g transform="translate(640,1110)">
+            <g id="pigeon">
+              <path d="M-80 -90 L-160 -60 L-150 -110 Z" fill="#6f7884" stroke="#2b2118" stroke-width="5" stroke-linejoin="round" />
+              <line x1="-18" y1="-40" x2="-24" y2="0" stroke="#f2a541" stroke-width="7" stroke-linecap="round" />
+              <line x1="18" y1="-40" x2="24" y2="0" stroke="#f2a541" stroke-width="7" stroke-linecap="round" />
+              <ellipse cx="0" cy="-96" rx="96" ry="62" fill="#9aa3ad" stroke="#2b2118" stroke-width="6" />
+              <g id="wing">
+                <ellipse cx="-14" cy="-100" rx="62" ry="34" fill="#7d8692" stroke="#2b2118" stroke-width="5" />
+              </g>
+              <g id="phead">
+                <ellipse cx="54" cy="-136" rx="32" ry="24" fill="#5fb8a8" opacity="0.85" />
+                <circle cx="72" cy="-172" r="40" fill="#8a93a0" stroke="#2b2118" stroke-width="6" />
+                <circle cx="84" cy="-180" r="13" fill="#ffffff" stroke="#2b2118" stroke-width="3" />
+                <circle id="pupil" cx="88" cy="-180" r="6" fill="#2b2118" />
+                <polygon points="108,-174 136,-166 108,-158" fill="#f2a541" stroke="#2b2118" stroke-width="4" stroke-linejoin="round" />
+              </g>
+              <g id="hat">
+                <g id="hatTilt">
+                  <polygon points="44,-206 100,-206 72,-296" fill="#ffd166" stroke="#2b2118" stroke-width="5" stroke-linejoin="round" />
+                  <path d="M52 -232 L92 -232 M60 -258 L84 -258" stroke="#ff5c9a" stroke-width="7" stroke-linecap="round" />
+                  <circle cx="72" cy="-298" r="11" fill="#ff5c9a" stroke="#2b2118" stroke-width="4" />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- Mrs. Hadley walks past in the foreground, reading a clipboard (back view) -->
+          <g transform="translate(0,0)">
+            <g id="hadley2">
+              <circle cx="0" cy="1262" r="40" fill="#7a4b2a" stroke="#2b2118" stroke-width="6" />
+              <circle cx="0" cy="1350" r="80" fill="#7a4b2a" stroke="#2b2118" stroke-width="7" />
+              <line x1="0" y1="1430" x2="0" y2="1700" stroke="#2b2118" stroke-width="11" stroke-linecap="round" />
+              <path d="M-80 1490 L80 1490 L104 1720 L-104 1720 Z" fill="#ff9ebb" stroke="#2b2118" stroke-width="7" stroke-linejoin="round" />
+              <path d="M-14 1470 L-120 1560 M14 1470 L120 1560" stroke="#2b2118" stroke-width="11" stroke-linecap="round" />
+              <rect x="-150" y="1520" width="60" height="80" rx="6" fill="#ffffff" stroke="#2b2118" stroke-width="6" transform="rotate(-12 -120 1560)" />
+            </g>
+          </g>
+
+          <!-- Foreground counter with the cake corner -->
+          <g filter="url(#wobble)">
+            <rect x="-20" y="1650" width="1120" height="40" fill="#e0a06d" stroke="#2b2118" stroke-width="7" />
+            <rect x="-20" y="1688" width="1120" height="400" fill="#c9824f" stroke="#2b2118" stroke-width="7" />
+          </g>
+          <g transform="translate(150,0)">
+            <rect x="-120" y="1530" width="240" height="122" rx="14" fill="#7b4a2d" stroke="#2b2118" stroke-width="7" />
+            <path d="M-120 1546 Q-100 1572 -80 1546 Q-60 1576 -40 1546 Q-20 1572 0 1546 Q20 1576 40 1546 Q60 1572 80 1546 Q100 1576 120 1546 L120 1538 L-120 1538 Z" fill="#ff9ebb" stroke="#2b2118" stroke-width="4" />
+            <text x="0" y="1634" text-anchor="middle" class="hand" font-size="72" fill="#ff79ac" stroke="#ffffff" stroke-width="2" data-layout-allow-safe-zone>GUS</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- ============ Captions (single line, timed to the narration estimate) ============ -->
+      <div id="c1" class="cap clip" data-start="0.2" data-duration="1.4" data-track-index="2"><span>On Saturday morning,</span></div>
+      <div id="c2" class="cap clip" data-start="1.6" data-duration="1.2" data-track-index="2"><span>Mrs. Hadley's bakery</span></div>
+      <div id="c3" class="cap clip" data-start="2.8" data-duration="1.1" data-track-index="2"><span>was perfect.</span></div>
+      <div id="c4" class="cap clip" data-start="3.9" data-duration="1.1" data-track-index="2"><span>One cake.</span></div>
+      <div id="c5" class="cap clip" data-start="5" data-duration="1.15" data-track-index="2"><span>Three tiers.</span></div>
+      <div id="c6" class="cap clip" data-start="6.15" data-duration="1.55" data-track-index="2"><span>One name piped in pink:</span></div>
+      <div id="c7" class="cap clip" data-start="7.7" data-duration="1.2" data-track-index="2"><span>GUS.</span></div>
+      <div id="c8" class="cap clip" data-start="8.9" data-duration="1.1" data-track-index="2"><span>Nobody noticed</span></div>
+      <div id="c9" class="cap clip" data-start="10" data-duration="1.1" data-track-index="2"><span>the pigeon.</span></div>
+      <div id="c10" class="cap clip" data-start="11.1" data-duration="1.5" data-track-index="2"><span>Pigeons are very good</span></div>
+      <div id="c11" class="cap clip" data-start="12.6" data-duration="2.3" data-track-index="2"><span>at not being noticed.</span></div>
     </div>
+
     <script>
+      window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      // Example: tl.fromTo("#title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0);
+
+      // ---------- Shot 1 ----------
+      // Pivots: set once per element (bbox-relative), never changed later
+      [["#hadley", "50% 100%"], ["#flame", "50% 100%"], ["#cake", "50% 100%"], ["#arm", "0% 0%"],
+       ["#pigeon", "50% 100%"], ["#wing", "85% 40%"], ["#phead", "25% 95%"], ["#hatTilt", "50% 100%"]].forEach(([el, o]) => {
+        tl.set(el, { transformOrigin: o, smoothOrigin: false }, 0);
+      });
+
+      // Slow camera push-in across the whole shot
+      tl.fromTo("#cam1", { scale: 1 }, { scale: 1.06, duration: 8.9, ease: "none", svgOrigin: "540 960" }, 0);
+      // Sign drops in
+      tl.fromTo("#sign", { y: -340 }, { y: 0, duration: 0.8, ease: "bounce.out" }, 0.1);
+      // Mrs. Hadley sways happily while she works
+      tl.fromTo("#hadley", { rotation: -2 }, { rotation: 2, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: 11 }, 0);
+      // Candle flame flicker
+      tl.fromTo("#flame", { scaleY: 0.9 }, { scaleY: 1.12, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 33 }, 0);
+      // "perfect" sparkles
+      tl.set(["#sp1", "#sp2", "#sp3"], { scale: 0, transformOrigin: "50% 50%" }, 0);
+      tl.to("#sp1", { scale: 1, rotation: 45, duration: 0.3, ease: "back.out(3)" }, 2.9);
+      tl.to("#sp2", { scale: 1, rotation: 45, duration: 0.3, ease: "back.out(3)" }, 3.05);
+      tl.to("#sp3", { scale: 1, rotation: 45, duration: 0.3, ease: "back.out(3)" }, 3.2);
+      tl.to(["#sp1", "#sp2", "#sp3"], { scale: 0, duration: 0.3, ease: "power2.in" }, 3.8);
+      // "One cake." — the cake does a proud squash and stretch
+      tl.to("#cake", { scaleY: 0.9, scaleX: 1.06, duration: 0.15, ease: "power2.out" }, 3.9);
+      tl.to("#cake", { scaleY: 1.06, scaleX: 0.96, duration: 0.18, ease: "power2.out" }, 4.05);
+      tl.to("#cake", { scaleY: 1, scaleX: 1, duration: 0.3, ease: "elastic.out(1, 0.5)" }, 4.23);
+      // "Three tiers." — each tier hops and gets a number badge
+      tl.set(["#b1", "#b2", "#b3"], { scale: 0, transformOrigin: "50% 50%" }, 0);
+      [["#tier1", "#b1", 5.0], ["#tier2", "#b2", 5.3], ["#tier3", "#b3", 5.6]].forEach(([tier, badge, t]) => {
+        tl.to(tier, { y: -22, duration: 0.12, ease: "power2.out" }, t);
+        tl.to(tier, { y: 0, duration: 0.2, ease: "bounce.out" }, t + 0.12);
+        tl.to(badge, { scale: 1, duration: 0.25, ease: "back.out(3)" }, t);
+      });
+      tl.to(["#b1", "#b2", "#b3"], { scale: 0, duration: 0.25, ease: "power2.in" }, 6.3);
+      // "One name piped in pink:" — the piping arm works the bag
+      tl.fromTo("#arm", { rotation: -6 }, { rotation: 6, duration: 0.22, ease: "sine.inOut", yoyo: true, repeat: 7 }, 6.2);
+      // "GUS." — letters pop on one by one, then a little wiggle
+      tl.set(["#g1", "#g2", "#g3"], { scale: 0, transformOrigin: "50% 70%" }, 0);
+      tl.to("#g1", { scale: 1, duration: 0.25, ease: "back.out(3)" }, 7.7);
+      tl.to("#g2", { scale: 1, duration: 0.25, ease: "back.out(3)" }, 7.9);
+      tl.to("#g3", { scale: 1, duration: 0.25, ease: "back.out(3)" }, 8.1);
+      tl.to(["#g1", "#g2", "#g3"], { rotation: 8, duration: 0.1, yoyo: true, repeat: 3, ease: "sine.inOut" }, 8.35);
+
+      // ---------- Shot 2 ----------
+      tl.fromTo("#scene2", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.inOut" }, 8.5);
+      // Hat waits off-screen above until the gag
+      tl.set("#hat", { y: -420, opacity: 0 }, 0);
+      tl.set("#hatTilt", { rotation: -20 }, 0);
+      // Dennis flies in from the top right and lands on the sill
+      tl.fromTo("#pigeon", { x: 520, y: -760, rotation: -12 }, { x: 0, y: 0, rotation: 0, duration: 0.95, ease: "power2.out" }, 8.85);
+      tl.fromTo("#wing", { rotation: -38 }, { rotation: 12, duration: 0.11, ease: "sine.inOut", yoyo: true, repeat: 9 }, 8.85);
+      tl.to("#wing", { rotation: 0, duration: 0.15 }, 9.95);
+      // Landing squash
+      tl.to("#pigeon", { scaleY: 0.84, scaleX: 1.1, duration: 0.1, ease: "power2.out" }, 9.8);
+      tl.to("#pigeon", { scaleY: 1, scaleX: 1, duration: 0.35, ease: "elastic.out(1, 0.45)" }, 9.9);
+      // Head bobs while he eyes the cake
+      tl.fromTo("#phead", { rotation: 0 }, { rotation: -10, duration: 0.2, ease: "power1.inOut", yoyo: true, repeat: 3 }, 10.2);
+      tl.to("#pupil", { x: -12, duration: 0.15 }, 10.4);
+      // Mrs. Hadley walks right past, nose in her clipboard
+      tl.fromTo("#hadley2", { x: -260 }, { x: 1340, duration: 3.3, ease: "none" }, 9.4);
+      tl.fromTo("#hadley2", { y: 0 }, { y: -18, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 15 }, 9.4);
+      // The paper party hat drops onto his head
+      tl.set("#hat", { opacity: 1 }, 11.95);
+      tl.to("#hat", { y: 0, duration: 0.45, ease: "bounce.out" }, 12.0);
+      tl.to("#hatTilt", { rotation: 8, duration: 0.45, ease: "power2.out" }, 12.0);
+      tl.to("#hatTilt", { rotation: 0, duration: 0.3, ease: "sine.inOut" }, 12.5);
+      // Statue mode: perfectly still, only the eye darts
+      tl.to("#pupil", { x: -14, duration: 0.08 }, 13.0);
+      tl.to("#pupil", { x: 4, duration: 0.08 }, 13.6);
+      tl.to("#pupil", { x: -14, duration: 0.08 }, 14.2);
+
+      // ---------- Captions: quick pop on each phrase ----------
+      [["#c1", 0.2], ["#c2", 1.6], ["#c3", 2.8], ["#c4", 3.9], ["#c5", 5], ["#c6", 6.15], ["#c7", 7.7], ["#c8", 8.9], ["#c9", 10], ["#c10", 11.1], ["#c11", 12.6]].forEach(([id, t]) => {
+        tl.fromTo(id + " span", { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.16, ease: "back.out(2)" }, t);
+      });
+
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>

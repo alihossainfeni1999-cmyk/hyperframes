@@ -88,7 +88,7 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="14.9"
+      data-duration="15.5"
       data-width="1080"
       data-height="1920"
     >
@@ -103,7 +103,7 @@
       </svg>
 
       <!-- ============ SHOT 1: Bakery, the perfect cake (0 – 8.9s) ============ -->
-      <div id="scene1" class="scene clip" data-start="0" data-duration="8.9" data-track-index="0">
+      <div id="scene1" class="scene clip" data-start="0" data-duration="10.25" data-track-index="0">
         <svg viewBox="0 0 1080 1920">
           <g id="cam1">
             <g filter="url(#wobble)">
@@ -215,7 +215,7 @@
       </div>
 
       <!-- ============ SHOT 2: The pigeon on the sill (8.5 – 14.9s) ============ -->
-      <div id="scene2" class="scene clip" data-start="8.5" data-duration="6.4" data-track-index="1">
+      <div id="scene2" class="scene clip" data-start="9.85" data-duration="5.65" data-track-index="1">
         <svg viewBox="0 0 1080 1920">
           <g filter="url(#wobble)">
             <rect x="0" y="0" width="1080" height="1920" fill="#fff1dc" />
@@ -297,17 +297,18 @@
       </div>
 
       <!-- ============ Captions (single line, timed to the narration estimate) ============ -->
-      <div id="c1" class="cap clip" data-start="0.2" data-duration="1.4" data-track-index="2"><span>On Saturday morning,</span></div>
-      <div id="c2" class="cap clip" data-start="1.6" data-duration="1.2" data-track-index="2"><span>Mrs. Hadley's bakery</span></div>
-      <div id="c3" class="cap clip" data-start="2.8" data-duration="1.1" data-track-index="2"><span>was perfect.</span></div>
-      <div id="c4" class="cap clip" data-start="3.9" data-duration="1.1" data-track-index="2"><span>One cake.</span></div>
-      <div id="c5" class="cap clip" data-start="5" data-duration="1.15" data-track-index="2"><span>Three tiers.</span></div>
-      <div id="c6" class="cap clip" data-start="6.15" data-duration="1.55" data-track-index="2"><span>One name piped in pink:</span></div>
-      <div id="c7" class="cap clip" data-start="7.7" data-duration="1.2" data-track-index="2"><span>GUS.</span></div>
-      <div id="c8" class="cap clip" data-start="8.9" data-duration="1.1" data-track-index="2"><span>Nobody noticed</span></div>
-      <div id="c9" class="cap clip" data-start="10" data-duration="1.1" data-track-index="2"><span>the pigeon.</span></div>
-      <div id="c10" class="cap clip" data-start="11.1" data-duration="1.5" data-track-index="2"><span>Pigeons are very good</span></div>
-      <div id="c11" class="cap clip" data-start="12.6" data-duration="2.3" data-track-index="2"><span>at not being noticed.</span></div>
+      <div id="c1" class="cap clip" data-start="0" data-duration="1.39" data-track-index="2"><span>On Saturday morning,</span></div>
+      <div id="c2" class="cap clip" data-start="1.39" data-duration="1.41" data-track-index="2"><span>Mrs. Hadley's bakery</span></div>
+      <div id="c3" class="cap clip" data-start="2.8" data-duration="1.63" data-track-index="2"><span>was perfect.</span></div>
+      <div id="c4" class="cap clip" data-start="4.43" data-duration="1.11" data-track-index="2"><span>One cake.</span></div>
+      <div id="c5" class="cap clip" data-start="5.54" data-duration="1.35" data-track-index="2"><span>Three tiers.</span></div>
+      <div id="c6" class="cap clip" data-start="6.89" data-duration="2.32" data-track-index="2"><span>One name piped in pink:</span></div>
+      <div id="c7" class="cap clip" data-start="9.21" data-duration="0.79" data-track-index="2"><span>GUS.</span></div>
+      <div id="c8" class="cap clip" data-start="10" data-duration="1.1" data-track-index="2"><span>Nobody noticed</span></div>
+      <div id="c9" class="cap clip" data-start="11.1" data-duration="0.8" data-track-index="2"><span>the pigeon.</span></div>
+      <div id="c10" class="cap clip" data-start="11.9" data-duration="1.5" data-track-index="2"><span>Pigeons are very good</span></div>
+      <div id="c11" class="cap clip" data-start="13.4" data-duration="2.1" data-track-index="2"><span>at not being noticed.</span></div>
+      <audio id="vo" src="assets/voiceover-mira.mp3" data-start="0" data-duration="14.9" data-track-index="3"></audio>
     </div>
 
     <script>
@@ -322,70 +323,70 @@
       });
 
       // Slow camera push-in across the whole shot
-      tl.fromTo("#cam1", { scale: 1 }, { scale: 1.06, duration: 8.9, ease: "none", svgOrigin: "540 960" }, 0);
+      tl.fromTo("#cam1", { scale: 1 }, { scale: 1.03, duration: 10.25, ease: "none", svgOrigin: "540 700" }, 0);
       // Sign drops in
       tl.fromTo("#sign", { y: -340 }, { y: 0, duration: 0.8, ease: "bounce.out" }, 0.1);
       // Mrs. Hadley sways happily while she works
-      tl.fromTo("#hadley", { rotation: -2 }, { rotation: 2, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: 11 }, 0);
+      tl.fromTo("#hadley", { rotation: -2 }, { rotation: 2, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: 14 }, 0);
       // Candle flame flicker
-      tl.fromTo("#flame", { scaleY: 0.9 }, { scaleY: 1.12, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 33 }, 0);
+      tl.fromTo("#flame", { scaleY: 0.9 }, { scaleY: 1.12, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 41 }, 0);
       // "perfect" sparkles
       tl.set(["#sp1", "#sp2", "#sp3"], { scale: 0, transformOrigin: "50% 50%" }, 0);
-      tl.to("#sp1", { scale: 1, rotation: 45, duration: 0.3, ease: "back.out(3)" }, 2.9);
-      tl.to("#sp2", { scale: 1, rotation: 45, duration: 0.3, ease: "back.out(3)" }, 3.05);
-      tl.to("#sp3", { scale: 1, rotation: 45, duration: 0.3, ease: "back.out(3)" }, 3.2);
-      tl.to(["#sp1", "#sp2", "#sp3"], { scale: 0, duration: 0.3, ease: "power2.in" }, 3.8);
+      tl.to("#sp1", { scale: 1, rotation: 45, duration: 0.3, ease: "back.out(3)" }, 3.25);
+      tl.to("#sp2", { scale: 1, rotation: 45, duration: 0.3, ease: "back.out(3)" }, 3.4);
+      tl.to("#sp3", { scale: 1, rotation: 45, duration: 0.3, ease: "back.out(3)" }, 3.55);
+      tl.to(["#sp1", "#sp2", "#sp3"], { scale: 0, duration: 0.3, ease: "power2.in" }, 4.15);
       // "One cake." — the cake does a proud squash and stretch
-      tl.to("#cake", { scaleY: 0.9, scaleX: 1.06, duration: 0.15, ease: "power2.out" }, 3.9);
-      tl.to("#cake", { scaleY: 1.06, scaleX: 0.96, duration: 0.18, ease: "power2.out" }, 4.05);
-      tl.to("#cake", { scaleY: 1, scaleX: 1, duration: 0.3, ease: "elastic.out(1, 0.5)" }, 4.23);
+      tl.to("#cake", { scaleY: 0.9, scaleX: 1.06, duration: 0.15, ease: "power2.out" }, 4.45);
+      tl.to("#cake", { scaleY: 1.06, scaleX: 0.96, duration: 0.18, ease: "power2.out" }, 4.6);
+      tl.to("#cake", { scaleY: 1, scaleX: 1, duration: 0.3, ease: "elastic.out(1, 0.5)" }, 4.78);
       // "Three tiers." — each tier hops and gets a number badge
       tl.set(["#b1", "#b2", "#b3"], { scale: 0, transformOrigin: "50% 50%" }, 0);
-      [["#tier1", "#b1", 5.0], ["#tier2", "#b2", 5.3], ["#tier3", "#b3", 5.6]].forEach(([tier, badge, t]) => {
+      [["#tier1", "#b1", 5.55], ["#tier2", "#b2", 5.8], ["#tier3", "#b3", 6.05]].forEach(([tier, badge, t]) => {
         tl.to(tier, { y: -22, duration: 0.12, ease: "power2.out" }, t);
         tl.to(tier, { y: 0, duration: 0.2, ease: "bounce.out" }, t + 0.12);
         tl.to(badge, { scale: 1, duration: 0.25, ease: "back.out(3)" }, t);
       });
-      tl.to(["#b1", "#b2", "#b3"], { scale: 0, duration: 0.25, ease: "power2.in" }, 6.3);
+      tl.to(["#b1", "#b2", "#b3"], { scale: 0, duration: 0.25, ease: "power2.in" }, 6.7);
       // "One name piped in pink:" — the piping arm works the bag
-      tl.fromTo("#arm", { rotation: -6 }, { rotation: 6, duration: 0.22, ease: "sine.inOut", yoyo: true, repeat: 7 }, 6.2);
+      tl.fromTo("#arm", { rotation: -6 }, { rotation: 6, duration: 0.22, ease: "sine.inOut", yoyo: true, repeat: 7 }, 6.9);
       // "GUS." — letters pop on one by one, then a little wiggle
       tl.set(["#g1", "#g2", "#g3"], { scale: 0, transformOrigin: "50% 70%" }, 0);
-      tl.to("#g1", { scale: 1, duration: 0.25, ease: "back.out(3)" }, 7.7);
-      tl.to("#g2", { scale: 1, duration: 0.25, ease: "back.out(3)" }, 7.9);
-      tl.to("#g3", { scale: 1, duration: 0.25, ease: "back.out(3)" }, 8.1);
-      tl.to(["#g1", "#g2", "#g3"], { rotation: 8, duration: 0.1, yoyo: true, repeat: 3, ease: "sine.inOut" }, 8.35);
+      tl.to("#g1", { scale: 1, duration: 0.25, ease: "back.out(3)" }, 9.2);
+      tl.to("#g2", { scale: 1, duration: 0.25, ease: "back.out(3)" }, 9.3);
+      tl.to("#g3", { scale: 1, duration: 0.25, ease: "back.out(3)" }, 9.4);
+      tl.to(["#g1", "#g2", "#g3"], { rotation: 8, duration: 0.1, yoyo: true, repeat: 3, ease: "sine.inOut" }, 9.55);
 
       // ---------- Shot 2 ----------
-      tl.fromTo("#scene2", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.inOut" }, 8.5);
+      tl.fromTo("#scene2", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.inOut" }, 9.85);
       // Hat waits off-screen above until the gag
       tl.set("#hat", { y: -420, opacity: 0 }, 0);
       tl.set("#hatTilt", { rotation: -20 }, 0);
       // Dennis flies in from the top right and lands on the sill
-      tl.fromTo("#pigeon", { x: 520, y: -760, rotation: -12 }, { x: 0, y: 0, rotation: 0, duration: 0.95, ease: "power2.out" }, 8.85);
-      tl.fromTo("#wing", { rotation: -38 }, { rotation: 12, duration: 0.11, ease: "sine.inOut", yoyo: true, repeat: 9 }, 8.85);
-      tl.to("#wing", { rotation: 0, duration: 0.15 }, 9.95);
+      tl.fromTo("#pigeon", { x: 520, y: -760, rotation: -12 }, { x: 0, y: 0, rotation: 0, duration: 0.95, ease: "power2.out" }, 10.1);
+      tl.fromTo("#wing", { rotation: -38 }, { rotation: 12, duration: 0.11, ease: "sine.inOut", yoyo: true, repeat: 9 }, 10.1);
+      tl.to("#wing", { rotation: 0, duration: 0.15 }, 11.2);
       // Landing squash
-      tl.to("#pigeon", { scaleY: 0.84, scaleX: 1.1, duration: 0.1, ease: "power2.out" }, 9.8);
-      tl.to("#pigeon", { scaleY: 1, scaleX: 1, duration: 0.35, ease: "elastic.out(1, 0.45)" }, 9.9);
+      tl.to("#pigeon", { scaleY: 0.84, scaleX: 1.1, duration: 0.1, ease: "power2.out" }, 11.05);
+      tl.to("#pigeon", { scaleY: 1, scaleX: 1, duration: 0.35, ease: "elastic.out(1, 0.45)" }, 11.15);
       // Head bobs while he eyes the cake
-      tl.fromTo("#phead", { rotation: 0 }, { rotation: -10, duration: 0.2, ease: "power1.inOut", yoyo: true, repeat: 3 }, 10.2);
-      tl.to("#pupil", { x: -12, duration: 0.15 }, 10.4);
+      tl.fromTo("#phead", { rotation: 0 }, { rotation: -10, duration: 0.2, ease: "power1.inOut", yoyo: true, repeat: 3 }, 11.5);
+      tl.to("#pupil", { x: -12, duration: 0.15 }, 11.7);
       // Mrs. Hadley walks right past, nose in her clipboard
-      tl.fromTo("#hadley2", { x: -260 }, { x: 1340, duration: 3.3, ease: "none" }, 9.4);
-      tl.fromTo("#hadley2", { y: 0 }, { y: -18, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 15 }, 9.4);
+      tl.fromTo("#hadley2", { x: -260 }, { x: 1340, duration: 3.1, ease: "none" }, 10.3);
+      tl.fromTo("#hadley2", { y: 0 }, { y: -18, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 15 }, 10.3);
       // The paper party hat drops onto his head
-      tl.set("#hat", { opacity: 1 }, 11.95);
-      tl.to("#hat", { y: 0, duration: 0.45, ease: "bounce.out" }, 12.0);
-      tl.to("#hatTilt", { rotation: 8, duration: 0.45, ease: "power2.out" }, 12.0);
-      tl.to("#hatTilt", { rotation: 0, duration: 0.3, ease: "sine.inOut" }, 12.5);
+      tl.set("#hat", { opacity: 1 }, 12.95);
+      tl.to("#hat", { y: 0, duration: 0.45, ease: "bounce.out" }, 13.0);
+      tl.to("#hatTilt", { rotation: 8, duration: 0.45, ease: "power2.out" }, 13.0);
+      tl.to("#hatTilt", { rotation: 0, duration: 0.3, ease: "sine.inOut" }, 13.5);
       // Statue mode: perfectly still, only the eye darts
-      tl.to("#pupil", { x: -14, duration: 0.08 }, 13.0);
-      tl.to("#pupil", { x: 4, duration: 0.08 }, 13.6);
-      tl.to("#pupil", { x: -14, duration: 0.08 }, 14.2);
+      tl.to("#pupil", { x: -14, duration: 0.08 }, 13.8);
+      tl.to("#pupil", { x: 4, duration: 0.08 }, 14.2);
+      tl.to("#pupil", { x: -14, duration: 0.08 }, 14.6);
 
       // ---------- Captions: quick pop on each phrase ----------
-      [["#c1", 0.2], ["#c2", 1.6], ["#c3", 2.8], ["#c4", 3.9], ["#c5", 5], ["#c6", 6.15], ["#c7", 7.7], ["#c8", 8.9], ["#c9", 10], ["#c10", 11.1], ["#c11", 12.6]].forEach(([id, t]) => {
+      [["#c1", 0], ["#c2", 1.39], ["#c3", 2.8], ["#c4", 4.43], ["#c5", 5.54], ["#c6", 6.89], ["#c7", 9.21], ["#c8", 10], ["#c9", 11.1], ["#c10", 11.9], ["#c11", 13.4]].forEach(([id, t]) => {
         tl.fromTo(id + " span", { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.16, ease: "back.out(2)" }, t);
       });
 

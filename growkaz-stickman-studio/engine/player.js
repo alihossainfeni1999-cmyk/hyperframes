@@ -15,6 +15,11 @@ async function loadFonts() {
   const F = [['Fredoka', '600', 'fredoka/files/fredoka-latin-600-normal.woff2'], ['Fredoka', '700', 'fredoka/files/fredoka-latin-700-normal.woff2'],
     ['Nunito', '800', 'nunito/files/nunito-latin-800-normal.woff2'], ['Nunito', '900', 'nunito/files/nunito-latin-900-normal.woff2'],
     ['Playfair Display', '900', 'playfair-display/files/playfair-display-latin-900-italic.woff2', 'italic']];
+  // Bengali glyphs (Hind Siliguri) registered under every family, limited to the Bengali Unicode block
+  const BN = 'U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+20B9, U+25CC';
+  for (const [fam, w, style] of [['Fredoka', '600'], ['Fredoka', '700'], ['Nunito', '800'], ['Nunito', '900'], ['Playfair Display', '900', 'italic']]) {
+    try { const ff = new FontFace(fam, 'url(/node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)', { weight: w, style: style || 'normal', unicodeRange: BN }); await ff.load(); document.fonts.add(ff); } catch (e) { /* optional */ }
+  }
   for (const [fam, w, file, style] of F) { try { const ff = new FontFace(fam, `url(/node_modules/@fontsource/${file})`, { weight: w, style: style || 'normal' }); await ff.load(); document.fonts.add(ff); } catch (e) { console.log('font missing', fam, w); } }
 }
 async function boot() {

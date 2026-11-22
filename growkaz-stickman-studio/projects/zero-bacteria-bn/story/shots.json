@@ -1,0 +1,1613 @@
+{
+ "title": "যদি আপনার শরীরে একটাও ব্যাকটেরিয়া না থাকে",
+ "duration": 242.32,
+ "shots": [
+  {
+   "id": "s001",
+   "start": 0.0,
+   "set": "void",
+   "scene": "Cold open: YOU (red hoodie) stands in a dark void, slow push-in on his belly where a glowing galaxy of colourful microbes swirls; counter 38,000,000,000,000 ticks up on \"trillion\".",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 2.12,
+     "name": "input/sfx/shimmer.mp3",
+     "gain": -11
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -28
+   },
+   "notes": "",
+   "end": 5.46,
+   "line": "এই মুহূর্তে, আপনার শরীরের ভেতরে প্রায় ৩৮ ট্রিলিয়ন ব্যাকটেরিয়া বাস করছে।"
+  },
+  {
+   "id": "s002",
+   "start": 5.46,
+   "set": "blueprint",
+   "scene": "Blueprint: two equal bars fill side by side, HUMAN CELLS vs BACTERIA, a gold \"1 : 1\" pops on \"one for every\".",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.38,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "end": 9.57,
+   "line": "মানে, আপনার শরীরের প্রায় প্রতিটি কোষের জন্য একটি করে।"
+  },
+  {
+   "id": "s003",
+   "start": 9.57,
+   "set": "void",
+   "scene": "Title card: the microbe galaxy blinks out one by one (\"every single one of them is gone\"); glowing title WHAT IF YOU HAD / ZERO BACTERIA?",
+   "bars": "scope",
+   "in": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 2.0,
+     "name": "input/sfx/impact.mp3",
+     "gain": -7
+    },
+    {
+     "at": 0.0,
+     "name": "input/sfx/riser.mp3",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -28
+   },
+   "notes": "",
+   "end": 14.24,
+   "line": "এবার কল্পনা করুন... ওদের প্রত্যেকটা হঠাৎ উধাও হয়ে গেল।"
+  },
+  {
+   "id": "s004",
+   "start": 14.24,
+   "set": "kitchen",
+   "scene": "Kitchen morning, medium: YOU smiles as a red germ icon and a stomach-bug icon pop up beside him and get crossed out.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.26,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    },
+    {
+     "at": 1.41,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 16.94,
+   "line": "কোনো জীবাণু নেই। পেটের কোনো অসুখ নেই।"
+  },
+  {
+   "id": "s005",
+   "start": 16.94,
+   "set": "kitchen",
+   "scene": "YOU cheers, sparkles around him in the golden window light; on \"right?\" his smile freezes into a smirk, camera pushes in.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.43,
+     "name": "input/sfx/shimmer.mp3",
+     "gain": -11
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 20.73,
+   "line": "একদম পরিষ্কার একটা শরীর। শুনতে দারুণ, তাই না?"
+  },
+  {
+   "id": "s006",
+   "start": 20.73,
+   "set": "lab3d",
+   "scene": "3D establishing: a cool night lab, DOC (lab coat, glasses) beside a glowing sterile isolator on a bench, slow orbit. Badge 0 BACTERIA on \"zero\".",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [],
+   "amb": {
+    "name": "input/sfx/lab_amb.mp3",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 28.28,
+   "line": "কিন্তু বিজ্ঞানীরা সত্যিই এটা পরীক্ষা করে দেখেছেন — এমন প্রাণীদের ওপর, যাদের জন্ম থেকেই শরীরে একটাও ব্যাকটেরিয়া নেই।"
+  },
+  {
+   "id": "s007",
+   "start": 28.28,
+   "set": "lab",
+   "scene": "Insert: inside the clear isolator a small white-eyed mouse sniffs at the glass, DOC blurred behind; push in.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.92,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/lab_amb.mp3",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 32.41,
+   "line": "আর ওদের সাথে যা ঘটেছে, তা আপনার ধারণার চেয়েও অদ্ভুত।"
+  },
+  {
+   "id": "s008",
+   "start": 32.41,
+   "set": "gut",
+   "scene": "Zoom into the gut: a glowing pink tunnel; colourful microbes drift past like passengers on a ride.",
+   "bars": null,
+   "in": {
+    "type": "zoom",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "input/sfx/whoosh.mp3",
+     "gain": -9
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/gut_amb.mp3",
+    "gain": -22
+   },
+   "notes": "",
+   "end": 34.98,
+   "line": "কারণ এই ব্যাকটেরিয়ারা শুধু যাত্রী নয়।"
+  },
+  {
+   "id": "s009",
+   "start": 34.98,
+   "set": "gut",
+   "scene": "The microbes put on tiny yellow hard hats and get busy chomping food particles, sparks flying.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.71,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    },
+    {
+     "at": 1.99,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/gut_amb.mp3",
+    "gain": -22
+   },
+   "notes": "",
+   "end": 39.1,
+   "line": "ওরা এমন সব কাজ করে, যেগুলোর কথা আপনি কখনো ভাবেনইনি।"
+  },
+  {
+   "id": "s010",
+   "start": 39.1,
+   "set": "kitchen",
+   "scene": "Kitchen wide: YOU sits down at the table with a bowl, warm window behind, slow push.",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 41.6,
+   "line": "শুরু করা যাক আপনার পরের খাবার দিয়ে।"
+  },
+  {
+   "id": "s011",
+   "start": 41.6,
+   "set": "kitchen",
+   "scene": "Top-down plate insert: beans, broccoli and a slice of bread pop onto the plate on each word.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    },
+    {
+     "at": 0.84,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    },
+    {
+     "at": 1.68,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 44.4,
+   "line": "ডাল, সবজি, এক টুকরো রুটি।"
+  },
+  {
+   "id": "s012",
+   "start": 44.4,
+   "set": "blueprint",
+   "scene": "Blueprint body: food dots fall into the stomach outline and dissolve. Label STOMACH.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.54,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "end": 47.67,
+   "line": "সহজ কাজগুলো আপনার পাকস্থলী নিজেই সামলে নেয়।"
+  },
+  {
+   "id": "s013",
+   "start": 47.67,
+   "set": "blueprint",
+   "scene": "Same diagram: green fibre strands pass through the stomach untouched and slide into the intestine. Label FIBER.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.28,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "end": 49.66,
+   "line": "কিন্তু এর বেশিরভাগ ফাইবার?"
+  },
+  {
+   "id": "s014",
+   "start": 49.66,
+   "set": "kitchen",
+   "scene": "Giant face close-up: YOU looks down at his belly, confused.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 51.48,
+   "line": "আপনি সেটা ভাঙতেই পারেন না।"
+  },
+  {
+   "id": "s015",
+   "start": 51.48,
+   "set": "gut",
+   "scene": "Gut tunnel: a swarm of microbes rushes onto a long fibre strand and chomps it to pieces.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.27,
+     "name": "input/sfx/whoosh.mp3",
+     "gain": -9
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/gut_amb.mp3",
+    "gain": -22
+   },
+   "notes": "",
+   "end": 53.43,
+   "line": "ভাঙে আপনার ব্যাকটেরিয়া।"
+  },
+  {
+   "id": "s016",
+   "start": 53.43,
+   "set": "blueprint",
+   "scene": "Blueprint: fibre -> microbe -> tiny gold hexagon molecules stream out. Label SHORT-CHAIN FATTY ACIDS.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.59,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    },
+    {
+     "at": 3.22,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "end": 59.4,
+   "line": "ওরা এটাকে গাঁজিয়ে ছোট ছোট অণুতে পরিণত করে, যাদের বলে শর্ট-চেইন ফ্যাটি অ্যাসিড।"
+  },
+  {
+   "id": "s017",
+   "start": 59.4,
+   "set": "blueprint",
+   "scene": "Blueprint: a row of colon-wall cells with fuel gauges; BUTYRATE molecules flow in and the cells glow gold. Label COLON CELLS.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 1.01,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    },
+    {
+     "at": 3.28,
+     "name": "ding",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "end": 64.8,
+   "line": "এদের একটা, বিউটিরেট, হলো আপনার কোলনের দেয়ালের কোষগুলোর প্রধান জ্বালানি।"
+  },
+  {
+   "id": "s018",
+   "start": 64.8,
+   "set": "blueprint",
+   "scene": "Same row: the microbes vanish, the molecule stream stops, gauges drain to empty, cells dim to coral.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.54,
+     "name": "input/sfx/powerdown.mp3",
+     "gain": -9
+    }
+   ],
+   "notes": "",
+   "end": 68.95,
+   "line": "ব্যাকটেরিয়া না থাকলে... এই জ্বালানি আসা বন্ধ হয়ে যায়।"
+  },
+  {
+   "id": "s019",
+   "start": 68.95,
+   "set": "lab",
+   "scene": "Lab bench: two rats with food bowls; the germ-free rat's bowl grows. Readout +30% FOOD on \"thirty percent\", then SAME WEIGHT.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 2.18,
+     "name": "counter",
+     "gain": -14
+    },
+    {
+     "at": 4.89,
+     "name": "ding",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/lab_amb.mp3",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 75.15,
+   "line": "আসলে, জীবাণুমুক্ত ইঁদুরদের একই ওজন ধরে রাখতে প্রায় ৩০ শতাংশ বেশি খাবার লেগেছে।"
+  },
+  {
+   "id": "s020",
+   "start": 75.15,
+   "set": "kitchen",
+   "scene": "YOU at the table eating, empty bowls stack up beside him, an energy meter at his side drops.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.32,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    },
+    {
+     "at": 0.97,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 77.92,
+   "line": "আপনি খাবেন বেশি... কিন্তু পাবেন কম।"
+  },
+  {
+   "id": "s021",
+   "start": 77.92,
+   "set": "kitchen",
+   "scene": "Giant face: YOU, worried, slow push-in, light dims.",
+   "bars": "scope",
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.23,
+     "name": "input/sfx/stinger.mp3",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 79.8,
+   "line": "আর এটা তো কেবল শুরু।"
+  },
+  {
+   "id": "s022",
+   "start": 79.8,
+   "set": "blueprint",
+   "scene": "Blueprint body, badge WEEKS LATER; the gut outline starts to pulse.",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.29,
+     "name": "tick",
+     "gain": -14
+    }
+   ],
+   "notes": "",
+   "end": 83.73,
+   "line": "কয়েক সপ্তাহের মধ্যেই আপনার পেটের ভেতরটা বদলে যেতে শুরু করে।"
+  },
+  {
+   "id": "s023",
+   "start": 83.73,
+   "set": "blueprint",
+   "scene": "Blueprint: two mouse guts side by side, NORMAL vs GERM-FREE. Callout CECUM; the germ-free cecum balloons to several times its size on \"swells\".",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 1.19,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    },
+    {
+     "at": 4.77,
+     "name": "input/sfx/riser.mp3",
+     "gain": -10
+    }
+   ],
+   "notes": "",
+   "end": 91.65,
+   "line": "জীবাণুমুক্ত ইঁদুরের বৃহদন্ত্রের শুরুতে থাকা একটা থলি — যার নাম সিকাম — ফুলে স্বাভাবিকের চেয়ে কয়েক গুণ বড় হয়ে যায়।"
+  },
+  {
+   "id": "s024",
+   "start": 91.65,
+   "set": "gut",
+   "scene": "Inside the swollen cecum: undigested beans and fibre drift in a huge empty pouch, no microbes anywhere.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [],
+   "amb": {
+    "name": "input/sfx/gut_amb.mp3",
+    "gain": -22
+   },
+   "notes": "",
+   "end": 95.43,
+   "line": "সেটা ভরে থাকে এমন খাবারে, যা কেউ হজম করছে না।"
+  },
+  {
+   "id": "s025",
+   "start": 95.43,
+   "set": "lab",
+   "scene": "Lab at night: DOC at a monitor, thinking, cool screen light on his face.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [],
+   "amb": {
+    "name": "input/sfx/lab_amb.mp3",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 98.62,
+   "line": "তারপর আছে আরেকটা, নিঃশব্দ সমস্যা।"
+  },
+  {
+   "id": "s026",
+   "start": 98.62,
+   "set": "gut",
+   "scene": "Gut tunnel: microbes pop out glowing gold \"K\" capsules; label VITAMIN K, then -> CLOTTING on \"clot\".",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 1.3,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    },
+    {
+     "at": 2.27,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/gut_amb.mp3",
+    "gain": -22
+   },
+   "notes": "",
+   "end": 103.98,
+   "line": "কিছু অন্ত্রের ব্যাকটেরিয়া ভিটামিন কে তৈরি করে, যা রক্ত জমাট বাঁধার জন্য দরকার।"
+  },
+  {
+   "id": "s027",
+   "start": 103.98,
+   "set": "lab",
+   "scene": "Lab cage: a rat by a bowl labelled LOW K; a small red droplet appears, the rat looks scared.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 3.36,
+     "name": "input/sfx/stinger.mp3",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/lab_amb.mp3",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 109.11,
+   "line": "কম ভিটামিন কে-যুক্ত খাবার খাওয়া জীবাণুমুক্ত ইঁদুরদের রক্তক্ষরণ শুরু হয়েছিল।"
+  },
+  {
+   "id": "s028",
+   "start": 109.11,
+   "set": "void",
+   "scene": "Insert: YOU's forearm in moody light; a faded microbe outline dissolves and a purple bruise blooms on \"bruise\".",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 2.01,
+     "name": "hit",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -28
+   },
+   "notes": "",
+   "end": 113.66,
+   "line": "একটা হারিয়ে যাওয়া জীবাণু... দেখা দিল একটা কালশিটে দাগ হয়ে।"
+  },
+  {
+   "id": "s029",
+   "start": 113.66,
+   "set": "gut",
+   "scene": "Gut wall: chapter line YOUR IMMUNE SYSTEM over round white immune cells with faces.",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.27,
+     "name": "input/sfx/whoosh.mp3",
+     "gain": -9
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/gut_amb.mp3",
+    "gain": -22
+   },
+   "notes": "",
+   "end": 115.98,
+   "line": "এবার আপনার রোগ প্রতিরোধ ব্যবস্থা।"
+  },
+  {
+   "id": "s030",
+   "start": 115.98,
+   "set": "gut",
+   "scene": "Training camp in the gut: immune cells spar with friendly microbes, practicing.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.7,
+     "name": "hit",
+     "gain": -14
+    },
+    {
+     "at": 1.88,
+     "name": "hit",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/gut_amb.mp3",
+    "gain": -22
+   },
+   "notes": "",
+   "end": 119.81,
+   "line": "দেখা যায়, এটা আপনার ব্যাকটেরিয়ার সাথে অনুশীলন করেই শেখে।"
+  },
+  {
+   "id": "s031",
+   "start": 119.81,
+   "set": "blueprint",
+   "scene": "Blueprint: immune tissue patch NORMAL (big cluster) vs GERM-FREE (small, sparse), labels.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.71,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "end": 125.12,
+   "line": "জীবাণুমুক্ত প্রাণীদের অন্ত্রের রোগ প্রতিরোধী টিস্যু ছোট আর অপরিণত থেকে যায়।"
+  },
+  {
+   "id": "s032",
+   "start": 125.12,
+   "set": "gut",
+   "scene": "Training camp half empty: only a few defenders stand around.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.09,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/gut_amb.mp3",
+    "gain": -22
+   },
+   "notes": "",
+   "end": 126.09,
+   "line": "রক্ষী কম।"
+  },
+  {
+   "id": "s033",
+   "start": 126.09,
+   "set": "gut",
+   "scene": "A handful of Y-shaped antibodies float; readout FEWER with a down arrow.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/gut_amb.mp3",
+    "gain": -22
+   },
+   "notes": "",
+   "end": 127.26,
+   "line": "অ্যান্টিবডি কম।"
+  },
+  {
+   "id": "s034",
+   "start": 127.26,
+   "set": "gut",
+   "scene": "Immune cells stand idle next to untouched training dummies, sleepy and confused.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [],
+   "amb": {
+    "name": "input/sfx/gut_amb.mp3",
+    "gain": -22
+   },
+   "notes": "",
+   "end": 130.55,
+   "line": "এমন এক সেনাবাহিনী, যারা কখনো প্রশিক্ষণই পায়নি।"
+  },
+  {
+   "id": "s035",
+   "start": 130.55,
+   "set": "kitchen",
+   "scene": "Giant face: YOU, serious, slow push; ominous low light.",
+   "bars": "scope",
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "heartbeat",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 133.97,
+   "line": "এটা মনে রাখুন। একটু পরেই এর গুরুত্ব বুঝবেন।"
+  },
+  {
+   "id": "s036",
+   "start": 133.97,
+   "set": "lab",
+   "scene": "Lab at night: the isolator glows in the dark, camera drifts toward it.",
+   "bars": null,
+   "in": {
+    "type": "flash",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "input/sfx/impact.mp3",
+     "gain": -7
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/lab_amb.mp3",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 137.01,
+   "line": "কিন্তু তার আগে, সবচেয়ে অদ্ভুত অংশটা।"
+  },
+  {
+   "id": "s037",
+   "start": 137.01,
+   "set": "lab",
+   "scene": "Close on the isolator: a mouse twitches and paces, nervous rings around it.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.54,
+     "name": "buzz",
+     "gain": -16
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/lab_amb.mp3",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 140.02,
+   "line": "জীবাণুমুক্ত ইঁদুরদের আচরণই অন্যরকম।"
+  },
+  {
+   "id": "s038",
+   "start": 140.02,
+   "set": "blueprint",
+   "scene": "Blueprint: label JAPAN · 2004; two mice with stress meters, the germ-free needle swings into the red on \"exaggerated stress response\".",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 1.67,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    },
+    {
+     "at": 4.38,
+     "name": "input/sfx/riser.mp3",
+     "gain": -10
+    }
+   ],
+   "notes": "",
+   "end": 146.38,
+   "line": "২০০৪ সালে জাপানের একটা বিখ্যাত গবেষণায় দেখা গেছে, ওদের স্ট্রেস প্রতিক্রিয়া মাত্রাতিরিক্ত।"
+  },
+  {
+   "id": "s039",
+   "start": 146.38,
+   "set": "lab",
+   "scene": "Isolator: one mouse hides in a corner (ANXIETY), others ignore each other (SOCIAL BEHAVIOR) - callouts.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.78,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    },
+    {
+     "at": 2.33,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/lab_amb.mp3",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 150.76,
+   "line": "অন্য গবেষণায় পাওয়া গেছে উদ্বেগ আর সামাজিক আচরণে পরিবর্তন।"
+  },
+  {
+   "id": "s040",
+   "start": 150.76,
+   "set": "lab",
+   "scene": "Two scientists (DOC and a colleague) shrug at each other; badge STILL DEBATED.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 1.28,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/lab_amb.mp3",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 154.69,
+   "line": "মানুষের ক্ষেত্রে এর কতটা খাটে, তা নিয়ে এখনো বিতর্ক আছে।"
+  },
+  {
+   "id": "s041",
+   "start": 154.69,
+   "set": "blueprint",
+   "scene": "Blueprint body: the gut begins to glow.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.29,
+     "name": "input/sfx/shimmer.mp3",
+     "gain": -11
+    }
+   ],
+   "notes": "",
+   "end": 157.75,
+   "line": "কিন্তু এটা একটা চমকপ্রদ ইঙ্গিত দেয়।"
+  },
+  {
+   "id": "s042",
+   "start": 157.75,
+   "set": "blueprint",
+   "scene": "A glowing nerve line runs from gut to brain, pulses travel up, the brain lights gold on \"mind\".",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.58,
+     "name": "input/sfx/riser.mp3",
+     "gain": -10
+    },
+    {
+     "at": 2.75,
+     "name": "ding",
+     "gain": -10
+    }
+   ],
+   "notes": "",
+   "end": 162.07,
+   "line": "আপনার অন্ত্রের ব্যাকটেরিয়া হয়তো আপনার মনকেও প্রভাবিত করছে।"
+  },
+  {
+   "id": "s043",
+   "start": 162.07,
+   "set": "void",
+   "scene": "Giant face: YOU, scared, red rim light, slow push.",
+   "bars": "scope",
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "input/sfx/stinger.mp3",
+     "gain": -8
+    },
+    {
+     "at": 0.0,
+     "name": "input/sfx/impact.mp3",
+     "gain": -7
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -28
+   },
+   "notes": "",
+   "end": 162.96,
+   "line": "তাহলে... আপনি কি মারা যাবেন?"
+  },
+  {
+   "id": "s044",
+   "start": 162.96,
+   "set": "void",
+   "scene": "Wide: YOU floating inside a giant clear sterile bubble in a dark void.",
+   "bars": null,
+   "in": {
+    "type": "whip",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "input/sfx/whoosh.mp3",
+     "gain": -9
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -28
+   },
+   "notes": "",
+   "end": 165.78,
+   "line": "এখানেই আসল টুইস্ট।"
+  },
+  {
+   "id": "s045",
+   "start": 165.78,
+   "set": "void",
+   "scene": "Medium in the bubble: YOU relaxes, smiles, sparkles on the bubble surface.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.76,
+     "name": "input/sfx/shimmer.mp3",
+     "gain": -11
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -28
+   },
+   "notes": "",
+   "end": 169.45,
+   "line": "একদম জীবাণুমুক্ত একটা বুদবুদের ভেতরে থাকলে — সম্ভবত না।"
+  },
+  {
+   "id": "s046",
+   "start": 169.45,
+   "set": "lab",
+   "scene": "Isolator: mice play happily, warm light inside.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [],
+   "amb": {
+    "name": "input/sfx/lab_amb.mp3",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 174.06,
+   "line": "জীবাণুমুক্ত ইঁদুররা পুরো জীবন বাঁচতে পারে।"
+  },
+  {
+   "id": "s047",
+   "start": 174.06,
+   "set": "blueprint",
+   "scene": "Blueprint lifespan bars NORMAL vs GERM-FREE (a little longer), small label SOME STUDIES.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.57,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "end": 177.16,
+   "line": "কিছু গবেষণায় তো দেখা গেছে, ওরা বেশিদিনই বাঁচে।"
+  },
+  {
+   "id": "s048",
+   "start": 177.16,
+   "set": "street3d",
+   "scene": "3D: YOU steps out of a door onto a city street at dusk, camera orbits low; ominous.",
+   "bars": "scope",
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.42,
+     "name": "input/sfx/stinger.mp3",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -22
+   },
+   "notes": "",
+   "end": 181.11,
+   "line": "বিপদ শুরু হয় ঠিক যে মুহূর্তে আপনি বাইরে পা রাখেন।"
+  },
+  {
+   "id": "s049",
+   "start": 181.11,
+   "set": "gut",
+   "scene": "Gut tunnel packed with friendly microbes in every space; a red germ tries to squeeze in and bounces off.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 3.02,
+     "name": "hit",
+     "gain": -12
+    },
+    {
+     "at": 4.12,
+     "name": "input/sfx/whoosh.mp3",
+     "gain": -9
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/gut_amb.mp3",
+    "gain": -22
+   },
+   "notes": "",
+   "end": 187.48,
+   "line": "সাধারণত, আপনার ব্যাকটেরিয়া সেই জায়গা আর খাবার দখল করে রাখে, যা ক্ষতিকর জীবাণুদের দরকার।"
+  },
+  {
+   "id": "s050",
+   "start": 187.48,
+   "set": "gut",
+   "scene": "Microbes form a glowing shield wall; title line COLONIZATION RESISTANCE.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.49,
+     "name": "input/sfx/impact.mp3",
+     "gain": -7
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/gut_amb.mp3",
+    "gain": -22
+   },
+   "notes": "",
+   "end": 190.52,
+   "line": "বিজ্ঞানীরা একে বলেন কলোনাইজেশন রেজিস্ট্যান্স।"
+  },
+  {
+   "id": "s051",
+   "start": 190.52,
+   "set": "blueprint",
+   "scene": "Blueprint: NORMAL mouse needs a huge pile of germ dots, GERM-FREE needs only a few; label SALMONELLA.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 1.25,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    },
+    {
+     "at": 4.49,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "end": 196.82,
+   "line": "এটা না থাকলে, সালমোনেলার মতো জীবাণুর অনেক কম মাত্রাতেই জীবাণুমুক্ত ইঁদুররা সংক্রমিত হয়ে যায়।"
+  },
+  {
+   "id": "s052",
+   "start": 196.82,
+   "set": "hospital",
+   "scene": "Hospital ward at night: YOU in a bed, monitor glow, DOC at the bedside; establishing push.",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.32,
+     "name": "tick",
+     "gain": -16
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/hospital_amb.mp3",
+    "gain": -22
+   },
+   "notes": "",
+   "end": 199.65,
+   "line": "হাসপাতালে আমরা এর একটা ছোট রূপ দেখতে পাই।"
+  },
+  {
+   "id": "s053",
+   "start": 199.65,
+   "set": "gut",
+   "scene": "Gut tunnel: white antibiotic capsules sweep through; microbes pop and vanish.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.88,
+     "name": "input/sfx/whoosh.mp3",
+     "gain": -9
+    },
+    {
+     "at": 2.35,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/gut_amb.mp3",
+    "gain": -22
+   },
+   "notes": "",
+   "end": 203.07,
+   "line": "কড়া অ্যান্টিবায়োটিক ভালো ব্যাকটেরিয়াগুলোকে সাফ করে দেয়,"
+  },
+  {
+   "id": "s054",
+   "start": 203.07,
+   "set": "gut",
+   "scene": "The empty tunnel: a big red spiky germ (C. DIFF) glides in, smirking, and settles.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.65,
+     "name": "input/sfx/stinger.mp3",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/gut_amb.mp3",
+    "gain": -22
+   },
+   "notes": "",
+   "end": 207.57,
+   "line": "আর সি-ডিফ নামের এক বিপজ্জনক জীবাণু সেই ফাঁকা জায়গায় ঢুকে পড়ে।"
+  },
+  {
+   "id": "s055",
+   "start": 207.57,
+   "set": "hospital",
+   "scene": "Hospital: DOC raises a finger, thinking, then points.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.66,
+     "name": "ding",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/hospital_amb.mp3",
+    "gain": -22
+   },
+   "notes": "",
+   "end": 210.39,
+   "line": "এর সবচেয়ে কার্যকর চিকিৎসাগুলোর একটা কী জানেন?"
+  },
+  {
+   "id": "s056",
+   "start": 210.39,
+   "set": "blueprint",
+   "scene": "Blueprint: DONOR figure -> capsule of colourful microbes -> PATIENT figure; the patient's gut refills with colour.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.48,
+     "name": "input/sfx/whoosh.mp3",
+     "gain": -9
+    },
+    {
+     "at": 2.9,
+     "name": "input/sfx/shimmer.mp3",
+     "gain": -11
+    }
+   ],
+   "notes": "",
+   "end": 214.36,
+   "line": "সুস্থ ব্যাকটেরিয়ার প্রতিস্থাপন... একজন দাতার অন্ত্র থেকে।"
+  },
+  {
+   "id": "s057",
+   "start": 214.36,
+   "set": "void",
+   "scene": "Wide: YOU in the dark void, a galaxy of microbes forming inside and around him.",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "input/sfx/shimmer.mp3",
+     "gain": -11
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -28
+   },
+   "notes": "",
+   "end": 217.57,
+   "line": "পুরোপুরি ব্যাকটেরিয়ামুক্ত কোনো মানুষ কখনো ছিল না।"
+  },
+  {
+   "id": "s058",
+   "start": 217.57,
+   "set": "hospital",
+   "scene": "A newborn (small figure) in a crib under a warm lamp; tiny microbes drift in and settle into the baby, softly glowing.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.62,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/hospital_amb.mp3",
+    "gain": -22
+   },
+   "notes": "",
+   "end": 222.23,
+   "line": "জন্মের দিন থেকেই জীবাণুরা আপনার শরীরে বাসা বাঁধে, আর কখনো ছেড়ে যায় না।"
+  },
+  {
+   "id": "s059",
+   "start": 222.23,
+   "set": "gut",
+   "scene": "Friendly microbes with smiling faces wave at camera.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [],
+   "amb": {
+    "name": "input/sfx/gut_amb.mp3",
+    "gain": -22
+   },
+   "notes": "",
+   "end": 224.73,
+   "line": "তাহলে হয়তো ওরা আক্রমণকারী নয়।"
+  },
+  {
+   "id": "s060",
+   "start": 224.73,
+   "set": "blueprint",
+   "scene": "Blueprint body: heart, lungs, stomach outlines; a new glowing cluster in the gut joins them.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.73,
+     "name": "ding",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "end": 227.06,
+   "line": "বরং ওরা যেন একটা অঙ্গের মতো..."
+  },
+  {
+   "id": "s061",
+   "start": 227.06,
+   "set": "gut",
+   "scene": "A cosy microbe apartment block inside the gut: each lit window shows a tiny microbe roommate.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.66,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    },
+    {
+     "at": 1.58,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "input/sfx/gut_amb.mp3",
+    "gain": -22
+   },
+   "notes": "",
+   "end": 230.64,
+   "line": "যা তৈরি লাখো কোটি ছোট্ট রুমমেট দিয়ে।"
+  },
+  {
+   "id": "s062",
+   "start": 230.64,
+   "set": "kitchen",
+   "scene": "Giant face: YOU thinking, microbes orbiting his head.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 235.48,
+   "line": "পেটের অসুখ আর কখনো হবে না — এই শর্তে কি আপনি আপনার ব্যাকটেরিয়া ছেড়ে দিতেন?"
+  },
+  {
+   "id": "s063",
+   "start": 235.48,
+   "set": "end",
+   "scene": "End screen: \"Would you give up your bacteria?\" comment bubble, subscribe pill, YOU and DOC lined up.",
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    },
+    {
+     "at": 0.2,
+     "name": "input/sfx/shimmer.mp3",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "end": 242.32,
+   "line": "কমেন্টে আমাকে জানান। আর শরীর নিয়ে আরও \"হোয়াট ইফ\" দেখতে চ্যানেলটি সাবস্ক্রাইব করুন।"
+  }
+ ],
+ "music": [
+  {
+   "start": 0,
+   "end": 20.73,
+   "mood": "mystery",
+   "intensity": 0.35
+  },
+  {
+   "start": 20.73,
+   "end": 79.8,
+   "mood": "wonder",
+   "intensity": 0.4
+  },
+  {
+   "start": 79.8,
+   "end": 133.97,
+   "mood": "mystery",
+   "intensity": 0.45
+  },
+  {
+   "start": 133.97,
+   "end": 162.96,
+   "mood": "tension",
+   "intensity": 0.5
+  },
+  {
+   "start": 162.96,
+   "end": 196.82,
+   "mood": "tension",
+   "intensity": 0.65
+  },
+  {
+   "start": 196.82,
+   "end": 214.36,
+   "mood": "dark",
+   "intensity": 0.45
+  },
+  {
+   "start": 214.36,
+   "end": 242.32,
+   "mood": "hopeful",
+   "intensity": 0.4
+  }
+ ]
+}

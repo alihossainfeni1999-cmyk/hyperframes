@@ -71,7 +71,7 @@ def main():
             if s.get("amb"):
                 am = s["amb"]; ln = s["end"] - s["start"]
                 key = (am["name"], am.get("seed", 1)); base = cache.get(key)
-                if base is None: base = cache[key] = SFX.make(am["name"], dur=6.0, seed=am.get("seed", 1))
+                if base is None: base = cache[key] = load_any(os.path.join(P, am["name"])) if re.search(r"\.(wav|mp3|ogg|flac|m4a)$", am["name"], re.I) else SFX.make(am["name"], dur=6.0, seed=am.get("seed", 1))
                 loop = np.concatenate([base] * int(np.ceil(ln / (len(base) / SR) + 1)))[: secs(ln)]
                 f = min(secs(0.4), len(loop) // 2); loop[:f] *= np.linspace(0, 1, f)[:, None]; loop[-f:] *= np.linspace(1, 0, f)[:, None]
                 place(bed, loop, secs(s["start"]), db(am.get("gain", -20)))

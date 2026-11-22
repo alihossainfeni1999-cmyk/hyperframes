@@ -1,0 +1,16 @@
+import {Composition} from 'remotion';
+import {Main} from './Main';
+import {Short} from './short/Short';
+import {Thumbnail} from './short/Thumbnail';
+import {Atlas} from './short/Atlas';
+
+export const Root: React.FC = () => (
+  <>
+    <Composition id="Main" component={Main} durationInFrames={150} fps={30} width={1920} height={1080} />
+    {/* 60 s vertical 3D Short: "5 Body Parts You Can Live Without" */}
+    <Composition id="ThumbVertical" component={Thumbnail} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="ThumbLandscape" component={Thumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="Atlas" component={Atlas} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{rotY: 0.5}} />
+    <Composition id="Short" component={Short} durationInFrames={1800} fps={30} width={1080} height={1920} />
+  </>
+);

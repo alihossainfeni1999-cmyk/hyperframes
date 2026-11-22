@@ -1,0 +1,31 @@
+{
+  "name": "3d-video",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render src/index.ts Main out/video.mp4",
+    "still": "remotion still src/index.ts Main out/frame.png --frame=45",
+    "render:short": "remotion render src/index.ts Short out/short.mp4",
+    "render:short:cloud": "remotion render src/index.ts Short out/short.mp4 --browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome --gl=swangle",
+    "voice": "python3 tools/make_voice.py",
+    "setup:voice": "mkdir -p tools/kokoro && cd tools/kokoro && for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -f $f ] || curl -L -o $f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done && pip install kokoro-onnx soundfile",
+    "thumbnails": "remotion still src/index.ts ThumbVertical out/thumbnail_shorts.png && remotion still src/index.ts ThumbLandscape out/thumbnail_youtube.png"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/captions": "^4.0.545",
+    "@remotion/cli": "^4.0.545",
+    "@remotion/media": "^4.0.545",
+    "@remotion/three": "^4.0.545",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.545",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2"
+  }
+}

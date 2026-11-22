@@ -9,6 +9,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'public', 'short', 'bn')
 TMP = os.path.join(OUT, 'tmp')
 TOTAL = 60.0
+BASE_TEMPO = float(os.environ.get('VOICE_TEMPO', '1.15'))  # 1.0 = original speed
 WINDOW_END = [6.0, 15.0, 24.0, 32.0, 40.0, 50.0, 59.0]  # each line must finish before this
 
 LINES = [
@@ -51,10 +52,9 @@ for i, (start, text) in enumerate(LINES):
     wav = base.replace('.mp3', '.wav')
     d = dur(wav)
     room = WINDOW_END[i] - start - 0.2
-    tempo = 1.0
-    if d > room:  # speed up slightly (max 1.3x) so the line fits its section
-        tempo = d / room
-        assert tempo <= 1.2, f'line {i} too long even at 1.2x ({d:.1f}s > {room:.1f}s): shorten it'
+    tempo = max(BASE_TEMPO, d / room)  # overall pace, faster still if a line would overrun its section
+    assert tempo <= 1.3, f'line {i} too long even at 1.3x ({d:.1f}s > {room:.1f}s): shorten it'
+    if tempo != 1.0:
         fast = wav.replace('.wav', '_fast.wav')
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', wav, '-af', f'atempo={tempo:.3f}', fast], check=True)
         wav, d = fast, dur(fast)
@@ -72,7 +72,7 @@ for i, (start, text) in enumerate(LINES):
 
 n = len(LINES)
 fc = ';'.join(filters) + ';' + ''.join(f'[a{i}]' for i in range(n)) + \
-    f'amix=inputs={n}:normalize=0,atrim=0:{TOTAL},loudnorm=I=-16:TP=-1.5:LRA=11[v]'
+    f'amix=inputs={n}:normalize=0,atrim=0:{TOTAL},loudnorm=I=-16:TP=-3:LRA=11[v]'
 subprocess.run(['ffmpeg', '-y', '-v', 'error', *inputs, '-filter_complex', fc, '-map', '[v]', '-ar', '44100',
                 os.path.join(OUT, 'voice.wav')], check=True)
 subprocess.run(['rm', '-rf', TMP])

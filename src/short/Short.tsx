@@ -81,6 +81,7 @@ export const Short: React.FC<{lang?: Lang}> = ({lang = 'en'}) => {
 
       <Audio src={staticFile(T.voice)} />
       <Audio src={staticFile('short/music.wav')} volume={0.55} />
+      <Audio src={staticFile('short/sfx.wav')} volume={0.4} />
     </AbsoluteFill>
   );
 };

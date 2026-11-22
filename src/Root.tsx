@@ -3,6 +3,7 @@ import {Main} from './Main';
 import {Short} from './short/Short';
 import {Thumbnail} from './short/Thumbnail';
 import {Atlas} from './short/Atlas';
+import {Night, nightDuration} from './night/Night';
 
 export const Root: React.FC = () => (
   <>
@@ -10,6 +11,9 @@ export const Root: React.FC = () => (
     {/* 60 s vertical 3D Short: "5 Body Parts You Can Live Without" */}
     <Composition id="ThumbVertical" component={Thumbnail} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="ThumbLandscape" component={Thumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
+    {/* "Why do we overthink at night?" - English and Bangla */}
+    <Composition id="NightEnglish" component={Night} durationInFrames={nightDuration('en')} fps={30} width={1080} height={1920} defaultProps={{lang: 'en' as const}} />
+    <Composition id="NightBangla" component={Night} durationInFrames={nightDuration('bn')} fps={30} width={1080} height={1920} defaultProps={{lang: 'bn' as const}} />
     <Composition id="Atlas" component={Atlas} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{rotY: 0.5}} />
     <Composition id="Short" component={Short} durationInFrames={1800} fps={30} width={1080} height={1920} />
     {/* Bangla version */}

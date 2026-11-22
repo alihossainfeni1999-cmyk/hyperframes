@@ -1,0 +1,58 @@
+{
+ "fps": 30,
+ "duration": {
+  "en": 60,
+  "bn": 68
+ },
+ "sections": {
+  "en": [
+   0,
+   4.5,
+   14.1,
+   25.5,
+   38.9,
+   49.5,
+   56.5,
+   60.0
+  ],
+  "bn": [
+   0,
+   4.5,
+   16.1,
+   29.1,
+   44.9,
+   55.9,
+   64.3,
+   68.0
+  ]
+ },
+ "cues": {
+  "s1_scatter": 3.0,
+  "s2_pulse_every": 0.8,
+  "s3_pfc_dim": 3.5,
+  "s3_amyg": 4.5,
+  "s5_write": 1.6,
+  "s5_phone": 3.4,
+  "s5_breath": 5.0
+ },
+ "lines": {
+  "en": [
+   "Why does your brain start overthinking the moment you lie down at night?",
+   "Number one: no distractions. All day, your brain is busy with noise, work and screens. At night, it goes quiet, and your mind turns inward.",
+   "Number two: the wandering network. When you stop focusing, a brain network called the default mode network switches on. It replays old memories and worries about the future.",
+   "Number three: the tired brain. When you're tired, the front of your brain, which controls emotions, gets weaker, and your amygdala, the brain's alarm system, gets louder. Small worries suddenly feel huge.",
+   "Number four: early morning stress. Before dawn, your stress hormone cortisol starts to rise. That's why you might wake at 3 a.m. with racing thoughts.",
+   "The fix? Write your worries down, put your phone away, and take a few slow, deep breaths.",
+   "Follow for more brain facts!"
+  ],
+  "bn": [
+   "রাতে শুতে গেলেই কেন মাথায় এত চিন্তা ঘোরে?",
+   "এক নম্বর, কোনো ব্যস্ততা নেই। সারাদিন মস্তিষ্ক কাজ, শব্দ আর স্ক্রিন নিয়ে ব্যস্ত থাকে। রাতে সব চুপ হলে, মন নিজের ভেতরে ঢুকে যায়।",
+   "দুই নম্বর, ঘুরে বেড়ানো নেটওয়ার্ক। কাজে মন না থাকলে, মস্তিষ্কের ডিফল্ট মোড নেটওয়ার্ক চালু হয়। এটা পুরনো স্মৃতি টেনে আনে, আর ভবিষ্যৎ নিয়ে দুশ্চিন্তা করে।",
+   "তিন নম্বর, ক্লান্ত মস্তিষ্ক। ক্লান্ত হলে, আবেগ নিয়ন্ত্রণকারী সামনের অংশ দুর্বল হয়ে যায়। আর অ্যামিগডালা, মানে মস্তিষ্কের অ্যালার্ম, আরও সক্রিয় হয়। তখন ছোট দুশ্চিন্তাও বিশাল মনে হয়।",
+   "চার নম্বর, ভোররাতের স্ট্রেস। ভোরের আগেই স্ট্রেস হরমোন কর্টিসল বাড়তে থাকে। তাই অনেকে রাত তিনটায় অস্থির মন নিয়ে জেগে ওঠেন।",
+   "সমাধান? ঘুমানোর আগে দুশ্চিন্তাগুলো লিখে ফেলুন, ফোন দূরে রাখুন, আর কয়েকবার ধীরে গভীর শ্বাস নিন।",
+   "এমন আরও তথ্য পেতে ফলো করুন!"
+  ]
+ }
+}

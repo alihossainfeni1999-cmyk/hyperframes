@@ -14,7 +14,7 @@ export const manifest = manifestJson as Record<OrganName, {center: number[]; siz
 export const center = (n: OrganName) => manifest[n].center as [number, number, number];
 
 const cache = new Map<string, Promise<THREE.BufferGeometry>>();
-const loadGeometry = (name: string) => {
+export const loadGeometry = (name: string) => {
   if (!cache.has(name)) {
     cache.set(
       name,

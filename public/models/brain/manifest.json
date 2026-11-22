@@ -1,0 +1,548 @@
+{
+ "sfg_l": {
+  "name": "left superior frontal gyrus",
+  "group": "prefrontal",
+  "center": [
+   15.16,
+   -119.91,
+   1595.96
+  ],
+  "size": [
+   30.16,
+   109.64,
+   74.3
+  ]
+ },
+ "sfg_r": {
+  "name": "right superior frontal gyrus",
+  "group": "prefrontal",
+  "center": [
+   -16.46,
+   -119.85,
+   1595.99
+  ],
+  "size": [
+   30.13,
+   109.61,
+   74.18
+  ]
+ },
+ "mfg_l": {
+  "name": "left middle frontal gyrus",
+  "group": "prefrontal",
+  "center": [
+   30.04,
+   -124.38,
+   1596.02
+  ],
+  "size": [
+   32.83,
+   81.0,
+   58.89
+  ]
+ },
+ "mfg_r": {
+  "name": "right middle frontal gyrus",
+  "group": "prefrontal",
+  "center": [
+   -31.35,
+   -124.38,
+   1596.06
+  ],
+  "size": [
+   32.8,
+   80.98,
+   58.86
+  ]
+ },
+ "prec_l": {
+  "name": "left precentral gyrus",
+  "group": "cortex",
+  "center": [
+   29.82,
+   -82.53,
+   1598.24
+  ],
+  "size": [
+   59.28,
+   62.01,
+   62.7
+  ]
+ },
+ "prec_r": {
+  "name": "right precentral gyrus",
+  "group": "cortex",
+  "center": [
+   -31.13,
+   -82.51,
+   1598.2
+  ],
+  "size": [
+   59.25,
+   62.0,
+   62.62
+  ]
+ },
+ "postc_l": {
+  "name": "left postcentral gyrus",
+  "group": "cortex",
+  "center": [
+   31.84,
+   -67.42,
+   1598.34
+  ],
+  "size": [
+   63.21,
+   60.16,
+   56.61
+  ]
+ },
+ "postc_r": {
+  "name": "right postcentral gyrus",
+  "group": "cortex",
+  "center": [
+   -33.14,
+   -67.41,
+   1598.34
+  ],
+  "size": [
+   63.23,
+   60.16,
+   56.66
+  ]
+ },
+ "spl_l": {
+  "name": "left superior parietal lobule precuneus",
+  "group": "dmn",
+  "center": [
+   17.27,
+   -34.84,
+   1588.59
+  ],
+  "size": [
+   34.61,
+   54.18,
+   64.04
+  ]
+ },
+ "spl_r": {
+  "name": "right superior parietal lobule precuneus",
+  "group": "dmn",
+  "center": [
+   -18.6,
+   -34.83,
+   1588.51
+  ],
+  "size": [
+   34.61,
+   54.25,
+   64.08
+  ]
+ },
+ "smg_l": {
+  "name": "left supramarginal gyrus",
+  "group": "cortex",
+  "center": [
+   43.34,
+   -65.61,
+   1587.19
+  ],
+  "size": [
+   43.39,
+   35.81,
+   39.55
+  ]
+ },
+ "smg_r": {
+  "name": "right supramarginal gyrus",
+  "group": "cortex",
+  "center": [
+   -44.65,
+   -65.61,
+   1587.21
+  ],
+  "size": [
+   43.4,
+   35.81,
+   39.54
+  ]
+ },
+ "ang_l": {
+  "name": "left angular gyrus",
+  "group": "dmn",
+  "center": [
+   40.74,
+   -35.09,
+   1576.88
+  ],
+  "size": [
+   40.65,
+   43.64,
+   60.02
+  ]
+ },
+ "ang_r": {
+  "name": "right angular gyrus",
+  "group": "dmn",
+  "center": [
+   -42.05,
+   -35.1,
+   1576.87
+  ],
+  "size": [
+   40.67,
+   43.64,
+   60.02
+  ]
+ },
+ "occ_l": {
+  "name": "left occipital lobe",
+  "group": "cortex",
+  "center": [
+   20.59,
+   -34.46,
+   1551.88
+  ],
+  "size": [
+   41.37,
+   60.04,
+   51.4
+  ]
+ },
+ "occ_r": {
+  "name": "right occipital lobe",
+  "group": "cortex",
+  "center": [
+   -21.87,
+   -34.47,
+   1551.88
+  ],
+  "size": [
+   41.33,
+   60.03,
+   51.42
+  ]
+ },
+ "stga_l": {
+  "name": "anterior part of left superior temporal gyrus",
+  "group": "cortex",
+  "center": [
+   42.03,
+   -100.51,
+   1555.4
+  ],
+  "size": [
+   34.0,
+   69.81,
+   46.3
+  ]
+ },
+ "stga_r": {
+  "name": "anterior part of right superior temporal gyrus",
+  "group": "cortex",
+  "center": [
+   -43.34,
+   -100.5,
+   1555.4
+  ],
+  "size": [
+   33.98,
+   69.8,
+   46.32
+  ]
+ },
+ "stgp_l": {
+  "name": "posterior part of left superior temporal gyrus",
+  "group": "cortex",
+  "center": [
+   50.94,
+   -69.81,
+   1560.27
+  ],
+  "size": [
+   30.41,
+   69.9,
+   37.0
+  ]
+ },
+ "stgp_r": {
+  "name": "posterior part of right superior temporal gyrus",
+  "group": "cortex",
+  "center": [
+   -52.25,
+   -69.81,
+   1560.28
+  ],
+  "size": [
+   30.39,
+   69.89,
+   36.98
+  ]
+ },
+ "mtg_l": {
+  "name": "left middle temporal gyrus",
+  "group": "cortex",
+  "center": [
+   48.11,
+   -80.06,
+   1546.73
+  ],
+  "size": [
+   33.94,
+   105.15,
+   32.13
+  ]
+ },
+ "mtg_r": {
+  "name": "right middle temporal gyrus",
+  "group": "cortex",
+  "center": [
+   -49.41,
+   -80.05,
+   1546.71
+  ],
+  "size": [
+   33.94,
+   105.18,
+   32.11
+  ]
+ },
+ "itg_l": {
+  "name": "left inferior temporal gyrus",
+  "group": "cortex",
+  "center": [
+   36.5,
+   -84.75,
+   1536.31
+  ],
+  "size": [
+   41.47,
+   90.85,
+   28.0
+  ]
+ },
+ "itg_r": {
+  "name": "right inferior temporal gyrus",
+  "group": "cortex",
+  "center": [
+   -37.85,
+   -84.73,
+   1536.31
+  ],
+  "size": [
+   41.5,
+   90.86,
+   27.97
+  ]
+ },
+ "fus_l": {
+  "name": "left fusiform gyrus",
+  "group": "cortex",
+  "center": [
+   25.0,
+   -90.13,
+   1537.06
+  ],
+  "size": [
+   30.33,
+   57.79,
+   25.38
+  ]
+ },
+ "fus_r": {
+  "name": "right fusiform gyrus",
+  "group": "cortex",
+  "center": [
+   -26.31,
+   -90.13,
+   1537.07
+  ],
+  "size": [
+   30.35,
+   57.73,
+   25.39
+  ]
+ },
+ "ins_l": {
+  "name": "left insula",
+  "group": "cortex",
+  "center": [
+   32.66,
+   -105.55,
+   1569.08
+  ],
+  "size": [
+   18.31,
+   48.94,
+   32.73
+  ]
+ },
+ "ins_r": {
+  "name": "right insula",
+  "group": "cortex",
+  "center": [
+   -33.97,
+   -105.55,
+   1569.08
+  ],
+  "size": [
+   18.32,
+   48.97,
+   32.73
+  ]
+ },
+ "cing_l": {
+  "name": "left cingulate gyrus",
+  "group": "dmn",
+  "center": [
+   13.32,
+   -95.94,
+   1570.12
+  ],
+  "size": [
+   26.82,
+   105.36,
+   63.12
+  ]
+ },
+ "cing_r": {
+  "name": "right cingulate gyrus",
+  "group": "dmn",
+  "center": [
+   -14.61,
+   -95.96,
+   1570.13
+  ],
+  "size": [
+   26.91,
+   105.38,
+   63.13
+  ]
+ },
+ "cereb": {
+  "name": "cerebellum",
+  "group": "cerebellum",
+  "center": [
+   -0.66,
+   -52.57,
+   1522.92
+  ],
+  "size": [
+   100.42,
+   53.09,
+   50.29
+  ]
+ },
+ "cc": {
+  "name": "corpus callosum",
+  "group": "deep",
+  "center": [
+   -0.69,
+   -94.86,
+   1570.05
+  ],
+  "size": [
+   49.21,
+   86.53,
+   36.77
+  ]
+ },
+ "amyg_l": {
+  "name": "left amygdala",
+  "group": "amygdala",
+  "center": [
+   23.35,
+   -107.31,
+   1546.03
+  ],
+  "size": [
+   16.34,
+   17.52,
+   12.32
+  ]
+ },
+ "amyg_r": {
+  "name": "right amygdala",
+  "group": "amygdala",
+  "center": [
+   -24.66,
+   -107.27,
+   1546.03
+  ],
+  "size": [
+   16.34,
+   17.61,
+   12.3
+  ]
+ },
+ "hipp_l": {
+  "name": "left hippocampus",
+  "group": "dmn",
+  "center": [
+   25.07,
+   -90.8,
+   1547.81
+  ],
+  "size": [
+   18.91,
+   40.56,
+   20.78
+  ]
+ },
+ "hipp_r": {
+  "name": "right hippocampus",
+  "group": "dmn",
+  "center": [
+   -26.38,
+   -90.84,
+   1547.81
+  ],
+  "size": [
+   18.92,
+   40.48,
+   20.79
+  ]
+ },
+ "thal_l": {
+  "name": "left thalamus",
+  "group": "deep",
+  "center": [
+   10.95,
+   -90.05,
+   1560.71
+  ],
+  "size": [
+   22.19,
+   34.54,
+   22.38
+  ]
+ },
+ "thal_r": {
+  "name": "right thalamus",
+  "group": "deep",
+  "center": [
+   -12.24,
+   -90.05,
+   1560.72
+  ],
+  "size": [
+   22.17,
+   34.56,
+   22.4
+  ]
+ },
+ "skin": {
+  "name": "skin",
+  "group": "skin",
+  "center": [
+   -0.58,
+   -96.53,
+   844.23
+  ],
+  "size": [
+   656.31,
+   284.77,
+   1712.51
+  ]
+ }
+}

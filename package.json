@@ -13,7 +13,10 @@
     "thumbnails": "remotion still src/index.ts ThumbVertical out/thumbnail_shorts.png && remotion still src/index.ts ThumbLandscape out/thumbnail_youtube.png",
     "voice:bn": "python3 tools/make_voice_bn.py",
     "render:short:bn": "remotion render src/index.ts ShortBangla out/short_bangla.mp4",
-    "sfx": "python3 tools/make_sfx.py"
+    "sfx": "python3 tools/make_sfx.py",
+    "night:voice": "python3 tools/voice.py src/night/timeline.json en && python3 tools/voice.py src/night/timeline.json bn",
+    "night:audio": "python3 tools/night_audio.py en && python3 tools/night_audio.py bn",
+    "night:render": "remotion render src/index.ts NightEnglish out/night_en.mp4 && remotion render src/index.ts NightBangla out/night_bn.mp4"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

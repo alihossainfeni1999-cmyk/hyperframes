@@ -1,0 +1,434 @@
+[
+ {
+  "i": 0,
+  "start": 0.0,
+  "end": 4.12,
+  "text": "Right now, about thirty-eight trillion bacteria are living inside you."
+ },
+ {
+  "i": 1,
+  "start": 4.52,
+  "end": 7.02,
+  "text": "That's roughly one for every human cell in your body."
+ },
+ {
+  "i": 2,
+  "start": 7.74,
+  "end": 8.32,
+  "text": "Now imagine..."
+ },
+ {
+  "i": 3,
+  "start": 9.02,
+  "end": 10.9,
+  "text": "every single one of them is gone."
+ },
+ {
+  "i": 4,
+  "start": 11.48,
+  "end": 12.2,
+  "text": "No germs."
+ },
+ {
+  "i": 5,
+  "start": 12.46,
+  "end": 13.3,
+  "text": "No stomach bugs."
+ },
+ {
+  "i": 6,
+  "start": 13.58,
+  "end": 15.12,
+  "text": "A perfectly clean body."
+ },
+ {
+  "i": 7,
+  "start": 15.76,
+  "end": 16.5,
+  "text": "Sounds great, right?"
+ },
+ {
+  "i": 8,
+  "start": 17.14,
+  "end": 21.88,
+  "text": "But scientists have actually tested this — on animals raised from birth with zero bacteria."
+ },
+ {
+  "i": 9,
+  "start": 22.54,
+  "end": 24.72,
+  "text": "And what happened to them is stranger than you'd think."
+ },
+ {
+  "i": 10,
+  "start": 25.24,
+  "end": 27.28,
+  "text": "Because those bacteria aren't just passengers."
+ },
+ {
+  "i": 11,
+  "start": 27.78,
+  "end": 29.98,
+  "text": "They're doing jobs you never knew needed doing."
+ },
+ {
+  "i": 12,
+  "start": 30.68,
+  "end": 31.74,
+  "text": "Let's start with your next meal."
+ },
+ {
+  "i": 13,
+  "start": 32.6,
+  "end": 34.32,
+  "text": "Beans, vegetables, a slice of bread."
+ },
+ {
+  "i": 14,
+  "start": 34.94,
+  "end": 36.32,
+  "text": "Your stomach handles the easy parts."
+ },
+ {
+  "i": 15,
+  "start": 36.76,
+  "end": 37.62,
+  "text": "But much of that fiber?"
+ },
+ {
+  "i": 16,
+  "start": 38.16,
+  "end": 39.16,
+  "text": "You can't break it down."
+ },
+ {
+  "i": 17,
+  "start": 39.68,
+  "end": 40.6,
+  "text": "Your bacteria do."
+ },
+ {
+  "i": 18,
+  "start": 41.14,
+  "end": 44.66,
+  "text": "They ferment it into tiny molecules called short-chain fatty acids."
+ },
+ {
+  "i": 19,
+  "start": 45.22,
+  "end": 48.9,
+  "text": "One of them, butyrate, is the main fuel for the cells lining your colon."
+ },
+ {
+  "i": 20,
+  "start": 49.5,
+  "end": 50.22,
+  "text": "Without bacteria..."
+ },
+ {
+  "i": 21,
+  "start": 50.66,
+  "end": 51.92,
+  "text": "that fuel stops arriving."
+ },
+ {
+  "i": 22,
+  "start": 52.6,
+  "end": 57.82,
+  "text": "In fact, germ-free rats needed about thirty percent more food, just to hold the same body weight."
+ },
+ {
+  "i": 23,
+  "start": 58.3,
+  "end": 59.12,
+  "text": "You'd be eating more..."
+ },
+ {
+  "i": 24,
+  "start": 59.12,
+  "end": 60.2,
+  "text": "and getting less."
+ },
+ {
+  "i": 25,
+  "start": 60.86,
+  "end": 61.72,
+  "text": "And that's only the beginning."
+ },
+ {
+  "i": 26,
+  "start": 62.5,
+  "end": 64.68,
+  "text": "Within weeks, your gut starts to look different."
+ },
+ {
+  "i": 27,
+  "start": 65.22,
+  "end": 71.44,
+  "text": "In germ-free mice, a pouch at the start of the large intestine — the cecum — swells to several times its normal size."
+ },
+ {
+  "i": 28,
+  "start": 71.86,
+  "end": 74.3,
+  "text": "It's packed with food nobody is digesting."
+ },
+ {
+  "i": 29,
+  "start": 74.68,
+  "end": 76.0,
+  "text": "Then there's a quieter problem."
+ },
+ {
+  "i": 30,
+  "start": 76.52,
+  "end": 79.82,
+  "text": "Some gut bacteria make vitamin K, which your blood needs to clot."
+ },
+ {
+  "i": 31,
+  "start": 79.82,
+  "end": 83.64,
+  "text": "Germ-free rats on a diet low in vitamin K started to bleed."
+ },
+ {
+  "i": 32,
+  "start": 84.1,
+  "end": 85.38,
+  "text": "A missing microbe..."
+ },
+ {
+  "i": 33,
+  "start": 85.38,
+  "end": 86.86,
+  "text": "showing up as a bruise."
+ },
+ {
+  "i": 34,
+  "start": 87.72,
+  "end": 88.8,
+  "text": "Next, your immune system."
+ },
+ {
+  "i": 35,
+  "start": 89.42,
+  "end": 92.02,
+  "text": "It turns out it learns by practicing on your bacteria."
+ },
+ {
+  "i": 36,
+  "start": 92.68,
+  "end": 96.66,
+  "text": "In germ-free animals, the immune tissue in the gut stays small and underdeveloped."
+ },
+ {
+  "i": 37,
+  "start": 97.14,
+  "end": 97.74,
+  "text": "Fewer defenders."
+ },
+ {
+  "i": 38,
+  "start": 98.22,
+  "end": 98.94,
+  "text": "Fewer antibodies."
+ },
+ {
+  "i": 39,
+  "start": 99.38,
+  "end": 101.08,
+  "text": "An army that never got to train."
+ },
+ {
+  "i": 40,
+  "start": 101.7,
+  "end": 102.3,
+  "text": "Remember that."
+ },
+ {
+  "i": 41,
+  "start": 102.42,
+  "end": 103.38,
+  "text": "It's about to matter."
+ },
+ {
+  "i": 42,
+  "start": 103.98,
+  "end": 105.74,
+  "text": "But first, the strangest part."
+ },
+ {
+  "i": 43,
+  "start": 105.74,
+  "end": 108.02,
+  "text": "Germ-free mice behave differently."
+ },
+ {
+  "i": 44,
+  "start": 108.56,
+  "end": 114.02,
+  "text": "A well-known study from Japan, back in two thousand four, found they had an exaggerated stress response."
+ },
+ {
+  "i": 45,
+  "start": 114.66,
+  "end": 117.38,
+  "text": "Other studies found changes in anxiety and social behavior."
+ },
+ {
+  "i": 46,
+  "start": 118.04,
+  "end": 120.14,
+  "text": "How much of this applies to humans is still debated."
+ },
+ {
+  "i": 47,
+  "start": 120.5,
+  "end": 121.98,
+  "text": "But it hints at something wild."
+ },
+ {
+  "i": 48,
+  "start": 122.6,
+  "end": 124.84,
+  "text": "Your gut bacteria might be nudging your mind."
+ },
+ {
+  "i": 49,
+  "start": 125.58,
+  "end": 125.72,
+  "text": "So..."
+ },
+ {
+  "i": 50,
+  "start": 126.16,
+  "end": 126.76,
+  "text": "would you die?"
+ },
+ {
+  "i": 51,
+  "start": 127.36,
+  "end": 128.04,
+  "text": "Here's the twist."
+ },
+ {
+  "i": 52,
+  "start": 128.78,
+  "end": 131.18,
+  "text": "Inside a perfectly sterile bubble, probably not."
+ },
+ {
+  "i": 53,
+  "start": 131.18,
+  "end": 133.48,
+  "text": "Germ-free mice can live full lives."
+ },
+ {
+  "i": 54,
+  "start": 133.92,
+  "end": 135.58,
+  "text": "Some studies even found they lived longer."
+ },
+ {
+  "i": 55,
+  "start": 136.08,
+  "end": 138.26,
+  "text": "The danger starts the moment you step outside."
+ },
+ {
+  "i": 56,
+  "start": 138.92,
+  "end": 142.7,
+  "text": "Normally, your bacteria take up the space and food that harmful germs need."
+ },
+ {
+  "i": 57,
+  "start": 143.56,
+  "end": 145.44,
+  "text": "Scientists call this colonization resistance."
+ },
+ {
+  "i": 58,
+  "start": 146.06,
+  "end": 150.82,
+  "text": "Without it, germ-free mice can be infected by far smaller doses of germs like Salmonella."
+ },
+ {
+  "i": 59,
+  "start": 151.08,
+  "end": 153.0,
+  "text": "We see a small version of this in hospitals."
+ },
+ {
+  "i": 60,
+  "start": 153.78,
+  "end": 159.64,
+  "text": "Strong antibiotics clear out the good bacteria, and a dangerous bug called C-diff moves into the empty space."
+ },
+ {
+  "i": 61,
+  "start": 160.26,
+  "end": 161.52,
+  "text": "One of the most effective treatments?"
+ },
+ {
+  "i": 62,
+  "start": 161.98,
+  "end": 163.86,
+  "text": "A transplant of healthy bacteria..."
+ },
+ {
+  "i": 63,
+  "start": 163.86,
+  "end": 165.24,
+  "text": "from a donor's gut."
+ },
+ {
+  "i": 64,
+  "start": 165.24,
+  "end": 168.66,
+  "text": "A truly bacteria-free human has never existed."
+ },
+ {
+  "i": 65,
+  "start": 169.26,
+  "end": 172.4,
+  "text": "From the day you're born, microbes move in, and they never leave."
+ },
+ {
+  "i": 66,
+  "start": 173.0,
+  "end": 174.5,
+  "text": "So maybe they're not invaders at all."
+ },
+ {
+  "i": 67,
+  "start": 174.98,
+  "end": 176.08,
+  "text": "Maybe they're more like an organ..."
+ },
+ {
+  "i": 68,
+  "start": 176.58,
+  "end": 178.76,
+  "text": "one made of trillions of tiny roommates."
+ },
+ {
+  "i": 69,
+  "start": 179.3,
+  "end": 182.66,
+  "text": "Would you give up your bacteria if it meant never getting a stomach bug again?"
+ },
+ {
+  "i": 70,
+  "start": 183.16,
+  "end": 183.86,
+  "text": "Tell me in the comments."
+ },
+ {
+  "i": 71,
+  "start": 184.29,
+  "end": 186.7,
+  "text": "And subscribe for more What Ifs about your body."
+ }
+]

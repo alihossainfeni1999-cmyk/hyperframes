@@ -12,5 +12,7 @@ export const Root: React.FC = () => (
     <Composition id="ThumbLandscape" component={Thumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="Atlas" component={Atlas} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{rotY: 0.5}} />
     <Composition id="Short" component={Short} durationInFrames={1800} fps={30} width={1080} height={1920} />
+    {/* Bangla version */}
+    <Composition id="ShortBangla" component={Short} durationInFrames={1800} fps={30} width={1080} height={1920} defaultProps={{lang: 'bn' as const}} />
   </>
 );

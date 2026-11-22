@@ -5,9 +5,32 @@ import type {Caption} from '@remotion/captions';
 import {Dust, Lights, ramp} from './organs';
 import {StudioEnvironment, useAllOrgansLoaded} from './anatomy';
 import {HookScene, AppendixScene, GallbladderScene, SpleenScene, KidneyScene, LungScene, EndScene} from './scenes';
-import captionsJson from './captions.json';
+import captionsEn from './captions.json';
+import captionsBn from './captions_bn.json';
 
-const captions = captionsJson as (Caption & {line: number})[];
+type Cap = Caption & {line: number};
+export type Lang = 'en' | 'bn';
+
+// All on-screen text per language. Section order: hook, #5..#1, outro.
+const TEXT = {
+  en: {
+    font: '"Arial Black", "Helvetica Neue", Arial, sans-serif', weight: 400, upper: true,
+    title: ['5 BODY PARTS', 'YOU CAN LIVE WITHOUT'], nums: ['5', '4', '3', '2', '1'],
+    names: ['APPENDIX', 'GALLBLADDER', 'SPLEEN', 'ONE KIDNEY', 'ONE LUNG'],
+    facts: ['Removal → normal life', 'Bile flows straight to the gut', 'Liver takes over part of its job', 'The other one grows bigger', 'One lung does the job of two'],
+    outro: ['BUILT WITH ', 'BACKUPS', 'FOLLOW FOR MORE BODY FACTS'],
+    captions: captionsEn as Cap[], voice: 'short/voice.wav',
+  },
+  bn: {
+    font: '"Noto Sans Bengali", "FreeSans", sans-serif', weight: 800, upper: false,
+    title: ['৫টি অঙ্গ', 'যেগুলো ছাড়াও বাঁচা যায়'], nums: ['৫', '৪', '৩', '২', '১'],
+    names: ['অ্যাপেনডিক্স', 'পিত্তথলি', 'প্লীহা', 'একটি কিডনি', 'একটি ফুসফুস'],
+    facts: ['অপারেশনের পর স্বাভাবিক জীবন', 'পিত্ত সরাসরি অন্ত্রে যায়', 'লিভার কিছু কাজ নিয়ে নেয়', 'অন্য কিডনিটা বড় হয়ে যায়', 'এক ফুসফুসেই দুইয়ের কাজ'],
+    outro: ['শরীরে আছে ', 'ব্যাকআপ', 'আরও জানতে ফলো করুন'],
+    captions: captionsBn as Cap[], voice: 'short/bn/voice.wav',
+  },
+};
+type Txt = (typeof TEXT)['en'];
 
 // Section boundaries in seconds — keep in sync with tools/make_voice.py
 const SECTIONS = [
@@ -20,9 +43,8 @@ const SECTIONS = [
   {start: 50, end: 60, Scene: EndScene, rim: '#38e1ff'},
 ];
 
-const FONT = '"Arial Black", "Helvetica Neue", Arial, sans-serif';
-
-export const Short: React.FC = () => {
+export const Short: React.FC<{lang?: Lang}> = ({lang = 'en'}) => {
+  const T: Txt = TEXT[lang];
   const frame = useCurrentFrame();
   const {fps, width, height, durationInFrames} = useVideoConfig();
   const sec = frame / fps;
@@ -43,12 +65,12 @@ export const Short: React.FC = () => {
       </ThreeCanvas>
       )}
 
-      <Header sec={sec} />
+      <Header sec={sec} T={T} />
       {section.num && (
-        <Badge local={local} num={section.num} name={section.name!} fact={section.fact!} color={section.color!} />
+        <Badge local={local} num={T.nums[5 - section.num]} name={T.names[5 - section.num]} fact={T.facts[5 - section.num]} color={section.color!} T={T} />
       )}
-      {section === SECTIONS[SECTIONS.length - 1] && <Outro local={local} />}
-      <Captions ms={sec * 1000} />
+      {section === SECTIONS[SECTIONS.length - 1] && <Outro local={local} T={T} />}
+      <Captions ms={sec * 1000} T={T} />
       <div
         style={{
           position: 'absolute', bottom: 0, left: 0, height: 12,
@@ -57,13 +79,13 @@ export const Short: React.FC = () => {
         }}
       />
 
-      <Audio src={staticFile('short/voice.wav')} />
+      <Audio src={staticFile(T.voice)} />
       <Audio src={staticFile('short/music.wav')} volume={0.55} />
     </AbsoluteFill>
   );
 };
 
-const Header: React.FC<{sec: number}> = ({sec}) => {
+const Header: React.FC<{sec: number; T: Txt}> = ({sec, T}) => {
   // big centred title during the hook, then shrinks to a small top label
   const shrink = ramp(sec, 5.4, 6.2);
   const appear = ramp(sec, 0, 0.6);
@@ -73,58 +95,61 @@ const Header: React.FC<{sec: number}> = ({sec}) => {
       style={{
         position: 'absolute', width: '100%', textAlign: 'center',
         top: interpolate(shrink, [0, 1], [170, 90]),
-        opacity: appear * (1 - hide), fontFamily: FONT, color: 'white',
+        opacity: appear * (1 - hide), fontFamily: T.font, fontWeight: T.weight, color: 'white',
         transform: `scale(${interpolate(shrink, [0, 1], [1, 0.55])})`,
         textShadow: '0 6px 30px rgba(0,0,0,0.7)',
       }}
     >
-      <div style={{fontSize: 120, lineHeight: 1, color: '#38e1ff'}}>5 BODY PARTS</div>
-      <div style={{fontSize: 64, marginTop: 14}}>YOU CAN LIVE WITHOUT</div>
+      <div style={{fontSize: 120, lineHeight: 1, color: '#38e1ff'}}>{T.title[0]}</div>
+      <div style={{fontSize: 64, marginTop: 14}}>{T.title[1]}</div>
     </div>
   );
 };
 
-const Badge: React.FC<{local: number; num: number; name: string; fact: string; color: string}> = ({
-  local, num, name, fact, color,
+const Badge: React.FC<{local: number; num: string; name: string; fact: string; color: string; T: Txt}> = ({
+  local, num, name, fact, color, T,
 }) => {
   const {fps} = useVideoConfig();
   const pop = spring({frame: Math.round(local * fps), fps, config: {damping: 11}});
   const factIn = ramp(local, 1.2, 1.8);
   return (
-    <div style={{position: 'absolute', top: 260, width: '100%', textAlign: 'center', fontFamily: FONT}}>
+    <div style={{position: 'absolute', top: 260, width: '100%', textAlign: 'center', fontFamily: T.font, fontWeight: T.weight}}>
       <div style={{transform: `scale(${pop})`, display: 'inline-flex', alignItems: 'center', gap: 28}}>
         <span style={{fontSize: 170, color, textShadow: `0 0 50px ${color}`}}>#{num}</span>
         <span style={{fontSize: 92, color: 'white', textShadow: '0 6px 30px rgba(0,0,0,0.8)'}}>{name}</span>
       </div>
+      <div>
       <div
         style={{
           margin: '10px auto 0', display: 'inline-block', padding: '14px 34px', borderRadius: 60,
           background: 'rgba(255,255,255,0.1)', border: `3px solid ${color}`,
-          color: 'white', fontSize: 44, fontFamily: 'Arial, sans-serif', fontWeight: 700,
+          color: 'white', fontSize: 44, fontFamily: T.upper ? 'Arial, sans-serif' : T.font, fontWeight: 700,
           opacity: factIn, transform: `translateY(${(1 - factIn) * 30}px)`,
         }}
       >
         {fact}
       </div>
+      </div>
     </div>
   );
 };
 
-const Outro: React.FC<{local: number}> = ({local}) => {
+const Outro: React.FC<{local: number; T: Txt}> = ({local, T}) => {
   const a = ramp(local, 0.3, 1.0);
   const b = ramp(local, 4.6, 5.3);
   return (
-    <div style={{position: 'absolute', top: 230, width: '100%', textAlign: 'center', fontFamily: FONT, color: 'white'}}>
+    <div style={{position: 'absolute', top: 230, width: '100%', textAlign: 'center', fontFamily: T.font, fontWeight: T.weight, color: 'white'}}>
       <div style={{fontSize: 96, opacity: a, transform: `scale(${0.8 + a * 0.2})`, textShadow: '0 0 40px #38e1ff'}}>
-        BUILT WITH <span style={{color: '#38e1ff'}}>BACKUPS</span>
+        {T.outro[0]}<span style={{color: '#38e1ff'}}>{T.outro[1]}</span>
       </div>
-      <div style={{fontSize: 60, marginTop: 20, opacity: b, color: '#ffd84d'}}>FOLLOW FOR MORE BODY FACTS</div>
+      <div style={{fontSize: 60, marginTop: 20, opacity: b, color: '#ffd84d'}}>{T.outro[2]}</div>
     </div>
   );
 };
 
 // TikTok-style captions: groups of up to 3 words, active word highlighted
-const Captions: React.FC<{ms: number}> = ({ms}) => {
+const Captions: React.FC<{ms: number; T: Txt}> = ({ms, T}) => {
+  const captions = T.captions;
   const i = captions.findIndex((c) => ms >= c.startMs && ms < c.endMs);
   if (i === -1) return null;
   const line = captions[i].line;
@@ -135,8 +160,8 @@ const Captions: React.FC<{ms: number}> = ({ms}) => {
     <div
       style={{
         position: 'absolute', top: 1350, width: '100%', padding: '0 70px', boxSizing: 'border-box',
-        textAlign: 'center', fontFamily: FONT, fontSize: 92, lineHeight: 1.15, color: 'white',
-        textTransform: 'uppercase', WebkitTextStroke: '4px #000', paintOrder: 'stroke fill',
+        textAlign: 'center', fontFamily: T.font, fontWeight: T.weight, fontSize: T.upper ? 92 : 84, lineHeight: 1.3, color: 'white',
+        textTransform: T.upper ? 'uppercase' : 'none', WebkitTextStroke: '4px #000', paintOrder: 'stroke fill',
         textShadow: '0 8px 24px rgba(0,0,0,0.9)',
       }}
     >
@@ -150,7 +175,7 @@ const Captions: React.FC<{ms: number}> = ({ms}) => {
               transform: `scale(${active ? 1.12 : 1})`,
             }}
           >
-            {w.text.replace(/[.,]$/, '')}
+            {w.text.replace(/[.,।!?]+$/, '')}
           </span>
         );
       })}

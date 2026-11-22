@@ -10,7 +10,9 @@
     "render:short:cloud": "remotion render src/index.ts Short out/short.mp4 --browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome --gl=swangle",
     "voice": "python3 tools/make_voice.py",
     "setup:voice": "mkdir -p tools/kokoro && cd tools/kokoro && for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -f $f ] || curl -L -o $f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done && pip install kokoro-onnx soundfile",
-    "thumbnails": "remotion still src/index.ts ThumbVertical out/thumbnail_shorts.png && remotion still src/index.ts ThumbLandscape out/thumbnail_youtube.png"
+    "thumbnails": "remotion still src/index.ts ThumbVertical out/thumbnail_shorts.png && remotion still src/index.ts ThumbLandscape out/thumbnail_youtube.png",
+    "voice:bn": "python3 tools/make_voice_bn.py",
+    "render:short:bn": "remotion render src/index.ts ShortBangla out/short_bangla.mp4"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

@@ -126,7 +126,7 @@ export const KidneyScene: React.FC<P> = ({t, d}) => {
   const mid = midpoint('kidney_l', 'kidney_r');
   const kl = center('kidney_l');
   return (
-    <Turntable t={t} d={d} speed={0.3} y={0.15}>
+    <Turntable t={t} d={d} speed={0.3} y={-0.25}>
       <BodySpace on={mid} mmToUnits={0.0105}>
         <group position={[(kl[0] - mid[0]) * leave * 2.2, 0, 0]}>
           <Organ name="kidney_l" opacity={1 - leave} />

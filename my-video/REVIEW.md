@@ -26,9 +26,10 @@ Render: `renders/bangla-chhoy-ritu-v2.mp4` · 1920×1080 · 30 fps · 36 s · H.
 - Loudness after normalising (v2): −16.2 LUFS integrated, −1.5 dBFS peak. Measured, not heard:
   nobody has listened to the voice, the music or the seam at ~30 s where the music was
   extended.
-- Voice is the free offline Coqui VITS Bengali voice; its pronunciation was only checked
-  roughly by running it back through Whisper.
-- Word timings inside each line are estimated from word length (line timings are exact).
+- The winter line of the ElevenLabs take was run back through Whisper large-v3 and matched
+  the script; the other lines were not.
+- Word timings inside each phrase are estimated from word length (line and comma-phrase
+  timings come from the pauses).
 
 ## Weakest shot
 - v1's stripe fog is fixed in v2. Now weakest: হেমন্ত has the least motion (paddy does not
@@ -39,5 +40,6 @@ Render: `renders/bangla-chhoy-ritu-v2.mp4` · 1920×1080 · 30 fps · 36 s · H.
   frame on purpose (the rain lines make the file long), and captions are one track.
 
 ## Editing
-Change `script.txt`, re-run `bn-voiceover script.txt -o assets/audio/voice -v female`, then
+Change `script.txt`, make a new voice (ElevenLabs, or offline:
+`bn-voiceover script.txt -o assets/audio/voice -v female`, which also writes the timings), then
 `python3 tools/build.py`. Hand edits to the generated HTML are overwritten by `build.py`.

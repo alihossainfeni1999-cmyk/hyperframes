@@ -1,562 +1,562 @@
 [
  {
   "text": " That",
-  "startMs": 150,
-  "endMs": 210,
+  "startMs": 100,
+  "endMs": 200,
   "timestampMs": null,
-  "confidence": 0.8791993260383606
+  "confidence": 0.49357840418815613
  },
  {
   "text": " embarrassing",
-  "startMs": 210,
-  "endMs": 570,
+  "startMs": 200,
+  "endMs": 660,
   "timestampMs": null,
-  "confidence": 0.9866669774055481
+  "confidence": 0.9854495525360107
  },
  {
   "text": " moment",
-  "startMs": 570,
-  "endMs": 970,
+  "startMs": 660,
+  "endMs": 1120,
   "timestampMs": null,
-  "confidence": 0.9979618787765503
+  "confidence": 0.9981316924095154
  },
  {
   "text": " from",
-  "startMs": 970,
-  "endMs": 1190,
+  "startMs": 1120,
+  "endMs": 1360,
   "timestampMs": null,
-  "confidence": 0.981124758720398
+  "confidence": 0.9820057153701782
  },
  {
   "text": " years",
-  "startMs": 1190,
-  "endMs": 1390,
+  "startMs": 1360,
+  "endMs": 1600,
   "timestampMs": null,
-  "confidence": 0.9985812902450562
+  "confidence": 0.9972448348999023
  },
  {
   "text": " ago,",
-  "startMs": 1390,
-  "endMs": 1670,
+  "startMs": 1600,
+  "endMs": 1960,
   "timestampMs": null,
-  "confidence": 0.9981703758239746
+  "confidence": 0.9978049397468567
  },
  {
   "text": " your",
-  "startMs": 2050,
-  "endMs": 2190,
+  "startMs": 2440,
+  "endMs": 2600,
   "timestampMs": null,
-  "confidence": 0.9610722661018372
+  "confidence": 0.9910586476325989
  },
  {
   "text": " brain",
-  "startMs": 2190,
-  "endMs": 2470,
+  "startMs": 2600,
+  "endMs": 2880,
   "timestampMs": null,
-  "confidence": 0.9743237495422363
+  "confidence": 0.9869099259376526
  },
  {
   "text": " still",
-  "startMs": 2470,
-  "endMs": 2850,
+  "startMs": 2880,
+  "endMs": 3300,
   "timestampMs": null,
-  "confidence": 0.9949355721473694
+  "confidence": 0.9937538504600525
  },
  {
   "text": " replays",
-  "startMs": 2850,
-  "endMs": 3370,
+  "startMs": 3300,
+  "endMs": 3840,
   "timestampMs": null,
-  "confidence": 0.9709495604038239
+  "confidence": 0.9408274590969086
  },
  {
   "text": " it.",
-  "startMs": 3370,
-  "endMs": 3550,
+  "startMs": 3840,
+  "endMs": 3980,
   "timestampMs": null,
-  "confidence": 0.9977758526802063
+  "confidence": 0.9966210126876831
  },
  {
   "text": " One",
-  "startMs": 5150,
-  "endMs": 5290,
+  "startMs": 5100,
+  "endMs": 5220,
   "timestampMs": null,
-  "confidence": 0.9308199286460876
+  "confidence": 0.9187437295913696
  },
  {
   "text": " reason",
-  "startMs": 5290,
-  "endMs": 5610,
+  "startMs": 5220,
+  "endMs": 5520,
   "timestampMs": null,
-  "confidence": 0.9987691044807434
+  "confidence": 0.9934059381484985
  },
  {
   "text": " is",
-  "startMs": 5610,
-  "endMs": 5890,
+  "startMs": 5520,
+  "endMs": 5940,
   "timestampMs": null,
-  "confidence": 0.9931269884109497
+  "confidence": 0.9918488264083862
  },
  {
   "text": " negativity",
-  "startMs": 5890,
-  "endMs": 6230,
+  "startMs": 5940,
+  "endMs": 6320,
   "timestampMs": null,
-  "confidence": 0.9814370274543762
+  "confidence": 0.9795674085617065
  },
  {
   "text": " bias.",
-  "startMs": 6230,
-  "endMs": 6790,
+  "startMs": 6320,
+  "endMs": 6880,
   "timestampMs": null,
-  "confidence": 0.9985681772232056
+  "confidence": 0.9987873435020447
  },
  {
   "text": " We",
-  "startMs": 7250,
-  "endMs": 7310,
+  "startMs": 7640,
+  "endMs": 7720,
   "timestampMs": null,
-  "confidence": 0.9948506951332092
+  "confidence": 0.9970796704292297
  },
  {
   "text": " tend",
-  "startMs": 7310,
-  "endMs": 7530,
+  "startMs": 7720,
+  "endMs": 7900,
   "timestampMs": null,
-  "confidence": 0.9973803162574768
+  "confidence": 0.9978529214859009
  },
  {
   "text": " to",
-  "startMs": 7530,
-  "endMs": 7770,
+  "startMs": 7900,
+  "endMs": 8100,
   "timestampMs": null,
-  "confidence": 0.9987131357192993
+  "confidence": 0.9984032511711121
  },
  {
   "text": " notice",
-  "startMs": 7770,
-  "endMs": 8050,
+  "startMs": 8100,
+  "endMs": 8340,
   "timestampMs": null,
-  "confidence": 0.9827248454093933
+  "confidence": 0.9854394793510437
  },
  {
   "text": " bad",
-  "startMs": 8050,
-  "endMs": 8350,
+  "startMs": 8340,
+  "endMs": 8660,
   "timestampMs": null,
-  "confidence": 0.9963280558586121
+  "confidence": 0.9980120658874512
  },
  {
   "text": " things",
-  "startMs": 8350,
-  "endMs": 8650,
+  "startMs": 8660,
+  "endMs": 9080,
   "timestampMs": null,
-  "confidence": 0.9980717301368713
+  "confidence": 0.9989594221115112
  },
  {
   "text": " more.",
-  "startMs": 8650,
-  "endMs": 8950,
+  "startMs": 9080,
+  "endMs": 9380,
   "timestampMs": null,
-  "confidence": 0.999025821685791
+  "confidence": 0.9980987906455994
  },
  {
   "text": " For",
-  "startMs": 10150,
-  "endMs": 10230,
+  "startMs": 10100,
+  "endMs": 10180,
   "timestampMs": null,
-  "confidence": 0.9144023060798645
+  "confidence": 0.9347901940345764
  },
  {
   "text": " early",
-  "startMs": 10230,
-  "endMs": 10470,
+  "startMs": 10180,
+  "endMs": 10400,
   "timestampMs": null,
-  "confidence": 0.9876499772071838
+  "confidence": 0.9916865229606628
  },
  {
   "text": " humans,",
-  "startMs": 10470,
-  "endMs": 10870,
+  "startMs": 10400,
+  "endMs": 10820,
   "timestampMs": null,
-  "confidence": 0.9915626645088196
+  "confidence": 0.9941062927246094
  },
  {
   "text": " noticing",
-  "startMs": 11230,
-  "endMs": 11450,
+  "startMs": 11280,
+  "endMs": 11520,
   "timestampMs": null,
-  "confidence": 0.9946514964103699
+  "confidence": 0.9981295466423035
  },
  {
   "text": " danger",
-  "startMs": 11450,
-  "endMs": 11850,
+  "startMs": 11520,
+  "endMs": 12100,
   "timestampMs": null,
-  "confidence": 0.997613787651062
+  "confidence": 0.9977128505706787
  },
  {
   "text": " may",
-  "startMs": 11850,
-  "endMs": 12110,
+  "startMs": 12100,
+  "endMs": 12420,
   "timestampMs": null,
-  "confidence": 0.9983702301979065
+  "confidence": 0.9937965869903564
  },
  {
   "text": " have",
-  "startMs": 12110,
-  "endMs": 12210,
+  "startMs": 12420,
+  "endMs": 12640,
   "timestampMs": null,
-  "confidence": 0.9979681372642517
+  "confidence": 0.9982085227966309
  },
  {
   "text": " helped",
-  "startMs": 12210,
-  "endMs": 12390,
+  "startMs": 12640,
+  "endMs": 12840,
   "timestampMs": null,
-  "confidence": 0.9894970655441284
+  "confidence": 0.9613857865333557
  },
  {
   "text": " them",
-  "startMs": 12390,
-  "endMs": 12610,
+  "startMs": 12840,
+  "endMs": 12980,
   "timestampMs": null,
-  "confidence": 0.9975357055664062
+  "confidence": 0.9986546039581299
  },
  {
   "text": " survive.",
-  "startMs": 12610,
-  "endMs": 12910,
+  "startMs": 12980,
+  "endMs": 13260,
   "timestampMs": null,
-  "confidence": 0.9992073178291321
+  "confidence": 0.9991932511329651
  },
  {
   "text": " Emotional",
-  "startMs": 15150,
-  "endMs": 15450,
+  "startMs": 15100,
+  "endMs": 15400,
   "timestampMs": null,
-  "confidence": 0.8305940926074982
+  "confidence": 0.910765141248703
  },
  {
   "text": " moments",
-  "startMs": 15450,
-  "endMs": 15790,
+  "startMs": 15400,
+  "endMs": 15800,
   "timestampMs": null,
-  "confidence": 0.9424329400062561
+  "confidence": 0.942086935043335
  },
  {
   "text": " engage",
-  "startMs": 15790,
-  "endMs": 16210,
+  "startMs": 15800,
+  "endMs": 16240,
   "timestampMs": null,
-  "confidence": 0.9981788396835327
+  "confidence": 0.9948961138725281
  },
  {
   "text": " the",
-  "startMs": 16210,
-  "endMs": 16570,
+  "startMs": 16240,
+  "endMs": 16520,
   "timestampMs": null,
-  "confidence": 0.9780104756355286
+  "confidence": 0.9962030053138733
  },
  {
   "text": " amygdala,",
-  "startMs": 16570,
-  "endMs": 16910,
+  "startMs": 16520,
+  "endMs": 16820,
   "timestampMs": null,
-  "confidence": 0.3726033866405487
+  "confidence": 0.9686539173126221
  },
  {
   "text": " which",
-  "startMs": 17470,
-  "endMs": 17630,
+  "startMs": 17360,
+  "endMs": 17500,
   "timestampMs": null,
-  "confidence": 0.9989804625511169
+  "confidence": 0.9990324974060059
  },
  {
   "text": " can",
-  "startMs": 17630,
-  "endMs": 17830,
+  "startMs": 17500,
+  "endMs": 17660,
   "timestampMs": null,
-  "confidence": 0.9987693428993225
+  "confidence": 0.996329128742218
  },
  {
   "text": " help",
-  "startMs": 17830,
-  "endMs": 18030,
+  "startMs": 17660,
+  "endMs": 17860,
   "timestampMs": null,
-  "confidence": 0.9989618062973022
+  "confidence": 0.9986087679862976
  },
  {
   "text": " the",
-  "startMs": 18030,
-  "endMs": 18170,
+  "startMs": 17860,
+  "endMs": 18000,
   "timestampMs": null,
-  "confidence": 0.9960505366325378
+  "confidence": 0.9958689212799072
  },
  {
   "text": " hippocampus",
-  "startMs": 18170,
-  "endMs": 18430,
+  "startMs": 18000,
+  "endMs": 18240,
   "timestampMs": null,
-  "confidence": 0.9904974102973938
+  "confidence": 0.9952514171600342
  },
  {
   "text": " strengthen",
-  "startMs": 18430,
-  "endMs": 19050,
+  "startMs": 18240,
+  "endMs": 18840,
   "timestampMs": null,
-  "confidence": 0.9801753163337708
+  "confidence": 0.984319269657135
  },
  {
   "text": " memories.",
-  "startMs": 19050,
-  "endMs": 19590,
+  "startMs": 18840,
+  "endMs": 19340,
   "timestampMs": null,
-  "confidence": 0.9922210574150085
+  "confidence": 0.9891470670700073
  },
  {
-  "text": " but",
-  "startMs": 20150,
-  "endMs": 20250,
+  "text": " But",
+  "startMs": 20100,
+  "endMs": 20200,
   "timestampMs": null,
-  "confidence": 0.5636341571807861
+  "confidence": 0.7004258632659912
  },
  {
   "text": " vivid",
-  "startMs": 20250,
-  "endMs": 20410,
+  "startMs": 20200,
+  "endMs": 20480,
   "timestampMs": null,
-  "confidence": 0.7478780746459961
+  "confidence": 0.9508723020553589
  },
  {
   "text": " doesn't",
-  "startMs": 20410,
-  "endMs": 20810,
+  "startMs": 20480,
+  "endMs": 21060,
   "timestampMs": null,
-  "confidence": 0.9947947561740875
+  "confidence": 0.9973361194133759
  },
  {
   "text": " mean",
-  "startMs": 20810,
-  "endMs": 20970,
+  "startMs": 21060,
+  "endMs": 21200,
   "timestampMs": null,
-  "confidence": 0.997766375541687
+  "confidence": 0.9986222982406616
  },
  {
   "text": " accurate.",
-  "startMs": 20970,
-  "endMs": 21470,
+  "startMs": 21200,
+  "endMs": 21700,
   "timestampMs": null,
-  "confidence": 0.9898373484611511
+  "confidence": 0.9973757266998291
  },
  {
   "text": " Emotional",
-  "startMs": 21930,
-  "endMs": 22310,
+  "startMs": 22340,
+  "endMs": 22640,
   "timestampMs": null,
-  "confidence": 0.9714454412460327
+  "confidence": 0.9893673956394196
  },
  {
   "text": " memories",
-  "startMs": 22310,
-  "endMs": 22730,
+  "startMs": 22640,
+  "endMs": 22920,
   "timestampMs": null,
-  "confidence": 0.8775668740272522
+  "confidence": 0.5704085826873779
  },
  {
   "text": " still",
-  "startMs": 22730,
-  "endMs": 23210,
+  "startMs": 22920,
+  "endMs": 23420,
   "timestampMs": null,
-  "confidence": 0.995354413986206
+  "confidence": 0.8814225792884827
  },
  {
   "text": " fade",
-  "startMs": 23210,
-  "endMs": 23510,
+  "startMs": 23420,
+  "endMs": 23780,
   "timestampMs": null,
-  "confidence": 0.9995684027671814
+  "confidence": 0.9277065992355347
  },
  {
   "text": " and",
-  "startMs": 23510,
-  "endMs": 23850,
+  "startMs": 23780,
+  "endMs": 24080,
   "timestampMs": null,
-  "confidence": 0.9512432217597961
+  "confidence": 0.9905641078948975
  },
  {
   "text": " change.",
-  "startMs": 23850,
-  "endMs": 24110,
+  "startMs": 24080,
+  "endMs": 24300,
   "timestampMs": null,
-  "confidence": 0.9986314177513123
+  "confidence": 0.9990818500518799
  },
  {
   "text": " and",
-  "startMs": 25150,
-  "endMs": 25210,
+  "startMs": 25100,
+  "endMs": 25160,
   "timestampMs": null,
-  "confidence": 0.5617533326148987
+  "confidence": 0.5022399425506592
  },
  {
   "text": " good",
-  "startMs": 25210,
-  "endMs": 25350,
+  "startMs": 25160,
+  "endMs": 25360,
   "timestampMs": null,
-  "confidence": 0.9859904050827026
+  "confidence": 0.9928881525993347
  },
  {
   "text": " memories",
-  "startMs": 25350,
-  "endMs": 25710,
+  "startMs": 25360,
+  "endMs": 25680,
   "timestampMs": null,
-  "confidence": 0.9992879033088684
+  "confidence": 0.9990593791007996
  },
  {
   "text": " can",
-  "startMs": 25710,
-  "endMs": 26070,
+  "startMs": 25680,
+  "endMs": 25980,
   "timestampMs": null,
-  "confidence": 0.9958512783050537
+  "confidence": 0.9945892095565796
  },
  {
   "text": " last",
-  "startMs": 26070,
-  "endMs": 26270,
+  "startMs": 25980,
+  "endMs": 26160,
   "timestampMs": null,
-  "confidence": 0.9951203465461731
+  "confidence": 0.9972072243690491
  },
  {
   "text": " just",
-  "startMs": 26270,
-  "endMs": 26550,
+  "startMs": 26160,
+  "endMs": 26480,
   "timestampMs": null,
-  "confidence": 0.9940412640571594
+  "confidence": 0.9919816851615906
  },
  {
   "text": " as",
-  "startMs": 26550,
-  "endMs": 26730,
+  "startMs": 26480,
+  "endMs": 26660,
   "timestampMs": null,
-  "confidence": 0.9981447458267212
+  "confidence": 0.9977800250053406
  },
  {
-  "text": " long",
-  "startMs": 26730,
-  "endMs": 27010,
+  "text": " long,",
+  "startMs": 26660,
+  "endMs": 26920,
   "timestampMs": null,
-  "confidence": 0.9990655779838562
+  "confidence": 0.9998538494110107
  },
  {
   "text": " like",
-  "startMs": 27010,
-  "endMs": 27470,
+  "startMs": 27400,
+  "endMs": 27600,
   "timestampMs": null,
-  "confidence": 0.6122683882713318
+  "confidence": 0.993928074836731
  },
  {
   "text": " laughing",
-  "startMs": 27470,
-  "endMs": 27850,
+  "startMs": 27600,
+  "endMs": 27840,
   "timestampMs": null,
-  "confidence": 0.9775632619857788
+  "confidence": 0.9736098647117615
  },
  {
   "text": " with",
-  "startMs": 27850,
-  "endMs": 28090,
+  "startMs": 27840,
+  "endMs": 28100,
   "timestampMs": null,
-  "confidence": 0.9989961981773376
+  "confidence": 0.9986026883125305
  },
  {
   "text": " friends.",
-  "startMs": 28090,
-  "endMs": 28390,
+  "startMs": 28100,
+  "endMs": 28360,
   "timestampMs": null,
-  "confidence": 0.9977939128875732
+  "confidence": 0.999062716960907
  },
  {
   "text": " Your",
-  "startMs": 30150,
-  "endMs": 30270,
+  "startMs": 30100,
+  "endMs": 30160,
   "timestampMs": null,
-  "confidence": 0.8635926842689514
+  "confidence": 0.8564577698707581
  },
  {
   "text": " brain",
-  "startMs": 30270,
-  "endMs": 30510,
+  "startMs": 30160,
+  "endMs": 30440,
   "timestampMs": null,
-  "confidence": 0.9964649677276611
+  "confidence": 0.993852972984314
  },
  {
   "text": " isn't",
-  "startMs": 30510,
-  "endMs": 30910,
+  "startMs": 30440,
+  "endMs": 30880,
   "timestampMs": null,
-  "confidence": 0.9939630329608917
+  "confidence": 0.9890539944171906
  },
  {
   "text": " against",
-  "startMs": 30910,
-  "endMs": 31130,
+  "startMs": 30880,
+  "endMs": 31160,
   "timestampMs": null,
-  "confidence": 0.9986577033996582
+  "confidence": 0.9982447624206543
  },
  {
   "text": " you,",
-  "startMs": 31130,
-  "endMs": 31430,
+  "startMs": 31160,
+  "endMs": 31500,
   "timestampMs": null,
-  "confidence": 0.9984002709388733
+  "confidence": 0.998751163482666
  },
  {
   "text": " it's",
-  "startMs": 31690,
-  "endMs": 31910,
+  "startMs": 31860,
+  "endMs": 32120,
   "timestampMs": null,
-  "confidence": 0.9743809103965759
+  "confidence": 0.974955677986145
  },
  {
   "text": " just",
-  "startMs": 31910,
-  "endMs": 32030,
+  "startMs": 32120,
+  "endMs": 32300,
   "timestampMs": null,
-  "confidence": 0.9958552718162537
+  "confidence": 0.9966039657592773
  },
  {
   "text": " trying",
-  "startMs": 32030,
-  "endMs": 32290,
+  "startMs": 32300,
+  "endMs": 32620,
   "timestampMs": null,
-  "confidence": 0.9970932006835938
+  "confidence": 0.9907832145690918
  },
  {
   "text": " to",
-  "startMs": 32290,
-  "endMs": 32430,
+  "startMs": 32620,
+  "endMs": 32740,
   "timestampMs": null,
-  "confidence": 0.9972322583198547
+  "confidence": 0.9963130354881287
  },
  {
   "text": " keep",
-  "startMs": 32430,
-  "endMs": 32610,
+  "startMs": 32740,
+  "endMs": 32880,
   "timestampMs": null,
-  "confidence": 0.9985045194625854
+  "confidence": 0.9987228512763977
  },
  {
   "text": " you",
-  "startMs": 32610,
-  "endMs": 32750,
+  "startMs": 32880,
+  "endMs": 33040,
   "timestampMs": null,
-  "confidence": 0.9972447156906128
+  "confidence": 0.9981744289398193
  },
  {
   "text": " safe.",
-  "startMs": 32750,
-  "endMs": 32930,
+  "startMs": 33040,
+  "endMs": 33320,
   "timestampMs": null,
-  "confidence": 0.9992334842681885
+  "confidence": 0.9991506338119507
  }
 ]

@@ -4,7 +4,7 @@
 
 **ফাইনাল ভিডিও:** `remotion-3d/out/factomind-bad-memories-short.mp4`
 **সোর্স কোড:** `remotion-3d/src/bad-memories/` (composition `BadMemories`)
-**অডিও:** `remotion-3d/public/bad-memories/` (vo1–vo7.wav, music.wav, whoosh.mp3, impact.wav, mix.wav, captions.json)
+**অডিও:** `remotion-3d/public/bad-memories/` (vo1–vo7.wav, music_el.mp3, whoosh.mp3, impact_el.mp3, mix.wav, captions.json)
 
 ## ১. টপিক, হুক ও বৈজ্ঞানিক ভিত্তি
 
@@ -16,15 +16,15 @@
 
 | সিন | সময় | লাইন | শব্দ | অডিও দৈর্ঘ্য |
 |---|---|---|---|---|
-| 1 | 0–5 | That embarrassing moment from years ago? Your brain still replays it. | 11 | 3.50s |
-| 2 | 5–10 | One reason is negativity bias: we tend to notice bad things more. | 12 | 3.96s |
-| 3 | 10–15 | For early humans, noticing danger may have helped them survive. | 10 | 3.03s |
-| 4 | 15–20 | Emotional moments engage the amygdala, which can help the hippocampus strengthen memories. | 12 | 4.71s |
-| 5 | 20–25 | But vivid doesn't mean accurate. Emotional memories still fade and change. | 11 | 4.33s |
+| 1 | 0–5 | That embarrassing moment from years ago? Your brain still replays it. | 11 | 3.96s |
+| 2 | 5–10 | One reason is negativity bias: we tend to notice bad things more. | 12 | 4.53s |
+| 3 | 10–15 | For early humans, noticing danger may have helped them survive. | 10 | 3.56s |
+| 4 | 15–20 | Emotional moments engage the amygdala, which can help the hippocampus strengthen memories. | 12 | 4.62s |
+| 5 | 20–25 | But vivid doesn't mean accurate. Emotional memories still fade and change. | 11 | 4.62s |
 | 6 | 25–30 | And good memories can last just as long, like laughing with friends. | 12 | 3.58s |
-| 7 | 30–35 | Your brain isn't against you. It's just trying to keep you safe. | 12 | 3.00s |
+| 7 | 30–35 | Your brain isn't against you. It's just trying to keep you safe. | 12 | 3.55s |
 
-প্রতিটি লাইন তার সিন শুরুর 0.15s পরে বাজে, তাই ভয়েস ও ভিজ্যুয়াল মিলে থাকে (মাপা দৈর্ঘ্য, অনুমান নয়)।
+প্রতিটি লাইন তার সিন শুরুর 0.1s পরে বাজে, তাই ভয়েস ও ভিজ্যুয়াল মিলে থাকে (মাপা দৈর্ঘ্য, অনুমান নয়)।
 
 **ElevenLabs-এ কপি-পেস্ট করার জন্য (পুরো স্ক্রিপ্ট):**
 
@@ -34,7 +34,7 @@ That embarrassing moment from years ago? Your brain still replays it. One reason
 
 ElevenLabs শুরুর সেটিং (মডেলভেদে আলাদা): Voice "Miles – Clear Explainer Narrator", Stability ~45%, Similarity ~75%, Style ~15%, Speed 1.0। এক্সপোর্টের পর আসল দৈর্ঘ্য মেপে নিন।
 
-> **নোট:** এই রেন্ডারে ভয়েস **Piper (en_US-ryan-high)** অফলাইন নিউরাল TTS দিয়ে তৈরি, কারণ ElevenLabs অ্যাকাউন্টে ক্রেডিট শেষ ছিল। ElevenLabs ভয়েস চাইলে প্রতিটি লাইন আলাদা ফাইল হিসেবে এক্সপোর্ট করে `vo1.wav … vo7.wav` রিপ্লেস করুন এবং অডিও মিক্স কমান্ড আবার চালান।
+> **নোট:** ফাইনাল রেন্ডারে ভয়েস, মিউজিক ও সব SFX **ElevenLabs** দিয়ে তৈরি (voice: Miles, model eleven_v4; music: eleven_music_v2_5; SFX: eleven_text_to_sound_v2)। প্রতিটি লাইন আলাদা জেনারেট করে শুরু-শেষের নীরবতা কেটে নেওয়া হয়েছে; লাইন 4 ও 5 সামান্য দ্রুত (×1.06, ×1.05) করা হয়েছে যাতে ৫ সেকেন্ডের সিনে আঁটে।
 
 ## ৩. ক্যারেক্টার / ভিজ্যুয়াল স্টাইল
 
@@ -70,7 +70,7 @@ AI ইমেজ টুলে বানাতে চাইলে character refere
 ## ৫. ক্যাপশন / সাউন্ড / এক্সপোর্ট
 
 - **সাবটাইটেল:** শব্দ-ভিত্তিক (Whisper টাইমিং), প্রতি পেজে সর্বোচ্চ ৩ শব্দ, সক্রিয় শব্দ হলুদ, স্ক্রিনের নিচের-মাঝখানে (Shorts UI এড়িয়ে)।
-- **মিউজিক:** অরিজিনাল সিন্থেসাইজড অ্যাম্বিয়েন্ট স্কোর — প্রথম ২৫s মাইনর + হার্টবিট পালস, শেষে উষ্ণ মেজর। ভয়েসের নিচে sidechain ducking।
+- **মিউজিক:** ElevenLabs-এ তৈরি ইনস্ট্রুমেন্টাল সিনেমাটিক অ্যাম্বিয়েন্ট স্কোর (৩৬s) — শুরুতে টেনশন, শেষে উষ্ণ আশাবাদী কর্ড। ভয়েসের নিচে sidechain ducking।
 - **লেভেল:** ভয়েস প্রধান; মিউজিক প্রায় −18 থেকে −22 dB ভয়েসের নিচে; whoosh প্রতিটি কাটের 0.45s আগে। ফাইনাল লাউডনেস −14 LUFS, true peak −1.5 dB।
 - **এক্সপোর্ট:** 1080×1920, 30 fps, H.264 MP4, AAC অডিও।
 

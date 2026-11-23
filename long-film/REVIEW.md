@@ -1,6 +1,6 @@
 # REVIEW — বাংলার ছয় ঋতু (long, 3D)
 
-Render: `renders/bangla-chhoy-ritu-long.mp4` · 1440×1080 (4:3) · 30 fps · 3 min 40 s.
+Render: `renders/bangla-chhoy-ritu-long.mp4` (166 MB, CRF 16) and `renders/bangla-chhoy-ritu-long-share.mp4` (50 MB, CRF 24) · 1440×1080 (4:3) · 30 fps · 3 min 40 s · −16.1 LUFS, −1.4 dBFS peak. Rendered in about 52 min (3 workers, software GL).
 
 ## What it is
 One low-poly 3D village island through a Bengali year: intro, six seasons (about 25–30 s
@@ -41,6 +41,7 @@ knowledge, not checked against a source here.
 
 ## Weakest
 - Characters are simple and stiff (no faces, few poses).
+- At the start of the bonfire line the Poush pitha mat is still fading out under the fire.
 - The Sharat festival is shown only by bunting (no dhak drum on screen).
 - "তাল" is mentioned but the palm on the island is a date palm; the shot shows tal pitha.
 

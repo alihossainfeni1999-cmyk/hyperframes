@@ -1,0 +1,3 @@
+episodes/*/out/*.mp4
+episodes/*/out/*.wav
+__pycache__/

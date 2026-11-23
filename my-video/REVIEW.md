@@ -1,6 +1,20 @@
 # REVIEW — বাংলার ছয় ঋতু
 
-Render: `renders/bangla-chhoy-ritu-v2.mp4` · 1920×1080 · 30 fps · 36 s · H.264 + AAC · −16.2 LUFS.
+Render: `renders/bangla-chhoy-ritu-3d.mp4` · 1920×1080 · 30 fps · 36 s · H.264 + AAC · −16.2 LUFS.
+Earlier cut-paper renders: `bangla-chhoy-ritu-v2.mp4` (ElevenLabs voice), `bangla-chhoy-ritu.mp4` (v1).
+
+## 3D version (current)
+- `compositions/village3d.html`: a low-poly Three.js (r159, `lib/three.min.js`) diorama island
+  with the hut, mango tree, date palm and paddy field; the camera makes one slow arc round it
+  and closes in, then eases back for the end title. Every frame is `render(t)` from timeline
+  time (scene code in `tools/scene3d.js`, inlined by `build.py`); rain, ripples, smoke, birds
+  and butterflies are pure functions of t; random placement uses a fixed seed.
+- Seasons: palette re-tint as before; rain + storm clouds + puddles + girl with red umbrella;
+  kash flowers + white clouds; paddy grows, turns gold and sways, sheaves; scene fog, fog banks,
+  hut smoke, sap pot; blossom, cuckoo, butterflies; mangoes return at the end.
+- Render took 8 m 25 s in software GL (about 0.47 s a frame).
+- `python3 tools/build.py paper` switches back to the flat cut-paper film.
+- Weakest: butterflies read as orange discs; the palm is cut by the right edge in late shots.
 
 ## v2 changes
 - Voice: ElevenLabs `eleven_v4`, voice Girija (3DF5lO2rtqNp6A9emuj0), one take, 411 credits.

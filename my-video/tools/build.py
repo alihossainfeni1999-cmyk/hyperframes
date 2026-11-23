@@ -1,6 +1,7 @@
 """Builds the HyperFrames files for "বাংলার ছয় ঋতু" from the voice timings.
 
-    python3 tools/build.py
+    python3 tools/build.py          # 3D diorama (default)
+    python3 tools/build.py paper    # flat cut-paper version
 
 Reads  assets/audio/voice.lines.json and voice.transcript.json (from bn-voiceover)
 Writes compositions/courtyard.html, compositions/captions.html, index.html
@@ -12,6 +13,7 @@ Studio; re-running this script overwrites them.
 import json
 import os
 import random
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -459,6 +461,66 @@ def courtyard():
 """
 
 
+
+# ---------------------------------------------------------------- 3D diorama scene
+def village3d():
+    titles_html, tw = [], []
+    for tid, st, e, name, months in TITLES:
+        sub = f'<span class="cy-months">{months}</span>' if months else ""
+        big = " cy-film" if months is None else ""
+        titles_html.append(
+            f'    <div id="v3-{tid}" class="clip cy-title" data-start="{st:.2f}" data-duration="{e - st:.2f}" data-track-index="1">\n'
+            f'      <div class="cy-card{big}"><span class="cy-name">{name}</span>{sub}</div>\n'
+            f'    </div>')
+        tw.append(f'tl.fromTo("#v3-{tid} .cy-card", {{ clipPath: "inset(0% 100% 0% 0%)" }}, {{ clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power2.out", immediateRender: false }}, {st + 0.02:.2f});')
+        tw.append(f'tl.fromTo("#v3-{tid} .cy-card", {{ clipPath: "inset(0% 0% 0% 0%)" }}, {{ clipPath: "inset(0% 0% 0% 100%)", duration: 0.28, ease: "power2.in", immediateRender: false }}, {e - 0.3:.2f});')
+    titles_html.append(
+        f'    <div id="v3-tend" class="clip cy-title cy-endtitle" data-start="{END_AT + 0.3:.2f}" data-duration="{DURATION - END_AT - 0.3:.2f}" data-track-index="1">\n'
+        f'      <div class="cy-card cy-film"><span class="cy-name">বাংলার <em>ছয়</em> ঋতু</span></div>\n'
+        f'    </div>')
+    tw.append(f'tl.fromTo("#v3-tend .cy-card", {{ clipPath: "inset(0% 100% 0% 0%)" }}, {{ clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power2.out", immediateRender: false }}, {END_AT + 0.32:.2f});')
+    data = {
+        "PAL": [PAL[n] for n in ORDER],
+        "SEASON_T": [round(SEASON_AT[n], 3) for n in ORDER],
+        "END_AT": round(END_AT, 3),
+        "DURATION": DURATION,
+    }
+    scene_js = open("tools/scene3d.js", encoding="utf-8").read()
+    timeline = "\n    ".join(tw)
+    titles = "\n".join(titles_html)
+    return f"""<template>
+  <style>{FONT_FACES}
+    #root {{ position: absolute; inset: 0; overflow: hidden; background: {PAL["grishma"][0]}; }}
+    #v3-canvas {{ position: absolute; inset: 0; width: 1920px; height: 1080px; }}
+    .cy-title {{ position: absolute; left: 200px; top: 130px; }}
+    .cy-card {{
+      display: inline-flex; flex-direction: column; gap: 6px;
+      padding: 22px 46px 26px 40px; background: #FBF6EA; color: #2A1D12;
+      font-family: "Hind Siliguri", sans-serif; box-shadow: 0 10px 24px rgba(42, 29, 18, 0.28);
+    }}
+    .cy-name {{ font-weight: 700; font-size: 150px; line-height: 1.05; }}
+    .cy-months {{ font-weight: 600; font-size: 46px; line-height: 1.2; color: #6B4A2E; }}
+    .cy-film .cy-name {{ font-size: 104px; }}
+    .cy-endtitle {{ top: 150px; }}
+    .cy-endtitle .cy-name {{ font-size: 132px; }}
+    .cy-name em {{ font-style: normal; color: #D9700E; }}
+  </style>
+  <div id="root" data-composition-id="village3d" data-width="1920" data-height="1080">
+    <canvas id="v3-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+{titles}
+  </div>
+  <script>
+    const DATA = {json.dumps(data)};
+{scene_js}
+    const tl = gsap.timeline({{ paused: true, onUpdate: () => window.__v3render(tl.time()) }});
+    gsap.set(".cy-title .cy-card", {{ clipPath: "inset(0% 100% 0% 0%)" }});
+    {timeline}
+    tl.set({{}}, {{}}, {DURATION});
+    window.__timelines["village3d"] = tl;
+  </script>
+</template>
+"""
+
 # ---------------------------------------------------------------- captions
 def caption_groups():
     groups = []
@@ -516,19 +578,21 @@ def captions():
 
 
 # ---------------------------------------------------------------- root
-def index(has_music):
+def index(has_music, style):
     music = (
         f'\n      <audio id="music" class="clip" src="assets/audio/music.wav" data-start="0" data-duration="{DURATION}" '
         f'data-track-index="3" data-volume="0.14" data-fade-in="1" data-fade-out="2.5"></audio>'
         if has_music else ""
     )
+    scene_id = "village3d" if style == "3d" else "courtyard"
+    three_tag = '\n    <script src="lib/three.min.js"></script>' if style == "3d" else ""
     return f"""<!doctype html>
 <html lang="bn">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
     <title>বাংলার ছয় ঋতু</title>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>{three_tag}
     <style>
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
       html, body {{ width: 1920px; height: 1080px; overflow: hidden; background: #F4C45A; }}
@@ -536,7 +600,7 @@ def index(has_music):
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{DURATION}" data-width="1920" data-height="1080">
-      <div id="courtyard" data-composition-id="courtyard" data-composition-src="compositions/courtyard.html"
+      <div id="{scene_id}" data-composition-id="{scene_id}" data-composition-src="compositions/{scene_id}.html"
         data-start="0" data-duration="{DURATION}" data-track-index="0" data-track-kind="graphics"
         data-width="1920" data-height="1080"></div>
       <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html"
@@ -556,5 +620,7 @@ def index(has_music):
 os.makedirs("compositions", exist_ok=True)
 open("compositions/courtyard.html", "w", encoding="utf-8").write(courtyard())
 open("compositions/captions.html", "w", encoding="utf-8").write(captions())
-open("index.html", "w", encoding="utf-8").write(index(os.path.exists("assets/audio/music.wav")))
-print("built: index.html, compositions/courtyard.html, compositions/captions.html")
+open("compositions/village3d.html", "w", encoding="utf-8").write(village3d())
+STYLE = sys.argv[1] if len(sys.argv) > 1 else "3d"   # "3d" or "paper"
+open("index.html", "w", encoding="utf-8").write(index(os.path.exists("assets/audio/music.wav"), STYLE))
+print(f"built ({STYLE}): index.html, compositions/village3d.html, compositions/courtyard.html, compositions/captions.html")

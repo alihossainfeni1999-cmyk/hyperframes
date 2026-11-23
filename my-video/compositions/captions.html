@@ -1,0 +1,66 @@
+<template>
+  <style>
+      @font-face { font-family: "Hind Siliguri"; src: url("assets/fonts/HindSiliguri-SemiBold.ttf") format("truetype"); font-weight: 600; }
+      @font-face { font-family: "Hind Siliguri"; src: url("assets/fonts/HindSiliguri-Bold.ttf") format("truetype"); font-weight: 700; }
+    #root { position: absolute; inset: 0; }
+    .cap-group { position: absolute; left: 0; right: 0; bottom: 112px; text-align: center; overflow: visible; }
+    .cap-text {
+      display: inline-block; padding: 8px 26px 12px; background: #FBF6EA; color: #2A1D12;
+      font-family: "Hind Siliguri", sans-serif; font-weight: 600; font-size: 46px; line-height: 1.3;
+      box-shadow: 0 5px 8px rgba(42, 29, 18, 0.2);
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <div id="cap-0" class="clip cap-group" data-start="0.54" data-duration="1.94" data-track-index="0"><span class="cap-text">এক উঠোন, এক আমগাছ,</span></div>
+    <div id="cap-1" class="clip cap-group" data-start="2.48" data-duration="1.81" data-track-index="0"><span class="cap-text">আর ছয়টি ঋতু।</span></div>
+    <div id="cap-2" class="clip cap-group" data-start="4.88" data-duration="1.25" data-track-index="0"><span class="cap-text">গ্রীষ্মে কড়া রোদ,</span></div>
+    <div id="cap-3" class="clip cap-group" data-start="6.13" data-duration="1.47" data-track-index="0"><span class="cap-text">ডালে ডালে পাকা আম।</span></div>
+    <div id="cap-4" class="clip cap-group" data-start="8.19" data-duration="1.8" data-track-index="0"><span class="cap-text">বর্ষায় ঝমঝম বৃষ্টি,</span></div>
+    <div id="cap-5" class="clip cap-group" data-start="9.99" data-duration="1.37" data-track-index="0"><span class="cap-text">উঠোনে জমে জল।</span></div>
+    <div id="cap-6" class="clip cap-group" data-start="11.95" data-duration="2.18" data-track-index="0"><span class="cap-text">শরতে নীল আকাশে সাদা মেঘ,</span></div>
+    <div id="cap-7" class="clip cap-group" data-start="14.12" data-duration="1.91" data-track-index="0"><span class="cap-text">মাঠে দোলে কাশফুল।</span></div>
+    <div id="cap-8" class="clip cap-group" data-start="16.63" data-duration="2.53" data-track-index="0"><span class="cap-text">হেমন্তে মাঠ ভরে সোনালি ধানে,</span></div>
+    <div id="cap-9" class="clip cap-group" data-start="19.15" data-duration="1.63" data-track-index="0"><span class="cap-text">ঘরে আসে নবান্ন।</span></div>
+    <div id="cap-10" class="clip cap-group" data-start="21.37" data-duration="1.65" data-track-index="0"><span class="cap-text">শীতে কুয়াশা নামে,</span></div>
+    <div id="cap-11" class="clip cap-group" data-start="23.03" data-duration="2.84" data-track-index="0"><span class="cap-text">খেজুর গাছে ঝোলে রসের হাঁড়ি।</span></div>
+    <div id="cap-12" class="clip cap-group" data-start="26.46" data-duration="1.96" data-track-index="0"><span class="cap-text">বসন্তে আমের মুকুল ফোটে,</span></div>
+    <div id="cap-13" class="clip cap-group" data-start="28.43" data-duration="1.24" data-track-index="0"><span class="cap-text">ডাকে কোকিল।</span></div>
+    <div id="cap-14" class="clip cap-group" data-start="30.26" data-duration="2.67" data-track-index="0"><span class="cap-text">এক বছরে ছয়বার নতুন হয় বাংলা।</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    gsap.set(".cap-text", { opacity: 0 });
+    tl.fromTo("#cap-0 .cap-text", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out", immediateRender: false }, 0.54);
+    tl.fromTo("#cap-0 .cap-text", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 2.38);
+    tl.fromTo("#cap-1 .cap-text", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out", immediateRender: false }, 2.48);
+    tl.fromTo("#cap-1 .cap-text", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 4.19);
+    tl.fromTo("#cap-2 .cap-text", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out", immediateRender: false }, 4.88);
+    tl.fromTo("#cap-2 .cap-text", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 6.03);
+    tl.fromTo("#cap-3 .cap-text", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out", immediateRender: false }, 6.13);
+    tl.fromTo("#cap-3 .cap-text", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 7.5);
+    tl.fromTo("#cap-4 .cap-text", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out", immediateRender: false }, 8.19);
+    tl.fromTo("#cap-4 .cap-text", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 9.89);
+    tl.fromTo("#cap-5 .cap-text", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out", immediateRender: false }, 9.99);
+    tl.fromTo("#cap-5 .cap-text", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 11.26);
+    tl.fromTo("#cap-6 .cap-text", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out", immediateRender: false }, 11.95);
+    tl.fromTo("#cap-6 .cap-text", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 14.03);
+    tl.fromTo("#cap-7 .cap-text", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out", immediateRender: false }, 14.12);
+    tl.fromTo("#cap-7 .cap-text", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 15.93);
+    tl.fromTo("#cap-8 .cap-text", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out", immediateRender: false }, 16.63);
+    tl.fromTo("#cap-8 .cap-text", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 19.06);
+    tl.fromTo("#cap-9 .cap-text", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out", immediateRender: false }, 19.15);
+    tl.fromTo("#cap-9 .cap-text", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 20.68);
+    tl.fromTo("#cap-10 .cap-text", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out", immediateRender: false }, 21.37);
+    tl.fromTo("#cap-10 .cap-text", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 22.92);
+    tl.fromTo("#cap-11 .cap-text", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out", immediateRender: false }, 23.03);
+    tl.fromTo("#cap-11 .cap-text", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 25.77);
+    tl.fromTo("#cap-12 .cap-text", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out", immediateRender: false }, 26.46);
+    tl.fromTo("#cap-12 .cap-text", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 28.32);
+    tl.fromTo("#cap-13 .cap-text", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out", immediateRender: false }, 28.43);
+    tl.fromTo("#cap-13 .cap-text", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 29.57);
+    tl.fromTo("#cap-14 .cap-text", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out", immediateRender: false }, 30.26);
+    tl.fromTo("#cap-14 .cap-text", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 32.83);
+    tl.set({}, {}, 36.0);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

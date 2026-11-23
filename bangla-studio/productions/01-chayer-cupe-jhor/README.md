@@ -10,3 +10,17 @@ python3 build.py --preview   # শুধু contact sheet (দ্রুত)
 python3 build.py             # পুরো ভিডিও → out/chayer-cupe-jhor.mp4 (1080p, ~4 মিনিট, ~7 মিনিট লাগে)
 ```
 কোনো সংলাপ বদলাতে: নতুন mp3 দিয়ে `voice/Lxx.mp3` বদলান, `build.py`-এর `T` তালিকায় সাবটাইটেল লেখা ঠিক করুন, আবার রান করুন।
+
+## কার্টুন ভার্সন (চরিত্ররা কথা বলে)
+- `cartoon/` — প্রতিটি চরিত্রের ৩টা ছবি: `*_closed.png` (মুখ বন্ধ), `*_open.png` (মুখ খোলা), `*_blink.png` (চোখ বন্ধ), আর `stall.png`
+- `build_cartoon.py` — একই টাইমলাইন/সাউন্ড; যে কথা বলছে তার মুখ অডিওর সিলেবল অনুযায়ী নড়ে, সবাই মাঝে মাঝে পলক ফেলে
+- ঠোঁট নাড়ানোর কোড: `../../tools/cartoon_lipsync.py` (যেকোনো ৩টা ছবি + অডিও দিয়ে আলাদাভাবেও চালানো যায়)
+
+```bash
+python3 build_cartoon.py --preview   # contact sheet
+python3 build_cartoon.py             # → out/cartoon/chayer-cupe-jhor.mp4
+```
+
+### নতুন চরিত্র যোগ করার খরচ (Seedream 5.5, প্রতি ছবি ~১৩৪ ক্রেডিট)
+কার্টুন ছবি ১টা + মুখ-খোলা ১টা + চোখ-বন্ধ ১টা = **~৪০০ ক্রেডিট প্রতি চরিত্র/শট**।
+এডিট প্রম্পটে লিখুন "Edit only the mouth … Keep EVERYTHING else exactly identical" — তাহলে বাকি ছবি নড়ে না।

@@ -4,3 +4,4 @@ __pycache__/
 out/cartoon/render.log
 out/**/*.mp4
 out/**/*.wav
+out/**/*.log

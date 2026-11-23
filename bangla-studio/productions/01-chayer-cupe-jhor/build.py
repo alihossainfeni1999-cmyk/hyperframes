@@ -15,7 +15,10 @@ from dsp import SR, write_wav, db, secs  # noqa: E402
 import sfx as SFX  # noqa: E402
 import music as MUS  # noqa: E402
 
-W, H, FPS = 1920, 1080, 25
+VERTICAL = os.environ.get("VERTICAL") == "1"          # 9:16 for Shorts / Reels / TikTok
+W, H, FPS = (1080, 1920, 25) if VERTICAL else (1920, 1080, 25)
+HALF = min(860, W / 2 - 36)                              # half-width of the subtitle box
+SUB_BOTTOM = 420 if VERTICAL else 70                     # keep clear of the Shorts/Reels buttons
 OUT = os.path.join(HERE, "out")
 
 # ── characters: name label + colour ──────────────────────────────────────────
@@ -170,19 +173,20 @@ def subtitle_layer(who, text, label=None):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
     name, col = WHO[who]; name = label or name
     fs, fn = fonts(50, 600), fonts(36, 700)
-    lines = wrap(text, fs, 1560)
+    lines = wrap(text, fs, 2 * HALF - 140)
     lh = 70; box_h = 40 + lh * len(lines)
-    y0 = H - 70 - box_h
-    d.rounded_rectangle((W / 2 - 860, y0, W / 2 + 860, H - 70), 22, fill=(8, 8, 12, 165))
+    y0 = H - SUB_BOTTOM - box_h
+    d.rounded_rectangle((W / 2 - HALF, y0, W / 2 + HALF, H - SUB_BOTTOM), 22, fill=(8, 8, 12, 165))
     nw = text_w(name, fn) + 44
-    d.rounded_rectangle((W / 2 - 840, y0 - 30, W / 2 - 840 + nw, y0 + 26), 14, fill=col + (255,))
-    draw_text(d, W / 2 - 818, y0 + 12, name, fn, (15, 15, 15))
+    d.rounded_rectangle((W / 2 - HALF + 20, y0 - 30, W / 2 - HALF + 20 + nw, y0 + 26), 14, fill=col + (255,))
+    draw_text(d, W / 2 - HALF + 42, y0 + 12, name, fn, (15, 15, 15))
     for i, ln in enumerate(lines):
         draw_text(d, W / 2 - text_w(ln, fs) / 2, y0 + 72 + i * lh, ln, fs, (255, 255, 255))
     return img
 
 
-def pages(text, maxchars=95):
+def pages(text, maxchars=None):
+    maxchars = maxchars or (60 if VERTICAL else 95)
     """Split long dialogue into subtitle pages at sentence ends, weighted by length."""
     import re
     parts = [p.strip() for p in re.split(r"(?<=[।?!])\s+", text) if p.strip()]
@@ -195,7 +199,7 @@ def pages(text, maxchars=95):
 
 def title_layer():
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
-    big, sm = fonts(170, 700, "anek-bangla"), fonts(52, 600)
+    big, sm = fonts(120 if VERTICAL else 170, 700, "anek-bangla"), fonts(52, 600)
     t = "চায়ের কাপে ঝড়"
     draw_text(d, W / 2 - text_w(t, big) / 2, H / 2 + 40, t, big, (255, 214, 110), stroke=6, stroke_fill=(30, 15, 5))
     s = "এক কাপ চা, হাজারটা মতামত"
@@ -217,11 +221,11 @@ def freeze_layer():
 
 def endcard_layer():
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
-    a, b = fonts(76, 700, "anek-bangla"), fonts(56, 600)
+    a, b = fonts(64 if VERTICAL else 76, 700, "anek-bangla"), fonts(56, 600)
     for i, (t, f, c) in enumerate([("আপনার এলাকার চায়ের দোকানে", a, (255, 255, 255)),
                                    ("সবচেয়ে বড় ‘বিশেষজ্ঞ’ কে?", a, (255, 214, 110)),
                                    ("কমেন্টে লিখুন", b, (200, 200, 200))]):
-        draw_text(d, W / 2 - text_w(t, f) / 2, 430 + i * 120, t, f, c, stroke=3)
+        draw_text(d, W / 2 - text_w(t, f) / 2, (H / 2 - 120) + i * 120, t, f, c, stroke=3)
     return img
 
 
@@ -243,8 +247,12 @@ def frame(seg, t, dur, gi):
     u = ease(min(1, t / max(dur, 0.01))) if seg.get("kind") != "freeze" else 1.0
     cx, cy, z = [a + (b - a) * u for a, b in zip(*cam)]
     if seg.get("kind") == "freeze": z *= 0.92 if t > 0.08 else 1.0
-    sw, sh = im.size; w = z * sw; h = w * 9 / 16
-    if h > sh: h = sh; w = h * 16 / 9
+    sw, sh = im.size
+    if VERTICAL:                       # same centre, crop a tall slice: zoom = fraction of source height
+        h = min(sh, z * sh); w = h * W / H
+    else:
+        w = z * sw; h = w * 9 / 16
+        if h > sh: h = sh; w = h * 16 / 9
     sh_amp = look.get("shake", 0) * max(0, 1 - t / 0.6)
     if sh_amp:
         r = np.random.default_rng(gi); cx += r.uniform(-1, 1) * sh_amp / W * z; cy += r.uniform(-1, 1) * sh_amp / H * z
@@ -302,6 +310,7 @@ def build_audio(segs, total):
         for at, name, gain, kw in s.get("sfx", []):
             place(fx, SFX.make(name, **kw) * db(gain), s["start"] + at)
     ev = {s.get("event"): s["start"] for s in segs if s.get("event")}
+    ev.setdefault("music_calm", ev["power_on"])
     # ambience: night street + bulb hum that dies with the power cut
     amb = SFX.make("city", dur=total + 1)[:n] * db(-22)
     hum = SFX.make("hum", dur=total + 1)[:n] * db(-40)
@@ -336,9 +345,9 @@ def render(segs, total, preview=False):
             mid = s["dur"] * 0.6; fr = frame(s, mid, s["dur"], 0).convert("RGBA")
             if s.get("pages"): fr.alpha_composite(s["pages"][0][1])
             if s.get("kind") in TL: fr.alpha_composite(TL[s["kind"]])
-            thumbs.append(fr.convert("RGB").resize((480, 270)))
-        cols = 6; rows = math.ceil(len(thumbs) / cols); sheet = Image.new("RGB", (cols * 480, rows * 270))
-        for i, th in enumerate(thumbs): sheet.paste(th, ((i % cols) * 480, (i // cols) * 270))
+            thumbs.append(fr.convert("RGB").resize((W // 4, H // 4)))
+        cols = 6 if not VERTICAL else 10; tw, th = W // 4, H // 4; rows = math.ceil(len(thumbs) / cols); sheet = Image.new("RGB", (cols * tw, rows * th))
+        for i, im in enumerate(thumbs): sheet.paste(im, ((i % cols) * tw, (i // cols) * th))
         sheet.save(os.path.join(OUT, "contact-sheet.jpg"), quality=85); print("contact sheet saved"); return
     wav = os.path.join(OUT, "mix.wav"); write_wav(wav, build_audio(segs, total))
     vid = os.path.join(OUT, "video.mp4")

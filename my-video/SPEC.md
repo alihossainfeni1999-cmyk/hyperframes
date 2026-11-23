@@ -16,7 +16,7 @@ LOOK:    Cut paper. Every layer is a flat-colour paper piece with a 0 6 8 drop s
            শীত     sky #DADFDC  hills #8E9C90  field #A9B08A  ground #B9926B  canopy #50704A
            বসন্ত    sky #F6D7BF  hills #6FA040  field #8FC04A  ground #D29C5E  canopy #5C9A34
          Ink #2A1D12 (titles), paper-white #FBF6EA (title card), accent mango #F08A1C only on
-         mangoes, the mango blossom and the end title's one word.
+         mangoes, a butterfly and the end title's one word; umbrella red #C8322B only in the monsoon.
          Display: Hind Siliguri 700, season name 150 px, months 46 px (Hind Siliguri 600).
          Captions: Hind Siliguri 600, 46 px, ink on #FBF6EA paper strip sized to the text.
 OBJECTS: mud hut with thatched roof and a door (left); mango tree, the hero, canopy 520 px
@@ -37,7 +37,7 @@ SHOTS:   one locked frame that rebuilds itself.
          26.5–30.3 বসন্ত: fresh green, blossom pops on the mango, a cuckoo lands.
          30.3–36.0 end: the six skies flick past, the tree bears mangoes again;
                    title "বাংলার ছয় ঋতু" holds.
-SOUND:   soft flute-and-drone bed at 0.14 under the voice (MusicGen, local).
+SOUND:   ElevenLabs voice (Girija, eleven_v4); soft flute-and-drone bed at 0.14 (MusicGen, local).
 BANNED:  dark void ground; glow, particles, gradients; everything centred; everything
          fading and sliding up; titles that drift after landing; corner labels.
 QA:      0.0 (thumbnail not black), 1.2 (mango on ground), 6, 10, 14, 19, 24, 28, 34.

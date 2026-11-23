@@ -1,6 +1,15 @@
 # REVIEW — বাংলার ছয় ঋতু
 
-Render: `renders/bangla-chhoy-ritu.mp4` · 1920×1080 · 30 fps · 36.0 s · H.264 + AAC.
+Render: `renders/bangla-chhoy-ritu-v2.mp4` · 1920×1080 · 30 fps · 36 s · H.264 + AAC · −16.2 LUFS.
+
+## v2 changes
+- Voice: ElevenLabs `eleven_v4`, voice Girija (3DF5lO2rtqNp6A9emuj0), one take, 411 credits.
+  Source kept at `assets/audio/eleven/girija.mp3`; the offline voice is `voice-offline.wav`.
+  Line timings come from the pauses in the take (silencedetect −38 dB, 0.3 s); comma
+  phrases are timed from the pauses inside each line; words inside a phrase by length.
+- Visuals: slow camera push (1.00 → 1.06), summer birds, lightning + puddle ripples + a girl
+  with a red umbrella in the monsoon, drifting autumn clouds, soft blurred winter fog with
+  hut smoke, spring butterflies.
 
 ## Creative calls
 - Storyline ক (one courtyard, six seasons) built as one locked cut-paper frame that
@@ -14,7 +23,7 @@ Render: `renders/bangla-chhoy-ritu.mp4` · 1920×1080 · 30 fps · 36.0 s · H.2
 ## Measured vs looked at
 - `hyperframes check`: passes (3 size warnings kept, below).
 - Looked at frames 0, 1.4, 6, 9.5, 10, 14, 19, 19.5, 24, 28.5, 30.9, 34, 35.
-- Loudness after normalising: −18.0 LUFS integrated, −1.1 dBFS peak. Measured, not heard:
+- Loudness after normalising (v2): −16.2 LUFS integrated, −1.5 dBFS peak. Measured, not heard:
   nobody has listened to the voice, the music or the seam at ~30 s where the music was
   extended.
 - Voice is the free offline Coqui VITS Bengali voice; its pronunciation was only checked
@@ -22,8 +31,8 @@ Render: `renders/bangla-chhoy-ritu.mp4` · 1920×1080 · 30 fps · 36.0 s · H.2
 - Word timings inside each line are estimated from word length (line timings are exact).
 
 ## Weakest shot
-- শীত (21.4–26.5 s): the fog reads as pale horizontal stripes rather than mist. With more
-  time: softer, blurred fog shapes that drift slowly, and breath/steam from the খেজুর রস pot.
+- v1's stripe fog is fixed in v2. Now weakest: হেমন্ত has the least motion (paddy does not
+  sway; sheaves are small). With more time: a farmer cutting paddy, swaying stalks.
 
 ## Warnings kept
 - `composition_file_too_large`, `timeline_track_too_dense`: the courtyard is one continuous

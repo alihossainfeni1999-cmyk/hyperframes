@@ -24,17 +24,28 @@
         <filter id="cy-shadow" x="-10%" y="-10%" width="120%" height="130%">
           <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#2A1D12" flood-opacity="0.22"/>
         </filter>
+        <filter id="cy-blur" x="-30%" y="-80%" width="160%" height="260%">
+          <feGaussianBlur stdDeviation="26"/>
+        </filter>
+        <filter id="cy-soft" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="9"/>
+        </filter>
         <filter id="cy-grain">
           <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/>
           <feColorMatrix type="saturate" values="0"/>
         </filter>
       </defs>
+      <g id="cy-cam">
       <rect id="cy-sky" x="0" y="0" width="1920" height="1080" fill="#F4C45A"/>
       <g id="cy-sunwrap"><circle id="cy-sun" cx="930" cy="150" r="95" fill="#F26A2E" filter="url(#cy-shadow)"/></g>
       <g id="cy-clouds" filter="url(#cy-shadow)" fill="#FFFFFF">
         <ellipse cx="380" cy="190" rx="150" ry="52"/><ellipse cx="460" cy="160" rx="95" ry="62"/><ellipse cx="320" cy="170" rx="70" ry="45"/>
         <ellipse cx="1330" cy="140" rx="170" ry="55"/><ellipse cx="1410" cy="108" rx="100" ry="62"/><ellipse cx="1260" cy="120" rx="72" ry="44"/>
         <ellipse cx="900" cy="300" rx="120" ry="40"/><ellipse cx="950" cy="276" rx="70" ry="44"/>
+      </g>
+      <g id="cy-birds" fill="none" stroke="#2A1D12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g class="cy-flyer"><path class="cy-wing" d="M0 0 Q14 -14 28 0 Q42 -14 56 0"/></g>
+        <g class="cy-flyer"><path class="cy-wing" d="M70 40 Q82 28 94 40 Q106 28 118 40"/></g>
       </g>
       <path id="cy-hills" d="M0 600 L0 520 Q200 470 420 515 T860 505 T1300 520 T1700 500 T1920 515 L1920 600 Z" fill="#7C9A3A" filter="url(#cy-shadow)"/>
       <path id="cy-field" d="M0 700 L0 596 Q480 576 960 592 T1920 590 L1920 700 Z" fill="#9DB43E" filter="url(#cy-shadow)"/>
@@ -346,11 +357,18 @@
           <g class="cy-kash"><path d="M1459.0 640 Q1459.0 574.7 1467.9 531.1" stroke="#7E8F4A" stroke-width="4" fill="none"/><ellipse cx="1467.9" cy="515.1" rx="11" ry="30" fill="#FFFFFF" transform="rotate(8.9 1467.9 531.1)"/></g>
           <g class="cy-kash"><path d="M1447.3 640 Q1447.3 590.0 1448.9 556.7" stroke="#7E8F4A" stroke-width="4" fill="none"/><ellipse cx="1448.9" cy="540.7" rx="11" ry="30" fill="#FFFFFF" transform="rotate(1.6 1448.9 556.7)"/></g>
       </g>
-      <path id="cy-ground" d="M0 1080 L0 690 Q960 668 1920 690 L1920 1080 Z" fill="#D69A58" filter="url(#cy-shadow)"/>
+      <path id="cy-ground" d="M-40 1140 L-40 690 Q960 668 1960 690 L1960 1140 Z" fill="#D69A58" filter="url(#cy-shadow)"/>
       <g id="cy-puddles" fill="#A9BCC4">
         <ellipse class="cy-puddle" cx="820" cy="900" rx="190" ry="26"/>
         <ellipse class="cy-puddle" cx="1420" cy="960" rx="150" ry="22"/>
         <ellipse class="cy-puddle" cx="420" cy="990" rx="120" ry="18"/>
+        <g fill="none" stroke="#E4ECEF" stroke-width="3">
+          <ellipse class="cy-ripple" cx="760" cy="900" rx="44" ry="8"/>
+          <ellipse class="cy-ripple" cx="900" cy="904" rx="40" ry="7"/>
+          <ellipse class="cy-ripple" cx="1390" cy="958" rx="40" ry="7"/>
+          <ellipse class="cy-ripple" cx="1470" cy="964" rx="34" ry="6"/>
+          <ellipse class="cy-ripple" cx="420" cy="990" rx="34" ry="6"/>
+        </g>
       </g>
       <g id="cy-hut" filter="url(#cy-shadow)">
         <rect x="200" y="560" width="400" height="230" fill="#B9774A"/>
@@ -365,6 +383,11 @@
           <line x1="400" y1="430" x2="400" y2="584"/><line x1="400" y1="430" x2="480" y2="584"/>
           <line x1="400" y1="430" x2="550" y2="584"/>
         </g>
+      </g>
+      <g id="cy-smoke" fill="#F4F1EA" filter="url(#cy-soft)">
+        <circle class="cy-puff" cx="560" cy="560" r="26"/>
+        <circle class="cy-puff" cx="560" cy="560" r="26"/>
+        <circle class="cy-puff" cx="560" cy="560" r="26"/>
       </g>
       <g id="cy-sheaves" filter="url(#cy-shadow)" transform="translate(-375 -400) scale(1.5)">
         <g class="cy-sheaf"><path d="M665 800 L675 690 L705 690 L715 800 Z" fill="#E1B23A"/><rect x="668" y="740" width="44" height="9" fill="#8C6420"/></g>
@@ -434,6 +457,24 @@
         <circle cx="1494" cy="472" r="11" fill="#1E1A1A"/>
         <circle cx="1497" cy="469" r="3.5" fill="#D6362A"/>
         <path d="M1504 470 L1516 474 L1504 477 Z" fill="#C9A15A"/>
+      </g>
+      <g id="cy-girl" filter="url(#cy-shadow)">
+        <g transform="translate(0 -452.5) scale(1.5)"><g id="cy-girlbob">
+          <rect x="-12" y="858" width="8" height="48" fill="#5A3A22"/>
+          <rect x="4" y="858" width="8" height="48" fill="#5A3A22"/>
+          <path d="M-20 792 L20 792 L36 872 L-36 872 Z" fill="#1F8A7A"/>
+          <path d="M-20 800 L-8 792 L30 862 L18 868 Z" fill="#E9B23A"/>
+          <path d="M14 800 L30 772" stroke="#8D5A3B" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="0" cy="770" r="18" fill="#8D5A3B"/>
+          <path d="M-18 768 Q0 744 18 768 Q8 756 -18 768 Z" fill="#1E1A1A"/>
+          <circle cx="-17" cy="762" r="8" fill="#1E1A1A"/>
+          <line x1="30" y1="772" x2="30" y2="688" stroke="#2A1D12" stroke-width="4"/>
+          <path d="M-48 692 Q30 600 108 692 Q89 680 69 692 Q50 680 30 692 Q11 680 -9 692 Q-29 680 -48 692 Z" fill="#C8322B"/>
+        </g></g>
+      </g>
+      <g id="cy-flies">
+        <g class="cy-fly"><g transform="scale(2.4)"><ellipse class="cy-wingL" cx="-9" cy="0" rx="10" ry="14" fill="#F08A1C"/><ellipse class="cy-wingR" cx="9" cy="0" rx="10" ry="14" fill="#F08A1C"/><rect x="-2" y="-10" width="4" height="20" fill="#2A1D12"/></g></g>
+        <g class="cy-fly"><g transform="scale(2.4)"><ellipse class="cy-wingL" cx="-8" cy="0" rx="9" ry="12" fill="#E9D24A"/><ellipse class="cy-wingR" cx="8" cy="0" rx="9" ry="12" fill="#E9D24A"/><rect x="-2" y="-9" width="4" height="18" fill="#2A1D12"/></g></g>
       </g>
       <g id="cy-rainclouds" fill="#4E5A61" filter="url(#cy-shadow)">
         <ellipse cx="300" cy="150" rx="260" ry="90"/><ellipse cx="560" cy="110" rx="200" ry="95"/>
@@ -785,35 +826,37 @@
           <line x1="1152.3" y1="1751.8" x2="1143.3" y2="1797.8"/>
         </g>
       </g>
-      <g id="cy-fogs" fill="#FFFFFF">
-        <rect class="cy-fog" x="-60" y="520" width="2040" height="120" rx="60" opacity="0.55"/>
-        <rect class="cy-fog" x="-60" y="690" width="2040" height="150" rx="75" opacity="0.45"/>
-        <rect class="cy-fog" x="-60" y="900" width="2040" height="160" rx="80" opacity="0.4"/>
+      <g id="cy-fogs" fill="#FFFFFF" filter="url(#cy-blur)">
+        <g class="cy-fog"><ellipse cx="300" cy="590" rx="520" ry="70" opacity="0.75"/><ellipse cx="1300" cy="570" rx="640" ry="80" opacity="0.7"/></g>
+        <g class="cy-fog"><ellipse cx="700" cy="760" rx="700" ry="90" opacity="0.6"/><ellipse cx="1700" cy="790" rx="520" ry="80" opacity="0.6"/></g>
+        <g class="cy-fog"><ellipse cx="200" cy="960" rx="600" ry="100" opacity="0.5"/><ellipse cx="1250" cy="980" rx="760" ry="110" opacity="0.5"/></g>
       </g>
+      </g>
+      <rect id="cy-flash" x="0" y="0" width="1920" height="1080" fill="#FFFFFF" opacity="0"/>
       <rect x="0" y="0" width="1920" height="1080" filter="url(#cy-grain)" opacity="0.07" style="mix-blend-mode: multiply"/>
     </svg>
-    <div id="cy-t0" class="clip cy-title" data-start="0.30" data-duration="4.39" data-track-index="1">
+    <div id="cy-t0" class="clip cy-title" data-start="0.30" data-duration="3.88" data-track-index="1">
       <div class="cy-card cy-film"><span class="cy-name">বাংলার ছয় ঋতু</span></div>
     </div>
-    <div id="cy-tg" class="clip cy-title" data-start="4.94" data-duration="3.16" data-track-index="1">
+    <div id="cy-tg" class="clip cy-title" data-start="4.43" data-duration="3.91" data-track-index="1">
       <div class="cy-card"><span class="cy-name">গ্রীষ্ম</span><span class="cy-months">বৈশাখ · জ্যৈষ্ঠ</span></div>
     </div>
-    <div id="cy-tb" class="clip cy-title" data-start="8.25" data-duration="3.60" data-track-index="1">
+    <div id="cy-tb" class="clip cy-title" data-start="8.48" data-duration="3.99" data-track-index="1">
       <div class="cy-card"><span class="cy-name">বর্ষা</span><span class="cy-months">আষাঢ় · শ্রাবণ</span></div>
     </div>
-    <div id="cy-ts" class="clip cy-title" data-start="12.01" data-duration="4.53" data-track-index="1">
+    <div id="cy-ts" class="clip cy-title" data-start="12.63" data-duration="5.10" data-track-index="1">
       <div class="cy-card"><span class="cy-name">শরৎ</span><span class="cy-months">ভাদ্র · আশ্বিন</span></div>
     </div>
-    <div id="cy-th" class="clip cy-title" data-start="16.69" data-duration="4.60" data-track-index="1">
+    <div id="cy-th" class="clip cy-title" data-start="17.88" data-duration="4.42" data-track-index="1">
       <div class="cy-card"><span class="cy-name">হেমন্ত</span><span class="cy-months">কার্তিক · অগ্রহায়ণ</span></div>
     </div>
-    <div id="cy-tsh" class="clip cy-title" data-start="21.43" data-duration="4.94" data-track-index="1">
+    <div id="cy-tsh" class="clip cy-title" data-start="22.45" data-duration="4.64" data-track-index="1">
       <div class="cy-card"><span class="cy-name">শীত</span><span class="cy-months">পৌষ · মাঘ</span></div>
     </div>
-    <div id="cy-tba" class="clip cy-title" data-start="26.52" data-duration="3.65" data-track-index="1">
+    <div id="cy-tba" class="clip cy-title" data-start="27.24" data-duration="3.58" data-track-index="1">
       <div class="cy-card"><span class="cy-name">বসন্ত</span><span class="cy-months">ফাল্গুন · চৈত্র</span></div>
     </div>
-    <div id="cy-tend" class="clip cy-title cy-endtitle" data-start="30.62" data-duration="5.38" data-track-index="1">
+    <div id="cy-tend" class="clip cy-title cy-endtitle" data-start="31.27" data-duration="4.73" data-track-index="1">
       <div class="cy-card cy-film"><span class="cy-name">বাংলার <em>ছয়</em> ঋতু</span></div>
     </div>
   </div>
@@ -831,111 +874,137 @@
     gsap.set("#cy-rainclouds", { y: -420 });
     gsap.set(".cy-puddle", { scaleX: 0, transformOrigin: "50% 50%" });
     gsap.set("#cy-pot", { scale: 0, transformOrigin: "50% 0%" });
-    gsap.set(".cy-fog", { x: -2100 });
+    gsap.set(".cy-fog", { opacity: 0, x: -160 });
+    gsap.set("#cy-cam", { svgOrigin: "1056 1000" });
+    gsap.set(".cy-ripple", { opacity: 0, transformOrigin: "50% 50%" });
+    gsap.set(".cy-puff", { opacity: 0, transformOrigin: "50% 50%" });
+    gsap.set("#cy-girl", { x: -220, opacity: 0 });
+    gsap.set(".cy-flyer", { x: -200, y: 120 });
+    gsap.set(".cy-wing", { transformOrigin: "50% 100%" });
+    gsap.set(".cy-fly", { x: 2050, y: 520, opacity: 0 });
+    gsap.set(".cy-wingL", { transformOrigin: "100% 50%" });
+    gsap.set(".cy-wingR", { transformOrigin: "0% 50%" });
     gsap.set(".cy-title .cy-card", { clipPath: "inset(0% 100% 0% 0%)" });
       tl.fromTo("#cy-fallmango", { y: 0, rotation: 0 }, { y: 268, rotation: 24, duration: 0.55, ease: "power2.in", immediateRender: false }, 0.7);
       tl.fromTo("#cy-fallmango", { y: 268 }, { y: 250, duration: 0.12, ease: "power1.out", yoyo: true, repeat: 1, immediateRender: false }, 1.25);
-      tl.fromTo("#cy-sun", { scale: 0.8 }, { scale: 1.15, duration: 0.9, ease: "back.out(1.4)", immediateRender: false }, 4.49);
-      tl.fromTo(".cy-mango", { fill: "#9DB43E" }, { fill: "#F08A1C", duration: 0.9, stagger: 0.06, ease: "power2.inOut", immediateRender: false }, 4.79);
-      tl.fromTo("#cy-sky", { fill: "#F4C45A" }, { fill: "#7D8B92", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 7.80);
-      tl.fromTo("#cy-hills", { fill: "#7C9A3A" }, { fill: "#2F5E3A", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 7.80);
-      tl.fromTo("#cy-field", { fill: "#9DB43E" }, { fill: "#3E7D3C", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 7.80);
-      tl.fromTo("#cy-ground", { fill: "#D69A58" }, { fill: "#8A5A36", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 7.80);
-      tl.fromTo(".cy-canopy", { fill: "#3F7D2C" }, { fill: "#2C6A2A", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 7.80);
-      tl.fromTo("#cy-sky", { fill: "#7D8B92" }, { fill: "#93CDEB", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 11.56);
-      tl.fromTo("#cy-hills", { fill: "#2F5E3A" }, { fill: "#5D8F3E", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 11.56);
-      tl.fromTo("#cy-field", { fill: "#3E7D3C" }, { fill: "#7BAF45", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 11.56);
-      tl.fromTo("#cy-ground", { fill: "#8A5A36" }, { fill: "#CB955C", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 11.56);
-      tl.fromTo(".cy-canopy", { fill: "#2C6A2A" }, { fill: "#3C7A2E", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 11.56);
-      tl.fromTo("#cy-sky", { fill: "#93CDEB" }, { fill: "#EAD6A2", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 16.24);
-      tl.fromTo("#cy-hills", { fill: "#5D8F3E" }, { fill: "#8E8A3A", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 16.24);
-      tl.fromTo("#cy-field", { fill: "#7BAF45" }, { fill: "#D9A82E", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 16.24);
-      tl.fromTo("#cy-ground", { fill: "#CB955C" }, { fill: "#CF9A5C", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 16.24);
-      tl.fromTo(".cy-canopy", { fill: "#3C7A2E" }, { fill: "#4A7A2E", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 16.24);
-      tl.fromTo("#cy-sky", { fill: "#EAD6A2" }, { fill: "#DADFDC", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 20.98);
-      tl.fromTo("#cy-hills", { fill: "#8E8A3A" }, { fill: "#8E9C90", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 20.98);
-      tl.fromTo("#cy-field", { fill: "#D9A82E" }, { fill: "#A9B08A", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 20.98);
-      tl.fromTo("#cy-ground", { fill: "#CF9A5C" }, { fill: "#B9926B", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 20.98);
-      tl.fromTo(".cy-canopy", { fill: "#4A7A2E" }, { fill: "#50704A", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 20.98);
-      tl.fromTo("#cy-sky", { fill: "#DADFDC" }, { fill: "#F6D7BF", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 26.07);
-      tl.fromTo("#cy-hills", { fill: "#8E9C90" }, { fill: "#6FA040", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 26.07);
-      tl.fromTo("#cy-field", { fill: "#A9B08A" }, { fill: "#8FC04A", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 26.07);
-      tl.fromTo("#cy-ground", { fill: "#B9926B" }, { fill: "#D29C5E", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 26.07);
-      tl.fromTo(".cy-canopy", { fill: "#50704A" }, { fill: "#5C9A34", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 26.07);
-      tl.fromTo("#cy-sun", { y: 0, opacity: 1 }, { y: -320, opacity: 0, duration: 0.5, ease: "power2.in", immediateRender: false }, 7.80);
-      tl.fromTo(".cy-mango, #cy-fallmango", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 7.80);
-      tl.fromTo("#cy-rainclouds", { y: -420 }, { y: 0, duration: 0.7, ease: "back.out(1.2)", immediateRender: false }, 7.80);
-      tl.fromTo("#cy-rain", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none", immediateRender: false }, 8.20);
-      tl.fromTo("#cy-rainfall", { y: -1080 }, { y: 0, duration: 0.45, ease: "none", repeat: 8, immediateRender: false }, 7.80);
-      tl.fromTo(".cy-puddle", { scaleX: 0 }, { scaleX: 1, duration: 1.4, stagger: 0.25, ease: "power2.out", immediateRender: false }, 8.60);
-      tl.fromTo("#cy-rain", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "none", immediateRender: false }, 11.56);
-      tl.fromTo("#cy-rainclouds", { y: 0 }, { y: -440, duration: 0.5, ease: "power2.in", immediateRender: false }, 11.56);
-      tl.fromTo(".cy-puddle", { scaleX: 1 }, { scaleX: 0, duration: 0.6, ease: "power2.in", immediateRender: false }, 11.56);
-      tl.fromTo("#cy-clouds", { x: -1600 }, { x: 0, duration: 1.0, ease: "power3.out", immediateRender: false }, 11.86);
-      tl.fromTo(".cy-kash", { scaleY: 0 }, { scaleY: 1, duration: 0.6, stagger: 0.015, ease: "back.out(1.4)", immediateRender: false }, 12.46);
-      tl.fromTo("#cy-kashsway", { rotation: -1.2 }, { rotation: 1.2, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 12.76);
-      tl.fromTo("#cy-clouds", { x: 0 }, { x: 1750, duration: 0.7, ease: "power2.in", immediateRender: false }, 16.24);
-      tl.fromTo(".cy-kash", { scaleY: 1 }, { scaleY: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 16.24);
-      tl.fromTo("#cy-paddy", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 16.24);
-      tl.fromTo("#cy-sun", { y: 160, opacity: 0, scale: 0.9 }, { y: 120, opacity: 1, scale: 0.9, duration: 0.8, ease: "power2.out", immediateRender: false }, 16.44);
-      tl.fromTo(".cy-sheaf", { scale: 0 }, { scale: 1, duration: 0.6, stagger: 0.18, ease: "back.out(1.6)", immediateRender: false }, 18.89);
-      tl.fromTo("#cy-paddy", { opacity: 1 }, { opacity: 0, duration: 0.6, ease: "power2.inOut", immediateRender: false }, 20.98);
-      tl.fromTo(".cy-sheaf", { scale: 1 }, { scale: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 20.98);
-      tl.fromTo("#cy-sun", { opacity: 1 }, { opacity: 0.45, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 20.98);
-      tl.fromTo(".cy-fog", { x: -2100 }, { x: 0, duration: 1.4, stagger: 0.3, ease: "power2.out", immediateRender: false }, 21.18);
-      tl.fromTo("#cy-pot", { scale: 0 }, { scale: 1, duration: 0.6, ease: "back.out(1.8)", immediateRender: false }, 23.43);
-      tl.fromTo(".cy-fog", { x: 0 }, { x: 2100, duration: 0.9, stagger: 0.1, ease: "power2.in", immediateRender: false }, 26.07);
-      tl.fromTo("#cy-pot", { scale: 1 }, { scale: 0, duration: 0.3, ease: "power2.in", immediateRender: false }, 26.07);
-      tl.fromTo("#cy-sun", { opacity: 0.45, y: 120 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out", immediateRender: false }, 26.07);
-      tl.fromTo(".cy-bl", { scale: 0 }, { scale: 1, duration: 0.5, stagger: 0.05, ease: "back.out(2)", immediateRender: false }, 26.82);
-      tl.fromTo("#cy-bird", { x: 700, y: -260, rotation: -10 }, { x: 0, y: 0, rotation: 0, duration: 1.1, ease: "power2.out", immediateRender: false }, 28.12);
-      tl.fromTo("#cy-sky", { fill: "#F6D7BF" }, { fill: "#7D8B92", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 30.42);
-      tl.fromTo("#cy-hills", { fill: "#6FA040" }, { fill: "#2F5E3A", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 30.42);
-      tl.fromTo("#cy-field", { fill: "#8FC04A" }, { fill: "#3E7D3C", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 30.42);
-      tl.fromTo("#cy-ground", { fill: "#D29C5E" }, { fill: "#8A5A36", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 30.42);
-      tl.fromTo(".cy-canopy", { fill: "#5C9A34" }, { fill: "#2C6A2A", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 30.42);
-      tl.fromTo("#cy-sky", { fill: "#7D8B92" }, { fill: "#93CDEB", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 30.72);
-      tl.fromTo("#cy-hills", { fill: "#2F5E3A" }, { fill: "#5D8F3E", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 30.72);
-      tl.fromTo("#cy-field", { fill: "#3E7D3C" }, { fill: "#7BAF45", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 30.72);
-      tl.fromTo("#cy-ground", { fill: "#8A5A36" }, { fill: "#CB955C", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 30.72);
-      tl.fromTo(".cy-canopy", { fill: "#2C6A2A" }, { fill: "#3C7A2E", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 30.72);
-      tl.fromTo("#cy-sky", { fill: "#93CDEB" }, { fill: "#EAD6A2", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.02);
-      tl.fromTo("#cy-hills", { fill: "#5D8F3E" }, { fill: "#8E8A3A", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.02);
-      tl.fromTo("#cy-field", { fill: "#7BAF45" }, { fill: "#D9A82E", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.02);
-      tl.fromTo("#cy-ground", { fill: "#CB955C" }, { fill: "#CF9A5C", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.02);
-      tl.fromTo(".cy-canopy", { fill: "#3C7A2E" }, { fill: "#4A7A2E", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.02);
-      tl.fromTo("#cy-sky", { fill: "#EAD6A2" }, { fill: "#DADFDC", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.32);
-      tl.fromTo("#cy-hills", { fill: "#8E8A3A" }, { fill: "#8E9C90", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.32);
-      tl.fromTo("#cy-field", { fill: "#D9A82E" }, { fill: "#A9B08A", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.32);
-      tl.fromTo("#cy-ground", { fill: "#CF9A5C" }, { fill: "#B9926B", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.32);
-      tl.fromTo(".cy-canopy", { fill: "#4A7A2E" }, { fill: "#50704A", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.32);
-      tl.fromTo("#cy-sky", { fill: "#DADFDC" }, { fill: "#F6D7BF", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.62);
-      tl.fromTo("#cy-hills", { fill: "#8E9C90" }, { fill: "#6FA040", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.62);
-      tl.fromTo("#cy-field", { fill: "#A9B08A" }, { fill: "#8FC04A", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.62);
-      tl.fromTo("#cy-ground", { fill: "#B9926B" }, { fill: "#D29C5E", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.62);
-      tl.fromTo(".cy-canopy", { fill: "#50704A" }, { fill: "#5C9A34", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.62);
-      tl.fromTo("#cy-sky", { fill: "#F6D7BF" }, { fill: "#F4C45A", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.92);
-      tl.fromTo("#cy-hills", { fill: "#6FA040" }, { fill: "#7C9A3A", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.92);
-      tl.fromTo("#cy-field", { fill: "#8FC04A" }, { fill: "#9DB43E", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.92);
-      tl.fromTo("#cy-ground", { fill: "#D29C5E" }, { fill: "#D69A58", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.92);
-      tl.fromTo(".cy-canopy", { fill: "#5C9A34" }, { fill: "#3F7D2C", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.92);
-      tl.fromTo(".cy-bl", { scale: 1 }, { scale: 0, duration: 0.3, ease: "power2.in", immediateRender: false }, 31.82);
-      tl.fromTo(".cy-mango", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.5, stagger: 0.05, ease: "back.out(2)", immediateRender: false }, 32.22);
+      tl.fromTo("#cy-sun", { scale: 0.8 }, { scale: 1.15, duration: 0.9, ease: "back.out(1.4)", immediateRender: false }, 3.98);
+      tl.fromTo(".cy-mango", { fill: "#9DB43E" }, { fill: "#F08A1C", duration: 0.9, stagger: 0.06, ease: "power2.inOut", immediateRender: false }, 4.28);
+      tl.fromTo("#cy-sky", { fill: "#F4C45A" }, { fill: "#7D8B92", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 8.03);
+      tl.fromTo("#cy-hills", { fill: "#7C9A3A" }, { fill: "#2F5E3A", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 8.03);
+      tl.fromTo("#cy-field", { fill: "#9DB43E" }, { fill: "#3E7D3C", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 8.03);
+      tl.fromTo("#cy-ground", { fill: "#D69A58" }, { fill: "#8A5A36", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 8.03);
+      tl.fromTo(".cy-canopy", { fill: "#3F7D2C" }, { fill: "#2C6A2A", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 8.03);
+      tl.fromTo("#cy-sky", { fill: "#7D8B92" }, { fill: "#93CDEB", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 12.18);
+      tl.fromTo("#cy-hills", { fill: "#2F5E3A" }, { fill: "#5D8F3E", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 12.18);
+      tl.fromTo("#cy-field", { fill: "#3E7D3C" }, { fill: "#7BAF45", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 12.18);
+      tl.fromTo("#cy-ground", { fill: "#8A5A36" }, { fill: "#CB955C", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 12.18);
+      tl.fromTo(".cy-canopy", { fill: "#2C6A2A" }, { fill: "#3C7A2E", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 12.18);
+      tl.fromTo("#cy-sky", { fill: "#93CDEB" }, { fill: "#EAD6A2", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 17.43);
+      tl.fromTo("#cy-hills", { fill: "#5D8F3E" }, { fill: "#8E8A3A", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 17.43);
+      tl.fromTo("#cy-field", { fill: "#7BAF45" }, { fill: "#D9A82E", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 17.43);
+      tl.fromTo("#cy-ground", { fill: "#CB955C" }, { fill: "#CF9A5C", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 17.43);
+      tl.fromTo(".cy-canopy", { fill: "#3C7A2E" }, { fill: "#4A7A2E", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 17.43);
+      tl.fromTo("#cy-sky", { fill: "#EAD6A2" }, { fill: "#DADFDC", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 22.00);
+      tl.fromTo("#cy-hills", { fill: "#8E8A3A" }, { fill: "#8E9C90", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 22.00);
+      tl.fromTo("#cy-field", { fill: "#D9A82E" }, { fill: "#A9B08A", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 22.00);
+      tl.fromTo("#cy-ground", { fill: "#CF9A5C" }, { fill: "#B9926B", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 22.00);
+      tl.fromTo(".cy-canopy", { fill: "#4A7A2E" }, { fill: "#50704A", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 22.00);
+      tl.fromTo("#cy-sky", { fill: "#DADFDC" }, { fill: "#F6D7BF", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 26.79);
+      tl.fromTo("#cy-hills", { fill: "#8E9C90" }, { fill: "#6FA040", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 26.79);
+      tl.fromTo("#cy-field", { fill: "#A9B08A" }, { fill: "#8FC04A", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 26.79);
+      tl.fromTo("#cy-ground", { fill: "#B9926B" }, { fill: "#D29C5E", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 26.79);
+      tl.fromTo(".cy-canopy", { fill: "#50704A" }, { fill: "#5C9A34", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 26.79);
+      tl.fromTo("#cy-sun", { y: 0, opacity: 1 }, { y: -320, opacity: 0, duration: 0.5, ease: "power2.in", immediateRender: false }, 8.03);
+      tl.fromTo(".cy-mango, #cy-fallmango", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 8.03);
+      tl.fromTo("#cy-rainclouds", { y: -420 }, { y: 0, duration: 0.7, ease: "back.out(1.2)", immediateRender: false }, 8.03);
+      tl.fromTo("#cy-rain", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none", immediateRender: false }, 8.43);
+      tl.fromTo("#cy-rainfall", { y: -1080 }, { y: 0, duration: 0.45, ease: "none", repeat: 9, immediateRender: false }, 8.03);
+      tl.fromTo(".cy-puddle", { scaleX: 0 }, { scaleX: 1, duration: 1.4, stagger: 0.25, ease: "power2.out", immediateRender: false }, 8.83);
+      tl.fromTo("#cy-rain", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "none", immediateRender: false }, 12.18);
+      tl.fromTo("#cy-rainclouds", { y: 0 }, { y: -440, duration: 0.5, ease: "power2.in", immediateRender: false }, 12.18);
+      tl.fromTo(".cy-puddle", { scaleX: 1 }, { scaleX: 0, duration: 0.6, ease: "power2.in", immediateRender: false }, 12.18);
+      tl.fromTo("#cy-clouds", { x: -1600 }, { x: 0, duration: 1.0, ease: "power3.out", immediateRender: false }, 12.48);
+      tl.fromTo(".cy-kash", { scaleY: 0 }, { scaleY: 1, duration: 0.6, stagger: 0.015, ease: "back.out(1.4)", immediateRender: false }, 13.08);
+      tl.fromTo("#cy-kashsway", { rotation: -1.2 }, { rotation: 1.2, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 13.38);
+      tl.fromTo("#cy-clouds", { x: 180 }, { x: 1750, duration: 0.7, ease: "power2.in", immediateRender: false }, 17.43);
+      tl.fromTo(".cy-kash", { scaleY: 1 }, { scaleY: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 17.43);
+      tl.fromTo("#cy-paddy", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 17.43);
+      tl.fromTo("#cy-sun", { y: 160, opacity: 0, scale: 0.9 }, { y: 120, opacity: 1, scale: 0.9, duration: 0.8, ease: "power2.out", immediateRender: false }, 17.63);
+      tl.fromTo(".cy-sheaf", { scale: 0 }, { scale: 1, duration: 0.6, stagger: 0.18, ease: "back.out(1.6)", immediateRender: false }, 20.08);
+      tl.fromTo("#cy-paddy", { opacity: 1 }, { opacity: 0, duration: 0.6, ease: "power2.inOut", immediateRender: false }, 22.00);
+      tl.fromTo(".cy-sheaf", { scale: 1 }, { scale: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 22.00);
+      tl.fromTo("#cy-sun", { opacity: 1 }, { opacity: 0.45, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 22.00);
+      tl.fromTo(".cy-fog", { opacity: 0 }, { opacity: 1, duration: 1.4, stagger: 0.3, ease: "power1.inOut", immediateRender: false }, 22.10);
+      tl.fromTo(".cy-fog", { x: -160 }, { x: 120, duration: 5.19, stagger: 0.2, ease: "none", immediateRender: false }, 22.10);
+      tl.fromTo("#cy-pot", { scale: 0 }, { scale: 1, duration: 0.6, ease: "back.out(1.8)", immediateRender: false }, 24.45);
+      tl.fromTo(".cy-fog", { opacity: 1 }, { opacity: 0, duration: 0.9, stagger: 0.1, ease: "power1.in", immediateRender: false }, 27.09);
+      tl.fromTo("#cy-pot", { scale: 1 }, { scale: 0, duration: 0.3, ease: "power2.in", immediateRender: false }, 26.79);
+      tl.fromTo("#cy-sun", { opacity: 0.45, y: 120 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out", immediateRender: false }, 26.79);
+      tl.fromTo(".cy-bl", { scale: 0 }, { scale: 1, duration: 0.5, stagger: 0.05, ease: "back.out(2)", immediateRender: false }, 27.54);
+      tl.fromTo("#cy-bird", { x: 700, y: -260, rotation: -10 }, { x: 0, y: 0, rotation: 0, duration: 1.1, ease: "power2.out", immediateRender: false }, 28.84);
+      tl.fromTo("#cy-sky", { fill: "#F6D7BF" }, { fill: "#7D8B92", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.07);
+      tl.fromTo("#cy-hills", { fill: "#6FA040" }, { fill: "#2F5E3A", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.07);
+      tl.fromTo("#cy-field", { fill: "#8FC04A" }, { fill: "#3E7D3C", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.07);
+      tl.fromTo("#cy-ground", { fill: "#D29C5E" }, { fill: "#8A5A36", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.07);
+      tl.fromTo(".cy-canopy", { fill: "#5C9A34" }, { fill: "#2C6A2A", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.07);
+      tl.fromTo("#cy-sky", { fill: "#7D8B92" }, { fill: "#93CDEB", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.37);
+      tl.fromTo("#cy-hills", { fill: "#2F5E3A" }, { fill: "#5D8F3E", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.37);
+      tl.fromTo("#cy-field", { fill: "#3E7D3C" }, { fill: "#7BAF45", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.37);
+      tl.fromTo("#cy-ground", { fill: "#8A5A36" }, { fill: "#CB955C", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.37);
+      tl.fromTo(".cy-canopy", { fill: "#2C6A2A" }, { fill: "#3C7A2E", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.37);
+      tl.fromTo("#cy-sky", { fill: "#93CDEB" }, { fill: "#EAD6A2", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.67);
+      tl.fromTo("#cy-hills", { fill: "#5D8F3E" }, { fill: "#8E8A3A", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.67);
+      tl.fromTo("#cy-field", { fill: "#7BAF45" }, { fill: "#D9A82E", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.67);
+      tl.fromTo("#cy-ground", { fill: "#CB955C" }, { fill: "#CF9A5C", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.67);
+      tl.fromTo(".cy-canopy", { fill: "#3C7A2E" }, { fill: "#4A7A2E", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.67);
+      tl.fromTo("#cy-sky", { fill: "#EAD6A2" }, { fill: "#DADFDC", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.97);
+      tl.fromTo("#cy-hills", { fill: "#8E8A3A" }, { fill: "#8E9C90", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.97);
+      tl.fromTo("#cy-field", { fill: "#D9A82E" }, { fill: "#A9B08A", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.97);
+      tl.fromTo("#cy-ground", { fill: "#CF9A5C" }, { fill: "#B9926B", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.97);
+      tl.fromTo(".cy-canopy", { fill: "#4A7A2E" }, { fill: "#50704A", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 31.97);
+      tl.fromTo("#cy-sky", { fill: "#DADFDC" }, { fill: "#F6D7BF", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 32.27);
+      tl.fromTo("#cy-hills", { fill: "#8E9C90" }, { fill: "#6FA040", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 32.27);
+      tl.fromTo("#cy-field", { fill: "#A9B08A" }, { fill: "#8FC04A", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 32.27);
+      tl.fromTo("#cy-ground", { fill: "#B9926B" }, { fill: "#D29C5E", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 32.27);
+      tl.fromTo(".cy-canopy", { fill: "#50704A" }, { fill: "#5C9A34", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 32.27);
+      tl.fromTo("#cy-sky", { fill: "#F6D7BF" }, { fill: "#F4C45A", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 32.57);
+      tl.fromTo("#cy-hills", { fill: "#6FA040" }, { fill: "#7C9A3A", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 32.57);
+      tl.fromTo("#cy-field", { fill: "#8FC04A" }, { fill: "#9DB43E", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 32.57);
+      tl.fromTo("#cy-ground", { fill: "#D29C5E" }, { fill: "#D69A58", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 32.57);
+      tl.fromTo(".cy-canopy", { fill: "#5C9A34" }, { fill: "#3F7D2C", duration: 0.22, ease: "power1.inOut", immediateRender: false }, 32.57);
+      tl.fromTo(".cy-bl", { scale: 1 }, { scale: 0, duration: 0.3, ease: "power2.in", immediateRender: false }, 32.47);
+      tl.fromTo(".cy-mango", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.5, stagger: 0.05, ease: "back.out(2)", immediateRender: false }, 32.87);
       tl.fromTo("#cy-t0 .cy-card", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power2.out", immediateRender: false }, 0.32);
-      tl.fromTo("#cy-t0 .cy-card", { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.28, ease: "power2.in", immediateRender: false }, 4.39);
-      tl.fromTo("#cy-tg .cy-card", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power2.out", immediateRender: false }, 4.96);
-      tl.fromTo("#cy-tg .cy-card", { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.28, ease: "power2.in", immediateRender: false }, 7.80);
-      tl.fromTo("#cy-tb .cy-card", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power2.out", immediateRender: false }, 8.27);
-      tl.fromTo("#cy-tb .cy-card", { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.28, ease: "power2.in", immediateRender: false }, 11.55);
-      tl.fromTo("#cy-ts .cy-card", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power2.out", immediateRender: false }, 12.03);
-      tl.fromTo("#cy-ts .cy-card", { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.28, ease: "power2.in", immediateRender: false }, 16.24);
-      tl.fromTo("#cy-th .cy-card", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power2.out", immediateRender: false }, 16.71);
-      tl.fromTo("#cy-th .cy-card", { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.28, ease: "power2.in", immediateRender: false }, 20.98);
-      tl.fromTo("#cy-tsh .cy-card", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power2.out", immediateRender: false }, 21.45);
-      tl.fromTo("#cy-tsh .cy-card", { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.28, ease: "power2.in", immediateRender: false }, 26.07);
-      tl.fromTo("#cy-tba .cy-card", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power2.out", immediateRender: false }, 26.54);
-      tl.fromTo("#cy-tba .cy-card", { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.28, ease: "power2.in", immediateRender: false }, 29.87);
-      tl.fromTo("#cy-tend .cy-card", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power2.out", immediateRender: false }, 30.64);
+      tl.fromTo("#cy-t0 .cy-card", { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.28, ease: "power2.in", immediateRender: false }, 3.88);
+      tl.fromTo("#cy-tg .cy-card", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power2.out", immediateRender: false }, 4.45);
+      tl.fromTo("#cy-tg .cy-card", { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.28, ease: "power2.in", immediateRender: false }, 8.03);
+      tl.fromTo("#cy-tb .cy-card", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power2.out", immediateRender: false }, 8.50);
+      tl.fromTo("#cy-tb .cy-card", { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.28, ease: "power2.in", immediateRender: false }, 12.18);
+      tl.fromTo("#cy-ts .cy-card", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power2.out", immediateRender: false }, 12.65);
+      tl.fromTo("#cy-ts .cy-card", { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.28, ease: "power2.in", immediateRender: false }, 17.43);
+      tl.fromTo("#cy-th .cy-card", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power2.out", immediateRender: false }, 17.90);
+      tl.fromTo("#cy-th .cy-card", { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.28, ease: "power2.in", immediateRender: false }, 22.00);
+      tl.fromTo("#cy-tsh .cy-card", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power2.out", immediateRender: false }, 22.47);
+      tl.fromTo("#cy-tsh .cy-card", { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.28, ease: "power2.in", immediateRender: false }, 26.79);
+      tl.fromTo("#cy-tba .cy-card", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power2.out", immediateRender: false }, 27.26);
+      tl.fromTo("#cy-tba .cy-card", { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.28, ease: "power2.in", immediateRender: false }, 30.52);
+      tl.fromTo("#cy-tend .cy-card", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power2.out", immediateRender: false }, 31.29);
+      tl.fromTo("#cy-cam", { scale: 1 }, { scale: 1.06, duration: 36.0, ease: "none", immediateRender: false }, 0);
+      tl.fromTo(".cy-flyer", { x: -200, y: 120 }, { x: 2100, y: 40, duration: 4.6, stagger: 0.35, ease: "none", immediateRender: false }, 4.23);
+      tl.fromTo(".cy-wing", { scaleY: 1 }, { scaleY: -0.6, duration: 0.18, yoyo: true, repeat: 25, ease: "sine.inOut", immediateRender: false }, 4.23);
+      tl.fromTo("#cy-clouds", { x: 0 }, { x: 180, duration: 3.95, ease: "none", immediateRender: false }, 13.48);
+      tl.fromTo("#cy-flash", { opacity: 0 }, { opacity: 0.75, duration: 0.05, ease: "none", yoyo: true, repeat: 1, immediateRender: false }, 8.78);
+      tl.fromTo("#cy-flash", { opacity: 0 }, { opacity: 0.45, duration: 0.04, ease: "none", yoyo: true, repeat: 1, immediateRender: false }, 9.01);
+      tl.fromTo(".cy-ripple", { scale: 0.2, opacity: 0.9 }, { scale: 1.3, opacity: 0, duration: 0.7, stagger: 0.14, repeat: 3, ease: "power1.out", immediateRender: false }, 9.43);
+      tl.fromTo("#cy-girl", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, 8.53);
+      tl.fromTo("#cy-girl", { x: -220 }, { x: 760, duration: 3.54, ease: "none", immediateRender: false }, 8.53);
+      tl.fromTo("#cy-girlbob", { y: 0 }, { y: -7, duration: 0.24, yoyo: true, repeat: 17, ease: "sine.inOut", immediateRender: false }, 8.53);
+      tl.fromTo("#cy-girl", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power1.in", immediateRender: false }, 12.18);
+      tl.fromTo(".cy-puff", { y: 0, scale: 0.6, opacity: 0.85 }, { y: -190, x: 40, scale: 2.2, opacity: 0, duration: 1.8, stagger: 0.6, repeat: 1, ease: "power1.out", immediateRender: false }, 22.85);
+      tl.fromTo(".cy-fly", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 27.44);
+      tl.fromTo(".cy-fly", { x: 2050, y: 520 }, { keyframes: [{ x: 1600, y: 760 }, { x: 1200, y: 640 }, { x: 900, y: 820 }], duration: 3.6, stagger: 0.5, ease: "sine.inOut", immediateRender: false }, 27.44);
+      tl.fromTo(".cy-wingL, .cy-wingR", { scaleX: 1 }, { scaleX: 0.25, duration: 0.12, yoyo: true, repeat: 33, ease: "sine.inOut", immediateRender: false }, 27.44);
+      tl.fromTo(".cy-fly", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 31.07);
     tl.set({}, {}, 36.0);
     window.__timelines["courtyard"] = tl;
   </script>

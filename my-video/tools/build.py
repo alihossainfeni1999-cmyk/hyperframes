@@ -176,7 +176,7 @@ def courtyard():
 
     # late autumn: harvest
     t = SEASON_AT["hemanta"] - 0.45
-    add(f'tl.fromTo("#cy-clouds", {{ x: 0 }}, {{ x: 1750, duration: 0.7, ease: "power2.in", immediateRender: false }}, {t:.2f});')
+    add(f'tl.fromTo("#cy-clouds", {{ x: 180 }}, {{ x: 1750, duration: 0.7, ease: "power2.in", immediateRender: false }}, {t:.2f});')
     add(f'tl.fromTo(".cy-kash", {{ scaleY: 1 }}, {{ scaleY: 0, duration: 0.4, ease: "power2.in", immediateRender: false }}, {t:.2f});')
     add(f'tl.fromTo("#cy-paddy", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.9, ease: "power2.inOut", immediateRender: false }}, {t:.2f});')
     add(f'tl.fromTo("#cy-sun", {{ y: 160, opacity: 0, scale: 0.9 }}, {{ y: 120, opacity: 1, scale: 0.9, duration: 0.8, ease: "power2.out", immediateRender: false }}, {t + 0.2:.2f});')
@@ -187,12 +187,13 @@ def courtyard():
     add(f'tl.fromTo("#cy-paddy", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.6, ease: "power2.inOut", immediateRender: false }}, {t:.2f});')
     add(f'tl.fromTo(".cy-sheaf", {{ scale: 1 }}, {{ scale: 0, duration: 0.4, ease: "power2.in", immediateRender: false }}, {t:.2f});')
     add(f'tl.fromTo("#cy-sun", {{ opacity: 1 }}, {{ opacity: 0.45, duration: 0.9, ease: "power2.inOut", immediateRender: false }}, {t:.2f});')
-    add(f'tl.fromTo(".cy-fog", {{ x: -2100 }}, {{ x: 0, duration: 1.4, stagger: 0.3, ease: "power2.out", immediateRender: false }}, {t + 0.2:.2f});')
+    add(f'tl.fromTo(".cy-fog", {{ opacity: 0 }}, {{ opacity: 1, duration: 1.4, stagger: 0.3, ease: "power1.inOut", immediateRender: false }}, {t + 0.1:.2f});')
+    add(f'tl.fromTo(".cy-fog", {{ x: -160 }}, {{ x: 120, duration: {SEASON_AT["basanta"] - SEASON_AT["sheet"] + 0.4:.2f}, stagger: 0.2, ease: "none", immediateRender: false }}, {t + 0.1:.2f});')
     add(f'tl.fromTo("#cy-pot", {{ scale: 0 }}, {{ scale: 1, duration: 0.6, ease: "back.out(1.8)", immediateRender: false }}, {SEASON_AT["sheet"] + 2.0:.2f});')
 
     # spring
     t = SEASON_AT["basanta"] - 0.45
-    add(f'tl.fromTo(".cy-fog", {{ x: 0 }}, {{ x: 2100, duration: 0.9, stagger: 0.1, ease: "power2.in", immediateRender: false }}, {t:.2f});')
+    add(f'tl.fromTo(".cy-fog", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.9, stagger: 0.1, ease: "power1.in", immediateRender: false }}, {t + 0.3:.2f});')
     add(f'tl.fromTo("#cy-pot", {{ scale: 1 }}, {{ scale: 0, duration: 0.3, ease: "power2.in", immediateRender: false }}, {t:.2f});')
     add(f'tl.fromTo("#cy-sun", {{ opacity: 0.45, y: 120 }}, {{ opacity: 1, y: 0, duration: 0.9, ease: "power2.out", immediateRender: false }}, {t:.2f});')
     add(f'tl.fromTo(".cy-bl", {{ scale: 0 }}, {{ scale: 1, duration: 0.5, stagger: 0.05, ease: "back.out(2)", immediateRender: false }}, {SEASON_AT["basanta"] + 0.3:.2f});')
@@ -217,6 +218,35 @@ def courtyard():
         add(f'tl.fromTo("#cy-{tid} .cy-card", {{ clipPath: "inset(0% 100% 0% 0%)" }}, {{ clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power2.out", immediateRender: false }}, {s + 0.02:.2f});')
         add(f'tl.fromTo("#cy-{tid} .cy-card", {{ clipPath: "inset(0% 0% 0% 0%)" }}, {{ clipPath: "inset(0% 0% 0% 100%)", duration: 0.28, ease: "power2.in", immediateRender: false }}, {e - 0.3:.2f});')
     add(f'tl.fromTo("#cy-tend .cy-card", {{ clipPath: "inset(0% 100% 0% 0%)" }}, {{ clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power2.out", immediateRender: false }}, {END_AT + 0.32:.2f});')
+
+    # camera: one slow push across the film
+    add(f'tl.fromTo("#cy-cam", {{ scale: 1 }}, {{ scale: 1.06, duration: {DURATION}, ease: "none", immediateRender: false }}, 0);')
+    # summer birds cross the sky
+    t = SEASON_AT["grishma"] - 0.2
+    add(f'tl.fromTo(".cy-flyer", {{ x: -200, y: 120 }}, {{ x: 2100, y: 40, duration: 4.6, stagger: 0.35, ease: "none", immediateRender: false }}, {t:.2f});')
+    add(f'tl.fromTo(".cy-wing", {{ scaleY: 1 }}, {{ scaleY: -0.6, duration: 0.18, yoyo: true, repeat: 25, ease: "sine.inOut", immediateRender: false }}, {t:.2f});')
+    # autumn clouds drift
+    t = SEASON_AT["sharat"] + 0.85
+    add(f'tl.fromTo("#cy-clouds", {{ x: 0 }}, {{ x: 180, duration: {SEASON_AT["hemanta"] - SEASON_AT["sharat"] - 1.3:.2f}, ease: "none", immediateRender: false }}, {t:.2f});')
+    # monsoon: lightning, ripples, the girl with the red umbrella
+    b0, b1 = SEASON_AT["barsha"] - 0.45, SEASON_AT["sharat"] - 0.45
+    add(f'tl.fromTo("#cy-flash", {{ opacity: 0 }}, {{ opacity: 0.75, duration: 0.05, ease: "none", yoyo: true, repeat: 1, immediateRender: false }}, {b0 + 0.75:.2f});')
+    add(f'tl.fromTo("#cy-flash", {{ opacity: 0 }}, {{ opacity: 0.45, duration: 0.04, ease: "none", yoyo: true, repeat: 1, immediateRender: false }}, {b0 + 0.98:.2f});')
+    reps = int((b1 - b0 - 1.4) / 0.7)
+    add(f'tl.fromTo(".cy-ripple", {{ scale: 0.2, opacity: 0.9 }}, {{ scale: 1.3, opacity: 0, duration: 0.7, stagger: 0.14, repeat: {reps}, ease: "power1.out", immediateRender: false }}, {b0 + 1.4:.2f});')
+    add(f'tl.fromTo("#cy-girl", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.01, immediateRender: false }}, {b0 + 0.5:.2f});')
+    add(f'tl.fromTo("#cy-girl", {{ x: -220 }}, {{ x: 760, duration: {b1 - b0 - 0.6:.2f}, ease: "none", immediateRender: false }}, {b0 + 0.5:.2f});')
+    add(f'tl.fromTo("#cy-girlbob", {{ y: 0 }}, {{ y: -7, duration: 0.24, yoyo: true, repeat: {int((b1 - b0) / 0.24) | 1}, ease: "sine.inOut", immediateRender: false }}, {b0 + 0.5:.2f});')
+    add(f'tl.fromTo("#cy-girl", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.3, ease: "power1.in", immediateRender: false }}, {b1:.2f});')
+    # winter smoke from the hut
+    w0 = SEASON_AT["sheet"] + 0.4
+    add(f'tl.fromTo(".cy-puff", {{ y: 0, scale: 0.6, opacity: 0.85 }}, {{ y: -190, x: 40, scale: 2.2, opacity: 0, duration: 1.8, stagger: 0.6, repeat: 1, ease: "power1.out", immediateRender: false }}, {w0:.2f});')
+    # spring butterflies
+    s0 = SEASON_AT["basanta"] + 0.2
+    add(f'tl.fromTo(".cy-fly", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.2, immediateRender: false }}, {s0:.2f});')
+    add(f'tl.fromTo(".cy-fly", {{ x: 2050, y: 520 }}, {{ keyframes: [{{ x: 1600, y: 760 }}, {{ x: 1200, y: 640 }}, {{ x: 900, y: 820 }}], duration: 3.6, stagger: 0.5, ease: "sine.inOut", immediateRender: false }}, {s0:.2f});')
+    add(f'tl.fromTo(".cy-wingL, .cy-wingR", {{ scaleX: 1 }}, {{ scaleX: 0.25, duration: 0.12, yoyo: true, repeat: 33, ease: "sine.inOut", immediateRender: false }}, {s0:.2f});')
+    add(f'tl.fromTo(".cy-fly", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.3, immediateRender: false }}, {END_AT + 0.1:.2f});')
 
     timeline = "\n      ".join(tw)
 
@@ -244,17 +274,28 @@ def courtyard():
         <filter id="cy-shadow" x="-10%" y="-10%" width="120%" height="130%">
           <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#2A1D12" flood-opacity="0.22"/>
         </filter>
+        <filter id="cy-blur" x="-30%" y="-80%" width="160%" height="260%">
+          <feGaussianBlur stdDeviation="26"/>
+        </filter>
+        <filter id="cy-soft" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="9"/>
+        </filter>
         <filter id="cy-grain">
           <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/>
           <feColorMatrix type="saturate" values="0"/>
         </filter>
       </defs>
+      <g id="cy-cam">
       <rect id="cy-sky" x="0" y="0" width="1920" height="1080" fill="{g[0]}"/>
       <g id="cy-sunwrap"><circle id="cy-sun" cx="930" cy="150" r="95" fill="#F26A2E" filter="url(#cy-shadow)"/></g>
       <g id="cy-clouds" filter="url(#cy-shadow)" fill="#FFFFFF">
         <ellipse cx="380" cy="190" rx="150" ry="52"/><ellipse cx="460" cy="160" rx="95" ry="62"/><ellipse cx="320" cy="170" rx="70" ry="45"/>
         <ellipse cx="1330" cy="140" rx="170" ry="55"/><ellipse cx="1410" cy="108" rx="100" ry="62"/><ellipse cx="1260" cy="120" rx="72" ry="44"/>
         <ellipse cx="900" cy="300" rx="120" ry="40"/><ellipse cx="950" cy="276" rx="70" ry="44"/>
+      </g>
+      <g id="cy-birds" fill="none" stroke="#2A1D12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g class="cy-flyer"><path class="cy-wing" d="M0 0 Q14 -14 28 0 Q42 -14 56 0"/></g>
+        <g class="cy-flyer"><path class="cy-wing" d="M70 40 Q82 28 94 40 Q106 28 118 40"/></g>
       </g>
       <path id="cy-hills" d="M0 600 L0 520 Q200 470 420 515 T860 505 T1300 520 T1700 500 T1920 515 L1920 600 Z" fill="{g[1]}" filter="url(#cy-shadow)"/>
       <path id="cy-field" d="M0 700 L0 596 Q480 576 960 592 T1920 590 L1920 700 Z" fill="{g[2]}" filter="url(#cy-shadow)"/>
@@ -265,11 +306,18 @@ def courtyard():
           {kash(620, 1020, 640, 26, 70, 120, "cy-kash")}
           {kash(1330, 1560, 640, 18, 70, 120, "cy-kash")}
       </g>
-      <path id="cy-ground" d="M0 1080 L0 690 Q960 668 1920 690 L1920 1080 Z" fill="{g[3]}" filter="url(#cy-shadow)"/>
+      <path id="cy-ground" d="M-40 1140 L-40 690 Q960 668 1960 690 L1960 1140 Z" fill="{g[3]}" filter="url(#cy-shadow)"/>
       <g id="cy-puddles" fill="#A9BCC4">
         <ellipse class="cy-puddle" cx="820" cy="900" rx="190" ry="26"/>
         <ellipse class="cy-puddle" cx="1420" cy="960" rx="150" ry="22"/>
         <ellipse class="cy-puddle" cx="420" cy="990" rx="120" ry="18"/>
+        <g fill="none" stroke="#E4ECEF" stroke-width="3">
+          <ellipse class="cy-ripple" cx="760" cy="900" rx="44" ry="8"/>
+          <ellipse class="cy-ripple" cx="900" cy="904" rx="40" ry="7"/>
+          <ellipse class="cy-ripple" cx="1390" cy="958" rx="40" ry="7"/>
+          <ellipse class="cy-ripple" cx="1470" cy="964" rx="34" ry="6"/>
+          <ellipse class="cy-ripple" cx="420" cy="990" rx="34" ry="6"/>
+        </g>
       </g>
       <g id="cy-hut" filter="url(#cy-shadow)">
         <rect x="200" y="560" width="400" height="230" fill="#B9774A"/>
@@ -284,6 +332,11 @@ def courtyard():
           <line x1="400" y1="430" x2="400" y2="584"/><line x1="400" y1="430" x2="480" y2="584"/>
           <line x1="400" y1="430" x2="550" y2="584"/>
         </g>
+      </g>
+      <g id="cy-smoke" fill="#F4F1EA" filter="url(#cy-soft)">
+        <circle class="cy-puff" cx="560" cy="560" r="26"/>
+        <circle class="cy-puff" cx="560" cy="560" r="26"/>
+        <circle class="cy-puff" cx="560" cy="560" r="26"/>
       </g>
       <g id="cy-sheaves" filter="url(#cy-shadow)" transform="translate(-375 -400) scale(1.5)">
         <g class="cy-sheaf"><path d="M665 800 L675 690 L705 690 L715 800 Z" fill="#E1B23A"/><rect x="668" y="740" width="44" height="9" fill="#8C6420"/></g>
@@ -332,6 +385,24 @@ def courtyard():
         <circle cx="1497" cy="469" r="3.5" fill="#D6362A"/>
         <path d="M1504 470 L1516 474 L1504 477 Z" fill="#C9A15A"/>
       </g>
+      <g id="cy-girl" filter="url(#cy-shadow)">
+        <g transform="translate(0 -452.5) scale(1.5)"><g id="cy-girlbob">
+          <rect x="-12" y="858" width="8" height="48" fill="#5A3A22"/>
+          <rect x="4" y="858" width="8" height="48" fill="#5A3A22"/>
+          <path d="M-20 792 L20 792 L36 872 L-36 872 Z" fill="#1F8A7A"/>
+          <path d="M-20 800 L-8 792 L30 862 L18 868 Z" fill="#E9B23A"/>
+          <path d="M14 800 L30 772" stroke="#8D5A3B" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="0" cy="770" r="18" fill="#8D5A3B"/>
+          <path d="M-18 768 Q0 744 18 768 Q8 756 -18 768 Z" fill="#1E1A1A"/>
+          <circle cx="-17" cy="762" r="8" fill="#1E1A1A"/>
+          <line x1="30" y1="772" x2="30" y2="688" stroke="#2A1D12" stroke-width="4"/>
+          <path d="M-48 692 Q30 600 108 692 Q89 680 69 692 Q50 680 30 692 Q11 680 -9 692 Q-29 680 -48 692 Z" fill="#C8322B"/>
+        </g></g>
+      </g>
+      <g id="cy-flies">
+        <g class="cy-fly"><g transform="scale(2.4)"><ellipse class="cy-wingL" cx="-9" cy="0" rx="10" ry="14" fill="#F08A1C"/><ellipse class="cy-wingR" cx="9" cy="0" rx="10" ry="14" fill="#F08A1C"/><rect x="-2" y="-10" width="4" height="20" fill="#2A1D12"/></g></g>
+        <g class="cy-fly"><g transform="scale(2.4)"><ellipse class="cy-wingL" cx="-8" cy="0" rx="9" ry="12" fill="#E9D24A"/><ellipse class="cy-wingR" cx="8" cy="0" rx="9" ry="12" fill="#E9D24A"/><rect x="-2" y="-9" width="4" height="18" fill="#2A1D12"/></g></g>
+      </g>
       <g id="cy-rainclouds" fill="#4E5A61" filter="url(#cy-shadow)">
         <ellipse cx="300" cy="150" rx="260" ry="90"/><ellipse cx="560" cy="110" rx="200" ry="95"/>
         <ellipse cx="900" cy="140" rx="280" ry="96"/><ellipse cx="1250" cy="105" rx="240" ry="100"/>
@@ -343,11 +414,13 @@ def courtyard():
           {rain()}
         </g>
       </g>
-      <g id="cy-fogs" fill="#FFFFFF">
-        <rect class="cy-fog" x="-60" y="520" width="2040" height="120" rx="60" opacity="0.55"/>
-        <rect class="cy-fog" x="-60" y="690" width="2040" height="150" rx="75" opacity="0.45"/>
-        <rect class="cy-fog" x="-60" y="900" width="2040" height="160" rx="80" opacity="0.4"/>
+      <g id="cy-fogs" fill="#FFFFFF" filter="url(#cy-blur)">
+        <g class="cy-fog"><ellipse cx="300" cy="590" rx="520" ry="70" opacity="0.75"/><ellipse cx="1300" cy="570" rx="640" ry="80" opacity="0.7"/></g>
+        <g class="cy-fog"><ellipse cx="700" cy="760" rx="700" ry="90" opacity="0.6"/><ellipse cx="1700" cy="790" rx="520" ry="80" opacity="0.6"/></g>
+        <g class="cy-fog"><ellipse cx="200" cy="960" rx="600" ry="100" opacity="0.5"/><ellipse cx="1250" cy="980" rx="760" ry="110" opacity="0.5"/></g>
       </g>
+      </g>
+      <rect id="cy-flash" x="0" y="0" width="1920" height="1080" fill="#FFFFFF" opacity="0"/>
       <rect x="0" y="0" width="1920" height="1080" filter="url(#cy-grain)" opacity="0.07" style="mix-blend-mode: multiply"/>
     </svg>
 {chr(10).join(titles_html)}
@@ -367,7 +440,16 @@ def courtyard():
     gsap.set("#cy-rainclouds", {{ y: -420 }});
     gsap.set(".cy-puddle", {{ scaleX: 0, transformOrigin: "50% 50%" }});
     gsap.set("#cy-pot", {{ scale: 0, transformOrigin: "50% 0%" }});
-    gsap.set(".cy-fog", {{ x: -2100 }});
+    gsap.set(".cy-fog", {{ opacity: 0, x: -160 }});
+    gsap.set("#cy-cam", {{ svgOrigin: "1056 1000" }});
+    gsap.set(".cy-ripple", {{ opacity: 0, transformOrigin: "50% 50%" }});
+    gsap.set(".cy-puff", {{ opacity: 0, transformOrigin: "50% 50%" }});
+    gsap.set("#cy-girl", {{ x: -220, opacity: 0 }});
+    gsap.set(".cy-flyer", {{ x: -200, y: 120 }});
+    gsap.set(".cy-wing", {{ transformOrigin: "50% 100%" }});
+    gsap.set(".cy-fly", {{ x: 2050, y: 520, opacity: 0 }});
+    gsap.set(".cy-wingL", {{ transformOrigin: "100% 50%" }});
+    gsap.set(".cy-wingR", {{ transformOrigin: "0% 50%" }});
     gsap.set(".cy-title .cy-card", {{ clipPath: "inset(0% 100% 0% 0%)" }});
       {timeline}
     tl.set({{}}, {{}}, {DURATION});

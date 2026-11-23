@@ -2,7 +2,7 @@ import {random} from 'remotion';
 import {ramp} from '../short/organs';
 import {StudioEnvironment} from '../short/anatomy';
 import {Mosquito, Swarm} from './models';
-import {Character, CineKey, ClearBg, HdriEnv} from './assets';
+import {Character, CineKey, ClearBg, HdriEnv, swat} from './assets';
 import timeline from './timeline.json';
 
 const C = timeline.cues;
@@ -25,7 +25,7 @@ const StringLights: React.FC<{t: number}> = ({t}) => (
 // 1 · Hook: sunset terrace; mosquitoes swarm the man, he swats; the woman is untouched and turns to look
 export const HookScene: React.FC<P> = ({t, d}) => {
   const slapT = C.s1_slap;
-  const slap = ramp(t, slapT - 0.35, slapT) * (1 - ramp(t, slapT + 0.25, slapT + 0.9));
+  const slap = swat(t, slapT - 0.25); // hand lands on the slap sound
   const shake = t > slapT && t < slapT + 0.25 ? Math.sin(t * 90) * 0.035 : 0;
   return (
     <group scale={inOut(t, d)} position={[shake, 0, 0]}>
@@ -164,7 +164,7 @@ export const MonthsScene: React.FC<P> = ({t, d}) => {
       <HdriEnv name="blouberg_sunrise_2_1k" blur={0.06} bg={0.55} env={0.9} rotY={1.57} />
       <CineKey color="#ffe2c0" pos={[-3, 5, 4]} ground={FEET + 0.5 + vials * 1.5} />
       <group position={[0, FEET + 0.5 + vials * 1.5, -0.5]} scale={1 - vials * 0.45}>
-        <Character who="man" height={3.0} pose={{t, slap: 0.35 * Math.max(0, Math.sin(t * 2.2)), headYaw: 0.3 * Math.sin(t)}} />
+        <Character who="man" height={3.0} pose={{t, slap: swat(t, 1.0), headYaw: 0.2 * Math.sin(t * 0.8)}} />
         <Swarm t={t} n={5} center={[0, 2.0, 0.3]} radius={0.6} scale={0.13} />
       </group>
       {[-1.05, -0.35, 0.35, 1.05].map((x, i) => (
@@ -196,7 +196,7 @@ export const OutroScene: React.FC<P> = ({t, d}) => {
         {x: 0.95, who: 'woman' as const, aura: '#5fe0d0', n: 12, strength: 0.45, rot: -0.35},
       ].map((p, j) => (
         <group key={j} position={[p.x, FEET, j ? -0.3 : 0]} rotation={[0, p.rot, 0]}>
-          <Character who={p.who} pose={{t: t + j * 2, headYaw: j ? -0.35 : 0.2, slap: j ? 0 : 0.3 * Math.max(0, Math.sin(t * 1.7))}} />
+          <Character who={p.who} pose={{t: t + j * 2, headYaw: j ? -0.35 : 0.2, slap: j ? 0 : swat(t, 1.9)}} />
           {Array.from({length: p.n}, (_, i) => {
             const a = random(`a${j}${i}`) * Math.PI * 2;
             const y = 0.4 + random(`ay${j}${i}`) * 2.8;

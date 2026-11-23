@@ -107,13 +107,15 @@ export const Character: React.FC<{who: Who; height?: number; pose?: Pose}> = ({w
   rot(c, 'Spine', br * 0.5 + lean, sway, 0);
   rot(c, 'Spine2', br, 0, 0);
   rot(c, 'Neck', 0, headYaw * 0.4, 0);
-  rot(c, 'Head', headPitch, headYaw * 0.6, 0);
+  rot(c, 'Head', headPitch + 0.12 * slap, headYaw * 0.6 - 0.25 * slap, 0);
   const down = armDown * (who === 'woman' ? 1.2 : 1.0);
   const ex: [number, number, number] = [0, 0, 1]; // elbow bends about local Z (tested)
   rot(c, 'LeftArm', down + br * 0.3, 0, 0);
-  rot(c, 'RightArm', down - slap * (down + 0.25) - br * 0.3, 0, slap * 0.5 * sideSign);
+  // swat: right arm flexes forward (local Z-), crosses the body (X+, Y-), elbow bends (forearm Z-)
+  // so the hand comes up to the left side of the neck. Tested in a 3/4 view.
+  rot(c, 'RightArm', down - br * 0.3 + 0.4 * slap, -0.4 * slap, -1.0 * slap);
   rot(c, 'LeftForeArm', ex[0] * elbow, ex[1] * elbow, ex[2] * elbow);
-  rot(c, 'RightForeArm', ex[0] * (elbow + slap * 1.6), -ex[1] * (elbow + slap * 1.6), -ex[2] * (elbow + slap * 1.6));
+  rot(c, 'RightForeArm', 0, 0, -ex[2] * (elbow + 1.75 * slap));
   c.root.updateMatrixWorld(true);
   const s = height / c.height;
   return (
@@ -145,3 +147,12 @@ export const CineKey: React.FC<{color?: string; intensity?: number; pos?: [numbe
     </mesh>
   </>
 );
+
+/** Natural swat envelope: quick ease-out raise (0.25 s), short hold, slower ease-in-out return. */
+export const swat = (t: number, at: number) => {
+  const up = Math.min(1, Math.max(0, (t - at) / 0.25));
+  const down = Math.min(1, Math.max(0, (t - at - 0.37) / 0.55));
+  const easeOut = 1 - (1 - up) ** 3;
+  const easeInOut = down * down * (3 - 2 * down);
+  return easeOut * (1 - easeInOut);
+};

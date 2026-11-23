@@ -3,8 +3,7 @@ import {Audio} from '@remotion/media';
 import {ThreeCanvas} from '@remotion/three';
 import type {Caption} from '@remotion/captions';
 import {Dust, Lights, ramp} from '../short/organs';
-import {StudioEnvironment} from '../short/anatomy';
-import {useSkinLoaded} from './models';
+import {useCinematicAssets} from './assets';
 import {HookScene, Co2Scene, HeatScene, StudyScene, OilScene, MonthsScene, OutroScene} from './scenes';
 import timeline from './timeline.json';
 import capEn from './captions_en.json';
@@ -34,19 +33,20 @@ export const MosquitoShort: React.FC = () => {
   const local = sec - S[idx];
   const d = S[idx + 1] - S[idx];
   const Scene = SCENES[idx];
-  const ready = useSkinLoaded();
+  const ready = useCinematicAssets();
   const light = idx === 3;
 
   return (
     <AbsoluteFill style={{background: BG[idx], fontFamily: FONT, fontWeight: 900}}>
       {ready && (
-        <ThreeCanvas width={width} height={height} camera={{position: [0, 0.3, 7.2], fov: 45}}>
-          <StudioEnvironment />
+        <ThreeCanvas width={width} height={height} camera={{position: [0, 0.3, 7.2], fov: 45}} shadows>
           <Lights rim={RIM[idx]} />
-          {!light && <Dust t={sec} />}
+          {idx === 1 || idx === 4 ? <Dust t={sec} /> : null}
           <Scene t={local} d={d} />
         </ThreeCanvas>
       )}
+      {/* cinematic vignette */}
+      <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)', pointerEvents: 'none'}} />
       <Headline text={CAPTION[idx]} local={local} dark={light} />
       {idx === 3 && <StudyLabels local={local} />}
       {idx === 4 && <Tag local={local} text="CARBOXYLIC ACIDS (illustration)" top={560} color="#ffb347" />}

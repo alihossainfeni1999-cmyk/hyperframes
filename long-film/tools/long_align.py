@@ -2,8 +2,8 @@
 
     python3 tools/long_align.py
 
-Reads  long/script.txt (## section headers, one line per phrase), long/voice/<section>.mp3
-Writes assets/audio/long/voice.wav, assets/audio/long/timeline.json:
+Reads  script.txt (## section headers, one line per phrase), voice/<section>.mp3
+Writes assets/audio/voice.wav, assets/audio/timeline.json:
   {duration, sections: [{name, start, end}], lines: [{section, text, start, end}],
    words: [{id, text, start, end}]}
 
@@ -21,7 +21,7 @@ os.chdir(ROOT)
 LEAD, GAP, TAIL = 1.0, 3.0, 6.0
 
 secs, cur = {}, None
-for raw in open("long/script.txt", encoding="utf-8"):
+for raw in open("script.txt", encoding="utf-8"):
     l = raw.strip()
     if not l:
         continue
@@ -49,7 +49,7 @@ out = {"sections": [], "lines": [], "words": []}
 t0 = LEAD
 parts = []
 for name, lines in secs.items():
-    path = f"long/voice/{name}.mp3"
+    path = f"voice/{name}.mp3"
     dur = duration(path)
     sil = silences(path)
     speech_start = sil[0][1] if sil and sil[0][0] < 0.05 else 0.0
@@ -91,7 +91,7 @@ for name, lines in secs.items():
 
 total = round(t0 - GAP + TAIL, 2)
 out["duration"] = total
-os.makedirs("assets/audio/long", exist_ok=True)
+os.makedirs("assets/audio", exist_ok=True)
 # place every take at its start time on one silent bed
 inputs, filters = [], []
 for i, (start, path) in enumerate(parts):
@@ -100,8 +100,8 @@ for i, (start, path) in enumerate(parts):
 mix = "".join(f"[a{i}]" for i in range(len(parts)))
 filters.append(f"{mix}amix=inputs={len(parts)}:normalize=0,apad=whole_dur={total}[out]")
 subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(filters), "-map", "[out]",
-                "-t", str(total), "assets/audio/long/voice.wav"], check=True)
-json.dump(out, open("assets/audio/long/timeline.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                "-t", str(total), "assets/audio/voice.wav"], check=True)
+json.dump(out, open("assets/audio/timeline.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"voice.wav {total}s, {len(out['lines'])} lines, {len(out['words'])} words")
 for s in out["sections"]:
     print(f"  {s['name']:8s} {s['start']:7.2f} – {s['end']:7.2f}")

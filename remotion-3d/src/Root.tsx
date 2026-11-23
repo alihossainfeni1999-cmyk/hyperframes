@@ -1,5 +1,6 @@
 import { Composition } from "remotion";
 import { Video, videoSchemaDefaults } from "./Video";
+import { BadMemories, TOTAL_FRAMES } from "./bad-memories/BadMemories";
 
 const FPS = 30;
 const DURATION_SECONDS = 10;
@@ -26,6 +27,15 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={videoSchemaDefaults}
+      />
+      {/* Factomind 3D Short: "Why Do Bad Memories Stick?" (9:16, 35 s) */}
+      <Composition
+        id="BadMemories"
+        component={BadMemories}
+        durationInFrames={TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
       />
     </>
   );

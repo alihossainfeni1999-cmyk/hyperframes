@@ -4,6 +4,27 @@
 
 ---
 
+## ০. জেনারেট করা অ্যাসেট (ElevenLabs, Nano Banana Pro + Nickrad ভয়েস)
+
+| ফাইল | কী |
+|---|---|
+| `assets/00_character_reference.png` | ক্যারেক্টার রেফারেন্স (সব সিনে এটাই রেফারেন্স হিসেবে দেওয়া হয়েছে) |
+| `assets/scene1_hook.png` … `assets/scene7_takeaway.png` | ৭টি সিনের স্টিল, 1536×2752 (9:16) |
+| `assets/thumbnail_base_no_text.png` / `assets/thumbnail_final_1080x1920.jpg` | থাম্বনেইল — লেখা ছাড়া ও "BAD MEMORIES?!" সহ |
+| `assets/voiceover_raw.mp3` | ElevenLabs-এর মূল টেক (Multilingual v2, ভয়েস "Nickrad"), 27.6 সেকেন্ড |
+| `assets/voiceover_35s_scene_synced.mp3` | প্রতিটি লাইন নিজের সিনের শুরু +0.3s-এ বসানো, ঠিক 35.0 সেকেন্ড — **এডিটে এটাই ব্যবহার করুন** |
+| `edit/subtitles.srt` | মাপা টাইমিং-এর সাবটাইটেল |
+| `edit/timeline.csv` | এডিটিং টাইমলাইন: সিন, ইমেজ, ভয়েস ইন/আউট, ক্যাপশন, ক্যামেরা, ট্রানজিশন, SFX |
+| `edit/overlays/*.png` | স্বচ্ছ ক্যাপশন/সাবটাইটেল/"Conceptual animation" লেবেল (1080×1920) |
+| `edit/animatic_preview_1080x1920.mp4` | রাফ-কাট প্রিভিউ: স্টিল + ক্যামেরা মুভ + ক্যাপশন + ভয়েস (মিউজিক/SFX ছাড়া) |
+| `tools/build.py` | থাম্বনেইল/SRT/টাইমলাইন/প্রিভিউ আবার বানানোর স্ক্রিপ্ট |
+
+**নির্দেশনা:** আসল মুভমেন্টের জন্য প্রতিটি `sceneN_*.png` image-to-video টুলে (Kling/Runway/Veo) দিন এবং নিচের Motion Prompt ব্যবহার করুন। তারপর `edit/timeline.csv` অনুযায়ী ক্লিপগুলো ৫ সেকেন্ড করে বসান, `voiceover_35s_scene_synced.mp3` আর `subtitles.srt` ইমপোর্ট করুন, SFX ও মিউজিক যোগ করুন।
+
+> নোট: মূল ভয়েস টেক 27.6 সেকেন্ড ছিল (অনুমানের চেয়ে দ্রুত)। তাই লাইনগুলো আলাদা করে প্রতিটি সিনের শুরুতে বসানো হয়েছে — প্রতিটি সিনে ভিজুয়াল শ্বাস নেওয়ার জায়গা থাকে এবং কাট ভয়েসের সাথে মিলে যায়।
+
+---
+
 ## ১. টপিক, হুক ও বৈজ্ঞানিক ভিত্তি
 
 - **হুক (প্রথম ২ সেকেন্ড):** "That embarrassing moment from years ago? Your brain still replays it."
@@ -209,62 +230,63 @@ So your brain isn't against you. It's just trying to protect you.
 
 ## ৭. সাবটাইটেল, SFX, মিউজিক, এডিট ও এক্সপোর্ট
 
-### সাবটাইটেল (SRT — আনুমানিক; আসল অডিও অনুযায়ী টাইম মেলান)
+### সাবটাইটেল (SRT — আসল ভয়েসওভার থেকে মাপা টাইমিং)
+ফাইল: `edit/subtitles.srt` — CapCut/Premiere-এ সরাসরি ইমপোর্ট করুন। টাইমিং `assets/voiceover_35s_scene_synced.mp3`-এর সাথে মেলানো।
 ```
 1
-00:00:00,000 --> 00:00:02,400
+00:00:00,150 --> 00:00:02,010
 That embarrassing moment from years ago?
 
 2
-00:00:02,400 --> 00:00:05,000
+00:00:02,030 --> 00:00:03,580
 Your brain still replays it.
 
 3
-00:00:05,000 --> 00:00:07,800
+00:00:05,350 --> 00:00:08,220
 Psychologists call part of this negativity bias.
 
 4
-00:00:07,800 --> 00:00:10,000
+00:00:08,240 --> 00:00:09,890
 Bad things grab attention.
 
 5
-00:00:10,000 --> 00:00:12,300
+00:00:10,350 --> 00:00:12,210
 For early humans, noticing danger fast
 
 6
-00:00:12,300 --> 00:00:15,000
+00:00:12,230 --> 00:00:14,010
 may have helped them survive.
 
 7
-00:00:15,000 --> 00:00:17,300
+00:00:15,370 --> 00:00:16,720
 Emotion can strengthen memories,
 
 8
-00:00:17,300 --> 00:00:20,000
+00:00:16,740 --> 00:00:19,250
 as the amygdala works with the hippocampus.
 
 9
-00:00:20,000 --> 00:00:22,300
+00:00:20,490 --> 00:00:22,370
 But vivid doesn't mean accurate.
 
 10
-00:00:22,300 --> 00:00:25,000
+00:00:22,390 --> 00:00:24,410
 Emotional memories can still be wrong.
 
 11
-00:00:25,000 --> 00:00:27,400
+00:00:25,360 --> 00:00:27,210
 And good memories can last too.
 
 12
-00:00:27,400 --> 00:00:30,000
+00:00:27,230 --> 00:00:29,360
 Laughter. Love. Big wins.
 
 13
-00:00:30,000 --> 00:00:32,300
+00:00:30,350 --> 00:00:31,540
 So your brain isn't against you.
 
 14
-00:00:32,300 --> 00:00:35,000
+00:00:31,560 --> 00:00:33,220
 It's just trying to protect you.
 ```
 **সাবটাইটেল স্টাইল:** Montserrat ExtraBold/ Poppins Bold, 70–80px, সাদা টেক্সট + কালো স্ট্রোক 6px, কী-ওয়ার্ড হাইলাইট (BAD, NEGATIVITY BIAS, DANGER, AMYGDALA, VIVID, GOOD) — লালচে বা সোনালি। স্ক্রিনের নিচ থেকে ~25–30% উপরে রাখুন (YouTube UI এড়াতে)। সিন ক্যাপশন (৩–৬ শব্দ) উপরের তৃতীয়াংশে।

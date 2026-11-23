@@ -1,0 +1,8 @@
+scene,start,end,image,voiceover_in,voiceover_out,caption,camera,transition_out,sfx
+1,"00:00:00,000","00:00:05,000",assets/scene1_hook.png,"00:00:00,150","00:00:03,230",STILL REPLAYING IT?,fast push-in,red flash,0.0 reverse whoosh + glass shimmer; 1.5 muffled crowd laugh; 4.5 heartbeat thump
+2,"00:00:05,000","00:00:10,000",assets/scene2_negativity_bias.png,"00:00:05,300","00:00:09,540",NEGATIVITY BIAS,slow push + drift up,zoom-through,5.0 low synth sweep; 7.1 soft alarm ping on 'Bad things'; 8.5 chime
+3,"00:00:10,000","00:00:15,000",assets/scene3_early_human.png,"00:00:10,300","00:00:13,660",DANGER = PRIORITY,handheld drift right,leaf wipe,10.0 forest ambience; 12.0 twig snap; 13.5 distant low growl
+4,"00:00:15,000","00:00:20,000",assets/scene4_amygdala_hippocampus.png,"00:00:15,300","00:00:18,900",EMOTION STRENGTHENS MEMORY,slow dolly-in,glow dissolve,15.0 electric hum; 16.5 data-pulse ticks; 18.5 bass rise
+5,"00:00:20,000","00:00:25,000",assets/scene5_vivid_not_accurate.png,"00:00:20,300","00:00:24,060",VIVID ≠ ACCURATE,micro push-in,glitch,20.0 glass crack on 'vivid'; 22.0 digital glitch; 24.0 dust whoosh
+6,"00:00:25,000","00:00:30,000",assets/scene6_good_memories.png,"00:00:25,300","00:00:29,010",GOOD MEMORIES LAST TOO,gentle crane-up,light leak,25.0 warm chime; 27.6 soft laughter + claps (muffled); music opens to major
+7,"00:00:30,000","00:00:35,000",assets/scene7_takeaway.png,"00:00:30,300","00:00:32,870",YOUR BRAIN PROTECTS YOU,slow pull-back,fade / loop,30.0 soft riser; 34.3 sub hit + reversed shimmer (loops into scene 1)

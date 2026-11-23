@@ -1,15 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
+      /* Bengali fonts, loaded from the project so renders work offline */
+      @font-face { font-family: "Hind Siliguri"; src: url("assets/fonts/HindSiliguri-Regular.ttf") format("truetype"); font-weight: 400; }
+      @font-face { font-family: "Hind Siliguri"; src: url("assets/fonts/HindSiliguri-SemiBold.ttf") format("truetype"); font-weight: 600; }
+      @font-face { font-family: "Hind Siliguri"; src: url("assets/fonts/HindSiliguri-Bold.ttf") format("truetype"); font-weight: 700; }
+      @font-face { font-family: "Anek Bangla"; src: url("assets/fonts/AnekBangla[wdth,wght].ttf") format("truetype"); font-weight: 100 800; font-stretch: 75% 100%; }
+      @font-face { font-family: "Noto Sans Bengali"; src: url("assets/fonts/NotoSansBengali-Regular.ttf") format("truetype"); font-weight: 400; }
+      @font-face { font-family: "Noto Sans Bengali"; src: url("assets/fonts/NotoSansBengali-Bold.ttf") format("truetype"); font-weight: 700; }
       /* Placeholders: replace all three with the film's own palette and display face. */
       :root {
         --ground: #000;
         --ink: #ffffff;
-        --font-display: sans-serif;
+        --font-display: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
       }
       * {
         margin: 0;
@@ -36,7 +43,7 @@
         color: var(--ink);
         font-size: 72px;
         font-weight: 600;
-        letter-spacing: -0.03em;
+        letter-spacing: 0;
       }
     </style>
   </head>
@@ -49,7 +56,7 @@
       data-width="1920"
       data-height="1080"
     >
-      <h1 id="title" class="clip" data-start="0" data-duration="10" data-track-index="0">Title</h1>
+      <h1 id="title" class="clip" data-start="0" data-duration="10" data-track-index="0">শিরোনাম</h1>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });

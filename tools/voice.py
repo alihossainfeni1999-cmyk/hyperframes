@@ -15,6 +15,8 @@ TL = json.load(open(TL_PATH))
 OUT = os.path.join(ROOT, 'public', NAME, LANG)
 TMP = os.path.join(OUT, 'tmp')
 BASE_TEMPO = {'en': 1.08, 'bn': 1.2}[LANG]
+if os.environ.get('LINES_DIR'):
+    BASE_TEMPO = float(os.environ.get('VOICE_TEMPO', '1.0'))  # recorded voice: keep its natural pace
 MAX_TEMPO = 1.3
 SR = 44100
 
@@ -64,7 +66,10 @@ for i, text in enumerate(lines):
     start = secs[i] + (0.3 if i == 0 else 0.15)
     room = secs[i + 1] - start - 0.25
     wav = os.path.join(TMP, f'line{i}.wav')
-    (tts_en if LANG == 'en' else tts_bn)(text, wav)
+    if os.environ.get('LINES_DIR'):  # pre-recorded voice, already cut into line0.wav, line1.wav ...
+        trim(os.path.join(ROOT, os.environ['LINES_DIR'], f'line{i}.wav'), wav)
+    else:
+        (tts_en if LANG == 'en' else tts_bn)(text, wav)
     d0 = dur(wav)
     if os.environ.get('MEASURE'):
         print(f'{LANG} line {i}: raw {d0:.2f}s -> at {BASE_TEMPO}x {d0 / BASE_TEMPO:.2f}s'); continue

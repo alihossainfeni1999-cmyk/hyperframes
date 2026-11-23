@@ -1,0 +1,24 @@
+{
+ "title": "cover",
+ "aspect": "9:16",
+ "resolution": "1080p",
+ "fps": 24,
+ "style": "ember",
+ "voiceover": null,
+ "script": "input/script.txt",
+ "duration": 2,
+ "captions": false,
+ "bars": "none",
+ "fadeIn": 0,
+ "fadeOut": 0,
+ "music": {
+  "enabled": true,
+  "file": "input/music/score.mp3",
+  "gainDb": -16
+ },
+ "sfx": {
+  "enabled": true,
+  "gainDb": -5
+ },
+ "loudness": -14
+}

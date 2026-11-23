@@ -161,3 +161,36 @@ def crickets(d, density=1.0):
 def room_tone(d):
     n = rng.standard_normal(int(d * SR))
     return lowpass(n, 400) * 0.08
+
+
+# ---------- mosquito video ----------
+def buzz(d=1.5, f0=600, pan_speed=0.0):
+    """Mosquito whine: bright harmonic tone with wing-beat vibrato and a fly-by swell."""
+    t = t_axis(d)
+    f = f0 * (1 + 0.025 * np.sin(2 * np.pi * 7 * t) + 0.01 * np.sin(2 * np.pi * 2.3 * t))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    tone = sum(np.sin(h * ph) / h ** 1.1 for h in range(1, 9))
+    tone = band(tone, 400, 6000)
+    env = np.sin(np.pi * t / d) ** 1.2
+    return norm(tone * env)
+
+
+def slap():
+    d = 0.35
+    t = t_axis(d)
+    crack = band(rng.standard_normal(len(t)), 800, 6000) * np.exp(-t * 60)
+    thump = np.sin(2 * np.pi * (90 + 60 * np.exp(-t * 40)) * t) * np.exp(-t * 18)
+    return norm(crack * 0.9 + thump * 0.7)
+
+
+def paper_flip(d=0.22):
+    t = t_axis(d)
+    n = band(rng.standard_normal(len(t)), 1500, 9000)
+    return norm(n * np.sin(np.pi * t / d) ** 2)
+
+
+def hmm(d=0.6):
+    """Questioning two-note 'hmm?' tone."""
+    t = t_axis(d)
+    f = np.where(t < d / 2, 392.0, 466.0)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / d) * 0.8

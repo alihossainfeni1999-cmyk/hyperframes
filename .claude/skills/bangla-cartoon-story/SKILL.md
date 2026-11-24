@@ -8,6 +8,12 @@ description: Make an original Bangla 2D cartoon village-drama video (flat cartoo
 Template project: `remotion-3d/src/mayer-bank/` (composition `MayerBank`), assets in `remotion-3d/public/mayer-bank/`.
 Talk to the user in **Bangla**. Always write a **new, original** story — never copy another channel's story, characters, watermark or exact scenes.
 
+## Character rig v2 (default for new videos)
+
+Use `remotion-3d/src/story2d/CharacterV2.tsx` + `SetsV2.tsx` (demo: composition `Story2DDemo`). More realistic proportions, cel shading, detailed eyes, patterned clothes:
+`<Person2 kind="mother|bhabi|rafiq|brother|father|girl|boy" expr="neutral|smile|laugh|sad|cry|angry|shock|worried" arm="down|wave|point|phone|hold|reach|hips|feed|bag|pray|chin" talking walk tears headTilt facing size/>`.
+Render `<PatternDefs/>` once inside each `<svg>` (sari, lungi, gamcha, frock patterns). Background: `Courtyard2` (+ `Vignette2`). Add new looks to `LOOKS2`; port other sets from `mayer-bank/Sets.tsx` in the same detailed style when a story needs them.
+
 ## Pipeline
 
 1. **Story** — If no idea is given, offer 3 one-line ideas (family, probashi, dowry, old parents, siblings, village honesty…). Write 12–16 scenes, one narration line each (1–2 sentences, ~6–10 s spoken), first-person narrator, light regional dialect (আমাগো, কইল, যামু) that TTS can still read. Some scenes have a quoted line → also shown as a speech bubble; the narrator speaks it too. End with a moral title card. Save to `bangla-stories/<slug>/script.md` (table: scene, visual, narration, bubble). Show the user the script before spending credits if they have not already approved a story.

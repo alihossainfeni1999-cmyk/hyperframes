@@ -4,6 +4,7 @@ import { BadMemories, TOTAL_FRAMES } from "./bad-memories/BadMemories";
 import { MayerBank, TOTAL as MAYER_TOTAL } from "./mayer-bank/Story";
 import { MayerBankThumb } from "./mayer-bank/Thumb";
 import { ChibiDemo } from "./chibi/ChibiBoy";
+import { Story2DDemo } from "./story2d/Demo";
 
 const FPS = 30;
 const DURATION_SECONDS = 10;
@@ -44,6 +45,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="MayerBank" component={MayerBank} durationInFrames={MAYER_TOTAL} fps={FPS} width={1920} height={1080} />
       <Composition id="MayerBankThumb" component={MayerBankThumb} durationInFrames={1} fps={FPS} width={1280} height={720} />
       <Composition id="ChibiDemo" component={ChibiDemo} durationInFrames={120} fps={FPS} width={1080} height={1920} />
+      <Composition id="Story2DDemo" component={Story2DDemo} durationInFrames={180} fps={FPS} width={1920} height={1080} />
     </>
   );
 };

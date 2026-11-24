@@ -1,0 +1,525 @@
+import React from "react";
+
+/**
+ * Character rig v2: more realistic proportions (~1 : 3.6 head-to-body for adults),
+ * cel shading, detailed faces and traditional Bangladeshi clothing with patterns.
+ * Origin = point between the feet, y grows downwards (feet at 0, head ~ -440).
+ */
+
+export const INK2 = "#2b1d17";
+
+export const shade = (hex: string, k: number) => {
+  const n = parseInt(hex.slice(1), 16);
+  const f = (c: number) => Math.max(0, Math.min(255, Math.round(c * (1 - k))));
+  return `#${((f(n >> 16) << 16) | (f((n >> 8) & 255) << 8) | f(n & 255)).toString(16).padStart(6, "0")}`;
+};
+
+export type Kind2 = "mother" | "bhabi" | "rafiq" | "brother" | "father" | "girl" | "boy";
+export type Expr2 = "neutral" | "smile" | "laugh" | "sad" | "cry" | "angry" | "shock" | "worried";
+export type Arm2 = "down" | "wave" | "point" | "phone" | "hold" | "reach" | "hips" | "feed" | "bag" | "pray" | "chin";
+
+type Outfit =
+  | { type: "sari"; base: string; pattern: string; border: string; borderAccent: string; blouse: string }
+  | { type: "panjabi"; base: string; trim: string; pants: string; vest?: string }
+  | { type: "shirtLungi"; shirt: string; lungiA: string; lungiB: string; gamcha?: boolean }
+  | { type: "frock"; base: string; pattern: string; pants: string };
+
+type Look2 = {
+  skin: string;
+  hair: string;
+  hairStyle: "short" | "side" | "bunHood" | "kid" | "braid" | "cap";
+  outfit: Outfit;
+  old?: boolean;
+  mustache?: boolean;
+  beard?: boolean;
+  female?: boolean;
+  jewelry?: boolean;
+  scale: number;
+  headScale?: number; // kids get bigger heads
+};
+
+export const LOOKS2: Record<Kind2, Look2> = {
+  mother: {
+    skin: "#e2a983", hair: "#c9c2b8", hairStyle: "bunHood", old: true, female: true, scale: 0.95,
+    outfit: { type: "sari", base: "#f3efe6", pattern: "#c9c2b0", border: "#2f7a52", borderAccent: "#d8b24a", blouse: "#e9e3d5" },
+  },
+  bhabi: {
+    skin: "#e8b08b", hair: "#1c1412", hairStyle: "bunHood", female: true, jewelry: true, scale: 0.98,
+    outfit: { type: "sari", base: "#a3243b", pattern: "#e6b54a", border: "#e0a72c", borderAccent: "#6b1022", blouse: "#d4a033" },
+  },
+  rafiq: {
+    skin: "#cf9a74", hair: "#1c1412", hairStyle: "side", scale: 1.04,
+    outfit: { type: "panjabi", base: "#d7e6f0", trim: "#5b84a8", pants: "#f2efe6" },
+  },
+  brother: {
+    skin: "#c99571", hair: "#1c1412", hairStyle: "short", mustache: true, scale: 1.07,
+    outfit: { type: "shirtLungi", shirt: "#d9a441", lungiA: "#2e5d8a", lungiB: "#3f8f6a", gamcha: true },
+  },
+  father: {
+    skin: "#c38e6a", hair: "#e8e4dc", hairStyle: "cap", old: true, beard: true, scale: 1.02,
+    outfit: { type: "panjabi", base: "#f4f1ea", trim: "#c9c2b0", pants: "#f4f1ea", vest: "#4a5a44" },
+  },
+  girl: {
+    skin: "#e2ac86", hair: "#1c1412", hairStyle: "braid", female: true, scale: 0.68, headScale: 1.25,
+    outfit: { type: "frock", base: "#e6738f", pattern: "#fbe3ea", pants: "#f2efe6" },
+  },
+  boy: {
+    skin: "#d4a07a", hair: "#1c1412", hairStyle: "kid", scale: 0.66, headScale: 1.25,
+    outfit: { type: "panjabi", base: "#f2d16b", trim: "#b5872a", pants: "#f2efe6" },
+  },
+};
+
+/** Pattern definitions — render once per <svg>. */
+export const PatternDefs: React.FC = () => (
+  <defs>
+    {Object.entries(LOOKS2).map(([k, l]) => {
+      const o = l.outfit;
+      if (o.type === "sari")
+        return (
+          <pattern key={k} id={`pat-${k}`} width={34} height={34} patternUnits="userSpaceOnUse" patternTransform="rotate(12)">
+            <rect width={34} height={34} fill={o.base} />
+            <g fill={o.pattern}>
+              <circle cx={8} cy={8} r={3} />
+              <circle cx={4} cy={8} r={1.6} />
+              <circle cx={12} cy={8} r={1.6} />
+              <circle cx={8} cy={4} r={1.6} />
+              <circle cx={8} cy={12} r={1.6} />
+              <circle cx={25} cy={25} r={1.8} />
+            </g>
+          </pattern>
+        );
+      if (o.type === "shirtLungi")
+        return (
+          <pattern key={k} id={`pat-${k}`} width={40} height={40} patternUnits="userSpaceOnUse">
+            <rect width={40} height={40} fill={o.lungiA} />
+            <rect x={0} y={14} width={40} height={10} fill={o.lungiB} opacity={0.85} />
+            <rect x={14} y={0} width={10} height={40} fill={o.lungiB} opacity={0.6} />
+            <rect x={0} y={33} width={40} height={2} fill="#e8e2d0" opacity={0.7} />
+            <rect x={33} y={0} width={2} height={40} fill="#e8e2d0" opacity={0.5} />
+          </pattern>
+        );
+      if (o.type === "frock")
+        return (
+          <pattern key={k} id={`pat-${k}`} width={28} height={28} patternUnits="userSpaceOnUse">
+            <rect width={28} height={28} fill={o.base} />
+            <circle cx={7} cy={7} r={3.2} fill={o.pattern} />
+            <circle cx={21} cy={21} r={3.2} fill={o.pattern} />
+          </pattern>
+        );
+      return null;
+    })}
+    <pattern id="pat-gamcha" width={24} height={24} patternUnits="userSpaceOnUse">
+      <rect width={24} height={24} fill="#f3ede0" />
+      <rect x={0} y={0} width={24} height={8} fill="#c0392b" />
+      <rect x={0} y={0} width={8} height={24} fill="#c0392b" opacity={0.75} />
+    </pattern>
+    <pattern id="pat-embroid" width={16} height={16} patternUnits="userSpaceOnUse">
+      <path d="M8,1 L15,8 L8,15 L1,8 Z" fill="none" stroke="#c9a24a" strokeWidth={2} />
+    </pattern>
+  </defs>
+);
+
+const SW = 3.2; // outline width
+
+export const Person2: React.FC<{
+  kind: Kind2;
+  x: number;
+  y: number;
+  t: number;
+  size?: number;
+  facing?: 1 | -1;
+  expr?: Expr2;
+  talking?: boolean;
+  arm?: Arm2;
+  armL?: Arm2;
+  walk?: number | null;
+  tears?: boolean;
+  headTilt?: number;
+  seed?: number;
+  hideLegs?: boolean;
+}> = ({ kind, x, y, t, size = 1, facing = 1, expr = "neutral", talking = false, arm = "down", armL = "down", walk = null, tears, headTilt = 0, seed = 0, hideLegs }) => {
+  const L = LOOKS2[kind];
+  const s = L.scale * size;
+  const ph = walk === null ? 0 : walk * Math.PI * 2;
+  const bob = walk === null ? Math.sin(t * 1.8 + seed) * 1.2 : -Math.abs(Math.sin(ph)) * 7;
+  const sw = walk === null ? 0 : Math.sin(ph) * 14;
+  const o = L.outfit;
+  const hs = L.headScale ?? 1;
+  return (
+    <g transform={`translate(${x},${y}) scale(${s * facing},${s})`}>
+      <ellipse cx={0} cy={4} rx={78} ry={13} fill="rgba(50,30,15,0.25)" />
+      <g transform={`translate(0,${bob})`}>
+        {!hideLegs ? <Legs outfit={o} sw={sw} kind={kind} /> : null}
+        <Body look={L} kind={kind} />
+        <Arm2Path side={-1} pose={armL} t={t} look={L} walk={walk} />
+        <Arm2Path side={1} pose={arm} t={t} look={L} walk={walk} />
+        {o.type === "shirtLungi" && o.gamcha ? (
+          <path d="M-58,-372 Q-30,-392 0,-382 L-10,-360 Q-34,-366 -50,-352 L-56,-250 L-74,-252 Z" fill="url(#pat-gamcha)" stroke={INK2} strokeWidth={SW} strokeLinejoin="round" />
+        ) : null}
+        <g transform={`translate(0,-388) rotate(${headTilt}) scale(${hs}) translate(0,388)`}>
+          <Head2 look={L} kind={kind} t={t} expr={expr} talking={talking} tears={tears} seed={seed} />
+        </g>
+      </g>
+    </g>
+  );
+};
+
+const Sandal: React.FC<{ x: number; female?: boolean }> = ({ x }) => (
+  <g>
+    <path d={`M${x - 20},-2 Q${x - 22},-14 ${x - 6},-16 L${x + 22},-14 Q${x + 30},-8 ${x + 26},-1 Z`} fill="#c58d68" stroke={INK2} strokeWidth={SW} />
+    <path d={`M${x - 24},0 L${x + 30},0 L${x + 30},5 L${x - 24},5 Z`} fill="#6b4226" stroke={INK2} strokeWidth={2.4} />
+    <path d={`M${x - 4},-16 L${x + 10},-4`} stroke="#6b4226" strokeWidth={5} />
+  </g>
+);
+
+const Legs: React.FC<{ outfit: Outfit; sw: number; kind: Kind2 }> = ({ outfit: o, sw }) => {
+  if (o.type === "sari" ) {
+    return (
+      <g>
+        <Sandal x={-22 + sw * 0.4} />
+        <Sandal x={22 - sw * 0.4} />
+      </g>
+    );
+  }
+  if (o.type === "shirtLungi") {
+    return (
+      <g>
+        <path d={`M-12,-60 L${-18 + sw},-12`} stroke="#b9805e" strokeWidth={16} strokeLinecap="round" />
+        <path d={`M12,-60 L${18 - sw},-12`} stroke="#b9805e" strokeWidth={16} strokeLinecap="round" />
+        <Sandal x={-20 + sw} />
+        <Sandal x={22 - sw} />
+      </g>
+    );
+  }
+  const pants = o.type === "panjabi" ? o.pants : o.pants;
+  return (
+    <g>
+      {[-1, 1].map((d) => {
+        const ax = d * 20 + (d === -1 ? sw : -sw);
+        return (
+          <g key={d}>
+            <path d={`M${d * 6},-250 L${d * 44},-250 L${ax + d * 16},-18 L${ax - d * 14},-18 Z`} fill={pants} stroke={INK2} strokeWidth={SW} strokeLinejoin="round" />
+            <path d={`M${d * 30},-230 L${ax + d * 4},-30`} stroke={shade(pants, 0.12)} strokeWidth={4} />
+            <Sandal x={ax} />
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+const Body: React.FC<{ look: Look2; kind: Kind2 }> = ({ look, kind }) => {
+  const o = look.outfit;
+  if (o.type === "sari") {
+    return (
+      <g>
+        {/* skirt with pleats */}
+        <path d="M-50,-262 Q0,-272 50,-262 L72,-14 Q0,-2 -72,-14 Z" fill={`url(#pat-${kind})`} stroke={INK2} strokeWidth={SW} strokeLinejoin="round" />
+        {[-30, -12, 6, 24].map((px) => (
+          <path key={px} d={`M${px},-240 Q${px + 4},-120 ${px * 1.3 + 6},-12`} stroke={shade(o.base, 0.14)} strokeWidth={3} fill="none" />
+        ))}
+        <path d="M-72,-14 Q0,-2 72,-14 L70,-46 Q0,-34 -70,-46 Z" fill={o.border} stroke={INK2} strokeWidth={SW} />
+        <path d="M-70,-36 Q0,-24 70,-36" stroke={o.borderAccent} strokeWidth={4} fill="none" strokeDasharray="10 6" />
+        {/* blouse + torso */}
+        <path d="M-52,-372 Q0,-388 52,-372 L50,-262 Q0,-254 -50,-262 Z" fill={o.blouse} stroke={INK2} strokeWidth={SW} strokeLinejoin="round" />
+        {/* pallu draped across the chest from left shoulder to right hip, with border */}
+        <path d="M-56,-376 Q-6,-392 40,-370 L62,-236 Q30,-208 10,-200 L-56,-330 Z" fill={`url(#pat-${kind})`} stroke={INK2} strokeWidth={SW} strokeLinejoin="round" />
+        <path d="M40,-370 L62,-236 Q30,-208 10,-200 L22,-222 Q38,-232 46,-246 L28,-362 Z" fill={o.border} stroke={INK2} strokeWidth={2.4} />
+        <path d="M-40,-350 Q0,-300 20,-230" stroke={shade(o.base, 0.15)} strokeWidth={3} fill="none" />
+        {/* shading on the right side */}
+        <path d="M30,-370 L52,-372 L72,-14 L40,-10 Z" fill="rgba(40,20,10,0.10)" />
+        {look.jewelry ? (
+          <g>
+            <path d="M-26,-376 Q0,-340 26,-376" stroke="#e8b830" strokeWidth={7} fill="none" strokeLinecap="round" />
+            <circle cx={0} cy={-348} r={7} fill="#e8b830" stroke={INK2} strokeWidth={2} />
+          </g>
+        ) : null}
+      </g>
+    );
+  }
+  if (o.type === "shirtLungi") {
+    return (
+      <g>
+        <path d="M-54,-262 Q0,-270 54,-262 L60,-56 Q0,-46 -60,-56 Z" fill={`url(#pat-${kind})`} stroke={INK2} strokeWidth={SW} strokeLinejoin="round" />
+        <path d="M-30,-260 L-36,-60 M24,-260 L32,-58" stroke="rgba(0,0,0,0.15)" strokeWidth={4} />
+        <path d="M-56,-262 Q0,-252 56,-262 L54,-246 Q0,-236 -54,-246 Z" fill={shade(o.lungiA, 0.2)} />
+        <path d="M-56,-374 Q0,-392 56,-374 L60,-252 Q0,-240 -60,-252 Z" fill={o.shirt} stroke={INK2} strokeWidth={SW} strokeLinejoin="round" />
+        <path d="M-18,-380 L0,-350 L18,-380" fill={shade(o.shirt, 0.15)} stroke={INK2} strokeWidth={2.6} />
+        <rect x={-30} y={-338} width={24} height={20} rx={3} fill={shade(o.shirt, 0.08)} stroke={INK2} strokeWidth={2} />
+        {[-330, -300, -270].map((yy) => (
+          <circle key={yy} cx={4} cy={yy} r={3} fill="#f4ede0" stroke={INK2} strokeWidth={1.5} />
+        ))}
+        <path d="M34,-374 L56,-374 L60,-252 L38,-250 Z" fill="rgba(40,20,10,0.12)" />
+      </g>
+    );
+  }
+  if (o.type === "frock") {
+    return (
+      <g>
+        <path d="M-40,-262 L40,-262 L66,-150 Q0,-136 -66,-150 Z" fill={`url(#pat-${kind})`} stroke={INK2} strokeWidth={SW} strokeLinejoin="round" />
+        <path d="M-44,-372 Q0,-386 44,-372 L40,-262 L-40,-262 Z" fill={o.base} stroke={INK2} strokeWidth={SW} />
+        <path d="M-66,-150 Q0,-136 66,-150 L64,-162 Q0,-150 -64,-162 Z" fill="#fff" stroke={INK2} strokeWidth={2} />
+      </g>
+    );
+  }
+  // panjabi (knee-length kurta) with embroidered placket, optional vest
+  return (
+    <g>
+      <path d="M-56,-376 Q0,-394 56,-376 L66,-146 Q0,-136 -66,-146 Z" fill={o.base} stroke={INK2} strokeWidth={SW} strokeLinejoin="round" />
+      <path d="M-66,-146 L-60,-200 M66,-146 L60,-200" stroke={INK2} strokeWidth={2.6} />
+      <path d="M-26,-340 Q-30,-250 -38,-150 M22,-330 Q30,-240 36,-150" stroke={shade(o.base, 0.12)} strokeWidth={3} fill="none" />
+      <rect x={-12} y={-386} width={24} height={110} rx={4} fill="url(#pat-embroid)" stroke={o.trim} strokeWidth={2.4} />
+      <path d="M-20,-392 Q0,-400 20,-392 L18,-378 Q0,-384 -18,-378 Z" fill={o.base} stroke={INK2} strokeWidth={2.4} />
+      {[-366, -340, -314].map((yy) => (
+        <circle key={yy} cx={0} cy={yy} r={3.4} fill={o.trim} />
+      ))}
+      {o.vest ? (
+        <g>
+          <path d="M-54,-374 L-16,-380 L-20,-220 L-60,-224 Z" fill={o.vest} stroke={INK2} strokeWidth={SW} strokeLinejoin="round" />
+          <path d="M54,-374 L16,-380 L20,-220 L60,-224 Z" fill={o.vest} stroke={INK2} strokeWidth={SW} strokeLinejoin="round" />
+        </g>
+      ) : null}
+      <path d="M36,-376 L56,-376 L66,-146 L44,-142 Z" fill="rgba(40,20,10,0.10)" />
+    </g>
+  );
+};
+
+const Arm2Path: React.FC<{ side: 1 | -1; pose: Arm2; t: number; look: Look2; walk: number | null }> = ({ side, pose, t, look, walk }) => {
+  const o = look.outfit;
+  const sleeve = o.type === "sari" ? o.blouse : o.type === "shirtLungi" ? o.shirt : o.base;
+  const longSleeve = o.type === "panjabi";
+  const sx = 52 * side;
+  const sy = -366;
+  let ex = 66 * side, ey = -290, hx = 64 * side, hy = -214;
+  if (walk !== null && pose === "down") {
+    const k = Math.sin(walk * Math.PI * 2) * 20 * side;
+    hx += k;
+    ex += k * 0.4;
+  }
+  switch (pose) {
+    case "wave": { const w = Math.sin(t * 8) * 14; ex = 96 * side; ey = -380; hx = (98 + w) * side; hy = -470; break; }
+    case "point": ex = 110 * side; ey = -352; hx = 170 * side; hy = -362; break;
+    case "reach": ex = 104 * side; ey = -320; hx = 160 * side; hy = -300; break;
+    case "phone": ex = 80 * side; ey = -320; hx = 46 * side; hy = -420; break;
+    case "hold": ex = 78 * side; ey = -296; hx = 26 * side; hy = -270; break;
+    case "hips": ex = 96 * side; ey = -300; hx = 54 * side; hy = -252; break;
+    case "feed": ex = 108 * side; ey = -344; hx = (158 + Math.sin(t * 2.4) * 8) * side; hy = -410; break;
+    case "bag": ex = 72 * side; ey = -290; hx = 72 * side; hy = -216; break;
+    case "pray": ex = 70 * side; ey = -300; hx = 10 * side; hy = -330; break;
+    case "chin": ex = 80 * side; ey = -300; hx = 22 * side; hy = -405; break;
+  }
+  const mx = (sx + ex) / 2, my = (sy + ey) / 2;
+  return (
+    <g>
+      {/* forearm (skin) */}
+      <path d={`M${ex},${ey} L${hx},${hy}`} stroke={INK2} strokeWidth={19} strokeLinecap="round" />
+      <path d={`M${ex},${ey} L${hx},${hy}`} stroke={longSleeve ? sleeve : look.skin} strokeWidth={13} strokeLinecap="round" />
+      {/* upper arm (sleeve) */}
+      <path d={`M${sx},${sy} Q${mx + 6 * side},${my} ${ex},${ey}`} stroke={INK2} strokeWidth={26} strokeLinecap="round" fill="none" />
+      <path d={`M${sx},${sy} Q${mx + 6 * side},${my} ${ex},${ey}`} stroke={sleeve} strokeWidth={20} strokeLinecap="round" fill="none" />
+      {longSleeve ? <circle cx={hx - (hx - ex) * 0.12} cy={hy - (hy - ey) * 0.12} r={9} fill={shade(sleeve, 0.08)} stroke={INK2} strokeWidth={2} /> : null}
+      {/* hand with thumb */}
+      <g transform={`translate(${hx},${hy})`}>
+        <ellipse cx={0} cy={6} rx={12} ry={14} fill={look.skin} stroke={INK2} strokeWidth={2.6} />
+        <path d={`M${-9 * side},0 q${-8 * side},-6 ${-6 * side},-14`} stroke={INK2} strokeWidth={2.4} fill={look.skin} />
+        {look.jewelry ? <ellipse cx={0} cy={-10} rx={13} ry={4} fill="none" stroke="#e8b830" strokeWidth={3.5} /> : null}
+        {pose === "phone" ? <rect x={-9} y={-32} width={18} height={34} rx={4} fill="#1c1c1c" /> : null}
+        {pose === "bag" ? (
+          <g>
+            <rect x={-38} y={10} width={76} height={62} rx={8} fill="#6b4a2f" stroke={INK2} strokeWidth={3} />
+            <rect x={-38} y={28} width={76} height={6} fill="#4e3420" />
+          </g>
+        ) : null}
+        {pose === "feed" ? <ellipse cx={12 * side} cy={-6} rx={11} ry={8} fill="#fbf6e8" stroke={INK2} strokeWidth={2} /> : null}
+      </g>
+    </g>
+  );
+};
+
+const Head2: React.FC<{ look: Look2; kind: Kind2; t: number; expr: Expr2; talking: boolean; tears?: boolean; seed: number }> = ({ look, kind, t, expr, talking, tears, seed }) => {
+  const cy = -448;
+  const blinkT = (t + seed * 0.73) % 3.6;
+  const blink = blinkT < 0.13;
+  const open = talking ? (Math.sin(t * 21) * 0.5 + 0.5) * (0.55 + 0.45 * Math.sin(t * 6.3)) : 0;
+  const o = look.outfit;
+  const hoodColor = o.type === "sari" ? `url(#pat-${kind})` : undefined;
+  const brow = expr === "sad" || expr === "cry" || expr === "worried" ? -7 : expr === "angry" ? 8 : expr === "shock" ? -10 : 0;
+  const lidDrop = expr === "sad" || expr === "cry" ? 5 : expr === "angry" ? 6 : 0;
+  const skinShade = shade(look.skin, 0.12);
+  return (
+    <g>
+      {/* neck */}
+      <path d={`M-13,${cy + 52} L-14,${cy + 80} L14,${cy + 80} L13,${cy + 52} Z`} fill={skinShade} stroke={INK2} strokeWidth={SW} />
+      {/* hood back */}
+      {look.hairStyle === "bunHood" ? (
+        <path d={`M-70,${cy + 70} Q-86,${cy - 92} 0,${cy - 96} Q86,${cy - 92} 72,${cy + 70} Q60,${cy + 88} 40,${cy + 84} L-40,${cy + 84} Q-62,${cy + 88} -70,${cy + 70} Z`} fill={hoodColor} stroke={INK2} strokeWidth={SW} />
+      ) : null}
+      {/* ears */}
+      {look.hairStyle !== "bunHood" ? (
+        [-1, 1].map((d) => (
+          <g key={d}>
+            <ellipse cx={d * 57} cy={cy + 4} rx={10} ry={15} fill={look.skin} stroke={INK2} strokeWidth={SW} />
+            <path d={`M${d * 58},${cy - 4} q${d * 4},6 0,12`} stroke={skinShade} strokeWidth={3} fill="none" />
+          </g>
+        ))
+      ) : null}
+      {/* face */}
+      <path d={`M-56,${cy - 20} Q-58,${cy - 72} 0,${cy - 74} Q58,${cy - 72} 56,${cy - 20} Q56,${cy + 40} 26,${cy + 62} Q0,${cy + 74} -26,${cy + 62} Q-56,${cy + 40} -56,${cy - 20} Z`} fill={look.skin} stroke={INK2} strokeWidth={SW} />
+      <path d={`M30,${cy - 60} Q56,${cy - 30} 52,${cy + 14} Q46,${cy + 46} 22,${cy + 64} Q44,${cy + 30} 40,${cy - 10} Z`} fill={skinShade} opacity={0.55} />
+      {/* hair */}
+      <Hair look={look} cy={cy} />
+      {/* wrinkles */}
+      {look.old ? (
+        <g stroke={shade(look.skin, 0.28)} strokeWidth={2} fill="none" strokeLinecap="round">
+          <path d={`M-22,${cy - 44} Q0,${cy - 48} 22,${cy - 44}`} />
+          <path d={`M-16,${cy - 36} Q0,${cy - 39} 16,${cy - 36}`} />
+          <path d={`M-40,${cy + 16} Q-36,${cy + 26} -28,${cy + 28}`} />
+          <path d={`M40,${cy + 16} Q36,${cy + 26} 28,${cy + 28}`} />
+          <path d={`M-44,${cy - 6} l-6,-4 M44,${cy - 6} l6,-4`} />
+        </g>
+      ) : null}
+      {/* eyes */}
+      {[-1, 1].map((d) => (
+        <g key={d}>
+          {blink ? (
+            <path d={`M${d * 22 - 13},${cy - 4} Q${d * 22},${cy + 2} ${d * 22 + 13},${cy - 4}`} stroke={INK2} strokeWidth={3} fill="none" />
+          ) : (
+            <g>
+              <path d={`M${d * 22 - 14},${cy - 4} Q${d * 22},${cy - 16 - (expr === "shock" ? 5 : 0)} ${d * 22 + 14},${cy - 4} Q${d * 22},${cy + 6} ${d * 22 - 14},${cy - 4} Z`} fill="#fff" stroke={INK2} strokeWidth={2} />
+              <circle cx={d * 22 + 1} cy={cy - 4} r={expr === "shock" ? 5.5 : 7} fill="#4a2c1a" />
+              <circle cx={d * 22 + 1} cy={cy - 4} r={3.4} fill="#120a06" />
+              <circle cx={d * 22 + 3.5} cy={cy - 7} r={2} fill="#fff" />
+              <path d={`M${d * 22 - 15},${cy - 4 + lidDrop * 0.2} Q${d * 22},${cy - 17 + lidDrop} ${d * 22 + 15},${cy - 5}`} stroke={INK2} strokeWidth={3.6} fill="none" strokeLinecap="round" />
+              {look.female && !look.old ? <path d={`M${d * 22 + d * 14},${cy - 6} l${d * 6},-4`} stroke={INK2} strokeWidth={2.4} /> : null}
+            </g>
+          )}
+          {/* brow */}
+          <path
+            d={`M${d * 10},${cy - 24 + (d === 1 ? 0 : 0) - brow * 0.0 + (brow > 0 ? brow * 0.6 : brow * -0.3)} Q${d * 22},${cy - 31 - Math.abs(brow) * 0.3} ${d * 36},${cy - 26 - brow * 0.5}`}
+            stroke={look.old ? "#8f877c" : look.hair}
+            strokeWidth={look.female ? 3.4 : 5}
+            fill="none"
+            strokeLinecap="round"
+          />
+        </g>
+      ))}
+      {/* nose */}
+      <path d={`M-2,${cy + 2} Q-6,${cy + 18} -2,${cy + 22} Q4,${cy + 24} 8,${cy + 20}`} stroke={shade(look.skin, 0.35)} strokeWidth={2.6} fill="none" strokeLinecap="round" />
+      {kind === "bhabi" ? (
+        <g>
+          <circle cx={0} cy={cy - 34} r={3.6} fill="#c0392b" />
+          <circle cx={7} cy={cy + 20} r={2.4} fill="#f4d03f" stroke={INK2} strokeWidth={1} />
+        </g>
+      ) : null}
+      {look.female ? (
+        <g opacity={0.28}>
+          <ellipse cx={-34} cy={cy + 20} rx={11} ry={7} fill="#e0705c" />
+          <ellipse cx={34} cy={cy + 20} rx={11} ry={7} fill="#e0705c" />
+        </g>
+      ) : null}
+      {look.mustache ? <path d={`M-20,${cy + 32} Q-8,${cy + 24} 0,${cy + 30} Q8,${cy + 24} 20,${cy + 32} Q8,${cy + 34} 0,${cy + 32} Q-8,${cy + 34} -20,${cy + 32} Z`} fill={look.hair} /> : null}
+      {look.beard ? (
+        <path d={`M-48,${cy + 6} Q-46,${cy + 60} -20,${cy + 82} Q0,${cy + 96} 20,${cy + 82} Q46,${cy + 60} 48,${cy + 6} Q30,${cy + 44} 0,${cy + 44} Q-30,${cy + 44} -48,${cy + 6} Z`} fill={look.hair} stroke={INK2} strokeWidth={2} />
+      ) : null}
+      {/* mouth */}
+      <Mouth2 expr={expr} open={open} cy={cy + 38} lips={look.female && !look.old} />
+      {/* tears */}
+      {tears || expr === "cry"
+        ? [-1, 1].map((d) => {
+            const k = (t * 1.2 + (d > 0 ? 0.45 : 0)) % 1;
+            return <path key={d} d={`M${d * 24},${cy + 4 + k * 52} q-5,10 0,13 q5,-3 0,-13 z`} fill="#8fd0ff" stroke="#3b88c4" strokeWidth={1.6} opacity={1 - k * 0.5} />;
+          })
+        : null}
+    </g>
+  );
+};
+
+const Hair: React.FC<{ look: Look2; cy: number }> = ({ look, cy }) => {
+  const h = look.hair;
+  const hl = shade(h, -0.6);
+  switch (look.hairStyle) {
+    case "bunHood":
+      return (
+        <g>
+          <path d={`M-50,${cy - 34} Q-40,${cy - 70} 0,${cy - 70} Q40,${cy - 70} 50,${cy - 34} Q30,${cy - 56} 2,${cy - 52} Q-26,${cy - 56} -50,${cy - 34} Z`} fill={h} />
+          <path d={`M0,${cy - 70} L0,${cy - 52}`} stroke={shade(h, -1.2)} strokeWidth={2} opacity={0.5} />
+          {/* hood front rim over the hair */}
+          <path d={`M-66,${cy + 40} Q-74,${cy - 86} 0,${cy - 90} Q74,${cy - 86} 66,${cy + 40}`} fill="none" stroke={INK2} strokeWidth={SW} />
+        </g>
+      );
+    case "side":
+      return (
+        <g>
+          <path d={`M-58,${cy - 10} Q-66,${cy - 84} 0,${cy - 86} Q64,${cy - 86} 58,${cy - 14} Q54,${cy - 44} 40,${cy - 54} Q10,${cy - 46} -14,${cy - 60} Q-40,${cy - 44} -58,${cy - 10} Z`} fill={h} stroke={INK2} strokeWidth={SW} />
+          <path d={`M-30,${cy - 76} Q0,${cy - 84} 30,${cy - 70}`} stroke={hl} strokeWidth={4} fill="none" opacity={0.5} strokeLinecap="round" />
+        </g>
+      );
+    case "short":
+      return (
+        <g>
+          <path d={`M-58,${cy - 12} Q-62,${cy - 82} 0,${cy - 82} Q62,${cy - 82} 58,${cy - 12} Q50,${cy - 50} 0,${cy - 56} Q-50,${cy - 50} -58,${cy - 12} Z`} fill={h} stroke={INK2} strokeWidth={SW} />
+          <path d={`M-24,${cy - 72} Q0,${cy - 78} 24,${cy - 72}`} stroke={hl} strokeWidth={4} fill="none" opacity={0.45} />
+        </g>
+      );
+    case "cap":
+      return (
+        <g>
+          <path d={`M-58,${cy - 30} Q-56,${cy - 92} 0,${cy - 94} Q56,${cy - 92} 58,${cy - 30} Q0,${cy - 44} -58,${cy - 30} Z`} fill="#f7f5ef" stroke={INK2} strokeWidth={SW} />
+          <path d={`M-52,${cy - 40} Q0,${cy - 54} 52,${cy - 40}`} stroke="#b9b2a4" strokeWidth={2} strokeDasharray="6 5" fill="none" />
+          {[-30, 0, 30].map((x) => (
+            <path key={x} d={`M${x - 12},${cy - 46} q12,-18 24,0`} stroke="#b9b2a4" strokeWidth={2} strokeDasharray="5 4" fill="none" />
+          ))}
+          <path d={`M-58,${cy - 30} Q-60,${cy - 10} -56,${cy}`} stroke={h} strokeWidth={8} />
+          <path d={`M58,${cy - 30} Q60,${cy - 10} 56,${cy}`} stroke={h} strokeWidth={8} />
+        </g>
+      );
+    case "kid":
+      return (
+        <g>
+          <path d={`M-58,${cy - 10} Q-64,${cy - 84} 0,${cy - 84} Q64,${cy - 84} 58,${cy - 10} L48,${cy - 40} L38,${cy - 50} L24,${cy - 42} L10,${cy - 54} L-6,${cy - 44} L-22,${cy - 54} L-36,${cy - 42} L-48,${cy - 46} Z`} fill={h} stroke={INK2} strokeWidth={SW} strokeLinejoin="round" />
+        </g>
+      );
+    case "braid":
+      return (
+        <g>
+          <path d={`M-58,${cy} Q-64,${cy - 84} 0,${cy - 84} Q64,${cy - 84} 58,${cy} Q52,${cy - 44} 0,${cy - 56} Q-52,${cy - 44} -58,${cy} Z`} fill={h} stroke={INK2} strokeWidth={SW} />
+          {[-1, 1].map((d) => (
+            <g key={d}>
+              {[0, 1, 2, 3].map((i) => (
+                <ellipse key={i} cx={d * 60} cy={cy + 10 + i * 22} rx={11} ry={13} fill={h} stroke={INK2} strokeWidth={2} />
+              ))}
+              <circle cx={d * 60} cy={cy + 100} r={8} fill="#e74c3c" />
+            </g>
+          ))}
+        </g>
+      );
+  }
+};
+
+const Mouth2: React.FC<{ expr: Expr2; open: number; cy: number; lips?: boolean }> = ({ expr, open, cy, lips }) => {
+  const lc = lips ? "#b5524a" : "#7a3b2e";
+  if (open > 0.15) {
+    return (
+      <g>
+        <path d={`M-14,${cy} Q0,${cy - 4} 14,${cy} Q8,${cy + 6 + open * 14} 0,${cy + 7 + open * 14} Q-8,${cy + 6 + open * 14} -14,${cy} Z`} fill="#5a1f1f" stroke={INK2} strokeWidth={2.2} />
+        <path d={`M-10,${cy + 1} Q0,${cy - 1} 10,${cy + 1} L9,${cy + 4} Q0,${cy + 2} -9,${cy + 4} Z`} fill="#fff" />
+      </g>
+    );
+  }
+  switch (expr) {
+    case "smile":
+      return <path d={`M-15,${cy - 2} Q0,${cy + 10} 15,${cy - 2}`} stroke={lc} strokeWidth={3.6} fill="none" strokeLinecap="round" />;
+    case "laugh":
+      return <path d={`M-18,${cy - 4} Q0,${cy + 20} 18,${cy - 4} Z`} fill="#5a1f1f" stroke={INK2} strokeWidth={2.4} />;
+    case "sad":
+    case "cry":
+    case "worried":
+      return <path d={`M-13,${cy + 5} Q0,${cy - 5} 13,${cy + 5}`} stroke={lc} strokeWidth={3.6} fill="none" strokeLinecap="round" />;
+    case "angry":
+      return <path d={`M-15,${cy + 3} Q0,${cy - 2} 15,${cy + 1}`} stroke={lc} strokeWidth={4.2} fill="none" strokeLinecap="round" />;
+    case "shock":
+      return <ellipse cx={0} cy={cy + 2} rx={8} ry={11} fill="#5a1f1f" stroke={INK2} strokeWidth={2.2} />;
+    default:
+      return <path d={`M-11,${cy} Q0,${cy + 4} 11,${cy}`} stroke={lc} strokeWidth={3.4} fill="none" strokeLinecap="round" />;
+  }
+};

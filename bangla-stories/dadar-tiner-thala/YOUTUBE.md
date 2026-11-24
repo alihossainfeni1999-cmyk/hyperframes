@@ -30,7 +30,7 @@
 ```
 
 ## আপলোড সেটিংস
-- Thumbnail: `thumbnail.png` (১২৮০×৭২০)
+- Thumbnail: `thumbnail-ai-1.png` (সুপারিশকৃত) বা `thumbnail-ai-2.png` — AI দিয়ে আঁকা, বাংলা লেখা কোডে বসানো (১২৮০×৭২০)। পুরনো `thumbnail.png`-ও আছে।
 - Category: Film & Animation · Language: Bengali · Audience: **Not made for kids**
 - AI disclosure: স্পষ্ট কার্টুন অ্যানিমেশন ও AI ভয়েস — সাধারণত "No" (বাস্তব মানুষ/ঘটনার মতো দেখায় না)। আপলোডের সময় YouTube-এর প্রশ্নটা পড়ে নিন।
 - Playlist: মা-বাবার গল্প

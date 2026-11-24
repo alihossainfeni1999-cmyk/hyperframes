@@ -8,6 +8,7 @@ import { Story2DDemo } from "./story2d/Demo";
 import { MotionDemo } from "./story2d/MotionDemo";
 import { DadarTinerThala, TOTAL as DADA_TOTAL } from "./dada-thala/Story";
 import { DadaThumb } from "./dada-thala/Thumb";
+import { DadaThumbAI } from "./dada-thala/ThumbAI";
 
 const FPS = 30;
 const DURATION_SECONDS = 10;
@@ -53,6 +54,7 @@ export const RemotionRoot: React.FC = () => {
       {/* Bangla 2D drama: "দাদার টিনের থালা" (16:9, ~5 min) */}
       <Composition id="DadarTinerThala" component={DadarTinerThala} durationInFrames={DADA_TOTAL} fps={FPS} width={1920} height={1080} />
       <Composition id="DadaThumb" component={DadaThumb} durationInFrames={1} fps={FPS} width={1280} height={720} />
+      <Composition id="DadaThumbAI" component={DadaThumbAI} durationInFrames={1} fps={FPS} width={1280} height={720} defaultProps={{ src: "dada-thala/thumb-ai-1.png" }} />
     </>
   );
 };

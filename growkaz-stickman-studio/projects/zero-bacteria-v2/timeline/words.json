@@ -1,0 +1,2635 @@
+{
+ "source": "whisper:small.en+script",
+ "words": [
+  {
+   "word": "Right",
+   "start": 0.0,
+   "end": 0.22
+  },
+  {
+   "word": "now,",
+   "start": 0.22,
+   "end": 0.58
+  },
+  {
+   "word": "about",
+   "start": 0.86,
+   "end": 1.08
+  },
+  {
+   "word": "thirty-eight",
+   "start": 1.08,
+   "end": 1.68
+  },
+  {
+   "word": "trillion",
+   "start": 1.68,
+   "end": 2.16
+  },
+  {
+   "word": "bacteria",
+   "start": 2.16,
+   "end": 2.8
+  },
+  {
+   "word": "are",
+   "start": 2.8,
+   "end": 3.2
+  },
+  {
+   "word": "living",
+   "start": 3.2,
+   "end": 3.4
+  },
+  {
+   "word": "inside",
+   "start": 3.4,
+   "end": 3.78
+  },
+  {
+   "word": "you.",
+   "start": 3.78,
+   "end": 4.12
+  },
+  {
+   "word": "That's",
+   "start": 4.25,
+   "end": 4.53
+  },
+  {
+   "word": "roughly",
+   "start": 4.53,
+   "end": 4.75
+  },
+  {
+   "word": "one",
+   "start": 4.75,
+   "end": 5.03
+  },
+  {
+   "word": "for",
+   "start": 5.03,
+   "end": 5.27
+  },
+  {
+   "word": "every",
+   "start": 5.27,
+   "end": 5.65
+  },
+  {
+   "word": "human",
+   "start": 5.65,
+   "end": 5.89
+  },
+  {
+   "word": "cell",
+   "start": 5.89,
+   "end": 6.19
+  },
+  {
+   "word": "in",
+   "start": 6.19,
+   "end": 6.35
+  },
+  {
+   "word": "your",
+   "start": 6.35,
+   "end": 6.45
+  },
+  {
+   "word": "body.",
+   "start": 6.45,
+   "end": 6.75
+  },
+  {
+   "word": "Now",
+   "start": 7.082,
+   "end": 7.262
+  },
+  {
+   "word": "imagine...",
+   "start": 7.262,
+   "end": 7.662
+  },
+  {
+   "word": "every",
+   "start": 8.082,
+   "end": 8.382
+  },
+  {
+   "word": "single",
+   "start": 8.382,
+   "end": 8.682
+  },
+  {
+   "word": "one",
+   "start": 8.682,
+   "end": 8.942
+  },
+  {
+   "word": "of",
+   "start": 8.942,
+   "end": 9.082
+  },
+  {
+   "word": "them",
+   "start": 9.082,
+   "end": 9.222
+  },
+  {
+   "word": "is",
+   "start": 9.222,
+   "end": 9.562
+  },
+  {
+   "word": "gone.",
+   "start": 9.562,
+   "end": 9.962
+  },
+  {
+   "word": "No",
+   "start": 10.344,
+   "end": 10.624
+  },
+  {
+   "word": "germs.",
+   "start": 10.624,
+   "end": 11.064
+  },
+  {
+   "word": "No",
+   "start": 11.324,
+   "end": 11.504
+  },
+  {
+   "word": "stomach",
+   "start": 11.504,
+   "end": 11.824
+  },
+  {
+   "word": "bugs.",
+   "start": 11.824,
+   "end": 12.164
+  },
+  {
+   "word": "A",
+   "start": 12.444,
+   "end": 12.704
+  },
+  {
+   "word": "perfectly",
+   "start": 12.704,
+   "end": 13.144
+  },
+  {
+   "word": "clean",
+   "start": 13.144,
+   "end": 13.604
+  },
+  {
+   "word": "body.",
+   "start": 13.604,
+   "end": 13.984
+  },
+  {
+   "word": "Sounds",
+   "start": 14.348,
+   "end": 14.488
+  },
+  {
+   "word": "great,",
+   "start": 14.488,
+   "end": 14.788
+  },
+  {
+   "word": "right?",
+   "start": 14.848,
+   "end": 15.088
+  },
+  {
+   "word": "But",
+   "start": 15.398,
+   "end": 15.618
+  },
+  {
+   "word": "scientists",
+   "start": 15.618,
+   "end": 16.018
+  },
+  {
+   "word": "have",
+   "start": 16.018,
+   "end": 16.218
+  },
+  {
+   "word": "actually",
+   "start": 16.218,
+   "end": 16.558
+  },
+  {
+   "word": "tested",
+   "start": 16.558,
+   "end": 16.898
+  },
+  {
+   "word": "this",
+   "start": 16.898,
+   "end": 17.338
+  },
+  {
+   "word": "\u2014",
+   "start": 17.338,
+   "end": 17.388
+  },
+  {
+   "word": "on",
+   "start": 17.338,
+   "end": 17.858
+  },
+  {
+   "word": "animals",
+   "start": 17.858,
+   "end": 18.218
+  },
+  {
+   "word": "raised",
+   "start": 18.218,
+   "end": 18.478
+  },
+  {
+   "word": "from",
+   "start": 18.478,
+   "end": 18.718
+  },
+  {
+   "word": "birth",
+   "start": 18.718,
+   "end": 18.958
+  },
+  {
+   "word": "with",
+   "start": 18.958,
+   "end": 19.238
+  },
+  {
+   "word": "zero",
+   "start": 19.238,
+   "end": 19.598
+  },
+  {
+   "word": "bacteria.",
+   "start": 19.598,
+   "end": 20.138
+  },
+  {
+   "word": "And",
+   "start": 20.522,
+   "end": 20.702
+  },
+  {
+   "word": "what",
+   "start": 20.702,
+   "end": 20.802
+  },
+  {
+   "word": "happened",
+   "start": 20.802,
+   "end": 21.042
+  },
+  {
+   "word": "to",
+   "start": 21.042,
+   "end": 21.222
+  },
+  {
+   "word": "them",
+   "start": 21.222,
+   "end": 21.402
+  },
+  {
+   "word": "is",
+   "start": 21.402,
+   "end": 21.602
+  },
+  {
+   "word": "stranger",
+   "start": 21.602,
+   "end": 21.982
+  },
+  {
+   "word": "than",
+   "start": 21.982,
+   "end": 22.242
+  },
+  {
+   "word": "you'd",
+   "start": 22.242,
+   "end": 22.422
+  },
+  {
+   "word": "think.",
+   "start": 22.422,
+   "end": 22.702
+  },
+  {
+   "word": "Because",
+   "start": 22.931,
+   "end": 23.251
+  },
+  {
+   "word": "those",
+   "start": 23.251,
+   "end": 23.451
+  },
+  {
+   "word": "bacteria",
+   "start": 23.451,
+   "end": 23.891
+  },
+  {
+   "word": "aren't",
+   "start": 23.891,
+   "end": 24.271
+  },
+  {
+   "word": "just",
+   "start": 24.271,
+   "end": 24.451
+  },
+  {
+   "word": "passengers.",
+   "start": 24.451,
+   "end": 24.971
+  },
+  {
+   "word": "They're",
+   "start": 25.471,
+   "end": 25.751
+  },
+  {
+   "word": "doing",
+   "start": 25.751,
+   "end": 25.911
+  },
+  {
+   "word": "jobs",
+   "start": 25.911,
+   "end": 26.211
+  },
+  {
+   "word": "you",
+   "start": 26.211,
+   "end": 26.431
+  },
+  {
+   "word": "never",
+   "start": 26.431,
+   "end": 26.731
+  },
+  {
+   "word": "knew",
+   "start": 26.731,
+   "end": 27.011
+  },
+  {
+   "word": "needed",
+   "start": 27.011,
+   "end": 27.311
+  },
+  {
+   "word": "doing.",
+   "start": 27.311,
+   "end": 27.671
+  },
+  {
+   "word": "Let's",
+   "start": 28.046,
+   "end": 28.186
+  },
+  {
+   "word": "start",
+   "start": 28.186,
+   "end": 28.306
+  },
+  {
+   "word": "with",
+   "start": 28.306,
+   "end": 28.446
+  },
+  {
+   "word": "your",
+   "start": 28.446,
+   "end": 28.546
+  },
+  {
+   "word": "next",
+   "start": 28.546,
+   "end": 28.766
+  },
+  {
+   "word": "meal.",
+   "start": 28.766,
+   "end": 29.106
+  },
+  {
+   "word": "Beans,",
+   "start": 29.788,
+   "end": 29.788
+  },
+  {
+   "word": "vegetables,",
+   "start": 30.128,
+   "end": 30.468
+  },
+  {
+   "word": "a",
+   "start": 30.908,
+   "end": 30.948
+  },
+  {
+   "word": "slice",
+   "start": 30.948,
+   "end": 31.108
+  },
+  {
+   "word": "of",
+   "start": 31.108,
+   "end": 31.288
+  },
+  {
+   "word": "bread.",
+   "start": 31.288,
+   "end": 31.508
+  },
+  {
+   "word": "Your",
+   "start": 31.892,
+   "end": 31.992
+  },
+  {
+   "word": "stomach",
+   "start": 31.992,
+   "end": 32.212
+  },
+  {
+   "word": "handles",
+   "start": 32.212,
+   "end": 32.532
+  },
+  {
+   "word": "the",
+   "start": 32.532,
+   "end": 32.712
+  },
+  {
+   "word": "easy",
+   "start": 32.712,
+   "end": 32.872
+  },
+  {
+   "word": "parts.",
+   "start": 32.872,
+   "end": 33.272
+  },
+  {
+   "word": "But",
+   "start": 33.712,
+   "end": 33.852
+  },
+  {
+   "word": "much",
+   "start": 33.852,
+   "end": 33.972
+  },
+  {
+   "word": "of",
+   "start": 33.972,
+   "end": 34.112
+  },
+  {
+   "word": "that",
+   "start": 34.112,
+   "end": 34.252
+  },
+  {
+   "word": "fiber?",
+   "start": 34.252,
+   "end": 34.572
+  },
+  {
+   "word": "You",
+   "start": 34.904,
+   "end": 35.104
+  },
+  {
+   "word": "can't",
+   "start": 35.104,
+   "end": 35.364
+  },
+  {
+   "word": "break",
+   "start": 35.364,
+   "end": 35.484
+  },
+  {
+   "word": "it",
+   "start": 35.484,
+   "end": 35.624
+  },
+  {
+   "word": "down.",
+   "start": 35.624,
+   "end": 35.904
+  },
+  {
+   "word": "Your",
+   "start": 36.29,
+   "end": 36.39
+  },
+  {
+   "word": "bacteria",
+   "start": 36.39,
+   "end": 36.81
+  },
+  {
+   "word": "do.",
+   "start": 36.81,
+   "end": 37.21
+  },
+  {
+   "word": "They",
+   "start": 37.498,
+   "end": 37.658
+  },
+  {
+   "word": "ferment",
+   "start": 37.658,
+   "end": 37.938
+  },
+  {
+   "word": "it",
+   "start": 37.938,
+   "end": 38.178
+  },
+  {
+   "word": "into",
+   "start": 38.178,
+   "end": 38.358
+  },
+  {
+   "word": "tiny",
+   "start": 38.358,
+   "end": 38.698
+  },
+  {
+   "word": "molecules",
+   "start": 38.698,
+   "end": 39.238
+  },
+  {
+   "word": "called",
+   "start": 39.238,
+   "end": 39.538
+  },
+  {
+   "word": "short-chain",
+   "start": 39.538,
+   "end": 40.178
+  },
+  {
+   "word": "fatty",
+   "start": 40.178,
+   "end": 40.498
+  },
+  {
+   "word": "acids.",
+   "start": 40.498,
+   "end": 41.018
+  },
+  {
+   "word": "One",
+   "start": 41.316,
+   "end": 41.496
+  },
+  {
+   "word": "of",
+   "start": 41.496,
+   "end": 41.616
+  },
+  {
+   "word": "them,",
+   "start": 41.616,
+   "end": 41.836
+  },
+  {
+   "word": "butyrate,",
+   "start": 42.116,
+   "end": 42.436
+  },
+  {
+   "word": "is",
+   "start": 42.736,
+   "end": 42.876
+  },
+  {
+   "word": "the",
+   "start": 42.876,
+   "end": 43.036
+  },
+  {
+   "word": "main",
+   "start": 43.036,
+   "end": 43.276
+  },
+  {
+   "word": "fuel",
+   "start": 43.276,
+   "end": 43.576
+  },
+  {
+   "word": "for",
+   "start": 43.576,
+   "end": 43.776
+  },
+  {
+   "word": "the",
+   "start": 43.776,
+   "end": 43.896
+  },
+  {
+   "word": "cells",
+   "start": 43.896,
+   "end": 44.196
+  },
+  {
+   "word": "lining",
+   "start": 44.196,
+   "end": 44.456
+  },
+  {
+   "word": "your",
+   "start": 44.456,
+   "end": 44.676
+  },
+  {
+   "word": "colon.",
+   "start": 44.676,
+   "end": 44.996
+  },
+  {
+   "word": "Without",
+   "start": 45.363,
+   "end": 45.583
+  },
+  {
+   "word": "bacteria...",
+   "start": 45.583,
+   "end": 46.083
+  },
+  {
+   "word": "that",
+   "start": 46.523,
+   "end": 46.763
+  },
+  {
+   "word": "fuel",
+   "start": 46.763,
+   "end": 47.043
+  },
+  {
+   "word": "stops",
+   "start": 47.043,
+   "end": 47.363
+  },
+  {
+   "word": "arriving.",
+   "start": 47.363,
+   "end": 47.783
+  },
+  {
+   "word": "In",
+   "start": 48.217,
+   "end": 48.337
+  },
+  {
+   "word": "fact,",
+   "start": 48.337,
+   "end": 48.637
+  },
+  {
+   "word": "germ-free",
+   "start": 48.637,
+   "end": 49.457
+  },
+  {
+   "word": "rats",
+   "start": 49.457,
+   "end": 49.817
+  },
+  {
+   "word": "needed",
+   "start": 49.817,
+   "end": 50.097
+  },
+  {
+   "word": "about",
+   "start": 50.097,
+   "end": 50.357
+  },
+  {
+   "word": "thirty",
+   "start": 50.357,
+   "end": 50.727
+  },
+  {
+   "word": "percent",
+   "start": 50.727,
+   "end": 51.097
+  },
+  {
+   "word": "more",
+   "start": 51.097,
+   "end": 51.397
+  },
+  {
+   "word": "food,",
+   "start": 51.397,
+   "end": 51.817
+  },
+  {
+   "word": "just",
+   "start": 51.817,
+   "end": 52.177
+  },
+  {
+   "word": "to",
+   "start": 52.177,
+   "end": 52.357
+  },
+  {
+   "word": "hold",
+   "start": 52.357,
+   "end": 52.517
+  },
+  {
+   "word": "the",
+   "start": 52.517,
+   "end": 52.677
+  },
+  {
+   "word": "same",
+   "start": 52.677,
+   "end": 52.877
+  },
+  {
+   "word": "body",
+   "start": 52.877,
+   "end": 53.137
+  },
+  {
+   "word": "weight.",
+   "start": 53.137,
+   "end": 53.437
+  },
+  {
+   "word": "You'd",
+   "start": 53.704,
+   "end": 53.904
+  },
+  {
+   "word": "be",
+   "start": 53.904,
+   "end": 53.984
+  },
+  {
+   "word": "eating",
+   "start": 53.984,
+   "end": 54.244
+  },
+  {
+   "word": "more...",
+   "start": 54.244,
+   "end": 54.524
+  },
+  {
+   "word": "and",
+   "start": 54.524,
+   "end": 55.024
+  },
+  {
+   "word": "getting",
+   "start": 55.024,
+   "end": 55.244
+  },
+  {
+   "word": "less.",
+   "start": 55.244,
+   "end": 55.604
+  },
+  {
+   "word": "And",
+   "start": 56.059,
+   "end": 56.139
+  },
+  {
+   "word": "that's",
+   "start": 56.139,
+   "end": 56.339
+  },
+  {
+   "word": "only",
+   "start": 56.339,
+   "end": 56.499
+  },
+  {
+   "word": "the",
+   "start": 56.499,
+   "end": 56.639
+  },
+  {
+   "word": "beginning.",
+   "start": 56.639,
+   "end": 56.919
+  },
+  {
+   "word": "Within",
+   "start": 57.425,
+   "end": 57.545
+  },
+  {
+   "word": "weeks,",
+   "start": 57.545,
+   "end": 57.945
+  },
+  {
+   "word": "your",
+   "start": 58.145,
+   "end": 58.325
+  },
+  {
+   "word": "gut",
+   "start": 58.325,
+   "end": 58.525
+  },
+  {
+   "word": "starts",
+   "start": 58.525,
+   "end": 58.785
+  },
+  {
+   "word": "to",
+   "start": 58.785,
+   "end": 59.045
+  },
+  {
+   "word": "look",
+   "start": 59.045,
+   "end": 59.205
+  },
+  {
+   "word": "different.",
+   "start": 59.205,
+   "end": 59.605
+  },
+  {
+   "word": "In",
+   "start": 59.947,
+   "end": 60.067
+  },
+  {
+   "word": "germ-free",
+   "start": 60.067,
+   "end": 60.527
+  },
+  {
+   "word": "mice,",
+   "start": 60.527,
+   "end": 60.847
+  },
+  {
+   "word": "a",
+   "start": 61.107,
+   "end": 61.207
+  },
+  {
+   "word": "pouch",
+   "start": 61.207,
+   "end": 61.467
+  },
+  {
+   "word": "at",
+   "start": 61.467,
+   "end": 61.687
+  },
+  {
+   "word": "the",
+   "start": 61.687,
+   "end": 61.807
+  },
+  {
+   "word": "start",
+   "start": 61.807,
+   "end": 61.987
+  },
+  {
+   "word": "of",
+   "start": 61.987,
+   "end": 62.107
+  },
+  {
+   "word": "the",
+   "start": 62.107,
+   "end": 62.207
+  },
+  {
+   "word": "large",
+   "start": 62.207,
+   "end": 62.407
+  },
+  {
+   "word": "intestine",
+   "start": 62.407,
+   "end": 62.927
+  },
+  {
+   "word": "\u2014",
+   "start": 62.927,
+   "end": 63.187
+  },
+  {
+   "word": "the",
+   "start": 63.187,
+   "end": 63.307
+  },
+  {
+   "word": "cecum",
+   "start": 63.307,
+   "end": 63.727
+  },
+  {
+   "word": "\u2014",
+   "start": 63.727,
+   "end": 63.987
+  },
+  {
+   "word": "swells",
+   "start": 63.987,
+   "end": 64.367
+  },
+  {
+   "word": "to",
+   "start": 64.367,
+   "end": 64.587
+  },
+  {
+   "word": "several",
+   "start": 64.587,
+   "end": 64.927
+  },
+  {
+   "word": "times",
+   "start": 64.927,
+   "end": 65.267
+  },
+  {
+   "word": "its",
+   "start": 65.267,
+   "end": 65.467
+  },
+  {
+   "word": "normal",
+   "start": 65.467,
+   "end": 65.727
+  },
+  {
+   "word": "size.",
+   "start": 65.727,
+   "end": 66.167
+  },
+  {
+   "word": "It's",
+   "start": 66.435,
+   "end": 66.715
+  },
+  {
+   "word": "packed",
+   "start": 66.715,
+   "end": 67.015
+  },
+  {
+   "word": "with",
+   "start": 67.015,
+   "end": 67.255
+  },
+  {
+   "word": "food",
+   "start": 67.255,
+   "end": 67.535
+  },
+  {
+   "word": "nobody",
+   "start": 67.535,
+   "end": 67.855
+  },
+  {
+   "word": "is",
+   "start": 67.855,
+   "end": 68.175
+  },
+  {
+   "word": "digesting.",
+   "start": 68.175,
+   "end": 68.875
+  },
+  {
+   "word": "Then",
+   "start": 68.92,
+   "end": 69.18
+  },
+  {
+   "word": "there's",
+   "start": 69.18,
+   "end": 69.36
+  },
+  {
+   "word": "a",
+   "start": 69.36,
+   "end": 69.46
+  },
+  {
+   "word": "quieter",
+   "start": 69.46,
+   "end": 69.76
+  },
+  {
+   "word": "problem.",
+   "start": 69.76,
+   "end": 70.24
+  },
+  {
+   "word": "Some",
+   "start": 70.561,
+   "end": 70.801
+  },
+  {
+   "word": "gut",
+   "start": 70.801,
+   "end": 71.001
+  },
+  {
+   "word": "bacteria",
+   "start": 71.001,
+   "end": 71.421
+  },
+  {
+   "word": "make",
+   "start": 71.421,
+   "end": 71.741
+  },
+  {
+   "word": "vitamin",
+   "start": 71.741,
+   "end": 72.061
+  },
+  {
+   "word": "K,",
+   "start": 72.061,
+   "end": 72.421
+  },
+  {
+   "word": "which",
+   "start": 72.641,
+   "end": 72.821
+  },
+  {
+   "word": "your",
+   "start": 72.821,
+   "end": 72.961
+  },
+  {
+   "word": "blood",
+   "start": 72.961,
+   "end": 73.181
+  },
+  {
+   "word": "needs",
+   "start": 73.181,
+   "end": 73.381
+  },
+  {
+   "word": "to",
+   "start": 73.381,
+   "end": 73.621
+  },
+  {
+   "word": "clot.",
+   "start": 73.621,
+   "end": 73.861
+  },
+  {
+   "word": "Germ-free",
+   "start": 73.861,
+   "end": 74.706
+  },
+  {
+   "word": "rats",
+   "start": 74.706,
+   "end": 75.006
+  },
+  {
+   "word": "on",
+   "start": 75.006,
+   "end": 75.166
+  },
+  {
+   "word": "a",
+   "start": 75.166,
+   "end": 75.306
+  },
+  {
+   "word": "diet",
+   "start": 75.306,
+   "end": 75.546
+  },
+  {
+   "word": "low",
+   "start": 75.546,
+   "end": 75.826
+  },
+  {
+   "word": "in",
+   "start": 75.826,
+   "end": 75.986
+  },
+  {
+   "word": "vitamin",
+   "start": 75.986,
+   "end": 76.246
+  },
+  {
+   "word": "K",
+   "start": 76.246,
+   "end": 76.586
+  },
+  {
+   "word": "started",
+   "start": 76.586,
+   "end": 76.926
+  },
+  {
+   "word": "to",
+   "start": 76.926,
+   "end": 77.186
+  },
+  {
+   "word": "bleed.",
+   "start": 77.186,
+   "end": 77.466
+  },
+  {
+   "word": "A",
+   "start": 77.75,
+   "end": 77.979
+  },
+  {
+   "word": "missing",
+   "start": 77.979,
+   "end": 78.259
+  },
+  {
+   "word": "microbe...",
+   "start": 78.259,
+   "end": 78.999
+  },
+  {
+   "word": "showing",
+   "start": 78.999,
+   "end": 79.399
+  },
+  {
+   "word": "up",
+   "start": 79.399,
+   "end": 79.639
+  },
+  {
+   "word": "as",
+   "start": 79.639,
+   "end": 79.779
+  },
+  {
+   "word": "a",
+   "start": 79.779,
+   "end": 79.899
+  },
+  {
+   "word": "bruise.",
+   "start": 79.899,
+   "end": 80.479
+  },
+  {
+   "word": "Next,",
+   "start": 81.024,
+   "end": 81.024
+  },
+  {
+   "word": "your",
+   "start": 81.264,
+   "end": 81.404
+  },
+  {
+   "word": "immune",
+   "start": 81.404,
+   "end": 81.684
+  },
+  {
+   "word": "system.",
+   "start": 81.684,
+   "end": 82.104
+  },
+  {
+   "word": "It",
+   "start": 82.464,
+   "end": 82.544
+  },
+  {
+   "word": "turns",
+   "start": 82.544,
+   "end": 82.724
+  },
+  {
+   "word": "out",
+   "start": 82.724,
+   "end": 82.964
+  },
+  {
+   "word": "it",
+   "start": 82.964,
+   "end": 83.164
+  },
+  {
+   "word": "learns",
+   "start": 83.164,
+   "end": 83.464
+  },
+  {
+   "word": "by",
+   "start": 83.464,
+   "end": 83.724
+  },
+  {
+   "word": "practicing",
+   "start": 83.724,
+   "end": 84.164
+  },
+  {
+   "word": "on",
+   "start": 84.164,
+   "end": 84.424
+  },
+  {
+   "word": "your",
+   "start": 84.424,
+   "end": 84.544
+  },
+  {
+   "word": "bacteria.",
+   "start": 84.544,
+   "end": 85.064
+  },
+  {
+   "word": "In",
+   "start": 85.484,
+   "end": 85.604
+  },
+  {
+   "word": "germ-free",
+   "start": 85.604,
+   "end": 86.024
+  },
+  {
+   "word": "animals,",
+   "start": 86.024,
+   "end": 86.444
+  },
+  {
+   "word": "the",
+   "start": 86.764,
+   "end": 86.784
+  },
+  {
+   "word": "immune",
+   "start": 86.784,
+   "end": 87.024
+  },
+  {
+   "word": "tissue",
+   "start": 87.024,
+   "end": 87.364
+  },
+  {
+   "word": "in",
+   "start": 87.364,
+   "end": 87.504
+  },
+  {
+   "word": "the",
+   "start": 87.504,
+   "end": 87.624
+  },
+  {
+   "word": "gut",
+   "start": 87.624,
+   "end": 87.824
+  },
+  {
+   "word": "stays",
+   "start": 87.824,
+   "end": 88.104
+  },
+  {
+   "word": "small",
+   "start": 88.104,
+   "end": 88.564
+  },
+  {
+   "word": "and",
+   "start": 88.564,
+   "end": 88.804
+  },
+  {
+   "word": "underdeveloped.",
+   "start": 88.804,
+   "end": 89.464
+  },
+  {
+   "word": "Fewer",
+   "start": 89.944,
+   "end": 90.204
+  },
+  {
+   "word": "defenders.",
+   "start": 90.204,
+   "end": 90.544
+  },
+  {
+   "word": "Fewer",
+   "start": 91.024,
+   "end": 91.164
+  },
+  {
+   "word": "antibodies.",
+   "start": 91.164,
+   "end": 91.744
+  },
+  {
+   "word": "An",
+   "start": 92.184,
+   "end": 92.424
+  },
+  {
+   "word": "army",
+   "start": 92.424,
+   "end": 92.724
+  },
+  {
+   "word": "that",
+   "start": 92.724,
+   "end": 92.944
+  },
+  {
+   "word": "never",
+   "start": 92.944,
+   "end": 93.204
+  },
+  {
+   "word": "got",
+   "start": 93.204,
+   "end": 93.404
+  },
+  {
+   "word": "to",
+   "start": 93.404,
+   "end": 93.584
+  },
+  {
+   "word": "train.",
+   "start": 93.584,
+   "end": 93.884
+  },
+  {
+   "word": "Remember",
+   "start": 94.22,
+   "end": 94.48
+  },
+  {
+   "word": "that.",
+   "start": 94.48,
+   "end": 94.82
+  },
+  {
+   "word": "It's",
+   "start": 94.94,
+   "end": 95.28
+  },
+  {
+   "word": "about",
+   "start": 95.28,
+   "end": 95.48
+  },
+  {
+   "word": "to",
+   "start": 95.48,
+   "end": 95.64
+  },
+  {
+   "word": "matter.",
+   "start": 95.64,
+   "end": 95.9
+  },
+  {
+   "word": "But",
+   "start": 96.177,
+   "end": 96.357
+  },
+  {
+   "word": "first,",
+   "start": 96.357,
+   "end": 96.677
+  },
+  {
+   "word": "the",
+   "start": 97.057,
+   "end": 97.137
+  },
+  {
+   "word": "strangest",
+   "start": 97.137,
+   "end": 97.617
+  },
+  {
+   "word": "part.",
+   "start": 97.617,
+   "end": 97.937
+  },
+  {
+   "word": "Germ-free",
+   "start": 97.937,
+   "end": 98.777
+  },
+  {
+   "word": "mice",
+   "start": 98.777,
+   "end": 99.117
+  },
+  {
+   "word": "behave",
+   "start": 99.117,
+   "end": 99.517
+  },
+  {
+   "word": "differently.",
+   "start": 99.517,
+   "end": 99.997
+  },
+  {
+   "word": "A",
+   "start": 100.358,
+   "end": 100.605
+  },
+  {
+   "word": "well-known",
+   "start": 100.605,
+   "end": 100.905
+  },
+  {
+   "word": "study",
+   "start": 100.905,
+   "end": 101.165
+  },
+  {
+   "word": "from",
+   "start": 101.165,
+   "end": 101.405
+  },
+  {
+   "word": "Japan,",
+   "start": 101.405,
+   "end": 101.825
+  },
+  {
+   "word": "back",
+   "start": 101.825,
+   "end": 102.205
+  },
+  {
+   "word": "in",
+   "start": 102.205,
+   "end": 102.365
+  },
+  {
+   "word": "two",
+   "start": 102.365,
+   "end": 102.605
+  },
+  {
+   "word": "thousand",
+   "start": 102.605,
+   "end": 102.845
+  },
+  {
+   "word": "four,",
+   "start": 102.845,
+   "end": 103.085
+  },
+  {
+   "word": "found",
+   "start": 103.085,
+   "end": 103.685
+  },
+  {
+   "word": "they",
+   "start": 103.685,
+   "end": 103.845
+  },
+  {
+   "word": "had",
+   "start": 103.845,
+   "end": 104.025
+  },
+  {
+   "word": "an",
+   "start": 104.025,
+   "end": 104.145
+  },
+  {
+   "word": "exaggerated",
+   "start": 104.145,
+   "end": 104.745
+  },
+  {
+   "word": "stress",
+   "start": 104.745,
+   "end": 105.205
+  },
+  {
+   "word": "response.",
+   "start": 105.205,
+   "end": 105.805
+  },
+  {
+   "word": "Other",
+   "start": 106.229,
+   "end": 106.309
+  },
+  {
+   "word": "studies",
+   "start": 106.309,
+   "end": 106.609
+  },
+  {
+   "word": "found",
+   "start": 106.609,
+   "end": 106.929
+  },
+  {
+   "word": "changes",
+   "start": 106.929,
+   "end": 107.249
+  },
+  {
+   "word": "in",
+   "start": 107.249,
+   "end": 107.469
+  },
+  {
+   "word": "anxiety",
+   "start": 107.469,
+   "end": 107.909
+  },
+  {
+   "word": "and",
+   "start": 107.909,
+   "end": 108.249
+  },
+  {
+   "word": "social",
+   "start": 108.249,
+   "end": 108.549
+  },
+  {
+   "word": "behavior.",
+   "start": 108.549,
+   "end": 108.949
+  },
+  {
+   "word": "How",
+   "start": 109.384,
+   "end": 109.484
+  },
+  {
+   "word": "much",
+   "start": 109.484,
+   "end": 109.624
+  },
+  {
+   "word": "of",
+   "start": 109.624,
+   "end": 109.764
+  },
+  {
+   "word": "this",
+   "start": 109.764,
+   "end": 109.864
+  },
+  {
+   "word": "applies",
+   "start": 109.864,
+   "end": 110.144
+  },
+  {
+   "word": "to",
+   "start": 110.144,
+   "end": 110.384
+  },
+  {
+   "word": "humans",
+   "start": 110.384,
+   "end": 110.684
+  },
+  {
+   "word": "is",
+   "start": 110.684,
+   "end": 110.864
+  },
+  {
+   "word": "still",
+   "start": 110.864,
+   "end": 111.084
+  },
+  {
+   "word": "debated.",
+   "start": 111.084,
+   "end": 111.484
+  },
+  {
+   "word": "But",
+   "start": 111.844,
+   "end": 112.044
+  },
+  {
+   "word": "it",
+   "start": 112.044,
+   "end": 112.164
+  },
+  {
+   "word": "hints",
+   "start": 112.164,
+   "end": 112.384
+  },
+  {
+   "word": "at",
+   "start": 112.384,
+   "end": 112.544
+  },
+  {
+   "word": "something",
+   "start": 112.544,
+   "end": 112.844
+  },
+  {
+   "word": "wild.",
+   "start": 112.844,
+   "end": 113.324
+  },
+  {
+   "word": "Your",
+   "start": 113.743,
+   "end": 113.863
+  },
+  {
+   "word": "gut",
+   "start": 113.863,
+   "end": 114.083
+  },
+  {
+   "word": "bacteria",
+   "start": 114.083,
+   "end": 114.603
+  },
+  {
+   "word": "might",
+   "start": 114.603,
+   "end": 114.883
+  },
+  {
+   "word": "be",
+   "start": 114.883,
+   "end": 115.083
+  },
+  {
+   "word": "nudging",
+   "start": 115.083,
+   "end": 115.463
+  },
+  {
+   "word": "your",
+   "start": 115.463,
+   "end": 115.643
+  },
+  {
+   "word": "mind.",
+   "start": 115.643,
+   "end": 115.983
+  },
+  {
+   "word": "So...",
+   "start": 116.516,
+   "end": 116.656
+  },
+  {
+   "word": "would",
+   "start": 116.949,
+   "end": 117.109
+  },
+  {
+   "word": "you",
+   "start": 117.109,
+   "end": 117.269
+  },
+  {
+   "word": "die?",
+   "start": 117.269,
+   "end": 117.549
+  },
+  {
+   "word": "Here's",
+   "start": 117.845,
+   "end": 118.125
+  },
+  {
+   "word": "the",
+   "start": 118.125,
+   "end": 118.245
+  },
+  {
+   "word": "twist.",
+   "start": 118.245,
+   "end": 118.525
+  },
+  {
+   "word": "Inside",
+   "start": 119.133,
+   "end": 119.133
+  },
+  {
+   "word": "a",
+   "start": 119.133,
+   "end": 119.413
+  },
+  {
+   "word": "perfectly",
+   "start": 119.413,
+   "end": 119.793
+  },
+  {
+   "word": "sterile",
+   "start": 119.793,
+   "end": 120.133
+  },
+  {
+   "word": "bubble,",
+   "start": 120.133,
+   "end": 120.513
+  },
+  {
+   "word": "probably",
+   "start": 120.893,
+   "end": 121.113
+  },
+  {
+   "word": "not.",
+   "start": 121.113,
+   "end": 121.533
+  },
+  {
+   "word": "Germ-free",
+   "start": 121.533,
+   "end": 122.307
+  },
+  {
+   "word": "mice",
+   "start": 122.307,
+   "end": 122.587
+  },
+  {
+   "word": "can",
+   "start": 122.587,
+   "end": 122.807
+  },
+  {
+   "word": "live",
+   "start": 122.807,
+   "end": 122.947
+  },
+  {
+   "word": "full",
+   "start": 122.947,
+   "end": 123.227
+  },
+  {
+   "word": "lives.",
+   "start": 123.227,
+   "end": 123.667
+  },
+  {
+   "word": "Some",
+   "start": 124.107,
+   "end": 124.247
+  },
+  {
+   "word": "studies",
+   "start": 124.247,
+   "end": 124.547
+  },
+  {
+   "word": "even",
+   "start": 124.547,
+   "end": 124.787
+  },
+  {
+   "word": "found",
+   "start": 124.787,
+   "end": 125.027
+  },
+  {
+   "word": "they",
+   "start": 125.027,
+   "end": 125.187
+  },
+  {
+   "word": "lived",
+   "start": 125.187,
+   "end": 125.367
+  },
+  {
+   "word": "longer.",
+   "start": 125.367,
+   "end": 125.767
+  },
+  {
+   "word": "The",
+   "start": 126.056,
+   "end": 126.216
+  },
+  {
+   "word": "danger",
+   "start": 126.216,
+   "end": 126.476
+  },
+  {
+   "word": "starts",
+   "start": 126.476,
+   "end": 126.856
+  },
+  {
+   "word": "the",
+   "start": 126.856,
+   "end": 127.076
+  },
+  {
+   "word": "moment",
+   "start": 127.076,
+   "end": 127.296
+  },
+  {
+   "word": "you",
+   "start": 127.296,
+   "end": 127.516
+  },
+  {
+   "word": "step",
+   "start": 127.516,
+   "end": 127.716
+  },
+  {
+   "word": "outside.",
+   "start": 127.716,
+   "end": 128.236
+  },
+  {
+   "word": "Normally,",
+   "start": 128.653,
+   "end": 128.933
+  },
+  {
+   "word": "your",
+   "start": 129.313,
+   "end": 129.373
+  },
+  {
+   "word": "bacteria",
+   "start": 129.373,
+   "end": 129.773
+  },
+  {
+   "word": "take",
+   "start": 129.773,
+   "end": 130.093
+  },
+  {
+   "word": "up",
+   "start": 130.093,
+   "end": 130.233
+  },
+  {
+   "word": "the",
+   "start": 130.233,
+   "end": 130.373
+  },
+  {
+   "word": "space",
+   "start": 130.373,
+   "end": 130.653
+  },
+  {
+   "word": "and",
+   "start": 130.653,
+   "end": 130.853
+  },
+  {
+   "word": "food",
+   "start": 130.853,
+   "end": 131.133
+  },
+  {
+   "word": "that",
+   "start": 131.133,
+   "end": 131.353
+  },
+  {
+   "word": "harmful",
+   "start": 131.353,
+   "end": 131.713
+  },
+  {
+   "word": "germs",
+   "start": 131.713,
+   "end": 132.093
+  },
+  {
+   "word": "need.",
+   "start": 132.093,
+   "end": 132.433
+  },
+  {
+   "word": "Scientists",
+   "start": 133.151,
+   "end": 133.151
+  },
+  {
+   "word": "call",
+   "start": 133.151,
+   "end": 133.431
+  },
+  {
+   "word": "this",
+   "start": 133.431,
+   "end": 133.651
+  },
+  {
+   "word": "colonization",
+   "start": 133.651,
+   "end": 134.151
+  },
+  {
+   "word": "resistance.",
+   "start": 134.151,
+   "end": 135.031
+  },
+  {
+   "word": "Without",
+   "start": 135.515,
+   "end": 135.755
+  },
+  {
+   "word": "it,",
+   "start": 135.755,
+   "end": 136.015
+  },
+  {
+   "word": "germ-free",
+   "start": 136.015,
+   "end": 136.655
+  },
+  {
+   "word": "mice",
+   "start": 136.655,
+   "end": 136.915
+  },
+  {
+   "word": "can",
+   "start": 136.915,
+   "end": 137.135
+  },
+  {
+   "word": "be",
+   "start": 137.135,
+   "end": 137.255
+  },
+  {
+   "word": "infected",
+   "start": 137.255,
+   "end": 137.615
+  },
+  {
+   "word": "by",
+   "start": 137.615,
+   "end": 137.855
+  },
+  {
+   "word": "far",
+   "start": 137.855,
+   "end": 138.175
+  },
+  {
+   "word": "smaller",
+   "start": 138.175,
+   "end": 138.575
+  },
+  {
+   "word": "doses",
+   "start": 138.575,
+   "end": 138.875
+  },
+  {
+   "word": "of",
+   "start": 138.875,
+   "end": 139.115
+  },
+  {
+   "word": "germs",
+   "start": 139.115,
+   "end": 139.475
+  },
+  {
+   "word": "like",
+   "start": 139.475,
+   "end": 139.675
+  },
+  {
+   "word": "Salmonella.",
+   "start": 139.675,
+   "end": 140.275
+  },
+  {
+   "word": "We",
+   "start": 140.535,
+   "end": 140.615
+  },
+  {
+   "word": "see",
+   "start": 140.615,
+   "end": 140.795
+  },
+  {
+   "word": "a",
+   "start": 140.795,
+   "end": 140.935
+  },
+  {
+   "word": "small",
+   "start": 140.935,
+   "end": 141.235
+  },
+  {
+   "word": "version",
+   "start": 141.235,
+   "end": 141.455
+  },
+  {
+   "word": "of",
+   "start": 141.455,
+   "end": 141.675
+  },
+  {
+   "word": "this",
+   "start": 141.675,
+   "end": 141.835
+  },
+  {
+   "word": "in",
+   "start": 141.835,
+   "end": 141.995
+  },
+  {
+   "word": "hospitals.",
+   "start": 141.995,
+   "end": 142.455
+  },
+  {
+   "word": "Strong",
+   "start": 143.235,
+   "end": 143.355
+  },
+  {
+   "word": "antibiotics",
+   "start": 143.355,
+   "end": 143.995
+  },
+  {
+   "word": "clear",
+   "start": 143.995,
+   "end": 144.475
+  },
+  {
+   "word": "out",
+   "start": 144.475,
+   "end": 144.635
+  },
+  {
+   "word": "the",
+   "start": 144.635,
+   "end": 144.795
+  },
+  {
+   "word": "good",
+   "start": 144.795,
+   "end": 144.975
+  },
+  {
+   "word": "bacteria,",
+   "start": 144.975,
+   "end": 145.535
+  },
+  {
+   "word": "and",
+   "start": 145.535,
+   "end": 146.015
+  },
+  {
+   "word": "a",
+   "start": 146.015,
+   "end": 146.135
+  },
+  {
+   "word": "dangerous",
+   "start": 146.135,
+   "end": 146.535
+  },
+  {
+   "word": "bug",
+   "start": 146.535,
+   "end": 146.875
+  },
+  {
+   "word": "called",
+   "start": 146.875,
+   "end": 147.155
+  },
+  {
+   "word": "C-diff",
+   "start": 147.155,
+   "end": 147.635
+  },
+  {
+   "word": "moves",
+   "start": 147.635,
+   "end": 148.055
+  },
+  {
+   "word": "into",
+   "start": 148.055,
+   "end": 148.335
+  },
+  {
+   "word": "the",
+   "start": 148.335,
+   "end": 148.475
+  },
+  {
+   "word": "empty",
+   "start": 148.475,
+   "end": 148.655
+  },
+  {
+   "word": "space.",
+   "start": 148.655,
+   "end": 149.095
+  },
+  {
+   "word": "One",
+   "start": 149.491,
+   "end": 149.591
+  },
+  {
+   "word": "of",
+   "start": 149.591,
+   "end": 149.691
+  },
+  {
+   "word": "the",
+   "start": 149.691,
+   "end": 149.771
+  },
+  {
+   "word": "most",
+   "start": 149.771,
+   "end": 149.911
+  },
+  {
+   "word": "effective",
+   "start": 149.911,
+   "end": 150.291
+  },
+  {
+   "word": "treatments?",
+   "start": 150.291,
+   "end": 150.751
+  },
+  {
+   "word": "A",
+   "start": 151.211,
+   "end": 151.411
+  },
+  {
+   "word": "transplant",
+   "start": 151.411,
+   "end": 151.851
+  },
+  {
+   "word": "of",
+   "start": 151.851,
+   "end": 152.191
+  },
+  {
+   "word": "healthy",
+   "start": 152.191,
+   "end": 152.511
+  },
+  {
+   "word": "bacteria...",
+   "start": 152.511,
+   "end": 153.091
+  },
+  {
+   "word": "from",
+   "start": 153.091,
+   "end": 153.53
+  },
+  {
+   "word": "a",
+   "start": 153.53,
+   "end": 153.67
+  },
+  {
+   "word": "donor's",
+   "start": 153.67,
+   "end": 154.09
+  },
+  {
+   "word": "gut.",
+   "start": 154.09,
+   "end": 154.29
+  },
+  {
+   "word": "A",
+   "start": 154.29,
+   "end": 154.83
+  },
+  {
+   "word": "truly",
+   "start": 154.83,
+   "end": 155.19
+  },
+  {
+   "word": "bacteria-free",
+   "start": 155.19,
+   "end": 156.05
+  },
+  {
+   "word": "human",
+   "start": 156.05,
+   "end": 156.45
+  },
+  {
+   "word": "has",
+   "start": 156.45,
+   "end": 156.77
+  },
+  {
+   "word": "never",
+   "start": 156.77,
+   "end": 157.15
+  },
+  {
+   "word": "existed.",
+   "start": 157.15,
+   "end": 157.71
+  },
+  {
+   "word": "From",
+   "start": 158.112,
+   "end": 158.192
+  },
+  {
+   "word": "the",
+   "start": 158.192,
+   "end": 158.332
+  },
+  {
+   "word": "day",
+   "start": 158.332,
+   "end": 158.492
+  },
+  {
+   "word": "you're",
+   "start": 158.492,
+   "end": 158.672
+  },
+  {
+   "word": "born,",
+   "start": 158.672,
+   "end": 158.992
+  },
+  {
+   "word": "microbes",
+   "start": 159.332,
+   "end": 159.552
+  },
+  {
+   "word": "move",
+   "start": 159.552,
+   "end": 159.892
+  },
+  {
+   "word": "in,",
+   "start": 159.892,
+   "end": 160.172
+  },
+  {
+   "word": "and",
+   "start": 160.172,
+   "end": 160.492
+  },
+  {
+   "word": "they",
+   "start": 160.492,
+   "end": 160.592
+  },
+  {
+   "word": "never",
+   "start": 160.592,
+   "end": 160.892
+  },
+  {
+   "word": "leave.",
+   "start": 160.892,
+   "end": 161.252
+  },
+  {
+   "word": "So",
+   "start": 161.532,
+   "end": 161.672
+  },
+  {
+   "word": "maybe",
+   "start": 161.712,
+   "end": 161.832
+  },
+  {
+   "word": "they're",
+   "start": 161.832,
+   "end": 162.032
+  },
+  {
+   "word": "not",
+   "start": 162.032,
+   "end": 162.192
+  },
+  {
+   "word": "invaders",
+   "start": 162.192,
+   "end": 162.532
+  },
+  {
+   "word": "at",
+   "start": 162.532,
+   "end": 162.772
+  },
+  {
+   "word": "all.",
+   "start": 162.772,
+   "end": 163.032
+  },
+  {
+   "word": "Maybe",
+   "start": 163.512,
+   "end": 163.652
+  },
+  {
+   "word": "they're",
+   "start": 163.652,
+   "end": 163.832
+  },
+  {
+   "word": "more",
+   "start": 163.832,
+   "end": 163.972
+  },
+  {
+   "word": "like",
+   "start": 163.972,
+   "end": 164.152
+  },
+  {
+   "word": "an",
+   "start": 164.152,
+   "end": 164.272
+  },
+  {
+   "word": "organ...",
+   "start": 164.272,
+   "end": 164.612
+  },
+  {
+   "word": "one",
+   "start": 164.96,
+   "end": 165.16
+  },
+  {
+   "word": "made",
+   "start": 165.16,
+   "end": 165.34
+  },
+  {
+   "word": "of",
+   "start": 165.34,
+   "end": 165.5
+  },
+  {
+   "word": "trillions",
+   "start": 165.5,
+   "end": 165.9
+  },
+  {
+   "word": "of",
+   "start": 165.9,
+   "end": 166.28
+  },
+  {
+   "word": "tiny",
+   "start": 166.28,
+   "end": 166.58
+  },
+  {
+   "word": "roommates.",
+   "start": 166.58,
+   "end": 167.14
+  },
+  {
+   "word": "Would",
+   "start": 167.68,
+   "end": 167.78
+  },
+  {
+   "word": "you",
+   "start": 167.78,
+   "end": 167.92
+  },
+  {
+   "word": "give",
+   "start": 167.92,
+   "end": 168.06
+  },
+  {
+   "word": "up",
+   "start": 168.06,
+   "end": 168.22
+  },
+  {
+   "word": "your",
+   "start": 168.22,
+   "end": 168.44
+  },
+  {
+   "word": "bacteria",
+   "start": 168.44,
+   "end": 168.98
+  },
+  {
+   "word": "if",
+   "start": 168.98,
+   "end": 169.28
+  },
+  {
+   "word": "it",
+   "start": 169.28,
+   "end": 169.38
+  },
+  {
+   "word": "meant",
+   "start": 169.38,
+   "end": 169.54
+  },
+  {
+   "word": "never",
+   "start": 169.54,
+   "end": 169.86
+  },
+  {
+   "word": "getting",
+   "start": 169.86,
+   "end": 170.08
+  },
+  {
+   "word": "a",
+   "start": 170.08,
+   "end": 170.28
+  },
+  {
+   "word": "stomach",
+   "start": 170.28,
+   "end": 170.5
+  },
+  {
+   "word": "bug",
+   "start": 170.5,
+   "end": 170.76
+  },
+  {
+   "word": "again?",
+   "start": 170.76,
+   "end": 171.04
+  },
+  {
+   "word": "Tell",
+   "start": 171.403,
+   "end": 171.543
+  },
+  {
+   "word": "me",
+   "start": 171.543,
+   "end": 171.663
+  },
+  {
+   "word": "in",
+   "start": 171.663,
+   "end": 171.743
+  },
+  {
+   "word": "the",
+   "start": 171.743,
+   "end": 171.863
+  },
+  {
+   "word": "comments.",
+   "start": 171.863,
+   "end": 172.103
+  },
+  {
+   "word": "And",
+   "start": 172.533,
+   "end": 172.783
+  },
+  {
+   "word": "subscribe",
+   "start": 172.783,
+   "end": 173.203
+  },
+  {
+   "word": "for",
+   "start": 173.203,
+   "end": 173.503
+  },
+  {
+   "word": "more",
+   "start": 173.503,
+   "end": 173.703
+  },
+  {
+   "word": "What",
+   "start": 173.703,
+   "end": 173.923
+  },
+  {
+   "word": "Ifs",
+   "start": 173.923,
+   "end": 174.243
+  },
+  {
+   "word": "about",
+   "start": 174.243,
+   "end": 174.503
+  },
+  {
+   "word": "your",
+   "start": 174.503,
+   "end": 174.683
+  },
+  {
+   "word": "body.",
+   "start": 174.683,
+   "end": 174.943
+  }
+ ]
+}

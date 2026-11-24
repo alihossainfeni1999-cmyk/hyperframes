@@ -10,6 +10,7 @@ import { DadarTinerThala, TOTAL as DADA_TOTAL } from "./dada-thala/Story";
 import { DadaThumb } from "./dada-thala/Thumb";
 import { DadaThumbAI } from "./dada-thala/ThumbAI";
 import { DadaThumbV3 } from "./dada-thala/ThumbV3";
+import { SquareOverlay } from "./dada-thala/SquareOverlay";
 
 const FPS = 30;
 const DURATION_SECONDS = 10;
@@ -57,6 +58,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="DadaThumb" component={DadaThumb} durationInFrames={1} fps={FPS} width={1280} height={720} />
       <Composition id="DadaThumbAI" component={DadaThumbAI} durationInFrames={1} fps={FPS} width={1280} height={720} defaultProps={{ src: "dada-thala/thumb-ai-1.png" }} />
       <Composition id="DadaThumbV3" component={DadaThumbV3} durationInFrames={1} fps={FPS} width={1280} height={720} defaultProps={{ hook1: "বুড়া হইলে তোমারেও", hook2: "এই থালায় খাইতে দিমু!" }} />
+      <Composition id="SquareOverlay" component={SquareOverlay} durationInFrames={1} fps={FPS} width={1080} height={1080} />
     </>
   );
 };

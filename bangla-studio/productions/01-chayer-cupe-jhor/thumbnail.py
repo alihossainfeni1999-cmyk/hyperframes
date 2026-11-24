@@ -123,3 +123,32 @@ def vertical(src, out):
     outlined(d, (VW / 2 - tw / 2, py - bx[1] + 6), txt, sub, (255, 255, 255), (0, 0, 0), 4)
     bg.save(out, quality=92)
     print("saved", out)
+
+
+def cover_4x3(src, out, cx=0.52):
+    """4:3 cover (1440x1080) for the 4:3 video: centre crop of the base image, title across the top."""
+    CW, CH = 1440, 1080
+    base = Image.open(src).convert("RGB")
+    s = CH / base.height
+    img = base.resize((round(base.width * s), CH), Image.LANCZOS)
+    x0 = min(max(round(img.width * cx - CW / 2), 0), img.width - CW)
+    img = img.crop((x0, 0, x0 + CW, CH))
+    # dark band at the top for the title
+    shade = Image.new("L", (CW, CH), 0)
+    ImageDraw.Draw(shade).rectangle((0, 0, CW, 250), fill=200)
+    shade = shade.filter(ImageFilter.GaussianBlur(70))
+    img = Image.composite(Image.new("RGB", (CW, CH), (8, 6, 4)), img, shade)
+    d = ImageDraw.Draw(img)
+    title = font("anek-bangla", 700, 150)
+    t = "চায়ের কাপে ঝড়!"; tw = text_w(d, t, title)
+    outlined(d, (CW / 2 - tw / 2 + 8, 14 + 9), t, title, (0, 0, 0), (0, 0, 0), 14)
+    outlined(d, (CW / 2 - tw / 2, 14), t, title, (255, 214, 10), (0, 0, 0), 14)
+    sub = font("hind-siliguri", 700, 56)
+    txt = "এক কাপ চা, হাজারটা মতামত"
+    tw = text_w(d, txt, sub); bx = d.textbbox((0, 0), txt, font=sub[0]); th = bx[3] - bx[1]
+    py = CH - th - 80
+    d.rounded_rectangle((CW / 2 - tw / 2 - 30, py - 14, CW / 2 + tw / 2 + 30, py + th + 38), radius=20,
+                        fill=(214, 40, 40), outline=(0, 0, 0), width=6)
+    outlined(d, (CW / 2 - tw / 2, py - bx[1] + 6), txt, sub, (255, 255, 255), (0, 0, 0), 4)
+    img.save(out, quality=93)
+    print("saved", out)

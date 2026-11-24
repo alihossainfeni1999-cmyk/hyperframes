@@ -47,14 +47,24 @@ class ClipReader:
     def __init__(self, path):
         self.p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", path, "-vf", f"fps={B.FPS},scale={B.W}:{B.H}:flags=lanczos",
                                    "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
-        self.n = 0; self.last = None
+        self.n = 0; self.last = None; self.done = False
+        self.tail = []; self.keep = B.FPS                     # last second of frames, for the hold
 
     def frame(self, idx):
-        while self.n <= idx:
+        while self.n <= idx and not self.done:
             raw = self.p.stdout.read(B.W * B.H * 3)
-            if len(raw) < B.W * B.H * 3: break
+            if len(raw) < B.W * B.H * 3:
+                self.done = True; break
             self.last = Image.frombuffer("RGB", (B.W, B.H), raw); self.n += 1
-        return self.last
+            self.tail.append(self.last)
+            if len(self.tail) > self.keep: self.tail.pop(0)
+        if idx < self.n or not self.tail:
+            return self.last
+        # clip ran out before the line did: rock gently back and forth over its last second instead of freezing
+        k = idx - self.n; m = len(self.tail) - 1
+        if m <= 0: return self.last
+        ph = k % (2 * m)
+        return self.tail[m - ph] if ph < m else self.tail[ph - m]
 
 
 def single_frame(path, t):

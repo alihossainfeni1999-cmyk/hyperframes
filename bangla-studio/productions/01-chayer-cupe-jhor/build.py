@@ -16,7 +16,9 @@ import sfx as SFX  # noqa: E402
 import music as MUS  # noqa: E402
 
 VERTICAL = os.environ.get("VERTICAL") == "1"          # 9:16 for Shorts / Reels / TikTok
-W, H, FPS = (1080, 1920, 25) if VERTICAL else (1920, 1080, 25)
+FOUR3 = os.environ.get("ASPECT") == "4:3"                # 4:3 (1440x1080) for Facebook feed
+W, H, FPS = (1080, 1920, 25) if VERTICAL else (1440, 1080, 25) if FOUR3 else (1920, 1080, 25)
+CRF = os.environ.get("CRF", "19")                        # lower = sharper / bigger file
 HALF = min(860, W / 2 - 36)                              # half-width of the subtitle box
 SUB_BOTTOM = 420 if VERTICAL else 70                     # keep clear of the Shorts/Reels buttons
 OUT = os.path.join(HERE, "out")
@@ -187,7 +189,7 @@ def subtitle_layer(who, text, label=None):
 
 
 def pages(text, maxchars=None):
-    maxchars = maxchars or (60 if VERTICAL else 95)
+    maxchars = maxchars or (60 if VERTICAL else 72 if FOUR3 else 95)
     """Split long dialogue into subtitle pages at sentence ends, weighted by length."""
     import re
     parts = [p.strip() for p in re.split(r"(?<=[।?!])\s+", text) if p.strip()]
@@ -252,8 +254,8 @@ def frame(seg, t, dur, gi):
     if VERTICAL:                       # same centre, crop a tall slice: zoom = fraction of source height
         h = min(sh, z * sh); w = h * W / H
     else:
-        w = z * sw; h = w * 9 / 16
-        if h > sh: h = sh; w = h * 16 / 9
+        w = z * sw * (W / H) / (16 / 9); h = w * H / W     # same height as 16:9, narrower for 4:3
+        if h > sh: h = sh; w = h * W / H
     sh_amp = look.get("shake", 0) * max(0, 1 - t / 0.6)
     if sh_amp:
         r = np.random.default_rng(gi); cx += r.uniform(-1, 1) * sh_amp / W * z; cy += r.uniform(-1, 1) * sh_amp / H * z
@@ -353,7 +355,7 @@ def render(segs, total, preview=False):
     wav = os.path.join(OUT, "mix.wav"); write_wav(wav, build_audio(segs, total))
     vid = os.path.join(OUT, "video.mp4")
     p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-                          "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", vid], stdin=subprocess.PIPE)
+                          "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", CRF, "-pix_fmt", "yuv420p", vid], stdin=subprocess.PIPE)
     nframes = int(round(total * FPS)); si = 0
     for gi in range(nframes):
         tt = gi / FPS

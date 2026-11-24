@@ -15,7 +15,7 @@ import build_cartoon  # noqa: E402,F401  (cartoon stills + free lip-sync for lin
 import build as B  # noqa: E402
 
 CLIPS = os.path.join(HERE, "motion", "clips")
-B.OUT = os.path.join(HERE, "out", "motion")
+B.OUT = os.path.join(HERE, "out", "motion_4x3" if B.FOUR3 else "motion")
 
 
 def clip_path(seg):
@@ -45,7 +45,7 @@ def clip_look(look):
 class ClipReader:
     """Streams frames of one clip at the render size; holds the last frame once the clip ends."""
     def __init__(self, path):
-        self.p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", path, "-vf", f"fps={B.FPS},scale={B.W}:{B.H}:flags=lanczos",
+        self.p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", path, "-vf", f"fps={B.FPS},scale=-2:{B.H}:flags=lanczos,crop={B.W}:{B.H}:(iw-{B.W})/2:0",
                                    "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
         self.n = 0; self.last = None; self.done = False
         self.tail = []; self.keep = B.FPS                     # last second of frames, for the hold
@@ -68,10 +68,10 @@ class ClipReader:
 
 
 def single_frame(path, t):
-    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", path, "-frames:v", "1", "-vf", f"scale={B.W}:{B.H}",
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", path, "-frames:v", "1", "-vf", f"scale=-2:{B.H}:flags=lanczos,crop={B.W}:{B.H}:(iw-{B.W})/2:0",
                           "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
     if len(raw) < B.W * B.H * 3:
-        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-sseof", "-0.1", "-i", path, "-frames:v", "1", "-vf", f"scale={B.W}:{B.H}",
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-sseof", "-0.1", "-i", path, "-frames:v", "1", "-vf", f"scale=-2:{B.H}:flags=lanczos,crop={B.W}:{B.H}:(iw-{B.W})/2:0",
                               "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
     return Image.frombuffer("RGB", (B.W, B.H), raw)
 

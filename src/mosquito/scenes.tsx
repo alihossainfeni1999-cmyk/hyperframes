@@ -2,7 +2,8 @@ import {random} from 'remotion';
 import {ramp} from '../short/organs';
 import {StudioEnvironment} from '../short/anatomy';
 import {Mosquito, Swarm} from './models';
-import {Character, CineKey, ClearBg, HdriEnv, swat} from './assets';
+import {CineKey, ClearBg, HdriEnv, swat} from './assets';
+import {Human} from './rocketbox';
 import timeline from './timeline.json';
 
 const C = timeline.cues;
@@ -33,10 +34,10 @@ export const HookScene: React.FC<P> = ({t, d}) => {
       <CineKey />
       <StringLights t={t} />
       <group position={[-0.9, FEET, 0]} rotation={[0, 0.3, 0]}>
-        <Character who="man" pose={{t, slap, headYaw: 0.25 * Math.sin(t * 1.3), headPitch: 0.05}} />
+        <Human name="Male_Adult_01" pose={{t, slap, headYaw: 0.25 * Math.sin(t * 1.3), headPitch: 0.05}} />
       </group>
       <group position={[0.95, FEET, -0.3]} rotation={[0, -0.35, 0]}>
-        <Character who="woman" pose={{t: t + 2, headYaw: -0.15 - 0.3 * ramp(t, slapT, slapT + 0.6)}} />
+        <Human name="Female_Adult_01" pose={{t: t + 2, headYaw: -0.15 - 0.3 * ramp(t, slapT, slapT + 0.6)}} />
       </group>
       <Swarm t={t} n={7} center={[-0.9, 1.05, 0.4]} radius={0.7} scale={0.15} />
     </group>
@@ -49,7 +50,7 @@ export const Co2Scene: React.FC<P> = ({t, d}) => (
     <HdriEnv name="moonless_golf_1k" blur={0.04} bg={2.2} env={2.5} rotY={1.2} />
     <directionalLight position={[-2, 4, -3]} intensity={1.2} color="#9fc0ff" />
     <group position={[0.3, -0.9, -7]} rotation={[0, -0.4, 0]}>
-      <Character who="man" height={2.6} pose={{t, headPitch: -0.05}} />
+      <Human name="Male_Adult_01" height={2.6} pose={{t, headPitch: -0.05}} />
     </group>
     {Array.from({length: 80}, (_, i) => {
       const p = (t * 0.25 + random(`c${i}`)) % 1;
@@ -164,7 +165,7 @@ export const MonthsScene: React.FC<P> = ({t, d}) => {
       <HdriEnv name="blouberg_sunrise_2_1k" blur={0.06} bg={0.55} env={0.9} rotY={1.57} />
       <CineKey color="#ffe2c0" pos={[-3, 5, 4]} ground={FEET + 0.5 + vials * 1.5} />
       <group position={[0, FEET + 0.5 + vials * 1.5, -0.5]} scale={1 - vials * 0.45}>
-        <Character who="man" height={3.0} pose={{t, slap: swat(t, 1.0), headYaw: 0.2 * Math.sin(t * 0.8)}} />
+        <Human name="Male_Adult_01" height={3.0} pose={{t, slap: swat(t, 1.0), headYaw: 0.2 * Math.sin(t * 0.8)}} />
         <Swarm t={t} n={5} center={[0, 2.0, 0.3]} radius={0.6} scale={0.13} />
       </group>
       {[-1.05, -0.35, 0.35, 1.05].map((x, i) => (
@@ -196,7 +197,7 @@ export const OutroScene: React.FC<P> = ({t, d}) => {
         {x: 0.95, who: 'woman' as const, aura: '#5fe0d0', n: 12, strength: 0.45, rot: -0.35},
       ].map((p, j) => (
         <group key={j} position={[p.x, FEET, j ? -0.3 : 0]} rotation={[0, p.rot, 0]}>
-          <Character who={p.who} pose={{t: t + j * 2, headYaw: j ? -0.35 : 0.2, slap: j ? 0 : swat(t, 1.9)}} />
+          <Human name={p.who === 'man' ? 'Male_Adult_01' : 'Female_Adult_01'} pose={{t: t + j * 2, headYaw: j ? -0.35 : 0.2, slap: j ? 0 : swat(t, 1.9)}} />
           {Array.from({length: p.n}, (_, i) => {
             const a = random(`a${j}${i}`) * Math.PI * 2;
             const y = 0.4 + random(`ay${j}${i}`) * 2.8;

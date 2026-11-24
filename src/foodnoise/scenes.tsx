@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import {ramp} from '../short/organs';
 import {StudioEnvironment} from '../short/anatomy';
 import {Brain, baseLook, partPos, type PartKey} from '../night/brain';
-import {Character, CineKey, ClearBg, HdriEnv} from '../mosquito/assets';
+import {CineKey, ClearBg, HdriEnv} from '../mosquito/assets';
+import {Human} from '../mosquito/rocketbox';
 import {FOODS, Food, FoodOrbit} from './food';
 import timeline from './timeline.json';
 
@@ -34,7 +35,7 @@ export const HookScene: React.FC<P> = ({t, d}) => {
       <HdriEnv name="venice_sunset_1k" blur={0.07} bg={0.75} env={1.0} rotY={4.71} />
       <CineKey ground={-5.3} />
       <group position={[0.15, -5.3, 0]} rotation={[0, -0.25, 0]}>
-        <Character who="woman" height={6.2} pose={{t, headYaw: 0.3 * Math.sin(t * 1.4), headPitch: 0.05 * Math.sin(t * 2)}} />
+        <Human name="Female_Adult_08" height={6.2} pose={{t, headYaw: 0.3 * Math.sin(t * 1.4), headPitch: 0.05 * Math.sin(t * 2)}} />
       </group>
       <FoodOrbit t={t} center={[0.15, 1.55, -0.6]} n={9} radius={1.9} appear={appear} speed={0.6} scale={0.55} seed="h" />
     </group>
@@ -168,7 +169,7 @@ export const OutroScene: React.FC<P> = ({t, d}) => (
     <HdriEnv name="royal_esplanade_1k" blur={0.08} bg={0.75} env={1.0} rotY={2.6} />
     <CineKey color="#fff1dd" ground={-5.3} />
     <group position={[0.15, -5.3, 0]} rotation={[0, -0.1, 0]}>
-      <Character who="woman" height={6.2} pose={{t, headYaw: 0.1 * Math.sin(t * 0.8)}} />
+      <Human name="Female_Adult_08" height={6.2} pose={{t, headYaw: 0.1 * Math.sin(t * 0.8)}} />
     </group>
   </group>
 );

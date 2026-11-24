@@ -5,6 +5,7 @@ import type {Caption} from '@remotion/captions';
 import {Dust, Lights, ramp} from '../short/organs';
 import {useBrainLoaded} from '../night/brain';
 import {useCinematicAssets} from '../mosquito/assets';
+import {useRocketbox} from '../mosquito/rocketbox';
 import {useFoodReady} from './food';
 import {HookScene, ThoughtsScene, DefinitionScene, RewardScene, Glp1Scene, EvidenceScene, OutroScene} from './scenes';
 import timeline from './timeline.json';
@@ -38,10 +39,11 @@ export const FoodNoise: React.FC = () => {
   const a = useCinematicAssets();
   const b = useBrainLoaded();
   const c = useFoodReady();
+  const people = useRocketbox();
 
   return (
     <AbsoluteFill style={{background: BG[idx], fontFamily: FONT, fontWeight: 900}}>
-      {a && b && c && (
+      {a && b && c && people && (
         <ThreeCanvas width={width} height={height} camera={{position: [0, 0.3, 7.2], fov: 45}} shadows>
           <Lights rim={RIM[idx]} />
           {idx >= 1 && idx <= 5 && <Dust t={sec} />}

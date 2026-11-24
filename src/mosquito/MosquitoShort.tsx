@@ -4,6 +4,7 @@ import {ThreeCanvas} from '@remotion/three';
 import type {Caption} from '@remotion/captions';
 import {Dust, Lights, ramp} from '../short/organs';
 import {useCinematicAssets} from './assets';
+import {useRocketbox} from './rocketbox';
 import {HookScene, Co2Scene, HeatScene, StudyScene, OilScene, MonthsScene, OutroScene} from './scenes';
 import timeline from './timeline.json';
 import capEn from './captions_en.json';
@@ -33,7 +34,9 @@ export const MosquitoShort: React.FC = () => {
   const local = sec - S[idx];
   const d = S[idx + 1] - S[idx];
   const Scene = SCENES[idx];
-  const ready = useCinematicAssets();
+  const hdr = useCinematicAssets();
+  const people = useRocketbox();
+  const ready = hdr && people;
   const light = idx === 3;
 
   return (

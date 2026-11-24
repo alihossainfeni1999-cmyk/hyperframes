@@ -7,3 +7,8 @@
 ## HDRI environments (public/assets/hdri)
 Poly Haven (polyhaven.com), CC0 public domain, 1k versions from the three.js examples:
 venice_sunset, moonless_golf, royal_esplanade, blouberg_sunrise_2, quarry_01, pedestrian_overpass.
+
+## Realistic humans (public/assets/rocketbox)
+Microsoft Rocketbox Avatar Library (github.com/microsoft/Microsoft-Rocketbox), MIT License
+(see public/assets/rocketbox/LICENSE-Rocketbox.md): Male_Adult_01, Female_Adult_01, Female_Adult_08.
+FBX loaded directly with three.js FBXLoader; textures converted TGA -> JPG/PNG (max 1024 px).

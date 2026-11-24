@@ -245,7 +245,7 @@ const S10: React.FC<SP> = ({ t, dur }) => {
 };
 
 /** Mother lying in bed under a blanket; `raise` lifts her head/torso a little. */
-const LyingMother: React.FC<{ t: number; sick?: boolean; raise: number; reach?: number }> = ({ t, raise, reach = 0 }) => {
+export const LyingMother: React.FC<{ t: number; sick?: boolean; raise: number; reach?: number }> = ({ t, raise, reach = 0 }) => {
   const breathe = Math.sin(t * 1.6) * 3;
   return (
     <g>
@@ -351,7 +351,7 @@ const SceneFrame: React.FC<{ i: number }> = ({ i }) => {
   );
 };
 
-const useBanglaFont = () => {
+export const useBanglaFont = () => {
   const [handle] = useState(() => delayRender("bangla font"));
   useEffect(() => {
     const faces = [500, 700].map(

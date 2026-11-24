@@ -7,15 +7,24 @@
   "L06": "pL6dmRsWYhddACEm7FJE",
   "L10": "sywgx0yySgwc6UOkrIWz",
   "L12": "xIpMoW9ydEpghoDPQV7h",
-  "L17": "LC7FlrGfA2UFGfoJbPJM",
+  "L17": "IaIHLfEK4PulMpcVsQC4",
   "L22": "f0zEByV2FYwgdNqjTY9U",
   "L33": "wrTMf0ePXwUN8g8Hrq9v",
   "L08": "67Hjf4fn72EPgwWDWXIy",
   "L13": "Ml9AL0LeVH2RpG1K0gBr",
-  "L21": "49UeK6C0ulPTrL3hwPjt",
+  "L21": "ytuZWWNRMpPuKyAgbwnu",
   "L34": "xE2tn91g0gHfAzDjfq9n",
   "L16": "6Z8cd5UK5a83kT4KRb2j",
-  "L18": "rO5hKEjxG3WfbELNG9ak"
+  "L18": "rO5hKEjxG3WfbELNG9ak",
+  "L05": "tmWji3BVHqDB0iNn3hL0",
+  "L03": "v6z4E2miBYeQuMuFt24s",
+  "L14": "bnup2klICjpNsa6BTuTY",
+  "L15": "Ru9BEul4mamAZFnj2Um2",
+  "L20": "hBNgyvyXNijcdLnFCBBc",
+  "L23": "p2SYz2wqNVOi2FEQ0Kuh",
+  "L29": "JgmW2nB3MXSq2wkPmWH1",
+  "L32a": "PsC384lEAFJno9jkJ9v1",
+  "L32b": "aTs4tBW16TNgSO0sNyOa"
  },
  "start_images": {
   "kalu": "aa5NUWwbe5UoUWG0yGqM",
@@ -24,5 +33,9 @@
   "mut": "LnlZayzLyLtMLbRzFMG2",
   "jol": "yi9FJqTIINBKvz4EmGhf",
   "bab": "XB0tvXy6DC0ehDUW4SGV"
+ },
+ "kalu_pose_edits": {
+  "open": "oMWaEjS5XRXObKaUUnEr",
+  "blink": "nZd6kXBCD3XCpnVRnHNV"
  }
 }

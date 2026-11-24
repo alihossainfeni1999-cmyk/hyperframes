@@ -10,11 +10,30 @@ W, H = 1280, 720
 
 
 def font(fam, w, size):
-    return ImageFont.truetype(f"{F}/{fam}-bengali-{w}-normal.woff", size, layout_engine=ImageFont.Layout.RAQM)
+    """(bengali, latin) pair: the Bengali subset has no ! , ? etc., so those go in the Latin face."""
+    return tuple(ImageFont.truetype(f"{F}/{fam}-{sub}-{w}-normal.woff", size, layout_engine=ImageFont.Layout.RAQM)
+                 for sub in ("bengali", "latin"))
+
+
+def runs(text):
+    out = []
+    for ch in text:
+        k = 0 if ("\u0980" <= ch <= "\u09ff" or ch in "\u200c\u200d") else 1
+        if ch == " " and out: k = out[-1][0]
+        if out and out[-1][0] == k: out[-1][1] += ch
+        else: out.append([k, ch])
+    return out
+
+
+def text_w(draw, text, fnt):
+    return sum(draw.textlength(t, font=fnt[k]) for k, t in runs(text))
 
 
 def outlined(draw, xy, text, fnt, fill, stroke, sw):
-    draw.text(xy, text, font=fnt, fill=fill, stroke_width=sw, stroke_fill=stroke)
+    x, y = xy
+    for k, t in runs(text):
+        draw.text((x, y), t, font=fnt[k], fill=fill, stroke_width=sw, stroke_fill=stroke)
+        x += draw.textlength(t, font=fnt[k])
 
 
 def main(src, out):
@@ -40,8 +59,8 @@ def main(src, out):
     outlined(d, (44, 18), "চায়ের কাপে ঝড়!", title, (255, 214, 10), (0, 0, 0), 12)
     # subtitle on a red tag
     txt = "এক কাপ চা, হাজারটা মতামত"
-    bx = d.textbbox((0, 0), txt, font=sub)
-    tw, th = bx[2] - bx[0], bx[3] - bx[1]
+    bx = d.textbbox((0, 0), txt, font=sub[0])
+    tw, th = text_w(d, txt, sub), bx[3] - bx[1]
     px, py = 54, 175
     d.rounded_rectangle((px - 18, py - 8, px + tw + 22, py + th + 26), radius=14, fill=(214, 40, 40), outline=(0, 0, 0), width=4)
     outlined(d, (px, py - bx[1] + 4), txt, sub, (255, 255, 255), (0, 0, 0), 3)

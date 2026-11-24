@@ -6,6 +6,8 @@ import { MayerBankThumb } from "./mayer-bank/Thumb";
 import { ChibiDemo } from "./chibi/ChibiBoy";
 import { Story2DDemo } from "./story2d/Demo";
 import { MotionDemo } from "./story2d/MotionDemo";
+import { DadarTinerThala, TOTAL as DADA_TOTAL } from "./dada-thala/Story";
+import { DadaThumb } from "./dada-thala/Thumb";
 
 const FPS = 30;
 const DURATION_SECONDS = 10;
@@ -48,6 +50,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="ChibiDemo" component={ChibiDemo} durationInFrames={120} fps={FPS} width={1080} height={1920} />
       <Composition id="Story2DDemo" component={Story2DDemo} durationInFrames={180} fps={FPS} width={1920} height={1080} />
       <Composition id="MotionDemo" component={MotionDemo} durationInFrames={240} fps={FPS} width={1920} height={1080} />
+      {/* Bangla 2D drama: "দাদার টিনের থালা" (16:9, ~5 min) */}
+      <Composition id="DadarTinerThala" component={DadarTinerThala} durationInFrames={DADA_TOTAL} fps={FPS} width={1920} height={1080} />
+      <Composition id="DadaThumb" component={DadaThumb} durationInFrames={1} fps={FPS} width={1280} height={720} />
     </>
   );
 };

@@ -14,9 +14,9 @@ export const shade = (hex: string, k: number) => {
   return `#${((f(n >> 16) << 16) | (f((n >> 8) & 255) << 8) | f(n & 255)).toString(16).padStart(6, "0")}`;
 };
 
-export type Kind2 = "mother" | "bhabi" | "rafiq" | "brother" | "father" | "girl" | "boy";
+export type Kind2 = "mother" | "bhabi" | "rafiq" | "brother" | "father" | "girl" | "boy" | "oldBrother" | "bhabiEid" | "brotherEid" | "boyEid" | "girlEid";
 export type Expr2 = "neutral" | "smile" | "laugh" | "sad" | "cry" | "angry" | "shock" | "worried";
-export type Arm2 = "down" | "wave" | "point" | "phone" | "hold" | "reach" | "hips" | "feed" | "bag" | "pray" | "chin" | "explain";
+export type Arm2 = "down" | "wave" | "point" | "phone" | "hold" | "reach" | "hips" | "feed" | "bag" | "pray" | "chin" | "explain" | "eat";
 
 type Outfit =
   | { type: "sari"; base: string; pattern: string; border: string; borderAccent: string; blouse: string }
@@ -66,6 +66,26 @@ export const LOOKS2: Record<Kind2, Look2> = {
   boy: {
     skin: "#d4a07a", hair: "#1c1412", hairStyle: "kid", scale: 0.66, headScale: 1.25,
     outfit: { type: "panjabi", base: "#f2d16b", trim: "#b5872a", pants: "#f2efe6" },
+  },
+  oldBrother: {
+    skin: "#c49170", hair: "#d6d1c8", hairStyle: "short", mustache: true, old: true, scale: 1.04,
+    outfit: { type: "shirtLungi", shirt: "#eeeae0", lungiA: "#3a5f7d", lungiB: "#5a7f6a", gamcha: true },
+  },
+  bhabiEid: {
+    skin: "#e8b08b", hair: "#1c1412", hairStyle: "bunHood", female: true, jewelry: true, scale: 0.98,
+    outfit: { type: "sari", base: "#1f6f8b", pattern: "#f4d35e", border: "#f4d35e", borderAccent: "#c2185b", blouse: "#f4d35e" },
+  },
+  brotherEid: {
+    skin: "#c99571", hair: "#1c1412", hairStyle: "short", mustache: true, scale: 1.07,
+    outfit: { type: "panjabi", base: "#f6f0e2", trim: "#b08a3c", pants: "#f6f0e2" },
+  },
+  boyEid: {
+    skin: "#d4a07a", hair: "#1c1412", hairStyle: "kid", scale: 0.66, headScale: 1.25,
+    outfit: { type: "panjabi", base: "#3e8e5a", trim: "#f2d16b", pants: "#f6f0e2" },
+  },
+  girlEid: {
+    skin: "#e2ac86", hair: "#1c1412", hairStyle: "braid", female: true, scale: 0.68, headScale: 1.25,
+    outfit: { type: "frock", base: "#8e5ac8", pattern: "#f6e0ff", pants: "#f6f0e2" },
   },
 };
 
@@ -165,7 +185,18 @@ export const Person2: React.FC<{
   seed?: number;
   hideLegs?: boolean;
   hop?: boolean;
-}> = ({ kind, x, y, t, size = 1, facing = 1, expr = "neutral", talking = false, arm = "down", armL = "down", walk = null, tears, headTilt = 0, seed = 0, hideLegs, hop }) => {
+  /** cross-legged on the floor */
+  sit?: boolean;
+  /** down on one knee */
+  kneel?: boolean;
+  /** shaky hands (old age) */
+  tremble?: boolean;
+  /** object in the right / left hand */
+  holdR?: HandProp;
+  holdL?: HandProp;
+  /** extra lean of the upper body in degrees (e.g. bowing the head in shame) */
+  bow?: number;
+}> = ({ kind, x, y, t, size = 1, facing = 1, expr = "neutral", talking = false, arm = "down", armL = "down", walk = null, tears, headTilt = 0, seed = 0, hideLegs, hop, sit, kneel, tremble, holdR, holdL, bow = 0 }) => {
   const L = LOOKS2[kind];
   const s = L.scale * size;
   const ph = walk === null ? 0 : walk * Math.PI * 2;
@@ -180,15 +211,20 @@ export const Person2: React.FC<{
   const hs = L.headScale ?? 1;
   // while talking with an idle right arm, gesture naturally
   const armR: ArmSpec = talking && arm === "down" ? "explain" : arm;
+  const lower = sit ? 165 : kneel ? 95 : 0;
   return (
     <g transform={`translate(${x},${y}) scale(${s * facing},${s})`}>
       <ellipse cx={0} cy={4} rx={78} ry={13} fill="rgba(50,30,15,0.25)" opacity={hop ? 1 + hopY / 80 : 1} />
       <g transform={`translate(0,${hopY}) rotate(${sway + lean}, 0, 0)`}>
-        {!hideLegs ? <Legs outfit={o} ph={walk === null ? null : ph} kind={kind} bob={bob} /> : null}
-        <g transform={`translate(0,${bob - breath * 0.6})`}>
+        {!hideLegs && !sit && !kneel ? <Legs outfit={o} ph={walk === null ? null : ph} kind={kind} bob={bob} /> : null}
+        {kneel ? <KneelLegs outfit={o} kind={kind} /> : null}
+        <g transform={`translate(0,${lower + bob - breath * 0.6}) rotate(${bow}, 0, -250)`}>
           <Body look={L} kind={kind} />
-          <Arm2Path side={-1} spec={armL} t={t} look={L} walk={walk} />
-          <Arm2Path side={1} spec={armR} t={t} look={L} walk={walk} />
+        </g>
+        {sit ? <Lap outfit={o} kind={kind} /> : null}
+        <g transform={`translate(0,${lower + bob - breath * 0.6}) rotate(${bow}, 0, -250)`}>
+          <Arm2Path side={-1} spec={armL} t={t} look={L} walk={walk} tremble={tremble} hold={holdL} />
+          <Arm2Path side={1} spec={armR} t={t} look={L} walk={walk} tremble={tremble} hold={holdR} />
           {o.type === "shirtLungi" && o.gamcha ? (
             <g transform={`rotate(${Math.sin(t * 2.2 + seed) * 2 + (walk === null ? 0 : Math.sin(ph) * 4)}, -30, -380)`}>
               <path d="M-58,-372 Q-30,-392 0,-382 L-10,-360 Q-34,-366 -50,-352 L-56,-250 L-74,-252 Z" fill="url(#pat-gamcha)" stroke={INK2} strokeWidth={SW} strokeLinejoin="round" />
@@ -210,6 +246,99 @@ const Sandal: React.FC<{ x: number; y?: number }> = ({ x, y = 0 }) => (
     <path d={`M${x - 4},-16 L${x + 10},-4`} stroke="#6b4226" strokeWidth={5} />
   </g>
 );
+
+export type HandProp = "plate" | "tinPlate" | "note" | "fish" | "spoon" | "jug" | "packet" | "rice" | "book";
+
+const lowerFill = (o: Outfit, kind: Kind2) =>
+  o.type === "sari" || o.type === "shirtLungi" || o.type === "frock" ? `url(#pat-${kind})` : o.pants;
+
+/** Folded legs when sitting cross-legged on the floor. */
+const Lap: React.FC<{ outfit: Outfit; kind: Kind2 }> = ({ outfit: o, kind }) => (
+  <g>
+    <path d="M-104,-6 Q-118,-86 -46,-96 L46,-96 Q118,-86 104,-6 Q0,22 -104,-6 Z" fill={lowerFill(o, kind)} stroke={INK2} strokeWidth={SW} strokeLinejoin="round" />
+    <path d="M-70,-30 Q0,-58 70,-30" stroke="rgba(0,0,0,0.18)" strokeWidth={4} fill="none" />
+    {o.type === "sari" ? <path d="M-104,-6 Q0,22 104,-6 L102,-22 Q0,6 -102,-22 Z" fill={o.border} stroke={INK2} strokeWidth={2.4} /> : null}
+    <g transform="translate(-58,-12)">
+      <ellipse cx={0} cy={0} rx={22} ry={10} fill="#c58d68" stroke={INK2} strokeWidth={2.6} />
+    </g>
+    <g transform="translate(60,-14)">
+      <ellipse cx={0} cy={0} rx={22} ry={10} fill="#c58d68" stroke={INK2} strokeWidth={2.6} />
+    </g>
+  </g>
+);
+
+/** One knee on the ground, the other leg forward. */
+const KneelLegs: React.FC<{ outfit: Outfit; kind: Kind2 }> = ({ outfit: o, kind }) => {
+  const c = o.type === "panjabi" || o.type === "frock" ? o.pants : o.type === "shirtLungi" ? "#b9805e" : null;
+  const w = o.type === "shirtLungi" ? 13 : 33;
+  return (
+    <g>
+      {c ? (
+        <g>
+          <path d="M-18,-155 L-26,-14 L-110,-10" fill="none" stroke={INK2} strokeWidth={w + 7} strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M-18,-155 L-26,-14 L-110,-10" fill="none" stroke={c} strokeWidth={w} strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M18,-155 L110,-150 L112,-12" fill="none" stroke={INK2} strokeWidth={w + 7} strokeLinejoin="round" strokeLinecap="round" />
+          <path d="M18,-155 L110,-150 L112,-12" fill="none" stroke={c} strokeWidth={w} strokeLinejoin="round" strokeLinecap="round" />
+        </g>
+      ) : null}
+      {o.type === "shirtLungi" || o.type === "sari" ? (
+        <path d="M-60,-160 Q20,-178 120,-160 L124,-110 Q40,-96 -40,-40 L-70,-60 Z" fill={`url(#pat-${kind})`} stroke={INK2} strokeWidth={SW} strokeLinejoin="round" />
+      ) : null}
+      <Sandal x={120} y={-4} />
+    </g>
+  );
+};
+
+const HandThing: React.FC<{ p: HandProp; side: number; t: number }> = ({ p, side, t }) => {
+  switch (p) {
+    case "tinPlate":
+      return (
+        <g transform={`translate(${14 * side},-8)`}>
+          <ellipse cx={0} cy={0} rx={44} ry={13} fill="#9aa3a8" stroke={INK2} strokeWidth={2.6} />
+          <ellipse cx={0} cy={-2} rx={32} ry={8} fill="#b8c0c4" />
+          <path d="M-30,-4 l8,3 M18,-6 l6,4" stroke="#6f777b" strokeWidth={2} />
+        </g>
+      );
+    case "plate":
+    case "rice":
+      return (
+        <g transform={`translate(${14 * side},-8)`}>
+          <ellipse cx={0} cy={0} rx={44} ry={13} fill="#eef1f2" stroke={INK2} strokeWidth={2.6} />
+          {p === "rice" ? <ellipse cx={-4} cy={-6} rx={24} ry={9} fill="#fffdf4" stroke="#d8d2c0" strokeWidth={1.5} /> : null}
+        </g>
+      );
+    case "note":
+      return (
+        <g transform={`translate(${10 * side},-14) rotate(${-15 * side})`}>
+          <rect x={-22} y={-12} width={44} height={22} fill="#9fcf8a" stroke={INK2} strokeWidth={2} />
+          <rect x={-16} y={-16} width={44} height={22} fill="#b5dca0" stroke={INK2} strokeWidth={2} />
+          <circle cx={6} cy={-5} r={5} fill="#7fb36a" />
+        </g>
+      );
+    case "fish":
+      return <path d={`M${4 * side},-10 q16,-10 30,0 q-14,10 -30,0 z M${34 * side},-10 l10,-7 l0,14 z`} fill="#d98c4a" stroke={INK2} strokeWidth={2} />;
+    case "spoon":
+      return (
+        <g transform={`rotate(${-30 * side})`}>
+          <line x1={0} y1={0} x2={0} y2={-44} stroke="#a9b0b4" strokeWidth={5} strokeLinecap="round" />
+          <ellipse cx={0} cy={-48} rx={8} ry={11} fill="#c3c9cc" stroke={INK2} strokeWidth={2} />
+        </g>
+      );
+    case "jug":
+      return (
+        <g transform={`translate(${16 * side},-28) rotate(${-40 * side})`}>
+          <path d="M-18,30 L-22,-20 Q0,-30 22,-20 L18,30 Z" fill="#c7a24a" stroke={INK2} strokeWidth={2.6} />
+          <path d="M22,-14 l16,-10" stroke="#c7a24a" strokeWidth={7} strokeLinecap="round" />
+        </g>
+      );
+    case "packet":
+      return <path d={`M-14,-30 L14,-30 L18,6 L-18,6 Z`} fill="#e8d39a" stroke={INK2} strokeWidth={2} />;
+    case "book":
+      return <rect x={-20} y={-30} width={40} height={30} fill="#3f6fb0" stroke={INK2} strokeWidth={2} />;
+  }
+  void t;
+  return null;
+};
 
 /** Two-bone leg: returns knee + ankle for a hip, given the walk phase. */
 const legIK = (hx: number, hy: number, len: number, ph: number | null, off: number) => {
@@ -343,6 +472,11 @@ const armPose = (pose: Arm2 | "explain", side: number, t: number): ArmPos => {
     case "bag": return { ex: 72 * side, ey: -290, hx: 72 * side, hy: -216 };
     case "pray": return { ex: 70 * side, ey: -300, hx: 10 * side, hy: -330 };
     case "chin": return { ex: 80 * side, ey: -300, hx: 22 * side, hy: -405 };
+    case "eat": {
+      const k = (Math.sin(t * 2.2) + 1) / 2;
+      const e = k * k * (3 - 2 * k);
+      return { ex: 84 * side, ey: -300 - e * 40, hx: (70 - e * 46) * side, hy: -236 - e * 168 };
+    }
     case "explain": return { ex: 92 * side, ey: -306, hx: (118 + Math.sin(t * 3.1) * 16) * side, hy: -312 + Math.sin(t * 4.3) * 14 };
     default: return { ex: 66 * side, ey: -290, hx: 64 * side, hy: -214 };
   }
@@ -376,14 +510,16 @@ const resolveArm = (spec: ArmSpec | "explain", side: number, t: number, walk: nu
   return { pos, pose };
 };
 
-const Arm2Path: React.FC<{ side: 1 | -1; spec: ArmSpec | "explain"; t: number; look: Look2; walk: number | null }> = ({ side, spec, t, look, walk }) => {
+const Arm2Path: React.FC<{ side: 1 | -1; spec: ArmSpec | "explain"; t: number; look: Look2; walk: number | null; tremble?: boolean; hold?: HandProp }> = ({ side, spec, t, look, walk, tremble, hold }) => {
   const o = look.outfit;
   const sleeve = o.type === "sari" ? o.blouse : o.type === "shirtLungi" ? o.shirt : o.base;
   const longSleeve = o.type === "panjabi";
   const sx = 52 * side;
   const sy = -366;
   const { pos, pose } = resolveArm(spec, side, t, walk);
-  const { ex, ey, hx, hy } = pos;
+  const { ex, ey } = pos;
+  const hx = pos.hx + (tremble ? Math.sin(t * 31 + side) * 3.2 : 0);
+  const hy = pos.hy + (tremble ? Math.cos(t * 27 + side) * 2.6 : 0);
   const mx = (sx + ex) / 2, my = (sy + ey) / 2;
   return (
     <g>
@@ -404,6 +540,7 @@ const Arm2Path: React.FC<{ side: 1 | -1; spec: ArmSpec | "explain"; t: number; l
           </g>
         ) : null}
         {pose === "feed" ? <ellipse cx={12 * side} cy={-6} rx={11} ry={8} fill="#fbf6e8" stroke={INK2} strokeWidth={2} /> : null}
+        {hold ? <HandThing p={hold} side={side} t={t} /> : null}
       </g>
     </g>
   );

@@ -100,7 +100,7 @@ T = [
     # load-shedding
     dict(kind="beat", shot="stall_wide", dur=3.0, look=DARK, sfx=[(0.0, "hit", -12, dict(pitch=0.6))], event="power_off"),
     dict(line="L27", who="bab", shot="stall_wide", text="…এইটা নিয়াও তো আলাপ করা যায়।", gap=0.25, look=DARK),
-    dict(line=["L28a", "L28b"], who="all", label="সবাই", shot="stall_wide", text="হ! বিদ্যুতের অবস্থা দেখছেন!", gap=0.6, look=dict(DARK, shake=5)),
+    dict(line=["L28a", "L28b"], who="all", label="মোতালেব + বাবলু", shot="stall_wide", text="হ! বিদ্যুতের অবস্থা দেখছেন!", gap=0.6, look=dict(DARK, shake=5)),
     dict(kind="beat", shot="kalu", dur=2.2, look=CANDLE),
     dict(kind="beat", shot="rah", dur=2.0, look=CANDLE, sfx=[(0.1, "footstep", -14, {}), (0.6, "footstep", -15, dict(seed=5)), (1.1, "footstep", -14, dict(seed=9))], event="music_calm"),
     dict(line="L29", who="tan", shot="tan", text="দাদা! আপনি এইখানে?", gap=0.3, look=CANDLE),

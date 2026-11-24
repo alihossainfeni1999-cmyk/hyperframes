@@ -26,6 +26,22 @@ def clip_path(seg):
     return None
 
 
+def split_paths(seg):
+    """Two people talking at once (line=[a, b]) -> both clips, shown side by side."""
+    ln = seg.get("line")
+    if isinstance(ln, list):
+        ps = [os.path.join(CLIPS, f"{i}.mp4") for i in ln]
+        if all(os.path.exists(p) for p in ps): return ps
+    return None
+
+
+def clip_look(look):
+    """The AI clips of the power-cut scene are already drawn dark: keep only the shake, no second darkening."""
+    if look.get("bright", 1.0) < 0.5:
+        return {k: v for k, v in look.items() if k == "shake"}
+    return look
+
+
 class ClipReader:
     """Streams frames of one clip at the render size; holds the last frame once the clip ends."""
     def __init__(self, path):
@@ -71,7 +87,7 @@ def apply_look(fr, look, t, gi, kind=None):
     return Image.composite(fr, Image.new("RGB", (B.W, B.H), (0, 0, 0)), B.VIGNETTE)
 
 
-_reader = {"seg": None, "r": None}
+_readers = {}
 _last_clip = {"path": None}
 _still_frame = B.frame
 PREVIEW = {"on": False}
@@ -86,16 +102,32 @@ def frame(seg, t, dur, gi):
             w, h = int(B.W * z), int(B.H * z); x0, y0 = (B.W - w) // 2, int((B.H - h) * 0.35)
             fr = fr.resize((B.W, B.H), Image.BILINEAR, box=(x0, y0, x0 + w, y0 + h))
         return apply_look(fr, seg.get("look", {}), t, gi, "freeze")
+    look = seg.get("look", {})
+    sp = split_paths(seg)
+    if sp:
+        half = B.W // 2; fr = Image.new("RGB", (B.W, B.H))
+        for k, p in enumerate(sp):
+            idx = max(0, int((t - seg.get("lead", 0.0) - 0.08 * k) * B.FPS))
+            f = get_frame(seg, p, idx)
+            x0 = int(B.W * 0.53 - half / 2)                       # characters sit a bit right of centre
+            fr.paste(f.crop((x0, 0, x0 + half, B.H)), (k * half, 0))
+        fr.paste((15, 12, 10), (half - 3, 0, half + 3, B.H))     # thin divider
+        return apply_look(fr, clip_look(look), t, gi)
     if not path: return _still_frame(seg, t, dur, gi)
     _last_clip["path"] = path
     idx = max(0, int((t - seg.get("lead", 0.0)) * B.FPS))
+    return apply_look(get_frame(seg, path, idx), clip_look(look), t, gi)
+
+
+def get_frame(seg, path, idx):
     if PREVIEW["on"]:
-        fr = single_frame(path, idx / B.FPS)
-    else:
-        if _reader["seg"] is not seg:
-            _reader["seg"], _reader["r"] = seg, ClipReader(path)
-        fr = _reader["r"].frame(idx)
-    return apply_look(fr, seg.get("look", {}), t, gi)
+        return single_frame(path, idx / B.FPS)
+    key = (id(seg), path)
+    if key not in _readers:
+        for k in [k for k in _readers if k[0] != id(seg)]:      # close readers of finished segments
+            _readers.pop(k).p.kill()
+        _readers[key] = ClipReader(path)
+    return _readers[key].frame(idx)
 
 
 B.frame = frame
@@ -104,6 +136,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--preview", action="store_true"); a = ap.parse_args()
     os.makedirs(B.OUT, exist_ok=True); PREVIEW["on"] = a.preview
     segs, total = B.plan()
-    have = sorted(os.path.basename(p)[:-4] for p in os.listdir(CLIPS) if p.endswith(".mp4"))
+    have = sorted(os.path.basename(p)[:-4] for p in os.listdir(CLIPS) if p.endswith(".mp4") and "_raw" not in p)
     print(f"{len(segs)} segments, {total:.1f}s; AI clips for {len(have)} lines: {' '.join(have)}")
     B.render(segs, total, a.preview)

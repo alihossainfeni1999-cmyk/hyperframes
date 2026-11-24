@@ -16,7 +16,7 @@ export const shade = (hex: string, k: number) => {
 
 export type Kind2 = "mother" | "bhabi" | "rafiq" | "brother" | "father" | "girl" | "boy";
 export type Expr2 = "neutral" | "smile" | "laugh" | "sad" | "cry" | "angry" | "shock" | "worried";
-export type Arm2 = "down" | "wave" | "point" | "phone" | "hold" | "reach" | "hips" | "feed" | "bag" | "pray" | "chin";
+export type Arm2 = "down" | "wave" | "point" | "phone" | "hold" | "reach" | "hips" | "feed" | "bag" | "pray" | "chin" | "explain";
 
 type Outfit =
   | { type: "sari"; base: string; pattern: string; border: string; borderAccent: string; blouse: string }
@@ -121,6 +121,33 @@ export const PatternDefs: React.FC = () => (
 
 const SW = 3.2; // outline width
 
+/** An arm is either one pose or pose keyframes [{t, pose}] that blend smoothly (0.4 s). */
+export type ArmSpec = Arm2 | { t: number; pose: Arm2 }[];
+
+const ease = (x: number) => {
+  const k = Math.min(1, Math.max(0, x));
+  return k * k * (3 - 2 * k);
+};
+
+/** Deterministic 0..1 hash. */
+const hash = (n: number) => {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+/**
+ * Walk from x0 to x1 between t0 and t1 with eased start/stop. Returns the x position,
+ * the walk phase (null while standing) and the facing direction. Feet do not slide:
+ * the phase advances with the distance actually travelled.
+ */
+export const moveAlong = (t: number, t0: number, t1: number, x0: number, x1: number, stride = 140) => {
+  const k = ease((t - t0) / (t1 - t0));
+  const x = x0 + (x1 - x0) * k;
+  const moving = t > t0 && t < t1;
+  const phase = Math.abs(x - x0) / stride;
+  return { x, walk: moving ? phase : null, facing: (x1 >= x0 ? 1 : -1) as 1 | -1 };
+};
+
 export const Person2: React.FC<{
   kind: Kind2;
   x: number;
@@ -130,80 +157,98 @@ export const Person2: React.FC<{
   facing?: 1 | -1;
   expr?: Expr2;
   talking?: boolean;
-  arm?: Arm2;
-  armL?: Arm2;
+  arm?: ArmSpec;
+  armL?: ArmSpec;
   walk?: number | null;
   tears?: boolean;
   headTilt?: number;
   seed?: number;
   hideLegs?: boolean;
-}> = ({ kind, x, y, t, size = 1, facing = 1, expr = "neutral", talking = false, arm = "down", armL = "down", walk = null, tears, headTilt = 0, seed = 0, hideLegs }) => {
+  hop?: boolean;
+}> = ({ kind, x, y, t, size = 1, facing = 1, expr = "neutral", talking = false, arm = "down", armL = "down", walk = null, tears, headTilt = 0, seed = 0, hideLegs, hop }) => {
   const L = LOOKS2[kind];
   const s = L.scale * size;
   const ph = walk === null ? 0 : walk * Math.PI * 2;
-  const bob = walk === null ? Math.sin(t * 1.8 + seed) * 1.2 : -Math.abs(Math.sin(ph)) * 7;
-  const sw = walk === null ? 0 : Math.sin(ph) * 14;
+  // walking: body dips at each footfall; standing: slow breathing + weight shift
+  const breath = Math.sin(t * 1.7 + seed) * 1.6;
+  const bob = walk === null ? 0 : -Math.abs(Math.cos(ph)) * 7 + 3.5;
+  const hopY = hop ? -Math.max(0, Math.sin(t * 6 + seed)) * 40 : 0;
+  const sway = walk === null ? Math.sin(t * 0.7 + seed * 2) * 0.7 : Math.sin(ph) * 1.4;
+  const lean = walk === null ? 0 : 2.5;
+  const nod = talking ? Math.sin(t * 6.3) * 2.2 + Math.sin(t * 2.1) * 1.2 : Math.sin(t * 0.9 + seed) * 0.8;
   const o = L.outfit;
   const hs = L.headScale ?? 1;
+  // while talking with an idle right arm, gesture naturally
+  const armR: ArmSpec = talking && arm === "down" ? "explain" : arm;
   return (
     <g transform={`translate(${x},${y}) scale(${s * facing},${s})`}>
-      <ellipse cx={0} cy={4} rx={78} ry={13} fill="rgba(50,30,15,0.25)" />
-      <g transform={`translate(0,${bob})`}>
-        {!hideLegs ? <Legs outfit={o} sw={sw} kind={kind} /> : null}
-        <Body look={L} kind={kind} />
-        <Arm2Path side={-1} pose={armL} t={t} look={L} walk={walk} />
-        <Arm2Path side={1} pose={arm} t={t} look={L} walk={walk} />
-        {o.type === "shirtLungi" && o.gamcha ? (
-          <path d="M-58,-372 Q-30,-392 0,-382 L-10,-360 Q-34,-366 -50,-352 L-56,-250 L-74,-252 Z" fill="url(#pat-gamcha)" stroke={INK2} strokeWidth={SW} strokeLinejoin="round" />
-        ) : null}
-        <g transform={`translate(0,-388) rotate(${headTilt}) scale(${hs}) translate(0,388)`}>
-          <Head2 look={L} kind={kind} t={t} expr={expr} talking={talking} tears={tears} seed={seed} />
+      <ellipse cx={0} cy={4} rx={78} ry={13} fill="rgba(50,30,15,0.25)" opacity={hop ? 1 + hopY / 80 : 1} />
+      <g transform={`translate(0,${hopY}) rotate(${sway + lean}, 0, 0)`}>
+        {!hideLegs ? <Legs outfit={o} ph={walk === null ? null : ph} kind={kind} bob={bob} /> : null}
+        <g transform={`translate(0,${bob - breath * 0.6})`}>
+          <Body look={L} kind={kind} />
+          <Arm2Path side={-1} spec={armL} t={t} look={L} walk={walk} />
+          <Arm2Path side={1} spec={armR} t={t} look={L} walk={walk} />
+          {o.type === "shirtLungi" && o.gamcha ? (
+            <g transform={`rotate(${Math.sin(t * 2.2 + seed) * 2 + (walk === null ? 0 : Math.sin(ph) * 4)}, -30, -380)`}>
+              <path d="M-58,-372 Q-30,-392 0,-382 L-10,-360 Q-34,-366 -50,-352 L-56,-250 L-74,-252 Z" fill="url(#pat-gamcha)" stroke={INK2} strokeWidth={SW} strokeLinejoin="round" />
+            </g>
+          ) : null}
+          <g transform={`translate(0,${-388 - breath * 0.4}) rotate(${headTilt + nod}) scale(${hs}) translate(0,388)`}>
+            <Head2 look={L} kind={kind} t={t} expr={expr} talking={talking} tears={tears} seed={seed} walkPh={walk === null ? null : ph} />
+          </g>
         </g>
       </g>
     </g>
   );
 };
 
-const Sandal: React.FC<{ x: number; female?: boolean }> = ({ x }) => (
-  <g>
+const Sandal: React.FC<{ x: number; y?: number }> = ({ x, y = 0 }) => (
+  <g transform={`translate(0,${y})`}>
     <path d={`M${x - 20},-2 Q${x - 22},-14 ${x - 6},-16 L${x + 22},-14 Q${x + 30},-8 ${x + 26},-1 Z`} fill="#c58d68" stroke={INK2} strokeWidth={SW} />
     <path d={`M${x - 24},0 L${x + 30},0 L${x + 30},5 L${x - 24},5 Z`} fill="#6b4226" stroke={INK2} strokeWidth={2.4} />
     <path d={`M${x - 4},-16 L${x + 10},-4`} stroke="#6b4226" strokeWidth={5} />
   </g>
 );
 
-const Legs: React.FC<{ outfit: Outfit; sw: number; kind: Kind2 }> = ({ outfit: o, sw }) => {
-  if (o.type === "sari" ) {
+/** Two-bone leg: returns knee + ankle for a hip, given the walk phase. */
+const legIK = (hx: number, hy: number, len: number, ph: number | null, off: number) => {
+  if (ph === null) return { kx: hx * 1.05, ky: hy + len, ax: hx * 1.1, ay: hy + len * 2 };
+  const p = ph + off;
+  const thigh = Math.sin(p) * 0.42;
+  const bend = Math.max(0, Math.cos(p)) * 0.55; // knee bends only while the leg swings forward
+  const kx = hx + Math.sin(thigh) * len;
+  const ky = hy + Math.cos(thigh) * len;
+  const shin = thigh - bend;
+  return { kx, ky, ax: kx + Math.sin(shin) * len, ay: Math.min(-6, ky + Math.cos(shin) * len) };
+};
+
+const Legs: React.FC<{ outfit: Outfit; ph: number | null; kind: Kind2; bob: number }> = ({ outfit: o, ph }) => {
+  const hipY = o.type === "frock" ? -160 : -250;
+  const len = (-hipY - 10) / 2;
+  const legs = [-1, 1].map((d) => ({ d, ...legIK(d * 18, hipY, len, ph, d === -1 ? 0 : Math.PI) }));
+  // draw the back leg first
+  const order = ph === null ? legs : [...legs].sort((a, b) => a.ax - b.ax);
+  if (o.type === "sari") {
     return (
       <g>
-        <Sandal x={-22 + sw * 0.4} />
-        <Sandal x={22 - sw * 0.4} />
+        {order.map((l) => (
+          <Sandal key={l.d} x={l.ax} y={l.ay + 6} />
+        ))}
       </g>
     );
   }
-  if (o.type === "shirtLungi") {
-    return (
-      <g>
-        <path d={`M-12,-60 L${-18 + sw},-12`} stroke="#b9805e" strokeWidth={16} strokeLinecap="round" />
-        <path d={`M12,-60 L${18 - sw},-12`} stroke="#b9805e" strokeWidth={16} strokeLinecap="round" />
-        <Sandal x={-20 + sw} />
-        <Sandal x={22 - sw} />
-      </g>
-    );
-  }
-  const pants = o.type === "panjabi" ? o.pants : o.pants;
+  const pants = o.type === "shirtLungi" ? null : o.pants;
   return (
     <g>
-      {[-1, 1].map((d) => {
-        const ax = d * 20 + (d === -1 ? sw : -sw);
-        return (
-          <g key={d}>
-            <path d={`M${d * 6},-250 L${d * 44},-250 L${ax + d * 16},-18 L${ax - d * 14},-18 Z`} fill={pants} stroke={INK2} strokeWidth={SW} strokeLinejoin="round" />
-            <path d={`M${d * 30},-230 L${ax + d * 4},-30`} stroke={shade(pants, 0.12)} strokeWidth={4} />
-            <Sandal x={ax} />
-          </g>
-        );
-      })}
+      {order.map((l) => (
+        <g key={l.d}>
+          <path d={`M${l.d * 18},${hipY} L${l.kx},${l.ky} L${l.ax},${l.ay}`} fill="none" stroke={INK2} strokeWidth={pants ? 40 : 19} strokeLinejoin="round" strokeLinecap="round" />
+          <path d={`M${l.d * 18},${hipY} L${l.kx},${l.ky} L${l.ax},${l.ay}`} fill="none" stroke={pants ?? "#b9805e"} strokeWidth={pants ? 33 : 13} strokeLinejoin="round" strokeLinecap="round" />
+          {pants ? <path d={`M${l.kx},${l.ky} L${l.ax},${l.ay}`} stroke={shade(pants, 0.1)} strokeWidth={6} /> : null}
+          <Sandal x={l.ax} y={l.ay + 6} />
+        </g>
+      ))}
     </g>
   );
 };
@@ -284,41 +329,69 @@ const Body: React.FC<{ look: Look2; kind: Kind2 }> = ({ look, kind }) => {
   );
 };
 
-const Arm2Path: React.FC<{ side: 1 | -1; pose: Arm2; t: number; look: Look2; walk: number | null }> = ({ side, pose, t, look, walk }) => {
+type ArmPos = { ex: number; ey: number; hx: number; hy: number };
+
+const armPose = (pose: Arm2 | "explain", side: number, t: number): ArmPos => {
+  switch (pose) {
+    case "wave": { const w = Math.sin(t * 8) * 14; return { ex: 96 * side, ey: -380, hx: (98 + w) * side, hy: -470 }; }
+    case "point": return { ex: 110 * side, ey: -352, hx: 170 * side, hy: -362 };
+    case "reach": return { ex: 104 * side, ey: -320, hx: 160 * side, hy: -300 };
+    case "phone": return { ex: 80 * side, ey: -320, hx: 46 * side, hy: -420 };
+    case "hold": return { ex: 78 * side, ey: -296, hx: 26 * side, hy: -270 };
+    case "hips": return { ex: 96 * side, ey: -300, hx: 54 * side, hy: -252 };
+    case "feed": return { ex: 108 * side, ey: -344, hx: (158 + Math.sin(t * 2.4) * 8) * side, hy: -410 };
+    case "bag": return { ex: 72 * side, ey: -290, hx: 72 * side, hy: -216 };
+    case "pray": return { ex: 70 * side, ey: -300, hx: 10 * side, hy: -330 };
+    case "chin": return { ex: 80 * side, ey: -300, hx: 22 * side, hy: -405 };
+    case "explain": return { ex: 92 * side, ey: -306, hx: (118 + Math.sin(t * 3.1) * 16) * side, hy: -312 + Math.sin(t * 4.3) * 14 };
+    default: return { ex: 66 * side, ey: -290, hx: 64 * side, hy: -214 };
+  }
+};
+
+const resolveArm = (spec: ArmSpec | "explain", side: number, t: number, walk: number | null): { pos: ArmPos; pose: Arm2 | "explain" } => {
+  let pose: Arm2 | "explain";
+  let pos: ArmPos;
+  if (typeof spec === "string") {
+    pose = spec;
+    pos = armPose(spec, side, t);
+  } else {
+    const kfs = [...spec].sort((a, b) => a.t - b.t);
+    let i = kfs.findIndex((k) => k.t > t) - 1;
+    if (i === -2) i = kfs.length - 1;
+    if (i < 0) i = 0;
+    const cur = kfs[i];
+    const prev = kfs[Math.max(0, i - 1)];
+    const k = i === 0 ? 1 : ease((t - cur.t) / 0.4);
+    const a = armPose(prev.pose, side, t);
+    const b = armPose(cur.pose, side, t);
+    pos = { ex: a.ex + (b.ex - a.ex) * k, ey: a.ey + (b.ey - a.ey) * k, hx: a.hx + (b.hx - a.hx) * k, hy: a.hy + (b.hy - a.hy) * k };
+    pose = k > 0.5 ? cur.pose : prev.pose;
+  }
+  if (walk !== null && pose === "down") {
+    const sw = Math.sin(walk * Math.PI * 2) * 24 * side;
+    pos = { ...pos, hx: pos.hx + sw, ex: pos.ex + sw * 0.4, hy: pos.hy - Math.abs(sw) * 0.25 };
+  } else if (pose === "down") {
+    pos = { ...pos, hx: pos.hx + Math.sin(t * 1.3 + side) * 2 };
+  }
+  return { pos, pose };
+};
+
+const Arm2Path: React.FC<{ side: 1 | -1; spec: ArmSpec | "explain"; t: number; look: Look2; walk: number | null }> = ({ side, spec, t, look, walk }) => {
   const o = look.outfit;
   const sleeve = o.type === "sari" ? o.blouse : o.type === "shirtLungi" ? o.shirt : o.base;
   const longSleeve = o.type === "panjabi";
   const sx = 52 * side;
   const sy = -366;
-  let ex = 66 * side, ey = -290, hx = 64 * side, hy = -214;
-  if (walk !== null && pose === "down") {
-    const k = Math.sin(walk * Math.PI * 2) * 20 * side;
-    hx += k;
-    ex += k * 0.4;
-  }
-  switch (pose) {
-    case "wave": { const w = Math.sin(t * 8) * 14; ex = 96 * side; ey = -380; hx = (98 + w) * side; hy = -470; break; }
-    case "point": ex = 110 * side; ey = -352; hx = 170 * side; hy = -362; break;
-    case "reach": ex = 104 * side; ey = -320; hx = 160 * side; hy = -300; break;
-    case "phone": ex = 80 * side; ey = -320; hx = 46 * side; hy = -420; break;
-    case "hold": ex = 78 * side; ey = -296; hx = 26 * side; hy = -270; break;
-    case "hips": ex = 96 * side; ey = -300; hx = 54 * side; hy = -252; break;
-    case "feed": ex = 108 * side; ey = -344; hx = (158 + Math.sin(t * 2.4) * 8) * side; hy = -410; break;
-    case "bag": ex = 72 * side; ey = -290; hx = 72 * side; hy = -216; break;
-    case "pray": ex = 70 * side; ey = -300; hx = 10 * side; hy = -330; break;
-    case "chin": ex = 80 * side; ey = -300; hx = 22 * side; hy = -405; break;
-  }
+  const { pos, pose } = resolveArm(spec, side, t, walk);
+  const { ex, ey, hx, hy } = pos;
   const mx = (sx + ex) / 2, my = (sy + ey) / 2;
   return (
     <g>
-      {/* forearm (skin) */}
       <path d={`M${ex},${ey} L${hx},${hy}`} stroke={INK2} strokeWidth={19} strokeLinecap="round" />
       <path d={`M${ex},${ey} L${hx},${hy}`} stroke={longSleeve ? sleeve : look.skin} strokeWidth={13} strokeLinecap="round" />
-      {/* upper arm (sleeve) */}
       <path d={`M${sx},${sy} Q${mx + 6 * side},${my} ${ex},${ey}`} stroke={INK2} strokeWidth={26} strokeLinecap="round" fill="none" />
       <path d={`M${sx},${sy} Q${mx + 6 * side},${my} ${ex},${ey}`} stroke={sleeve} strokeWidth={20} strokeLinecap="round" fill="none" />
       {longSleeve ? <circle cx={hx - (hx - ex) * 0.12} cy={hy - (hy - ey) * 0.12} r={9} fill={shade(sleeve, 0.08)} stroke={INK2} strokeWidth={2} /> : null}
-      {/* hand with thumb */}
       <g transform={`translate(${hx},${hy})`}>
         <ellipse cx={0} cy={6} rx={12} ry={14} fill={look.skin} stroke={INK2} strokeWidth={2.6} />
         <path d={`M${-9 * side},0 q${-8 * side},-6 ${-6 * side},-14`} stroke={INK2} strokeWidth={2.4} fill={look.skin} />
@@ -336,14 +409,23 @@ const Arm2Path: React.FC<{ side: 1 | -1; pose: Arm2; t: number; look: Look2; wal
   );
 };
 
-const Head2: React.FC<{ look: Look2; kind: Kind2; t: number; expr: Expr2; talking: boolean; tears?: boolean; seed: number }> = ({ look, kind, t, expr, talking, tears, seed }) => {
+const Head2: React.FC<{ look: Look2; kind: Kind2; t: number; expr: Expr2; talking: boolean; tears?: boolean; seed: number; walkPh?: number | null }> = ({ look, kind, t, expr, talking, tears, seed, walkPh = null }) => {
   const cy = -448;
-  const blinkT = (t + seed * 0.73) % 3.6;
-  const blink = blinkT < 0.13;
+  // irregular blinks (2.4–4.6 s apart)
+  const bi = Math.floor((t + seed * 0.73) / 3.5);
+  const blinkT = (t + seed * 0.73) - bi * 3.5 - hash(bi + seed) * 2.2;
+  const blink = blinkT > 0 && blinkT < 0.14;
+  // eye saccades: a new look target every ~1.6 s, eased in over 0.12 s
+  const gi = Math.floor((t + seed) / 1.6);
+  const gk = ease(((t + seed) - gi * 1.6) / 0.12);
+  const gx0 = (hash(gi - 1 + seed * 7) - 0.5) * 6, gx1 = (hash(gi + seed * 7) - 0.5) * 6;
+  const gy0 = (hash(gi - 1 + seed * 3) - 0.5) * 3, gy1 = (hash(gi + seed * 3) - 0.5) * 3;
+  const gx = gx0 + (gx1 - gx0) * gk;
+  const gy = gy0 + (gy1 - gy0) * gk;
   const open = talking ? (Math.sin(t * 21) * 0.5 + 0.5) * (0.55 + 0.45 * Math.sin(t * 6.3)) : 0;
   const o = look.outfit;
   const hoodColor = o.type === "sari" ? `url(#pat-${kind})` : undefined;
-  const brow = expr === "sad" || expr === "cry" || expr === "worried" ? -7 : expr === "angry" ? 8 : expr === "shock" ? -10 : 0;
+  const brow = (expr === "sad" || expr === "cry" || expr === "worried" ? -7 : expr === "angry" ? 8 : expr === "shock" ? -10 : 0) - (talking ? Math.max(0, Math.sin(t * 3.3)) * 4 : 0);
   const lidDrop = expr === "sad" || expr === "cry" ? 5 : expr === "angry" ? 6 : 0;
   const skinShade = shade(look.skin, 0.12);
   return (
@@ -367,7 +449,7 @@ const Head2: React.FC<{ look: Look2; kind: Kind2; t: number; expr: Expr2; talkin
       <path d={`M-56,${cy - 20} Q-58,${cy - 72} 0,${cy - 74} Q58,${cy - 72} 56,${cy - 20} Q56,${cy + 40} 26,${cy + 62} Q0,${cy + 74} -26,${cy + 62} Q-56,${cy + 40} -56,${cy - 20} Z`} fill={look.skin} stroke={INK2} strokeWidth={SW} />
       <path d={`M30,${cy - 60} Q56,${cy - 30} 52,${cy + 14} Q46,${cy + 46} 22,${cy + 64} Q44,${cy + 30} 40,${cy - 10} Z`} fill={skinShade} opacity={0.55} />
       {/* hair */}
-      <Hair look={look} cy={cy} />
+      <Hair look={look} cy={cy} swing={Math.sin(t * 2.6 + seed) * 4 + (walkPh === null ? 0 : Math.sin(walkPh) * 8)} />
       {/* wrinkles */}
       {look.old ? (
         <g stroke={shade(look.skin, 0.28)} strokeWidth={2} fill="none" strokeLinecap="round">
@@ -386,9 +468,9 @@ const Head2: React.FC<{ look: Look2; kind: Kind2; t: number; expr: Expr2; talkin
           ) : (
             <g>
               <path d={`M${d * 22 - 14},${cy - 4} Q${d * 22},${cy - 16 - (expr === "shock" ? 5 : 0)} ${d * 22 + 14},${cy - 4} Q${d * 22},${cy + 6} ${d * 22 - 14},${cy - 4} Z`} fill="#fff" stroke={INK2} strokeWidth={2} />
-              <circle cx={d * 22 + 1} cy={cy - 4} r={expr === "shock" ? 5.5 : 7} fill="#4a2c1a" />
-              <circle cx={d * 22 + 1} cy={cy - 4} r={3.4} fill="#120a06" />
-              <circle cx={d * 22 + 3.5} cy={cy - 7} r={2} fill="#fff" />
+              <circle cx={d * 22 + 1 + gx} cy={cy - 4 + gy} r={expr === "shock" ? 5.5 : 7} fill="#4a2c1a" />
+              <circle cx={d * 22 + 1 + gx} cy={cy - 4 + gy} r={3.4} fill="#120a06" />
+              <circle cx={d * 22 + 3.5 + gx} cy={cy - 7 + gy} r={2} fill="#fff" />
               <path d={`M${d * 22 - 15},${cy - 4 + lidDrop * 0.2} Q${d * 22},${cy - 17 + lidDrop} ${d * 22 + 15},${cy - 5}`} stroke={INK2} strokeWidth={3.6} fill="none" strokeLinecap="round" />
               {look.female && !look.old ? <path d={`M${d * 22 + d * 14},${cy - 6} l${d * 6},-4`} stroke={INK2} strokeWidth={2.4} /> : null}
             </g>
@@ -434,7 +516,7 @@ const Head2: React.FC<{ look: Look2; kind: Kind2; t: number; expr: Expr2; talkin
   );
 };
 
-const Hair: React.FC<{ look: Look2; cy: number }> = ({ look, cy }) => {
+const Hair: React.FC<{ look: Look2; cy: number; swing?: number }> = ({ look, cy, swing = 0 }) => {
   const h = look.hair;
   const hl = shade(h, -0.6);
   switch (look.hairStyle) {
@@ -484,7 +566,7 @@ const Hair: React.FC<{ look: Look2; cy: number }> = ({ look, cy }) => {
         <g>
           <path d={`M-58,${cy} Q-64,${cy - 84} 0,${cy - 84} Q64,${cy - 84} 58,${cy} Q52,${cy - 44} 0,${cy - 56} Q-52,${cy - 44} -58,${cy} Z`} fill={h} stroke={INK2} strokeWidth={SW} />
           {[-1, 1].map((d) => (
-            <g key={d}>
+            <g key={d} transform={`rotate(${swing}, ${d * 60}, ${cy})`}>
               {[0, 1, 2, 3].map((i) => (
                 <ellipse key={i} cx={d * 60} cy={cy + 10 + i * 22} rx={11} ry={13} fill={h} stroke={INK2} strokeWidth={2} />
               ))}

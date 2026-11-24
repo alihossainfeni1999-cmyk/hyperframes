@@ -12,6 +12,7 @@ Talk to the user in **Bangla**. Always write a **new, original** story — never
 
 Use `remotion-3d/src/story2d/CharacterV2.tsx` + `SetsV2.tsx` (demo: composition `Story2DDemo`). More realistic proportions, cel shading, detailed eyes, patterned clothes:
 `<Person2 kind="mother|bhabi|rafiq|brother|father|girl|boy" expr="neutral|smile|laugh|sad|cry|angry|shock|worried" arm="down|wave|point|phone|hold|reach|hips|feed|bag|pray|chin" talking walk tears headTilt facing size/>`.
+Motion: `arm`/`armL` accept keyframes `[{t, pose}]` that blend over 0.4 s; `moveAlong(t, t0, t1, x0, x1)` gives an eased walk (x, walk phase, facing) with no foot sliding; `talking` adds head nods, brow lifts and an `explain` hand gesture; `hop` for jumping kids; breathing, weight shift, eye saccades, irregular blinks, gamcha/braid swing are automatic (demo: `MotionDemo`).
 Render `<PatternDefs/>` once inside each `<svg>` (sari, lungi, gamcha, frock patterns). Background: `Courtyard2` (+ `Vignette2`). Add new looks to `LOOKS2`; port other sets from `mayer-bank/Sets.tsx` in the same detailed style when a story needs them.
 
 ## Pipeline

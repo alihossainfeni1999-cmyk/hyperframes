@@ -73,3 +73,53 @@ def main(src, out):
 if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "motion", "thumb_base.png"),
          os.path.join(HERE, "out", "thumbnail.jpg"))
+
+
+def vertical(src, out):
+    """9:16 cover (1080x1920): title on top, Motaleb vs Bablu stacked, tag at the bottom."""
+    VW, VH = 1080, 1920
+    base = Image.open(src).convert("RGB")
+    bw, bh = base.size
+    # blurred, darkened full-bleed background
+    s = max(VW / bw, VH / bh)
+    bg = base.resize((round(bw * s), round(bh * s)), Image.LANCZOS)
+    x0 = (bg.width - VW) // 2
+    bg = bg.crop((x0, 0, x0 + VW, VH)).filter(ImageFilter.GaussianBlur(28))
+    bg = Image.blend(bg, Image.new("RGB", (VW, VH), (10, 8, 6)), 0.55)
+
+    PH = 620                                   # panel height
+    def panel(box):                            # box in base-image fractions (x0, y0, x1, y1)
+        bx = tuple(round(v * (bw if i % 2 == 0 else bh)) for i, v in enumerate(box))
+        return base.crop(bx).resize((VW, PH), Image.LANCZOS)
+    top = panel((0.0, 0.26, 0.53, 0.94))       # Motaleb, shouting
+    bot = panel((0.47, 0.24, 1.0, 0.92))       # Bablu with the phone
+    y_top = 430; y_bot = y_top + PH + 40
+    bg.paste(top, (0, y_top)); bg.paste(bot, (0, y_bot))
+    d = ImageDraw.Draw(bg)
+    for y in (y_top, y_bot):
+        d.rectangle((0, y, VW, y + PH), outline=(0, 0, 0), width=8)
+    # yellow lightning strip between the panels
+    yb = y_top + PH
+    d.rectangle((0, yb, VW, yb + 40), fill=(255, 214, 10))
+    zig = [(0, yb + 40)] + [(x, yb + (6 if (x // 60) % 2 else 34)) for x in range(0, VW + 60, 60)] + [(VW, yb + 40)]
+    d.polygon(zig, fill=(20, 16, 12))
+    vs = font("anek-bangla", 700, 120)
+    t = "বনাম"; tw = text_w(d, t, vs)
+    d.ellipse((VW / 2 - 150, yb - 110, VW / 2 + 150, yb + 150), fill=(214, 40, 40), outline=(0, 0, 0), width=8)
+    outlined(d, (VW / 2 - tw / 2, yb - 92), t, vs, (255, 255, 255), (0, 0, 0), 6)
+
+    title = font("anek-bangla", 700, 132)
+    for line, y in (("চায়ের কাপে", 18), ("ঝড়!", 190)):
+        lw = text_w(d, line, title)
+        outlined(d, (VW / 2 - lw / 2 + 7, y + 8), line, title, (0, 0, 0), (0, 0, 0), 14)
+        outlined(d, (VW / 2 - lw / 2, y), line, title, (255, 214, 10), (0, 0, 0), 14)
+
+    sub = font("hind-siliguri", 700, 60)
+    txt = "এক কাপ চা, হাজারটা মতামত"
+    tw = text_w(d, txt, sub); bx = d.textbbox((0, 0), txt, font=sub[0]); th = bx[3] - bx[1]
+    py = y_bot + PH + 46
+    d.rounded_rectangle((VW / 2 - tw / 2 - 30, py - 14, VW / 2 + tw / 2 + 30, py + th + 40), radius=20,
+                        fill=(214, 40, 40), outline=(0, 0, 0), width=6)
+    outlined(d, (VW / 2 - tw / 2, py - bx[1] + 6), txt, sub, (255, 255, 255), (0, 0, 0), 4)
+    bg.save(out, quality=92)
+    print("saved", out)

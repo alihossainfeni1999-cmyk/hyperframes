@@ -1,0 +1,40 @@
+{
+ "fps": 30,
+ "duration": {
+  "en": 35
+ },
+ "sections": {
+  "en": [
+   0,
+   4.6,
+   9.2,
+   13.9,
+   18.8,
+   25.4,
+   30.0,
+   35
+  ]
+ },
+ "cues": {
+  "s3_stamp": 2.4,
+  "s4_hits": [
+   0.9,
+   1.7,
+   2.5,
+   3.3,
+   4.1
+  ],
+  "s5_dim": 1.0
+ },
+ "lines": {
+  "en": [
+   "Full, but still can't stop thinking about food? That's food noise.",
+   "Researchers describe it as persistent, unwanted thoughts about food.",
+   "It's not a diagnosis, and scientists still lack one agreed definition.",
+   "Food cues, like smells or ads, may fire up brain reward circuits.",
+   "Brain scans suggest GLP-1 drugs like semaglutide change responses to food cues.",
+   "Many users report quieter food thoughts, though evidence is still early.",
+   "If food thoughts take over your day, talk to a doctor."
+  ]
+ }
+}

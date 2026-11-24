@@ -1,0 +1,618 @@
+[
+ {
+  "text": "Full,",
+  "startMs": 340,
+  "endMs": 736,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "but",
+  "startMs": 736,
+  "endMs": 935,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "still",
+  "startMs": 935,
+  "endMs": 1212,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "can't",
+  "startMs": 1212,
+  "endMs": 1489,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "stop",
+  "startMs": 1489,
+  "endMs": 1727,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "thinking",
+  "startMs": 1727,
+  "endMs": 2124,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "about",
+  "startMs": 2124,
+  "endMs": 2401,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "food?",
+  "startMs": 2401,
+  "endMs": 2797,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "That's",
+  "startMs": 2797,
+  "endMs": 3115,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "food",
+  "startMs": 3115,
+  "endMs": 3352,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "noise.",
+  "startMs": 3352,
+  "endMs": 3788,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "Researchers",
+  "startMs": 4790,
+  "endMs": 5385,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "describe",
+  "startMs": 5385,
+  "endMs": 5843,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "it",
+  "startMs": 5843,
+  "endMs": 6026,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "as",
+  "startMs": 6026,
+  "endMs": 6209,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "persistent,",
+  "startMs": 6209,
+  "endMs": 6941,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "unwanted",
+  "startMs": 6941,
+  "endMs": 7399,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "thoughts",
+  "startMs": 7399,
+  "endMs": 7857,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "about",
+  "startMs": 7857,
+  "endMs": 8177,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "food.",
+  "startMs": 8177,
+  "endMs": 8635,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "It's",
+  "startMs": 9390,
+  "endMs": 9663,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "not",
+  "startMs": 9663,
+  "endMs": 9890,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "a",
+  "startMs": 9890,
+  "endMs": 10026,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "diagnosis,",
+  "startMs": 10026,
+  "endMs": 10708,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "and",
+  "startMs": 10708,
+  "endMs": 10936,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "scientists",
+  "startMs": 10936,
+  "endMs": 11481,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "still",
+  "startMs": 11481,
+  "endMs": 11799,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "lack",
+  "startMs": 11799,
+  "endMs": 12072,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "one",
+  "startMs": 12072,
+  "endMs": 12299,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "agreed",
+  "startMs": 12299,
+  "endMs": 12663,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "definition.",
+  "startMs": 12663,
+  "endMs": 13390,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "Food",
+  "startMs": 14090,
+  "endMs": 14382,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "cues,",
+  "startMs": 14382,
+  "endMs": 14869,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "like",
+  "startMs": 14869,
+  "endMs": 15161,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "smells",
+  "startMs": 15161,
+  "endMs": 15551,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "or",
+  "startMs": 15551,
+  "endMs": 15745,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "ads,",
+  "startMs": 15745,
+  "endMs": 16184,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "may",
+  "startMs": 16184,
+  "endMs": 16427,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "fire",
+  "startMs": 16427,
+  "endMs": 16719,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "up",
+  "startMs": 16719,
+  "endMs": 16914,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "brain",
+  "startMs": 16914,
+  "endMs": 17255,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "reward",
+  "startMs": 17255,
+  "endMs": 17644,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "circuits.",
+  "startMs": 17644,
+  "endMs": 18326,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "Brain",
+  "startMs": 18990,
+  "endMs": 19420,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "scans",
+  "startMs": 19420,
+  "endMs": 19851,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "suggest",
+  "startMs": 19851,
+  "endMs": 20404,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "GLP-1",
+  "startMs": 20404,
+  "endMs": 20834,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "drugs",
+  "startMs": 20834,
+  "endMs": 21265,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "like",
+  "startMs": 21265,
+  "endMs": 21634,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "semaglutide",
+  "startMs": 21634,
+  "endMs": 22433,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "change",
+  "startMs": 22433,
+  "endMs": 22925,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "responses",
+  "startMs": 22925,
+  "endMs": 23601,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "to",
+  "startMs": 23601,
+  "endMs": 23847,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "food",
+  "startMs": 23847,
+  "endMs": 24216,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "cues.",
+  "startMs": 24216,
+  "endMs": 24830,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "Many",
+  "startMs": 25590,
+  "endMs": 25851,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "users",
+  "startMs": 25851,
+  "endMs": 26155,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "report",
+  "startMs": 26155,
+  "endMs": 26503,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "quieter",
+  "startMs": 26503,
+  "endMs": 26894,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "food",
+  "startMs": 26894,
+  "endMs": 27155,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "thoughts,",
+  "startMs": 27155,
+  "endMs": 27764,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "though",
+  "startMs": 27764,
+  "endMs": 28111,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "evidence",
+  "startMs": 28111,
+  "endMs": 28546,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "is",
+  "startMs": 28546,
+  "endMs": 28720,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "still",
+  "startMs": 28720,
+  "endMs": 29024,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "early.",
+  "startMs": 29024,
+  "endMs": 29502,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "If",
+  "startMs": 30190,
+  "endMs": 30343,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "food",
+  "startMs": 30343,
+  "endMs": 30571,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "thoughts",
+  "startMs": 30571,
+  "endMs": 30953,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "take",
+  "startMs": 30953,
+  "endMs": 31182,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "over",
+  "startMs": 31182,
+  "endMs": 31411,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "your",
+  "startMs": 31411,
+  "endMs": 31639,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "day,",
+  "startMs": 31639,
+  "endMs": 31983,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "talk",
+  "startMs": 31983,
+  "endMs": 32212,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "to",
+  "startMs": 32212,
+  "endMs": 32364,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "a",
+  "startMs": 32364,
+  "endMs": 32479,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "doctor.",
+  "startMs": 32479,
+  "endMs": 32936,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ }
+]

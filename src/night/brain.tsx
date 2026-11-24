@@ -29,7 +29,7 @@ export const useBrainLoaded = () => {
 
 export type Look = {color: string; glow?: number; opacity?: number};
 const CORTEX = '#e9b7ad';
-const DEEP: Record<string, string> = {deep: '#d98f8f', cerebellum: '#d9a3a0', amygdala: '#e07a7a', dmn: CORTEX, prefrontal: CORTEX, cortex: CORTEX};
+const DEEP: Record<string, string> = {striatum: '#d98f8f', deep: '#d98f8f', cerebellum: '#d9a3a0', amygdala: '#e07a7a', dmn: CORTEX, prefrontal: CORTEX, cortex: CORTEX};
 export const baseLook = (k: PartKey): Look => ({color: DEEP[BRAIN[k].group] ?? CORTEX});
 
 // Brain in body space (mm, z-up) centred on the brain, scaled to world units.

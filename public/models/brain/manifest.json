@@ -544,5 +544,61 @@
    284.77,
    1712.51
   ]
+ },
+ "caud_l": {
+  "name": "left caudate nucleus",
+  "group": "striatum",
+  "center": [
+   16.73,
+   -101.42,
+   1565.33
+  ],
+  "size": [
+   30.05,
+   60.04,
+   35.04
+  ]
+ },
+ "caud_r": {
+  "name": "right caudate nucleus",
+  "group": "striatum",
+  "center": [
+   -18.05,
+   -101.42,
+   1565.32
+  ],
+  "size": [
+   30.08,
+   60.04,
+   35.05
+  ]
+ },
+ "put_l": {
+  "name": "left putamen",
+  "group": "striatum",
+  "center": [
+   23.84,
+   -105.95,
+   1565.02
+  ],
+  "size": [
+   17.24,
+   40.42,
+   24.65
+  ]
+ },
+ "put_r": {
+  "name": "right putamen",
+  "group": "striatum",
+  "center": [
+   -25.14,
+   -105.94,
+   1565.03
+  ],
+  "size": [
+   17.27,
+   40.44,
+   24.65
+  ]
  }
 }

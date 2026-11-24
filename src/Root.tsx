@@ -5,6 +5,7 @@ import {Thumbnail} from './short/Thumbnail';
 import {Atlas} from './short/Atlas';
 import {Night, nightDuration} from './night/Night';
 import {MosquitoShort, mosquitoDuration} from './mosquito/MosquitoShort';
+import {FoodNoise, foodNoiseDuration} from './foodnoise/FoodNoise';
 
 export const Root: React.FC = () => (
   <>
@@ -17,6 +18,8 @@ export const Root: React.FC = () => (
     <Composition id="NightBangla" component={Night} durationInFrames={nightDuration('bn')} fps={30} width={1080} height={1920} defaultProps={{lang: 'bn' as const}} />
     {/* Factomind 3D: "Why do mosquitoes bite some people more?" */}
     <Composition id="Mosquito" component={MosquitoShort} durationInFrames={mosquitoDuration} fps={30} width={1080} height={1920} />
+    {/* Factomind 3D: "What is food noise?" */}
+    <Composition id="FoodNoise" component={FoodNoise} durationInFrames={foodNoiseDuration} fps={30} width={1080} height={1920} />
     <Composition id="Atlas" component={Atlas} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{rotY: 0.5}} />
     <Composition id="Short" component={Short} durationInFrames={1800} fps={30} width={1080} height={1920} />
     {/* Bangla version */}

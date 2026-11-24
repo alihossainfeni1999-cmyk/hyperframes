@@ -1,6 +1,7 @@
 import { Composition } from "remotion";
 import { Video, videoSchemaDefaults } from "./Video";
 import { BadMemories, TOTAL_FRAMES } from "./bad-memories/BadMemories";
+import { MayerBank, TOTAL as MAYER_TOTAL } from "./mayer-bank/Story";
 
 const FPS = 30;
 const DURATION_SECONDS = 10;
@@ -37,6 +38,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+      {/* Bangla 2D cartoon drama: "মায়ের মাটির ব্যাংক" (16:9) */}
+      <Composition id="MayerBank" component={MayerBank} durationInFrames={MAYER_TOTAL} fps={FPS} width={1920} height={1080} />
     </>
   );
 };

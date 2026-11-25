@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {BodyState, CameraRig, Environment} from './three/Body';
 import {RealBody} from './three/RealBody';
@@ -20,9 +20,9 @@ const SCENES: Scene[] = TL.scenes;
 type Cam = {t: V3; r: number; ang: number; cy: number; lat: number};
 const FULL: Cam = {t: [0, 1.0, 0], r: 3.3, ang: 0.25, cy: 1.15, lat: -0.42};
 const CAMS: Record<string, Cam> = {
-  heart: {t: [0.02, 1.25, 0.03], r: 1.05, ang: 0.35, cy: 1.3, lat: -0.13},
+  heart: {t: [0.02, 1.25, 0.03], r: 1.35, ang: 0.35, cy: 1.3, lat: -0.13},
   lungs: {t: [0, 1.26, 0.01], r: 1.35, ang: 0.2, cy: 1.3, lat: -0.17},
-  brain: {t: [0, 1.58, 0], r: 0.85, ang: 0.45, cy: 1.62, lat: -0.11},
+  brain: {t: [0, 1.58, 0], r: 1.0, ang: 0.45, cy: 1.62, lat: -0.11},
   eyes: {t: [0, 1.55, 0.05], r: 0.55, ang: 0.3, cy: 1.57, lat: -0.07},
   gut: {t: [0, 0.97, 0.02], r: 1.3, ang: 0.2, cy: 1.05, lat: -0.16},
   liver: {t: [-0.02, 1.12, 0.02], r: 1.0, ang: -0.3, cy: 1.18, lat: -0.12},
@@ -276,6 +276,7 @@ export const FullVideo: React.FC = () => {
       <div style={{position: 'absolute', right: 40, bottom: 18, fontFamily: 'Inter, Arial', fontSize: 14, color: 'rgba(160,200,230,0.45)'}}>3D anatomy: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 JP</div>
       <AbsoluteFill style={{background: '#000', opacity: 1 - smooth(ramp(t, 0, 1.0))}} />
       <O.Outro t={t} start={outroStart} />
+      <Audio src={staticFile('full_mix.m4a')} />
     </AbsoluteFill>
   );
 };

@@ -15,6 +15,7 @@ export type BodyState = {
   dim: number; // 0..1 dims the non-highlighted organs
   head: number; // 0..1 head/eye glow
   spin: number; // body rotation (rad)
+  cells: number; // 0..1 floating blood cells
 };
 
 type Cam = {pos: [number, number, number]; target: [number, number, number]; fov: number};

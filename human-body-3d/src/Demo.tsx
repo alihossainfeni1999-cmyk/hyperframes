@@ -3,8 +3,11 @@ import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remoti
 import {ThreeCanvas} from '@remotion/three';
 import {BodyState, CameraRig, Environment} from './three/Body';
 import {RealBody} from './three/RealBody';
+import * as O from './Overlays';
 
-export const DEMO_SECONDS = 75;
+const CHUNKS_CACHE: {v: any} = {v: null};
+
+export const DEMO_SECONDS = 78.5;
 const FPS = 30;
 
 // ---------- helpers ----------
@@ -229,7 +232,7 @@ const Hud: React.FC<{t: number; sim: number}> = ({t, sim}) => {
             <div style={{fontSize: 24, letterSpacing: 3, color: v.c, fontWeight: 700}}>{v.k}</div>
             <div style={{fontSize: 34, fontWeight: 700, color: '#fff'}}>
               <span style={{color: 'rgba(255,255,255,0.45)', fontSize: 26}}>{v.from} → </span>
-              {flip ? v.to : v.from}
+              {countVal(v.from, v.to, ramp(t, v.t + 0.3, v.t + 1.4), flip)}
             </div>
           </div>
         );
@@ -240,6 +243,15 @@ const Hud: React.FC<{t: number; sim: number}> = ({t, sim}) => {
       <div style={{display: 'none'}}>{sim}</div>
     </div>
   );
+};
+
+const countVal = (from: string, to: string, p: number, flip: boolean) => {
+  const a = parseFloat(from), m = to.match(/^([\d.]+)(.*)$/);
+  if (!isNaN(a) && m) {
+    const b = parseFloat(m[1]);
+    return `${Math.round(a + (b - a) * smooth(p))}${p > 0 ? m[2] : ''}`;
+  }
+  return flip ? to : from;
 };
 
 const Tag: React.FC<{t: number; a: number; b: number; small: string; big: string}> = ({t, a, b, small, big}) => {
@@ -290,9 +302,18 @@ export const Demo: React.FC = () => {
     dim: Math.max(win(t, 21.6, 24.7, 0.3), win(t, 28.9, 34.1, 0.4) * 0.8, win(t, 54.3, 59.8, 0.4) * 0.6),
     head: win(t, 56.0, 57.6, 0.3),
     spin: 0,
+    cells: win(t, 3.5, 73.6, 1.2) * 0.85,
   };
 
   const {pos, target} = camAt(t);
+  const e = smooth(explode);
+  const P = (p: [number, number, number]) => O.project(p, pos, target, 35);
+  const heartP = P([0.022 + 0.45 * e, 1.251 + 0.08 * e, 0.026 + 0.42 * e]);
+  const brainP = P([0, 1.579 + 0.3 * e, -0.005]);
+  const eyeP = P([0.0, 1.545, 0.07]);
+  const lungP = P([0.09, 1.3, 0.02]);
+  const liverP = P([-0.04, 1.13, 0.05]);
+  if (!CHUNKS_CACHE.v) CHUNKS_CACHE.v = O.buildChunks(CAPTIONS);
   const flash = win(t, HORN, HORN + 0.7, 0.05);
   const freeze = smooth(ramp(t, FREEZE - 0.2, FREEZE + 0.6));
   const endFade = smooth(ramp(t, 73.6, 74.6));
@@ -330,20 +351,28 @@ export const Demo: React.FC = () => {
         <AbsoluteFill style={{border: `${6 * freeze}px solid rgba(140,230,255,${0.5 * freeze})`, boxSizing: 'border-box'}} />
       ) : null}
 
-      <Title t={t} />
-      <Chip t={t} a={21.7} b={23.1} label="HEART" color="#ff4d6d" sub="here..." />
-      <Chip t={t} a={23.1} b={24.7} label="BRAIN" color="#ff7ac8" sub="...there" />
+      <O.Fonts />
+      <O.HudFrame t={t} />
+      <O.KineticTitle t={t} />
+      <O.Callout t={t} a={21.75} b={23.1} x={heartP.x} y={heartP.y} label="HEART" sub="here..." color="#ff3b4a" side={-1} r={110} />
+      <O.Callout t={t} a={23.15} b={24.7} x={brainP.x} y={brainP.y} label="BRAIN" sub="...there" color="#ff7ac8" side={-1} r={110} />
+      <O.Callout t={t} a={54.5} b={55.9} x={heartP.x} y={heartP.y} label="HEART" sub="beating faster" color="#ff3b4a" side={1} r={60} />
+      <O.Callout t={t} a={56.0} b={57.4} x={eyeP.x} y={eyeP.y} label="PUPILS" sub="widen" color="#7cf0ff" side={1} r={55} />
+      <O.Callout t={t} a={57.6} b={59.6} x={lungP.x} y={lungP.y} label="LUNGS" sub="faster breathing" color="#38e1ff" side={1} r={80} />
+      <O.Callout t={t} a={59.8} b={61.6} x={liverP.x} y={liverP.y} label="LIVER" sub="releases sugar" color="#FFD400" side={1} r={60} />
       <Systems t={t} />
       <Tag t={t} a={42.2} b={47.6} small="CHAPTER 0" big="ONE MOMENT" />
       <Hud t={t} sim={sim} />
-      <Caption t={t} />
+      <O.KineticCaption t={t} chunks={CHUNKS_CACHE.v} />
+      <O.Slam t={t} a={47.95} b={49.0} text="BEEEP!" color="#FF3B4A" />
+      <O.Slam t={t} a={70.0} b={71.3} text="TIME FROZEN" color="#9fe8ff" top={70} />
+      <O.Watermark t={t} />
 
       <div style={{position: 'absolute', right: 40, bottom: 18, fontFamily: font, fontSize: 14, color: 'rgba(160,200,230,0.45)'}}>3D anatomy: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 JP</div>
-      {/* top-right brand bug */}
-      <div style={{position: 'absolute', right: 60, top: 46, fontFamily: font, fontSize: 18, letterSpacing: 5, color: 'rgba(160,215,255,0.75)', fontWeight: 600}}>HUMAN BODY · 3D</div>
 
       <AbsoluteFill style={{background: '#000', opacity: Math.max(startFade, endFade * 0.0)}} />
       <AbsoluteFill style={{background: '#eaf8ff', opacity: endFade * 0.9}} />
+      <O.Outro t={t} start={74.4} />
 
       {/* audio */}
       <Audio src={staticFile('sfx/pad.wav')} volume={(f) => 0.22 * (1 - smooth(ramp(f / FPS, FREEZE, FREEZE + 1.5))) + 0.08} />

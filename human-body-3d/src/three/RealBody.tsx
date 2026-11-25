@@ -145,6 +145,49 @@ export const EXPLODE_DIR: Record<string, [number, number, number]> = {
   vessels: [0, 0, 0],
 };
 
+let glowTex: THREE.Texture | null = null;
+const getGlow = () => {
+  if (glowTex) return glowTex;
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d')!;
+  const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(255,255,255,1)');
+  gr.addColorStop(0.25, 'rgba(255,255,255,0.45)');
+  gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 128, 128);
+  glowTex = new THREE.CanvasTexture(c);
+  return glowTex;
+};
+const glowMat = (color: string) =>
+  new THREE.SpriteMaterial({map: getGlow(), color: new THREE.Color(color), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false});
+let heartGlow: THREE.SpriteMaterial | null = null;
+let brainGlow: THREE.SpriteMaterial | null = null;
+
+// Floating red blood cells (instanced, deterministic)
+const N_CELLS = 260;
+let cellMesh: THREE.InstancedMesh | null = null;
+const cellSeeds: number[][] = [];
+const getCells = () => {
+  if (cellMesh) return cellMesh;
+  const geo = new THREE.TorusGeometry(0.009, 0.0055, 10, 24);
+  const mat = organMat('#a3101c', '#ff6a6a', 0.9);
+  mat.depthWrite = true;
+  cellMesh = new THREE.InstancedMesh(geo, mat, N_CELLS);
+  for (let i = 0; i < N_CELLS; i++) {
+    const r = (k: number) => {
+      const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453;
+      return x - Math.floor(x);
+    };
+    const ang = r(1) * Math.PI * 2;
+    const rad = 0.45 + r(2) * 1.6;
+    cellSeeds.push([ang, rad, r(3) * 2.2, r(4) * 6.28, r(5) * 6.28, 0.6 + r(6) * 0.8, r(7)]);
+  }
+  return cellMesh;
+};
+const dummy = new THREE.Object3D();
+
 type Mats = Record<Name, THREE.ShaderMaterial>;
 let mats: Mats | null = null;
 const getMats = (): Mats => {
@@ -223,8 +266,36 @@ export const RealBody: React.FC<{s: BodyState}> = ({s}) => {
     return <mesh key={n} geometry={geos[n]} material={mat} position={pos} scale={sc} renderOrder={op < 0.99 ? 2 : 1} />;
   });
 
+  if (!heartGlow) heartGlow = glowMat('#ff2a3a');
+  if (!brainGlow) brainGlow = glowMat('#ff8fd0');
+  const hd = EXPLODE_DIR.heart;
+  const hc = ORGAN_CENTER.heart;
+  heartGlow.opacity = (0.35 + 0.65 * beat) * (1 - 0.5 * s.dim * (1 - (s.hl.heart ?? 0))) * (s.reveal > 1.3 ? 1 : 0);
+  const hs = 0.28 * (1 + 0.35 * beat + 0.5 * (s.hl.heart ?? 0));
+  const bd = EXPLODE_DIR.brain;
+  const bc = ORGAN_CENTER.brain;
+  brainGlow.opacity = (0.15 + 0.6 * Math.max(s.head, s.hl.brain ?? 0)) * (s.reveal > 1.65 ? 1 : 0);
+
+  const cells = getCells();
+  (cells.material as THREE.ShaderMaterial).uniforms.uOpacity.value = s.cells;
+  (cells.material as THREE.ShaderMaterial).uniforms.uReveal.value = 10;
+  for (let i = 0; i < N_CELLS; i++) {
+    const [a0, rad, y0, rx, ry, sp, ph] = cellSeeds[i];
+    const a = a0 + s.flowTime * 0.05 * sp;
+    const y = ((y0 + s.flowTime * 0.04 * sp) % 2.2) - 0.1;
+    dummy.position.set(Math.cos(a) * rad, y + Math.sin(s.flowTime * 0.3 + ph * 6) * 0.03, Math.sin(a) * rad);
+    dummy.rotation.set(rx + s.flowTime * 0.2 * sp, ry + s.flowTime * 0.15, 0);
+    dummy.scale.setScalar(s.cells > 0.01 ? 1 : 0.0001);
+    dummy.updateMatrix();
+    cells.setMatrixAt(i, dummy.matrix);
+  }
+  cells.instanceMatrix.needsUpdate = true;
+
   return (
     <group rotation={[0, s.spin, 0]}>
+      <primitive object={cells} />
+      <sprite material={heartGlow} position={[hc[0] + hd[0] * ease, hc[1] + hd[1] * ease, hc[2] + hd[2] * ease + 0.02]} scale={[hs, hs, hs]} renderOrder={20} />
+      <sprite material={brainGlow} position={[bc[0] + bd[0] * ease, bc[1] + bd[1] * ease, bc[2] + bd[2] * ease]} scale={[0.34, 0.34, 0.34]} renderOrder={20} />
       <mesh geometry={geos.skeleton} material={m.skeleton} renderOrder={3} />
       {els}
       <mesh geometry={geos.vessels} material={m.vessels} renderOrder={2} visible={ease < 0.98} />

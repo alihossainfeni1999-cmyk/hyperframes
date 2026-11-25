@@ -1,0 +1,289 @@
+[
+ {
+  "id": "s01",
+  "visual": "title",
+  "label": "THE ENTIRE HUMAN BODY",
+  "sub": "How every system works together",
+  "text": "Right now, you are living inside the most complex machine in the known universe. It is running thousands of processes at the same time, it is repairing itself while you watch this, and almost all of it is happening without you noticing. Most videos about the human body treat it like a box of separate parts. A heart here. A brain there. But that is not how your body actually works. In the next twenty minutes, we are going to take the whole thing apart, system by system, and then put it back together, so you can see how every piece talks to every other piece, every single second."
+ },
+ {
+  "id": "s02",
+  "visual": "body",
+  "label": "ONE MOMENT",
+  "sub": "A car horn. Half a second.",
+  "text": "Let's start with a single moment. You are crossing a street. A car horn blasts right next to you. Before you have even had a conscious thought, your heart is already beating faster, your pupils have widened, your breathing has changed, sugar is pouring into your blood, and your muscles are ready to jump. All of that happens in well under a second. To understand how that is even possible, we need to freeze time, and zoom in."
+ },
+ {
+  "id": "s03",
+  "visual": "cells",
+  "label": "30 TRILLION CELLS",
+  "sub": "Plus roughly as many bacteria",
+  "text": "You are made of cells. Roughly thirty trillion human cells, according to one of the most careful estimates. And living in and on you are about the same number of bacterial cells, most of them in your gut. Every one of your cells is a tiny factory, burning fuel, building proteins, and sending out chemical messages. A single cell is impressive. But the real magic is that thirty trillion of them manage to act like one person."
+ },
+ {
+  "id": "s04",
+  "visual": "dna",
+  "label": "THE INSTRUCTION MANUAL",
+  "sub": "About 2 metres of DNA per cell",
+  "text": "Inside almost every one of those cells is a full copy of your instruction manual, your DNA. If you uncoiled the DNA from a single cell and stretched it out, it would be about two metres long, packed into a nucleus far too small to see. Now multiply that by trillions of cells. Laid end to end, the DNA in your body would stretch tens of billions of kilometres, enough for hundreds of round trips between the Earth and the Sun. And every time a cell divides, all of it gets copied, with astonishingly few mistakes."
+ },
+ {
+  "id": "s05",
+  "visual": "chapter",
+  "label": "CHAPTER 1",
+  "sub": "The Pump",
+  "text": "Chapter one. The pump. Because nothing in your body works for long without it."
+ },
+ {
+  "id": "s06",
+  "visual": "heart",
+  "label": "THE HEART",
+  "sub": "About 100,000 beats a day",
+  "text": "Your heart is a muscle roughly the size of your fist, and it never takes a day off. It beats around one hundred thousand times a day, and over an average lifetime, more than two and a half billion times. Each day it pushes something like seven thousand litres of blood around your body. And here is the strange part. Your heart does not need your brain to start each beat. It has its own built-in pacemaker, a small cluster of cells that fires an electrical pulse all by itself, over and over, for your entire life."
+ },
+ {
+  "id": "s07",
+  "visual": "heartbeat",
+  "label": "THE ELECTRIC BEAT",
+  "sub": "SA node → AV node → ventricles",
+  "text": "That pulse starts in the upper right chamber, at a spot called the sinoatrial node. It spreads across the top of the heart, squeezing the two upper chambers. Then it hits a kind of electrical checkpoint that delays it for a fraction of a second, just long enough for blood to drop into the lower chambers. Then the signal races down and the powerful lower chambers squeeze, sending blood out to the lungs and to the rest of the body. Lub. Dub. That sound you hear through a stethoscope is the valves slamming shut."
+ },
+ {
+  "id": "s08",
+  "visual": "vessels",
+  "label": "THE PIPES",
+  "sub": "Tens of thousands of kilometres",
+  "text": "The blood leaves the heart through a network of vessels so long that, by common estimates, it would wrap around the Earth more than twice. Most of that length is made of capillaries, vessels so narrow that red blood cells have to line up and squeeze through one at a time. That is where the real work happens. Oxygen and nutrients pass out through the capillary walls, and waste comes back in. A single blood cell can make the full trip around your body in about a minute."
+ },
+ {
+  "id": "s09",
+  "visual": "blood",
+  "label": "THE DELIVERY FLEET",
+  "sub": "~2 million new red cells per second",
+  "text": "And the cells doing that trip are constantly being replaced. Your bone marrow makes roughly two million new red blood cells every second. Each one lives for about four months, travelling hundreds of kilometres before it wears out and gets recycled. Red cells carry oxygen. White cells patrol for invaders. And tiny fragments called platelets wait for any leak, ready to plug it within seconds. Your blood is not just a liquid. It is a moving city."
+ },
+ {
+  "id": "s10",
+  "visual": "chapter",
+  "label": "CHAPTER 2",
+  "sub": "The Air Exchange",
+  "text": "Chapter two. The air exchange. Because all that blood is useless without oxygen."
+ },
+ {
+  "id": "s11",
+  "visual": "lungs",
+  "label": "THE LUNGS",
+  "sub": "Around 20,000 breaths a day",
+  "text": "You breathe something like twenty thousand times a day, mostly without thinking about it. Each breath travels down your windpipe, which splits into two, then splits again, and again, more than twenty times, like the branches of an upside down tree. At the very ends of the smallest branches are tiny air sacs called alveoli. You have hundreds of millions of them."
+ },
+ {
+  "id": "s12",
+  "visual": "alveoli",
+  "label": "ALVEOLI",
+  "sub": "A surface the size of a small apartment",
+  "text": "If you could unfold all those air sacs and lay them flat, they would cover something like seventy square metres, roughly the floor area of a small apartment, packed inside your chest. Each sac is wrapped in capillaries, and the wall between air and blood is thinner than a soap bubble. Oxygen slips across into the blood. Carbon dioxide slips out, and you breathe it away. And here is a connection most people miss. The urge to breathe is not mainly triggered by low oxygen. It is triggered by rising carbon dioxide in your blood, which your brainstem measures constantly."
+ },
+ {
+  "id": "s13",
+  "visual": "chapter",
+  "label": "CHAPTER 3",
+  "sub": "The Control Centre",
+  "text": "Chapter three. The control centre. The organ that is, right now, trying to understand itself."
+ },
+ {
+  "id": "s14",
+  "visual": "brain",
+  "label": "THE BRAIN",
+  "sub": "2% of your weight, ~20% of your energy",
+  "text": "Your brain weighs roughly one and a half kilograms, about two percent of your body weight. But it uses around twenty percent of your energy, even when you are resting. Inside it are around eighty six billion neurons, each connected to thousands of others. Different regions specialise. The back of the brain handles vision. A strip across the top maps your body for touch and movement. The front plans, decides, and stops you from saying things you would regret."
+ },
+ {
+  "id": "s15",
+  "visual": "neurons",
+  "label": "THE WIRING",
+  "sub": "Signals up to ~120 m/s",
+  "text": "Neurons talk with electricity and chemistry. A signal races along a nerve fibre as an electrical wave, and in the fastest, insulated fibres it can travel at more than one hundred metres per second. When it reaches the end, it releases chemical messengers that jump a tiny gap to the next cell. Every thought you have, every memory, every movement, is a pattern of these signals, firing in a particular order."
+ },
+ {
+  "id": "s16",
+  "visual": "brainsleep",
+  "label": "THE NIGHT SHIFT",
+  "sub": "Cleaning the brain while you sleep",
+  "text": "And your brain has a cleaning crew that mostly works the night shift. During deep sleep, fluid flows through the brain more freely, helping to wash away waste products that build up during the day. Researchers think this is one of the reasons sleep matters so much, and recent studies suggest this cleaning system becomes less efficient as we get older. So when you skip sleep, you are not just tired. You are skipping maintenance."
+ },
+ {
+  "id": "s17",
+  "visual": "chapter",
+  "label": "CHAPTER 4",
+  "sub": "The Fuel Line",
+  "text": "Chapter four. The fuel line. Where your body turns a sandwich into you."
+ },
+ {
+  "id": "s18",
+  "visual": "gut",
+  "label": "THE GUT",
+  "sub": "Several metres of intestine",
+  "text": "Digestion starts before you even swallow. Saliva already contains enzymes that begin breaking down starch. In the stomach, acid strong enough to eat through some metals goes to work, and the only reason it does not digest you is a thick layer of mucus that your stomach lining keeps renewing. Then food moves into the small intestine, which is around six metres long. Its inner wall is covered in millions of finger like folds, which give it an enormous surface for absorbing nutrients into the blood."
+ },
+ {
+  "id": "s19",
+  "visual": "gutbrain",
+  "label": "THE SECOND BRAIN",
+  "sub": "Hundreds of millions of neurons",
+  "text": "Your gut also has its own nervous system, with hundreds of millions of neurons, sometimes called the second brain. It can run digestion largely on its own. It talks to the real brain through a major nerve called the vagus nerve. And most of your body's serotonin, a chemical messenger linked to mood, is actually made in the gut, not the brain. The trillions of bacteria living there join the conversation too. Scientists are still mapping exactly how much they affect your health, and a recent large study even found that medicines taken years ago can leave lasting changes in that bacterial community."
+ },
+ {
+  "id": "s19a",
+  "visual": "chapter",
+  "label": "CHAPTER 5",
+  "sub": "The Filters",
+  "text": "Chapter five. The filters. The quiet organs that keep your blood clean."
+ },
+ {
+  "id": "s19b",
+  "visual": "liver",
+  "label": "THE LIVER",
+  "sub": "Hundreds of jobs, and it regrows",
+  "text": "Most of what is absorbed from your gut goes first to one place, the liver. It is your largest internal organ, and it does hundreds of jobs. It stores sugar and releases it when you need energy. It breaks down alcohol, medicines, and toxins. It makes bile to help digest fat, and it builds many of the proteins in your blood, including the ones that make it clot. And the liver has a superpower almost no other organ has. If part of it is removed, the rest can grow back to close to its original size, often within a few months."
+ },
+ {
+  "id": "s19c",
+  "visual": "kidneys",
+  "label": "THE KIDNEYS",
+  "sub": "Filtering ~180 litres a day",
+  "text": "Your two kidneys, each about the size of your fist, filter your entire blood supply many times every day. In total they process around one hundred and eighty litres of fluid daily, and then reabsorb almost all of it, keeping only about one or two litres as urine. Each kidney contains around a million tiny filtering units. They balance your salt, your water, and the acidity of your blood, and they even release a hormone that tells your bone marrow to make more red blood cells when oxygen runs low. Once again, one system quietly controlling another."
+ },
+ {
+  "id": "s20",
+  "visual": "chapter",
+  "label": "CHAPTER 6",
+  "sub": "The Frame",
+  "text": "Chapter six. The frame. The part of you that looks dead, but is very much alive."
+ },
+ {
+  "id": "s21",
+  "visual": "skeleton",
+  "label": "THE SKELETON",
+  "sub": "206 bones in an adult",
+  "text": "An adult has two hundred and six bones. But you were born with closer to three hundred. Many of them fuse together as you grow, like the plates of your skull. Bone is not a dead, dry material. It is living tissue, full of blood vessels and cells. And pound for pound, it is remarkably strong. Your thigh bone can handle forces many times your body weight every time you run or jump."
+ },
+ {
+  "id": "s22",
+  "visual": "bone",
+  "label": "CONSTANT REBUILDING",
+  "sub": "A new skeleton roughly every decade",
+  "text": "Inside your bones, two teams work against each other all the time. One team digs out old bone. The other team lays down new bone. Because of this constant remodelling, a large part of your skeleton gets replaced over roughly a decade. That is also how a broken bone heals. And the marrow in the middle of many bones is the factory that produces those millions of new blood cells every second. The frame and the delivery fleet are directly connected."
+ },
+ {
+  "id": "s22a",
+  "visual": "muscle",
+  "label": "THE MUSCLES",
+  "sub": "600+ muscles that pull, never push",
+  "text": "Wrapped around that frame are more than six hundred muscles. Every one of them can only pull, never push, which is why they work in pairs. When your biceps pulls your arm up, your triceps on the other side relaxes, and then they swap roles to straighten it again. Inside each muscle fibre, millions of tiny protein strands slide past each other, powered by the fuel your blood delivers. Muscles also make most of your body heat. That is why you shiver when you are cold. Your muscles are twitching on purpose, to warm you up."
+ },
+ {
+  "id": "s23",
+  "visual": "chapter",
+  "label": "CHAPTER 7",
+  "sub": "The Defence Force",
+  "text": "Chapter seven. The defence force. Your body's army, and its memory."
+ },
+ {
+  "id": "s24",
+  "visual": "immune",
+  "label": "THE IMMUNE SYSTEM",
+  "sub": "Fast responders and specialists",
+  "text": "Every day you breathe, eat, and touch millions of microbes. Most never get a chance. The first line of defence is your skin and the mucus in your airways. If something gets through, fast responder cells arrive within minutes, swallowing invaders whole and calling for backup. That call for backup is part of why an infected cut gets red, hot, and swollen. Blood flow increases, and the vessels become leaky, so more defenders can get out to the battlefield."
+ },
+ {
+  "id": "s25",
+  "visual": "memory",
+  "label": "CELLULAR MEMORY",
+  "sub": "Remembering invaders for decades",
+  "text": "Then the specialists arrive. These cells learn the exact shape of an invader and build weapons designed only for it, called antibodies. This takes days, which is why the first time you catch something, you feel sick for a while. But afterwards, some of these cells stay behind as memory cells, sometimes for decades. If the same invader ever returns, they recognise it instantly, and wipe it out before you notice. That is exactly the principle vaccines use."
+ },
+ {
+  "id": "s26",
+  "visual": "chapter",
+  "label": "CHAPTER 8",
+  "sub": "The Interface",
+  "text": "Chapter eight. The interface. How the outside world gets in."
+ },
+ {
+  "id": "s27",
+  "visual": "skin",
+  "label": "THE SKIN",
+  "sub": "Your largest organ",
+  "text": "Your skin is your largest organ, and you are constantly shedding it. Tens of thousands of dead skin cells fall off you every minute, and your outer layer is replaced every few weeks. Skin keeps water in, keeps germs out, and controls your temperature by sweating or by narrowing the blood vessels near the surface. It is also home to microscopic residents. Almost everyone has tiny mites called Demodex living in the hair follicles around their nose and eyelashes, which come out at night. Sorry. You did want the truth."
+ },
+ {
+  "id": "s28",
+  "visual": "eye",
+  "label": "THE EYE",
+  "sub": "Light → electricity → image",
+  "text": "Your eye is a living camera, but the picture you see is built by your brain. Light enters through the pupil and lands on the retina, a thin layer of light sensitive cells at the back of the eye. Those cells turn light into electrical signals, which travel down the optic nerve to the very back of your brain. Each eye even has a blind spot where the nerve leaves, with no sensors at all. You never notice it, because your brain quietly fills in the gap."
+ },
+ {
+  "id": "s29",
+  "visual": "chapter",
+  "label": "CHAPTER 9",
+  "sub": "The Messengers",
+  "text": "Chapter nine. The messengers. The slow, powerful signals that tie everything together."
+ },
+ {
+  "id": "s30",
+  "visual": "hormones",
+  "label": "HORMONES",
+  "sub": "Chemical messages through the blood",
+  "text": "Nerves are fast, like phone calls. Hormones are slower, like letters sent through the blood, but they can reach every cell in the body at once. Small glands release them in tiny amounts. Insulin from the pancreas tells cells to take up sugar after a meal. Thyroid hormones set how fast your cells burn energy. Melatonin rises at night and helps tell your body it is time to sleep. Cortisol rises in the morning to help you wake up, and also surges when you are under stress."
+ },
+ {
+  "id": "s31",
+  "visual": "clock",
+  "label": "THE BODY CLOCK",
+  "sub": "A 24-hour rhythm in almost every cell",
+  "text": "Almost every cell in your body also runs on a clock. A master clock in the brain, sitting just above where the optic nerves cross, is reset every morning by light hitting your eyes. It then keeps the clocks in your liver, your gut, your muscles, and your fat cells in time. Body temperature, hormone levels, and even how well you digest food all rise and fall across the day. That is why jet lag feels so awful. Your organs are literally running on different time zones."
+ },
+ {
+  "id": "s32",
+  "visual": "chapter",
+  "label": "CHAPTER 10",
+  "sub": "Back To The Moment",
+  "text": "Chapter ten. Back to the moment. Now that you know the parts, let's unfreeze time."
+ },
+ {
+  "id": "s33",
+  "visual": "body",
+  "label": "THE HORN, REPLAYED",
+  "sub": "0 to 100 ms",
+  "text": "The car horn blasts. Sound waves hit your eardrum and are turned into electrical signals in the inner ear. Those signals reach a small almond shaped region deep in your brain called the amygdala, one of the brain's alarm systems, often before you have consciously identified the sound. The alarm goes out along two routes at the same time. One is the fast route, the nerves. The other is the slower route, the hormones."
+ },
+ {
+  "id": "s34",
+  "visual": "stress",
+  "label": "FIGHT OR FLIGHT",
+  "sub": "100 ms to 1 second",
+  "text": "On the fast route, nerves fire straight to your heart, which speeds up. They reach your pupils, which widen to let in more light. They reach your airways, which relax so you can pull in more air. And they reach the inner part of your adrenal glands, sitting on top of your kidneys, which release adrenaline into the blood. Within seconds, adrenaline is everywhere. It tells your liver to release stored sugar. It sends more blood to your muscles and less to your gut, because digestion can wait."
+ },
+ {
+  "id": "s35",
+  "visual": "integration",
+  "label": "EVERY SYSTEM AT ONCE",
+  "sub": "Synchronised in real time",
+  "text": "Look at what just happened. Your ears, your brain, your nerves, your heart, your lungs, your hormones, your liver, your muscles, and your gut all changed what they were doing, together, in perfect order, in about the time it takes to blink. Your immune system shifts too, preparing for possible injury. And a little later, cortisol rises from the adrenal glands to keep fuel available if the danger lasts. No single organ is in charge of this. It is a conversation, and every system has a voice."
+ },
+ {
+  "id": "s36",
+  "visual": "calm",
+  "label": "THE RESET",
+  "sub": "Back to balance",
+  "text": "And then, just as important, it stops. You step back onto the pavement, and a different set of nerves takes over, the ones that handle rest and digest. Your heart rate drifts down. Your breathing slows. Blood flows back to your gut. Your body returns to its balance point, a state scientists call homeostasis. Keeping that balance, every second, against heat, cold, hunger, germs, and car horns, is the real job of everything you have seen today."
+ },
+ {
+  "id": "s37",
+  "visual": "finale",
+  "label": "YOU",
+  "sub": "Thirty trillion cells, one person",
+  "text": "So the next time you think of your body as a heart, a brain, and some bones, remember what is really going on. Thirty trillion cells, a pump that never rests, an air exchange the size of an apartment, a brain that cleans itself at night, a gut with its own nervous system, a skeleton that rebuilds itself, an army with a memory, and a set of clocks and messengers that keep it all in time. All of it working together, right now, so that you can sit there and watch this. If you learned something new, share this with someone who has a body. Which, as it turns out, is everyone."
+ }
+]

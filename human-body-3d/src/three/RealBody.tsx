@@ -254,7 +254,7 @@ export const RealBody: React.FC<{s: BodyState}> = ({s}) => {
     const mat = m[n];
     mat.uniforms.uOpacity.value = op;
     mat.depthWrite = op > 0.99;
-    mat.uniforms.uBoost.value = 0.55 * h + (n === 'heart' ? 0.45 * beat : 0) + (n === 'brain' || n === 'eyes' ? 0.35 * s.head : 0);
+    mat.uniforms.uBoost.value = 0.55 * h + (n === 'heart' ? 0.45 * beat : 0) + (n === 'brain' || n === 'eyes' ? 0.15 * s.head : 0);
     let sc = 1;
     if (n === 'heart') sc = 1 + 0.07 * beat;
     if (n === 'lungs') sc = 1 + 0.035 * breath;
@@ -275,7 +275,7 @@ export const RealBody: React.FC<{s: BodyState}> = ({s}) => {
   const hs = 0.28 * (1 + 0.35 * beat + 0.5 * (s.hl.heart ?? 0));
   const bd = EXPLODE_DIR.brain;
   const bc = ORGAN_CENTER.brain;
-  brainGlow.opacity = (0.15 + 0.6 * Math.max(s.head, s.hl.brain ?? 0)) * (s.reveal > 1.65 ? 1 : 0);
+  brainGlow.opacity = (0.08 + 0.22 * Math.max(s.head, s.hl.brain ?? 0)) * (s.reveal > 1.65 ? 1 : 0);
 
   const cells = getCells();
   (cells.material as THREE.ShaderMaterial).uniforms.uOpacity.value = s.cells;

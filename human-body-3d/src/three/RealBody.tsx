@@ -236,9 +236,10 @@ export const RealBody: React.FC<{s: BodyState}> = ({s}) => {
   const ease = s.explode * s.explode * (3 - 2 * s.explode);
 
   for (const n of NAMES) m[n].uniforms.uReveal.value = s.reveal;
-  m.skin.uniforms.uOpacity.value = 1 - 0.45 * s.dim;
+  m.skin.uniforms.uOpacity.value = (1 - 0.45 * s.dim) * (1 - 0.6 * (s.skel ?? 0));
   m.skin.uniforms.uWarmMix.value = 0.55 * s.muscle;
-  m.skeleton.uniforms.uOpacity.value = 0.26 * (1 - 0.6 * s.dim);
+  m.skeleton.uniforms.uOpacity.value = 0.26 * (1 - 0.6 * s.dim) + 0.6 * (s.skel ?? 0);
+  m.skeleton.uniforms.uBoost.value = 0.5 * (s.skel ?? 0);
   m.vessels.uniforms.uTime.value = s.flowTime;
   m.vessels.uniforms.uGoldMix.value = s.sugar * 0.75;
   m.vessels.uniforms.uOpacity.value = (1 - ease) * (1 - 0.7 * s.dim);

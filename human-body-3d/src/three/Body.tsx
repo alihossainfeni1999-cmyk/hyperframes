@@ -16,6 +16,7 @@ export type BodyState = {
   head: number; // 0..1 head/eye glow
   spin: number; // body rotation (rad)
   cells: number; // 0..1 floating blood cells
+  skel?: number; // 0..1 skeleton emphasis
 };
 
 type Cam = {pos: [number, number, number]; target: [number, number, number]; fov: number};

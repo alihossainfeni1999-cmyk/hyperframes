@@ -295,3 +295,22 @@ export const Outro: React.FC<{t: number; start: number}> = ({t, start}) => {
     </div>
   );
 };
+
+// Chunks from real word timestamps (Whisper): [absStart, absEnd, word]
+export const buildChunksFromWords = (ws: Array<[number, number, string]>): Chunk[] => {
+  const chunks: Chunk[] = [];
+  let cur: Word[] = [];
+  ws.forEach(([a, b, raw], i) => {
+    const clean = raw.replace(/[^\w']/g, '');
+    cur.push({w: raw.replace(/[.,;:!?]+$/, ''), a, b, key: KEYWORDS.test(clean) || /\d/.test(clean)});
+    const next = ws[i + 1];
+    const len = cur.reduce((x, y) => x + y.w.length + 1, 0);
+    const punct = /[,.;:!?]$/.test(raw);
+    const gap = next ? next[0] - b > 0.35 : true;
+    if (cur.length >= 4 || len > 20 || punct || gap) {
+      chunks.push({words: cur, a: cur[0].a, b: cur[cur.length - 1].b});
+      cur = [];
+    }
+  });
+  return chunks;
+};

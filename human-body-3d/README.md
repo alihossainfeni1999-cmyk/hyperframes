@@ -21,3 +21,12 @@ npx remotion render src/index.ts Demo out/demo.mp4 --gl=angle
 
 ## Credits
 3D anatomy: BodyParts3D, © The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan.
+
+## Full video (20 min)
+```bash
+python3 tools/build_timeline.py      # scene timing from public/voc/*.wav (silence-trimmed voice)
+python3 tools/mix_full.py out/full_mix.wav   # pro audio mix (-14 LUFS)
+npx remotion render src/index.ts Full out/full.mp4 --gl=angle   # or render in --frames chunks
+ffmpeg -i out/full.mp4 -i out/full_mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k out/final.mp4
+```
+`src/words.json` = Whisper word timings used for the karaoke captions.

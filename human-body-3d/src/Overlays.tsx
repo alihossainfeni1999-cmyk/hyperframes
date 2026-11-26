@@ -236,34 +236,11 @@ export const HudFrame: React.FC<{t: number}> = ({t}) => {
 };
 
 // ---------- watermark (anti re-upload) ----------
-export const Watermark: React.FC<{t: number}> = ({t}) => {
-  const x = 960 + 640 * Math.sin(t * 0.11 + 0.6);
-  const y = 520 + 330 * Math.sin(t * 0.17 + 1.9);
-  return (
-    <>
-      <div style={{position: 'absolute', right: 70, top: 50, fontFamily: DISPLAY, fontSize: 38, letterSpacing: 2, color: '#fff', opacity: 0.9, textShadow: '0 0 16px rgba(80,180,255,0.6), 0 3px 0 rgba(0,0,0,0.6)'}}>
-        FACTOMIND <span style={{color: YELLOW}}>3D</span>
-      </div>
-      <div
-        style={{
-          position: 'absolute',
-          left: x,
-          top: y,
-          transform: 'translate(-50%,-50%) rotate(-12deg)',
-          fontFamily: HEAVY,
-          fontWeight: 900,
-          fontSize: 44,
-          color: 'rgba(255,255,255,0.13)',
-          letterSpacing: 3,
-          whiteSpace: 'nowrap',
-          pointerEvents: 'none',
-        }}
-      >
-        {HANDLE} · {CHANNEL}
-      </div>
-    </>
-  );
-};
+export const Watermark: React.FC<{t: number}> = () => (
+  <div style={{position: 'absolute', right: 70, top: 50, fontFamily: DISPLAY, fontSize: 38, letterSpacing: 2, color: '#fff', opacity: 0.9, textShadow: '0 0 16px rgba(80,180,255,0.6), 0 3px 0 rgba(0,0,0,0.6)'}}>
+    FACTOMIND <span style={{color: YELLOW}}>3D</span>
+  </div>
+);
 
 // ---------- centre slam text ----------
 export const Slam: React.FC<{t: number; a: number; b: number; text: string; color?: string; top?: number}> = ({t, a, b, text, color = '#fff', top}) => {

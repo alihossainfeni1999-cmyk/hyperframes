@@ -1,0 +1,4 @@
+Shared mesh for both orange discs: True
+Scale A=(1.0, 1.0, 1.0)  B=(1.0, 1.0, 1.0);  height A=0.0  B=0.0
+Overlap error at click frame: 0.000000000 units
+Problems: none

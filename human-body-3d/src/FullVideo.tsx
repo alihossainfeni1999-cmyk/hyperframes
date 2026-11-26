@@ -113,7 +113,10 @@ const blendCam = (t: number) => {
     cy: lerp(prev.cy, cur.cy, k),
     lat: lerp(prev.lat, cur.lat, k),
   };
-  return camPose(c);
+  const p = camPose(c);
+  const k2 = impactAt(t) * 0.025;
+  p.pos = [p.pos[0] + Math.sin(t * 83) * k2, p.pos[1] + Math.cos(t * 71) * k2, p.pos[2]] as V3;
+  return p;
 };
 const blendNum = (t: number, f: (c: Cfg) => number) => {
   const i = sceneAt(t);
@@ -154,6 +157,13 @@ const HORN1 = wordTime('s02', /^horn/i);
 const HORN2 = wordTime('s33', /^horn/i);
 const FREEZE = wordTime('s02', /^freeze/i);
 const UNFREEZE = wordTime('s32', /^unfreeze/i);
+// "hit" moments: title slam, every chapter card, horn & freeze slams
+export const IMPACTS: number[] = [1.45, ...SCENES.filter((x) => x.visual === 'chapter').map((x) => x.start - 0.05), HORN1, HORN2, FREEZE, UNFREEZE].filter((x) => x > 0);
+const impactAt = (t: number) => {
+  let v = 0;
+  for (const a of IMPACTS) if (t >= a && t < a + 0.8) v = Math.max(v, Math.exp(-(t - a) * 6));
+  return v;
+};
 
 // ---------- overlays specific to the long video ----------
 const DISPLAY = '"Anton", Impact, sans-serif';
@@ -250,6 +260,7 @@ export const FullVideo: React.FC = () => {
 
   return (
     <AbsoluteFill style={{background: 'radial-gradient(ellipse at 60% 45%, #0b2a4a 0%, #061527 45%, #02070f 100%)'}}>
+      <AbsoluteFill style={{transform: `scale(${1 + 0.045 * impactAt(t)})`}}>
       <O.Fonts />
       <ThreeCanvas width={1920} height={1080} camera={{fov: 35, near: 0.02, far: 100, position: [0, 1.2, 5]}} gl={{antialias: true, alpha: true}}>
         <CameraRig pos={pos} target={target} fov={35} />
@@ -272,6 +283,9 @@ export const FullVideo: React.FC = () => {
       <O.Slam t={t} a={FREEZE} b={FREEZE + 1.4} text="TIME FROZEN" color="#9fe8ff" top={70} />
       <O.Slam t={t} a={UNFREEZE} b={UNFREEZE + 1.3} text="UNFREEZE" color={O.YELLOW} top={70} />
       <O.KineticCaption t={t} chunks={CHUNKS} />
+      </AbsoluteFill>
+      <AbsoluteFill style={{background: '#fff', opacity: 0.55 * Math.pow(impactAt(t), 2), mixBlendMode: 'screen'}} />
+      <AbsoluteFill style={{boxShadow: `inset 0 0 ${220 * impactAt(t)}px rgba(120,220,255,${0.6 * impactAt(t)})`}} />
       <O.Watermark t={t} />
       <div style={{position: 'absolute', right: 40, bottom: 18, fontFamily: 'Inter, Arial', fontSize: 14, color: 'rgba(160,200,230,0.45)'}}>3D anatomy: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 JP</div>
       <AbsoluteFill style={{background: '#000', opacity: 1 - smooth(ramp(t, 0, 1.0))}} />

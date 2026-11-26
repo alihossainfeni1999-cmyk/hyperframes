@@ -278,7 +278,7 @@ export const Slam: React.FC<{t: number; a: number; b: number; text: string; colo
 };
 
 // ---------- outro card ----------
-export const Outro: React.FC<{t: number; start: number}> = ({t, start}) => {
+export const Outro: React.FC<{t: number; start: number; goal?: 'trailer' | 'full'}> = ({t, start, goal}) => {
   const o = smooth(ramp(t, start, start + 0.6));
   if (o <= 0) return null;
   const p1 = backOut(clamp((t - start - 0.3) / 0.5));
@@ -290,8 +290,9 @@ export const Outro: React.FC<{t: number; start: number}> = ({t, start}) => {
         FACTOMIND <span style={{color: YELLOW}}>3D</span>
       </div>
       <div style={{fontFamily: HEAVY, fontWeight: 900, fontSize: 40, color: '#cfe9ff', letterSpacing: 10, marginTop: 18, opacity: p1}}>SCIENCE &amp; FACTS</div>
-      <div style={{marginTop: 54, transform: `scale(${p2 * pulse})`, background: RED, color: '#fff', fontFamily: HEAVY, fontWeight: 900, fontSize: 44, padding: '18px 46px', borderRadius: 14, boxShadow: `0 0 40px ${RED}`}}>SUBSCRIBE FOR THE FULL 20-MINUTE JOURNEY</div>
+      <div style={{marginTop: 54, transform: `scale(${p2 * pulse})`, background: RED, color: '#fff', fontFamily: HEAVY, fontWeight: 900, fontSize: 44, padding: '18px 46px', borderRadius: 14, boxShadow: `0 0 40px ${RED}`}}>{goal === 'full' ? 'SUBSCRIBE FOR MORE 3D JOURNEYS' : 'SUBSCRIBE FOR THE FULL 20-MINUTE JOURNEY'}</div>
       <div style={{fontFamily: HEAVY, fontWeight: 800, fontSize: 34, color: YELLOW, marginTop: 30, opacity: p2}}>{HANDLE}</div>
+      {goal ? <GoalBar t={t - start} goal={goal} /> : null}
     </div>
   );
 };
@@ -313,4 +314,24 @@ export const buildChunksFromWords = (ws: Array<[number, number, string]>): Chunk
     }
   });
   return chunks;
+};
+
+const GoalBar: React.FC<{t: number; goal: 'trailer' | 'full'}> = ({t, goal}) => {
+  const o = smooth(ramp(t, 1.2, 1.8));
+  const fill = smooth(ramp(t, 1.6, 3.4));
+  return (
+    <div style={{marginTop: 46, opacity: o, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div style={{fontFamily: DISPLAY, fontSize: 64, color: '#fff', letterSpacing: 2, textShadow: '0 4px 0 rgba(0,0,0,0.6)'}}>
+        OUR GOAL: <span style={{color: YELLOW}}>1,000 SUBSCRIBERS</span> + <span style={{color: RED}}>1,000 LIKES</span>
+      </div>
+      <div style={{width: 900, height: 26, borderRadius: 13, background: 'rgba(255,255,255,0.12)', border: '2px solid rgba(255,255,255,0.35)', marginTop: 16, overflow: 'hidden'}}>
+        <div style={{width: `${6 + 94 * fill}%`, height: '100%', background: `linear-gradient(90deg, ${RED}, ${YELLOW})`, boxShadow: `0 0 18px ${YELLOW}`}} />
+      </div>
+      <div style={{fontFamily: HEAVY, fontWeight: 800, fontSize: 30, color: '#dff3ff', marginTop: 18, maxWidth: 1300, textAlign: 'center', lineHeight: 1.35}}>
+        {goal === 'trailer'
+          ? "Help this trailer reach 1,000 subscribers & 1,000 likes, and we'll release the FULL 20\u2011minute video!"
+          : 'Help us reach 1,000 subscribers & 1,000 likes. More 3D journeys are coming!'}
+      </div>
+    </div>
+  );
 };

@@ -57,6 +57,30 @@ for sid in ('s06', 's07'):
         sfx.append(('public/sfx/beat.wav', t, 0.16))
         t += 60 / 68
 sfx.append(('public/sfx/whoosh.wav', DUR - 5.2, 0.45))
+# --- trending hit effects: riser -> BOOM on title & every chapter card ---
+hits = [1.45] + [s['start'] - 0.05 for s in TL['scenes'] if s['visual'] == 'chapter']
+for h in hits:
+    sfx.append(('public/sfx/riser.wav', h - 1.55, 0.32))
+    sfx.append(('public/sfx/boom.wav', h, 0.55))
+sfx.append(('public/sfx/glitch.wav', 1.5, 0.22))
+for sid in ('s02', 's33'):
+    h = word_t(sid, 'horn')
+    if h:
+        sfx.append(('public/sfx/drop.wav', h + 0.05, 0.45))
+uf = word_t('s32', 'unfreeze')
+if uf:
+    sfx.append(('public/sfx/revwhoosh.wav', uf - 1.1, 0.35))
+    sfx.append(('public/sfx/boom.wav', uf, 0.45))
+if f:
+    sfx.append(('public/sfx/boom.wav', f, 0.4))
+# soft pop when each scene label / organ callout appears
+ANCH = {'heart','heartbeat','lungs','alveoli','brain','neurons','brainsleep','gut','gutbrain','liver','kidneys','eye','stress'}
+for s in TL['scenes']:
+    if s['visual'] in ('chapter', 'title'):
+        continue
+    sfx.append(('public/sfx/pop.wav', s['start'] + 0.4, 0.18))
+    if s['visual'] in ANCH:
+        sfx.append(('public/sfx/pop.wav', s['start'] + 1.65, 0.14))
 lab = []
 for j, (fn, st, vol) in enumerate(sfx):
     idx = n + 1 + j

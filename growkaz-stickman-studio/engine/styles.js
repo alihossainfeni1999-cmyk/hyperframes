@@ -18,6 +18,26 @@ export const BASE_MOODS = {
 const UI = { card: 'rgba(18,28,48,.94)', cardLine: 'rgba(150,180,230,.25)', text: '#9fb6d8', sub: '#6f84a6', accent: '#ff6f61', gold: '#ffd47e', cream: '#fff1dc', blueprint: '#8fb8e8', bpBg: '#0b1324', good: '#5fd39a' };
 
 export const STYLES = {
+  bangla: {
+    name: 'Bangla Storybook', desc: 'Natural Bangladeshi cartoon colours: warm daylight, green paddy, soft blue sky, gentle contrast (bangla-cartoon-kit).',
+    ink: '#1a1410', inkFar: '#3a2c24', feature: '#fffaf0', rimWidth: 3,
+    ui: { ...UI, card: 'rgba(30,26,22,.92)', cardLine: 'rgba(255,220,160,.3)', text: '#f2e6d0', sub: '#c8b89a', accent: '#ff6a4a', gold: '#ffd45a', cream: '#fff6e6', blueprint: '#9fd8ff', bpBg: '#0e1a2a', good: '#7fd06a' },
+    grade: { contrast: 1.02, sat: 1.05, lift: [0.01, 0.01, 0.015], gamma: [1, 1, 1], gain: [1.02, 1.0, 0.97], vignette: 0.3, grain: 0.02, bloom: 0.4 },
+    moods: {
+      day: { sky: ['#6aa8e0', '#a8d4f2', '#e8f2f4'], key: '#fff6e0', rim: '#fff2d0', wall: '#b89a70', floor: '#9a7a50', dark: '#4a3a2a', practical: '#ffe2a8', grass: '#5aa04a', road: '#8a8478', fog: '#e4eef4' },
+      golden: { sky: ['#5a8ac8', '#f0b880', '#fbe0a8'], key: '#ffd890', rim: '#ffe2b0', wall: '#a07a50', floor: '#7a5a3a', dark: '#3a2a1c', practical: '#ffe7b0', grass: '#4f9a42', road: '#7a6a5a', fog: '#f4d8b0' },
+      dusk: { sky: ['#3a4a8a', '#c07a8a', '#f2a870', '#fbd89a'], key: '#ffc890', rim: '#ffd8a8', wall: '#6a4a44', floor: '#4a3630', dark: '#24181a', practical: '#ffd59a', grass: '#3f7a3c', road: '#4a4048', fog: '#d8a08a' },
+      night: { sky: ['#0a1430', '#1a2a5a', '#2a3a70'], key: '#c9d4ff', rim: '#b8c8ff', wall: '#2a2e4a', floor: '#1e2236', dark: '#0e1020', practical: '#ffb860', grass: '#1f3f2c', road: '#24263a', fog: '#3a4270' },
+      storm: { sky: ['#1a2236', '#3a4660', '#5a6680'], key: '#dfe6ff', rim: '#cfd9ff', wall: '#3a4054', floor: '#262a3a', dark: '#10121c', practical: '#bcd0ff', grass: '#2f5a42', road: '#2a2e3a', fog: '#6a7590' },
+    },
+  },
+  sheet: {
+    name: 'Model Sheet', desc: 'Neutral, ungraded: for character sheets on white paper.',
+    ink: '#1a1410', inkFar: '#3a2c24', feature: '#fffaf0', rimWidth: 0,
+    ui: { ...UI, gold: '#c89a2a', cream: '#2a2420', accent: '#c8302a' },
+    grade: { contrast: 1, sat: 1, lift: [0, 0, 0], gamma: [1, 1, 1], gain: [1, 1, 1], vignette: 0, grain: 0, bloom: 0 },
+    moods: {},
+  },
   emerald: {
     name: 'GrowKaz Emerald', desc: 'GrowKaz signature look: deep forest-green shadows, warm gold key light, electric lime rim light, rich bloom.',
     ink: '#06110c', inkFar: '#1c3328', feature: '#f2ffe8', rimWidth: 4.5,

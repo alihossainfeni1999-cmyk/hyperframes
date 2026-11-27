@@ -1,0 +1,559 @@
+{
+ "title": "পৃথিবী থেমে গেলে?",
+ "duration": 59.47,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0.0,
+   "end": 2.4,
+   "line": "যদি পৃথিবী হঠাৎ এক সেকেন্ডের জন্য",
+   "scene": "Slow push on spinning Earth, Bangladesh marked red-green",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "fade",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "riser",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "start": 2.4,
+   "end": 5.1,
+   "line": "ঘোরা বন্ধ করে দেয়, তাহলে কী হবে?",
+   "scene": "Earth's spin screeches to a halt; title পৃথিবী থেমে গেলে?",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "flash",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "impact",
+     "gain": -6
+    },
+    {
+     "at": 1.4,
+     "name": "stinger",
+     "gain": -10
+    }
+   ],
+   "captions": false
+  },
+  {
+   "id": "s03",
+   "start": 5.1,
+   "end": 7.0,
+   "line": "এই মুহূর্তে বিষুবরেখায় আপনি",
+   "scene": "Establishing: golden paddy field, Rahim and farmer on the aal, palms, slow push",
+   "set": "village",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "amb": {
+    "name": "wind",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s04",
+   "start": 7.0,
+   "end": 10.5,
+   "line": "ঘণ্টায় প্রায় ষোলোশো সত্তর কিলোমিটার বেগে ঘুরছেন।",
+   "scene": "Globe with equator line, arrow, counter ১৬৭০ কিমি/ঘণ্টা",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "whip",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "whoosh",
+     "gain": -10
+    },
+    {
+     "at": 1.0,
+     "name": "counter",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "start": 10.5,
+   "end": 12.4,
+   "line": "কিন্তু একটুও টের পান না।",
+   "scene": "Tea stall: Rahim sips cha, calm, dokandar pours",
+   "set": "village",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "pop",
+     "gain": -16
+    }
+   ],
+   "amb": {
+    "name": "murmur",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s06",
+   "start": 12.4,
+   "end": 15.3,
+   "line": "পৃথিবী থেমে গেলে, আপনি কিন্তু থামবেন না।",
+   "scene": "Close-up Rahim, cup frozen mid-air, freeze tint, then shocked",
+   "set": "village",
+   "bars": null,
+   "in": {
+    "type": "flash",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "freeze",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "start": 15.3,
+   "end": 17.0,
+   "line": "মানুষ, গাড়ি,",
+   "scene": "Dhaka street: people and rickshaw fly east with speed lines",
+   "set": "street",
+   "bars": null,
+   "in": {
+    "type": "whip",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "whoosh",
+     "gain": -6
+    },
+    {
+     "at": 0.8,
+     "name": "carpass",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -18
+   }
+  },
+  {
+   "id": "s08",
+   "start": 17.0,
+   "end": 18.7,
+   "line": "বাড়ি, গাছ,",
+   "scene": "Hut and palm trees ripped up and flying east",
+   "set": "village",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "impact",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -16
+   }
+  },
+  {
+   "id": "s09",
+   "start": 18.7,
+   "end": 21.0,
+   "line": "সবকিছু ছিটকে যাবে পূর্ব দিকে,",
+   "scene": "Everything streaks right; compass arrow পূর্ব",
+   "set": "village",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "swish",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -16
+   }
+  },
+  {
+   "id": "s10",
+   "start": 21.0,
+   "end": 22.2,
+   "line": "শব্দের চেয়েও দ্রুত।",
+   "scene": "Comparison bars: শব্দ ১২৩৫ vs আপনি ১৬৭০ কিমি/ঘণ্টা",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "zoom",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "blip",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "start": 22.2,
+   "end": 25.3,
+   "line": "সমুদ্রের পানি বিশাল ঢেউ হয়ে উঠে আসবে,",
+   "scene": "River ghat at dusk; giant wave rises behind boat",
+   "set": "ghat",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "riser",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -20
+   }
+  },
+  {
+   "id": "s12",
+   "start": 25.3,
+   "end": 27.1,
+   "line": "ডুবিয়ে দেবে সব শহর।",
+   "scene": "Wave crashes over Dhaka skyline",
+   "set": "street",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "impact",
+     "gain": -4
+    },
+    {
+     "at": 0.4,
+     "name": "thunder",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "rain",
+    "gain": -16
+   }
+  },
+  {
+   "id": "s13",
+   "start": 27.1,
+   "end": 28.4,
+   "line": "বাতাসও থামবে না।",
+   "scene": "Farmer braces, gamcha whipping in the wind",
+   "set": "village",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "amb": {
+    "name": "wind",
+    "gain": -12
+   }
+  },
+  {
+   "id": "s14",
+   "start": 28.4,
+   "end": 32.5,
+   "line": "ভয়ংকর ঝড় পুরো পৃথিবীর মাটি চেঁছে নিয়ে যাবে।",
+   "scene": "Storm over village: lightning, tin roof torn off, dust",
+   "set": "village",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.9,
+     "name": "thunder",
+     "gain": -6
+    },
+    {
+     "at": 2.4,
+     "name": "impact",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "rain",
+    "gain": -14
+   }
+  },
+  {
+   "id": "s15",
+   "start": 32.5,
+   "end": 36.2,
+   "line": "এরপর ধীরে ধীরে সমুদ্রের পানি সরে যাবে দুই মেরুর দিকে।",
+   "scene": "Globe: oceans slide toward the poles",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "shimmer",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "start": 36.2,
+   "end": 39.5,
+   "line": "মাঝখানে জেগে উঠবে এক বিশাল মহাদেশ।",
+   "scene": "Equatorial supercontinent rises; label নতুন মহাদেশ",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.8,
+     "name": "pop",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "start": 39.5,
+   "end": 43.1,
+   "line": "আর দিন? একটা দিন হবে পুরো এক বছর লম্বা।",
+   "scene": "Maa and Khoka look up; sun clock sweeps; badge ১ দিন = ১ বছর",
+   "set": "courtyard",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 1.2,
+     "name": "tick",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s18",
+   "start": 43.1,
+   "end": 45.0,
+   "line": "ছয় মাস জ্বলন্ত রোদ,",
+   "scene": "Six months blazing sun: cracked dry field, farmer wipes sweat",
+   "set": "village",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "stinger",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s19",
+   "start": 45.0,
+   "end": 47.0,
+   "line": "ছয় মাস জমাট অন্ধকার।",
+   "scene": "Six months frozen dark: icy field, farmer shivering, snow",
+   "set": "village",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "freeze",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -18
+   }
+  },
+  {
+   "id": "s20",
+   "start": 47.0,
+   "end": 49.1,
+   "line": "ভাগ্য ভালো, পৃথিবী থামছে না।",
+   "scene": "Earth spinning again, warm; relief",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "fade",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "shimmer",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "start": 49.1,
+   "end": 53.5,
+   "line": "প্রতি একশো বছরে দিন মাত্র প্রায় দুই মিলিসেকেন্ড লম্বা হচ্ছে।",
+   "scene": "Data card: +২ মিলিসেকেন্ড every ১০০ বছর",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 0.8,
+     "name": "counter",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "start": 53.5,
+   "end": 55.8,
+   "line": "তাই আজ রাতে নিশ্চিন্তে ঘুমান।",
+   "scene": "Night courtyard: Rahim sleeps on the chouki, lantern, fireflies",
+   "set": "courtyard",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s23",
+   "start": 55.8,
+   "end": 59.47,
+   "line": "পৃথিবী আপনাকে নিয়েই ঘুরছে।",
+   "scene": "Pull out from village night to glowing Earth; end card",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "fade",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "shimmer",
+     "gain": -12
+    }
+   ],
+   "captions": false
+  }
+ ],
+ "music": [
+  {
+   "start": 0,
+   "end": 15.3,
+   "mood": "mystery",
+   "intensity": 0.4
+  },
+  {
+   "start": 15.3,
+   "end": 32.5,
+   "mood": "action",
+   "intensity": 0.8
+  },
+  {
+   "start": 32.5,
+   "end": 47.0,
+   "mood": "tension",
+   "intensity": 0.5
+  },
+  {
+   "start": 47.0,
+   "end": 59.47,
+   "mood": "hopeful",
+   "intensity": 0.35
+  }
+ ],
+ "sfx": []
+}

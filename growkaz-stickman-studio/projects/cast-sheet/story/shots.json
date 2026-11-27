@@ -1,0 +1,3 @@
+{ "title": "Bangla Cast Sheet", "duration": 3.0, "shots": [
+ { "id": "p1", "start": 0, "end": 1.5, "line": "", "scene": "sheet page 1", "captions": false, "vignette": false },
+ { "id": "p2", "start": 1.5, "end": 3.0, "line": "", "scene": "sheet page 2", "captions": false, "vignette": false } ] }

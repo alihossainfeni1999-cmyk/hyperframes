@@ -3,6 +3,7 @@
 // Points: head, sh (neck/shoulder), hip, eF/hF = near elbow/hand, eB/hB = far elbow/hand,
 //         kF/fF = near knee/foot, kB/fB = far knee/foot.
 import { E, S, clamp, lerp, mixVal, seg, circle, ring, alpha, shade, mix, rr, poly, ease } from './core.js';
+import { personParts, bigPerson } from './person2d.js';
 
 const P = (o) => o;
 export const POSES = {
@@ -158,6 +159,9 @@ function drawHeadwear(g, o, hx, hy, r, pass) {
       seg(g, [[hx - r * 0.95, hy - r * 0.48], [hx - r * 1.5, hy - r * 0.2], [hx - r * 1.7, hy + r * 0.1]], r * 0.16, fill(c)); break; }
     case 'ponytail': { g.strokeStyle = fill(o._ink); g.lineWidth = r * 0.42; g.lineCap = 'round'; g.beginPath(); g.moveTo(hx - r * 0.7, hy - r * 0.55); g.quadraticCurveTo(hx - r * 1.7, hy - r * 0.4, hx - r * 1.45, hy + r * 0.75); g.stroke();
       if (o.headColor && !sil) seg(g, [[hx - r * 0.9, hy - r * 0.75], [hx - r * 0.8, hy - r * 0.35]], r * 0.22, o.headColor); break; }
+    case 'tupi': { g.fillStyle = fill(c); g.beginPath(); g.ellipse(hx, hy - r * 0.45, r * 0.98, r * 0.62, 0, Math.PI, Math.PI * 2); g.fill();
+      if (!sil) { g.strokeStyle = alpha(shade(c, -0.25), 0.8); g.lineWidth = r * 0.06; for (let i = 0; i < 3; i++) { g.beginPath(); g.ellipse(hx, hy - r * 0.45, r * (0.85 - i * 0.25), r * (0.5 - i * 0.14), 0, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); } }
+      break; }
     case 'bun': circle(g, hx - r * 0.55, hy - r * 0.95, r * 0.45, fill(o._ink)); break;
     case 'curly': for (let i = 0; i < 7; i++) { const a = Math.PI * (1.05 + i * 0.13); circle(g, hx + Math.cos(a) * r * 0.92, hy + Math.sin(a) * r * 0.92, r * 0.34, fill(o._ink)); } break;
     case 'spiky': g.fillStyle = fill(o._ink); g.beginPath(); for (let i = 0; i <= 6; i++) { const a = Math.PI * (1.05 + i * 0.15); const rr2 = i % 2 ? r * 1.45 : r * 0.95; g.lineTo(hx + Math.cos(a) * rr2, hy + Math.sin(a) * rr2); } g.closePath(); g.fill(); break;
@@ -167,6 +171,19 @@ function torsoWear(g, o, p, pass) {
   const sil = pass === 'sil', c = sil ? o._sil : o.color || '#d64a33', d = sil ? o._sil : shade(o.color || '#d64a33', -0.22);
   const [sx, sy] = p.sh, [hx, hy] = p.hip;
   switch (o.top) {
+    case 'saree': {
+      const top = sy - 7, bot = hy + 10;
+      g.fillStyle = c; g.beginPath(); g.moveTo(sx - 15, top + 6); g.quadraticCurveTo(sx, top - 4, sx + 15, top + 6); g.lineTo(hx + 16, bot); g.lineTo(hx - 16, bot); g.closePath(); g.fill();
+      if (!sil) { g.save(); g.beginPath(); g.moveTo(sx - 15, top + 6); g.quadraticCurveTo(sx, top - 4, sx + 15, top + 6); g.lineTo(hx + 16, bot); g.lineTo(hx - 16, bot); g.closePath(); g.clip();
+        g.fillStyle = o.blouse || shade(c, -0.3); g.fillRect(sx - 20, top - 6, 40, 16);
+        seg(g, [[sx + 14, top], [hx - 16, hy - 4]], 12, shade(c, 0.12)); seg(g, [[sx + 18, top + 4], [hx - 12, hy]], 3, o.color2 || '#f2c21a'); g.restore();
+        seg(g, [[sx - 10, top + 2], [sx - 22, top + 50]], 9, shade(c, -0.12)); }
+      break; }
+    case 'panjabi': {
+      const col = sil ? o._sil : o.color || '#ece6da';
+      g.fillStyle = col; g.beginPath(); g.moveTo(sx - 15, sy - 5); g.lineTo(sx + 15, sy - 5); g.lineTo(hx + 21, hy + 46); g.lineTo(hx - 19, hy + 46); g.closePath(); g.fill();
+      if (!sil) { seg(g, [[sx + 6, sy - 3], [sx + 7, sy + 22]], 2, shade(col, -0.2)); for (let i = 0; i < 3; i++) circle(g, sx + 9, sy + 4 + i * 7, 1.6, shade(col, -0.35)); }
+      break; }
     case 'hoodie': case 'tracksuit': case 'jersey': case 'tshirt': case 'suit': case 'dress': {
       const col = o.top === 'suit' ? (sil ? o._sil : o.color || '#2a2833') : c;
       const top = sy - 7, bot = hy + (o.top === 'jersey' || o.top === 'tshirt' ? 4 : 12);
@@ -185,8 +202,34 @@ function torsoWear(g, o, p, pass) {
       break; }
   }
 }
-function sleeve(o) { if (['hoodie', 'tracksuit', 'labcoat', 'trench', 'suit'].includes(o.top)) return 'long'; if (['jersey', 'tshirt'].includes(o.top)) return 'short'; return null; }
-function sleeveColor(o, far) { const c = o.top === 'labcoat' ? '#f3f0f6' : o.top === 'trench' ? o.color || '#2c2833' : o.top === 'suit' ? o.color || '#2a2833' : o.color || '#d64a33'; return far ? shade(c, -0.3) : c; }
+function sleeve(o) { if (o.top === 'saree') return 'short'; if (o.top === 'panjabi' || o.top === 'shirt') return 'long'; if (['hoodie', 'tracksuit', 'labcoat', 'trench', 'suit'].includes(o.top)) return 'long'; if (['jersey', 'tshirt'].includes(o.top)) return 'short'; return null; }
+function sleeveColor(o, far) { if (o.top === 'saree') { const b = o.blouse || shade(o.color || '#c0392b', -0.3); return far ? shade(b, -0.3) : b; } if (o.top === 'panjabi') { const b = o.color || '#ece6da'; return far ? shade(b, -0.3) : b; } const c = o.top === 'labcoat' ? '#f3f0f6' : o.top === 'trench' ? o.color || '#2c2833' : o.top === 'suit' ? o.color || '#2a2833' : o.color || '#d64a33'; return far ? shade(c, -0.3) : c; }
+
+// lungi (checked wrap to mid-calf), saree skirt (to ankles), gamcha (checked scarf round the neck)
+function lowerWear(g, o, p, pass) {
+  const sil = pass === 'sil';
+  const skirt = (o.lungi && 'lungi') || (o.top === 'saree' && 'saree'); if (!skirt) return;
+  const col = sil ? o._sil : skirt === 'lungi' ? o.lungi : o.color || '#c0392b';
+  const k = skirt === 'lungi' ? 0.45 : 0.92, [hx, hy] = p.hip;
+  const bF = [lerp(p.kF[0], p.fF[0], k), lerp(p.kF[1], p.fF[1], k)], bB = [lerp(p.kB[0], p.fB[0], k), lerp(p.kB[1], p.fB[1], k)];
+  const xl = Math.min(bF[0], bB[0], hx) - 15, xr = Math.max(bF[0], bB[0], hx) + 15, yb = Math.max(bF[1], bB[1]);
+  const pts = [[hx - 16, hy - 8], [hx + 16, hy - 8], [xr, yb], [xl, yb]];
+  poly(g, pts, col); if (sil) return;
+  g.save(); g.beginPath(); g.moveTo(...pts[0]); for (const q of pts.slice(1)) g.lineTo(...q); g.closePath(); g.clip();
+  if (skirt === 'lungi') { const d = alpha(shade(col, -0.35), 0.55), l = alpha(shade(col, 0.35), 0.4);
+    for (let y = hy - 8; y < yb; y += 14) { g.fillStyle = d; g.fillRect(xl, y, xr - xl, 4); }
+    for (let x = xl; x < xr; x += 14) { g.fillStyle = l; g.fillRect(x, hy - 8, 3, yb - hy + 8); }
+    g.fillStyle = shade(col, -0.2); g.fillRect(hx - 17, hy - 8, 34, 6);
+  } else { g.fillStyle = o.color2 || '#f2c21a'; g.fillRect(xl, yb - 9, xr - xl, 6); seg(g, [[hx + 2, hy], [lerp(hx, xr, 0.5), yb]], 2, alpha(shade(col, -0.3), 0.7)); }
+  g.restore();
+}
+function gamcha(g, o, p, pass) {
+  if (!o.gamcha) return; const sil = pass === 'sil', c = sil ? o._sil : o.gamcha, [sx, sy] = p.sh;
+  seg(g, [[sx - 14, sy - 6], [sx, sy - 2], [sx + 14, sy - 6]], 10, c);
+  seg(g, [[sx + 10, sy - 4], [sx + 13, sy + 18], [sx + 9, sy + 36]], 9, c);
+  seg(g, [[sx - 12, sy - 4], [sx - 18, sy + 22]], 8, sil ? c : shade(c, -0.25));
+  if (!sil) { const w = alpha('#ffffff', 0.5); seg(g, [[sx + 7, sy + 8], [sx + 16, sy + 8]], 1.6, w); seg(g, [[sx + 7, sy + 20], [sx + 15, sy + 20]], 1.6, w); seg(g, [[sx + 6, sy + 31], [sx + 13, sy + 31]], 1.6, w); seg(g, [[sx - 6, sy - 7], [sx - 2, sy + 2]], 1.6, w); }
+}
 
 // ---------- main draw ----------
 // drawFigure(g, { x, y, s, facing, pose, rot, outfit, expr, talk, blink, look, rim:{dir:[x,y], color, w}, dim, alpha, prop, shadow })
@@ -203,6 +246,11 @@ export function drawFigure(g, o) {
 }
 function body(g, o, p, s, f, of, ink, far, rim, flat) {
   const tf = (dx = 0, dy = 0) => { g.translate(o.x + dx, o.y + dy); g.scale(f * s, s); if (o.rot) { g.translate(p.hip[0], p.hip[1]); g.rotate(o.rot); g.translate(-p.hip[0], -p.hip[1]); } };
+  if (of.human) {
+    if (flat) { g.save(); tf(); personParts(g, o, p, of, 'sil', flat); g.restore(); return; }
+    if (rim) { g.save(); g.globalAlpha *= 0.85; tf(rim.dir[0] * rim.w * 0.8, rim.dir[1] * rim.w * 0.8); personParts(g, o, p, of, 'sil', rim.color); g.restore(); }
+    g.save(); tf(); personParts(g, o, p, of, 'main'); if (o.prop) drawProp(g, o.prop, p, ink); g.restore(); return;
+  }
   if (flat) { g.save(); tf(); parts(g, o, p, { ...of, _sil: flat }, flat, flat, 'sil'); g.restore(); return; }
   if (rim) { g.save(); tf(rim.dir[0] * rim.w, rim.dir[1] * rim.w); parts(g, o, p, { ...of, _sil: rim.color }, rim.color, rim.color, 'sil', 1.6); g.restore(); }
   g.save(); tf(); parts(g, o, p, of, o.dim ? mix(ink, far, 0.6) : ink, far, 'main'); g.restore();
@@ -224,7 +272,10 @@ function parts(g, o, p, of, ink, far, pass, grow = 0) {
   if (of.top && of.top !== 'none') torsoWear(g, of, p, pass);
   // near leg
   seg(g, [p.hip, p.kF, p.fF, [p.fF[0] + 13, p.fF[1]]], L, sil ? ink : of.legs || ink);
+  lowerWear(g, of, p, pass);
+  if (!sil && of.top === 'panjabi') { const c = of.color || '#ece6da'; poly(g, [[p.sh[0] - 4, p.sh[1] + 40], [p.hip[0] + 21, p.hip[1] + 46], [p.hip[0] - 19, p.hip[1] + 46]], c); }
   if (!sil && ['labcoat', 'trench'].includes(of.top)) { const c = of.top === 'labcoat' ? '#ebe7f0' : of.color || '#2c2833'; poly(g, [[p.sh[0] - 4, p.sh[1] + 40], [p.hip[0] + 25, p.hip[1] + 44], [p.hip[0] - 23, p.hip[1] + 44]], c); }
+  gamcha(g, of, p, pass);
   // near arm
   seg(g, [p.sh, p.eF, p.hF], A, ink);
   if (!sil && sl) seg(g, sl === 'long' ? [p.sh, p.eF, [lerp(p.eF[0], p.hF[0], 0.72), lerp(p.eF[1], p.hF[1], 0.72)]] : [p.sh, [lerp(p.sh[0], p.eF[0], 0.75), lerp(p.sh[1], p.eF[1], 0.75)]], 16.5, sleeveColor(of, false));
@@ -264,11 +315,14 @@ export function headPos(o) { const p = o.pose || POSES.stand, s = (o.s ?? 1) * (
 // ---------- giant close-up head (fills the frame) ----------
 // bigFace(g, cx, cy, r, { outfit, expr, talk, blink, look, rimColor, rimSide:-1|1, tilt })
 export function bigFace(g, cx, cy, r, o = {}) {
+  if (o.outfit?.human) return bigPerson(g, cx, cy, r, o.outfit, o);
   const st = S(), ink = st.ink, of = o.outfit || {}, rc = o.rimColor || '#ffc68a', side = o.rimSide ?? -1;
   g.save(); g.translate(cx, cy); if (o.tilt) g.rotate(o.tilt);
   // shoulders / clothing at the bottom
-  const top = of.top || 'none', cc = top === 'labcoat' ? '#ebe7f0' : of.color || ink;
+  const top = of.top || 'none', cc = top === 'labcoat' ? '#ebe7f0' : top === 'saree' ? (of.blouse || of.color || ink) : of.color || ink;
   g.fillStyle = top === 'none' ? ink : cc; g.beginPath(); g.ellipse(0, r * 1.65, r * 1.25, r * 0.85, 0, Math.PI, Math.PI * 2); g.fill();
+  if (top === 'saree') { g.save(); g.beginPath(); g.ellipse(0, r * 1.65, r * 1.25, r * 0.85, 0, Math.PI, Math.PI * 2); g.clip(); seg(g, [[r * 0.9, r * 0.75], [-r * 0.5, r * 1.8]], r * 0.55, of.color || '#c0392b'); seg(g, [[r * 1.1, r * 0.85], [-r * 0.25, r * 1.95]], r * 0.07, of.color2 || '#f2c21a'); g.restore(); }
+  if (of.gamcha) { g.save(); g.beginPath(); g.ellipse(0, r * 1.65, r * 1.25, r * 0.85, 0, Math.PI, Math.PI * 2); g.clip(); g.strokeStyle = of.gamcha; g.lineWidth = r * 0.28; g.lineCap = 'round'; g.beginPath(); g.ellipse(0, r * 0.95, r * 0.75, r * 0.24, 0, 0, Math.PI); g.stroke(); seg(g, [[r * 0.55, r * 1.0], [r * 0.62, r * 1.9]], r * 0.26, of.gamcha); seg(g, [[-r * 0.55, r * 1.0], [-r * 0.6, r * 1.9]], r * 0.24, shade(of.gamcha, -0.2)); for (let i = 0; i < 4; i++) { seg(g, [[r * 0.48, r * (1.2 + i * 0.18)], [r * 0.75, r * (1.2 + i * 0.18)]], r * 0.025, alpha('#fff', 0.5)); } g.restore(); }
   if (of.head === 'hood') { const hc = of.headColor || of.color || '#d64a33'; circle(g, side * -r * 0.04, r * 0.06, r * 1.2, shade(hc, -0.15)); g.strokeStyle = alpha(shade(hc, 0.4), 0.7); g.lineWidth = r * 0.05; g.beginPath(); g.arc(-r * 0.05, 0, r * 1.12, Math.PI * 1.1, Math.PI * 1.5); g.stroke(); }
   // rim crescent on the lit side
   g.save(); g.beginPath(); g.arc(0, 0, r + r * 0.06, 0, Math.PI * 2); g.arc(side * r * 0.07, r * 0.02, r, 0, Math.PI * 2, true); g.fillStyle = rc; g.fill('evenodd'); g.restore();

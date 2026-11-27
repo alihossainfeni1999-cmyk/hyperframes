@@ -12,10 +12,10 @@ export const rimOf = (M, d = [0.6, -0.7]) => ({ color: M.rim, dir: d });
 // rickshaw + driver (+ optional passenger / bag on seat). f = facing
 export function rideRig(g, t, x, y, s, M, o = {}) {
   s *= SC; const f = o.facing || 1, still = o.still;
-  rickshaw(g, x, y, s, still ? 0 : t, { facing: f, hood: '#c8302a', spin: still ? 0 : 7 });
-  if (o.passenger) drawFigure(g, { x: x - 72 * s * f, y: y - 74 * s, s, facing: f, outfit: o.passenger, pose: breathe(o.passPose || POSES.sit, t, 1, 4), expr: o.passExpr || 'neutral', prop: o.passProp, talk: o.passTalk || 0, rim: rimOf(M) });
-  if (o.bag) bag(g, x - 80 * s * f, y - 150 * s, s * 0.8);
-  if (o.driver !== false) drawFigure(g, { x: x + 72 * s * f, y: y + 4 * s, s, facing: f, outfit: KASHEM, pose: still ? { ...pedalPose(0), hF: [40, -150], hB: [36, -152] } : pedalPose(t, 6), expr: o.expr || 'neutral', look: o.look, blink: (t % 3.3) > 3.18, rim: rimOf(M) });
+  rickshaw(g, x, y, s, still ? 0 : t, { facing: f, spin: still ? 0 : 7, hood: o.hoodColor });
+  if (o.passenger) drawFigure(g, { x: x - 98 * s * f, y: y - 70 * s, s, facing: f, outfit: o.passenger, pose: breathe(o.passPose || POSES.sit, t, 1, 4), expr: o.passExpr || 'neutral', prop: o.passProp, talk: o.passTalk || 0, rim: rimOf(M) });
+  if (o.bag) bag(g, x - 100 * s * f, y - 140 * s, s * 0.8);
+  if (o.driver !== false) drawFigure(g, { x: x + 95 * s * f, y: y, s, facing: f, outfit: KASHEM, pose: pedalPose(still ? 0.6 : t, still ? 0 : 6), expr: o.expr || 'neutral', look: o.look, blink: (t % 3.3) > 3.18, rim: rimOf(M) });
 }
 
 // k01 — "ঢাকায় ঝুম বৃষ্টি।" establishing: rainy Dhaka lane, rickshaws, umbrellas

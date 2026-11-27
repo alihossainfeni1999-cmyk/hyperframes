@@ -48,17 +48,57 @@ export function paddy(g, t, y0, y1, M, o = {}) {
     for (let x = -E.W * 0.3 + (r % 2) * gap * 0.5; x < E.W * 1.3; x += gap) { const sw = Math.sin(t * 1.6 + x * 0.01 + r) * 4 * sc;
       for (const d of [-1, 0, 1]) seg(g, [[x + d * 5 * sc, y], [x + d * 14 * sc + sw, y - 34 * sc]], 3.2 * sc, d ? base : tip); } }
 }
-// cycle rickshaw (side view, faces +x); hood colour, decorated back panel
+// cycle rickshaw (side view, front = +x). Local units ≈ figure units (human ≈ 240 tall).
+// passenger hip ≈ (-95,-125), driver saddle ≈ (95,-138), crank ≈ (105,-40)
 export function rickshaw(g, x, y, s = 1, t = 0, o = {}) {
-  const ink = S().ink, hood = o.hood || '#c8302a', spin = t * (o.spin ?? 6);
+  const ink = '#1e1a1c', steel = '#8a8f99', chrome = '#d8dce4', hood = o.hood || '#d4245a', hood2 = o.hood2 || '#f2c21a', seatC = o.seat || '#2a6ab0', spin = t * (o.spin ?? 6);
+  const OLc = '#2a1b14';
   g.save(); g.translate(x, y); g.scale((o.facing || 1) * s, s); if (o.rot) g.rotate(o.rot);
-  const wheel = (wx, r) => { ring(g, wx, -r, r, 6, ink); for (let i = 0; i < 6; i++) { const a = spin + i * Math.PI / 3; seg(g, [[wx, -r], [wx + Math.cos(a) * r, -r + Math.sin(a) * r]], 1.5, alpha(ink, 0.8)); } };
-  wheel(-70, 44); wheel(150, 40);
-  seg(g, [[-70, -44], [40, -60], [150, -40]], 7, ink); seg(g, [[40, -60], [60, -120]], 6, ink); seg(g, [[60, -120], [100, -120]], 5, ink);
-  rr(g, -130, -150, 120, 60, 10); g.fillStyle = shade(hood, -0.35); g.fill();                     // seat box
-  g.fillStyle = hood; g.beginPath(); g.moveTo(-140, -150); g.quadraticCurveTo(-150, -270, -60, -280); g.lineTo(-10, -270); g.lineTo(-10, -150); g.closePath(); g.fill();
-  g.strokeStyle = alpha('#f2c21a', 0.8); g.lineWidth = 4; for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(-138 + i * 6, -170 - i * 30); g.quadraticCurveTo(-90, -200 - i * 26, -12, -190 - i * 26); g.stroke(); }
-  rr(g, -150, -110, 40, 40, 6); g.fillStyle = '#2f8a4a'; g.fill(); circle(g, -130, -90, 9, '#f2c21a');           // painted back panel
+  const wheel = (wx, r, far) => { circle(g, wx, -r, r, far ? '#2a2a30' : ink); circle(g, wx, -r, r - 6, far ? '#5a5a64' : '#3a3a44'); g.strokeStyle = far ? '#6a6a74' : chrome; g.lineWidth = 1.4; for (let i = 0; i < 16; i++) { const a = spin + i * Math.PI / 8; g.beginPath(); g.moveTo(wx, -r); g.lineTo(wx + Math.cos(a) * (r - 6), -r + Math.sin(a) * (r - 6)); g.stroke(); } circle(g, wx, -r, 7, chrome); circle(g, wx, -r, 3, ink); };
+  const tube = (pts, w, c = steel) => { seg(g, pts, w + 3, OLc); seg(g, pts, w, c); };
+  // far rear wheel + mudguard
+  wheel(-82, 47, true);
+  // chassis: rear axle to front frame, chain
+  tube([[-90, -47], [-20, -62], [105, -40]], 6, '#3a3f4a');
+  tube([[-60, -62], [40, -62]], 5, '#3a3f4a');
+  g.strokeStyle = '#4a4a52'; g.lineWidth = 2; g.setLineDash([4, 3]); g.beginPath(); g.moveTo(105, -54); g.lineTo(-90, -61); g.moveTo(105, -26); g.lineTo(-90, -33); g.stroke(); g.setLineDash([]);
+  // footboard + painted side tin under the seat
+  rr(g, -170, -78, 160, 14, 3); g.fillStyle = '#6a4a2e'; g.fill(); g.strokeStyle = OLc; g.lineWidth = 2; g.stroke();
+  rr(g, -165, -128, 120, 52, 6); g.fillStyle = o.panel || '#1f8a5e'; g.fill(); g.stroke();
+  for (let i = 0; i < 5; i++) circle(g, -150 + i * 25, -102, 7, ['#f2c21a', '#ffffff', '#d4245a', '#ffffff', '#f2c21a'][i]);
+  seg(g, [[-160, -122], [-50, -122]], 2, '#f2c21a'); seg(g, [[-160, -82], [-50, -82]], 2, '#f2c21a');
+  // seat cushion + backrest
+  rr(g, -160, -142, 112, 20, 8); g.fillStyle = seatC; g.fill(); g.stroke(); seg(g, [[-150, -136], [-58, -136]], 2, alpha('#ffffff', 0.35));
+  poly(g, [[-176, -134], [-158, -134], [-150, -210], [-170, -212]], seatC); g.beginPath(); g.moveTo(-176, -134); g.lineTo(-158, -134); g.lineTo(-150, -210); g.lineTo(-170, -212); g.closePath(); g.stroke();
+  // hood (folding canopy): fabric + ribs + decorative bands + tassels
+  if (o.hood !== false) {
+    g.fillStyle = shade(hood, -0.35); g.beginPath(); g.moveTo(-182, -150); g.quadraticCurveTo(-190, -300, -100, -312); g.lineTo(-40, -300); g.lineTo(-44, -276); g.quadraticCurveTo(-120, -280, -150, -150); g.closePath(); g.fill();
+    g.fillStyle = hood; g.beginPath(); g.moveTo(-190, -148); g.quadraticCurveTo(-200, -310, -100, -322); g.lineTo(-36, -306); g.quadraticCurveTo(-110, -300, -160, -148); g.closePath(); g.fill(); g.strokeStyle = OLc; g.lineWidth = 2.4; g.stroke();
+    g.save(); g.clip(); for (let i = 0; i < 4; i++) { g.strokeStyle = [hood2, '#ffffff', '#1f8a5e', hood2][i]; g.lineWidth = 6; g.beginPath(); g.moveTo(-196 + i * 10, -150); g.quadraticCurveTo(-200 + i * 12, -300 + i * 6, -100 + i * 4, -312 + i * 8); g.lineTo(-36, -298 + i * 9); g.stroke(); } g.restore();
+    for (let i = 0; i < 9; i++) { const tx = -42 - i * 2, ty = -300 + i * 4; const px = lerp(-38, -100, i / 8), py = lerp(-304, -318, i / 8); seg(g, [[px, py], [px + 2, py + 14 + Math.sin(t * 4 + i) * 2]], 3, i % 2 ? hood2 : '#ffffff'); }
+    tube([[-160, -150], [-130, -290]], 2.5, chrome); tube([[-150, -150], [-80, -300]], 2.5, chrome);
+  }
+  // near rear wheel + mudguard
+  wheel(-90, 47, false);
+  g.strokeStyle = shade(hood, -0.2); g.lineWidth = 7; g.beginPath(); g.arc(-90, -47, 56, Math.PI * 1.05, Math.PI * 1.75); g.stroke();
+  // rear painted plate (the "rickshaw art" panel)
+  rr(g, -214, -118, 30, 56, 4); g.fillStyle = '#f2efe6'; g.fill(); g.strokeStyle = OLc; g.lineWidth = 2; g.stroke(); circle(g, -199, -98, 9, '#d4245a'); circle(g, -199, -98, 4, '#f2c21a'); seg(g, [[-210, -74], [-188, -74]], 3, '#1f8a5e');
+  circle(g, -212, -66, 5, '#ff3a2a');
+  // front bicycle: frame, saddle, crank, fork, handlebar
+  tube([[105, -40], [92, -128]], 5);                   // seat tube
+  tube([[92, -118], [160, -128]], 5);                  // top tube
+  tube([[105, -40], [162, -112]], 5);                  // down tube
+  tube([[165, -148], [196, -44]], 5, chrome);          // fork
+  tube([[160, -150], [150, -170], [130, -172]], 4, ink); // handlebar
+  seg(g, [[126, -172], [140, -172]], 7, '#d4245a');
+  rr(g, 74, -146, 40, 12, 6); g.fillStyle = '#2a1a14'; g.fill();   // saddle
+  wheel(196, 42, false);
+  g.strokeStyle = shade(hood, -0.2); g.lineWidth = 6; g.beginPath(); g.arc(196, -42, 50, Math.PI * 1.1, Math.PI * 1.8); g.stroke();
+  // crank + pedals
+  circle(g, 105, -40, 13, '#4a4a52'); circle(g, 105, -40, 13 - 3, '#6a6a74');
+  const pa = t * (o.spin ?? 6) * 0.9; for (const k of [0, Math.PI]) { const px = 105 + Math.cos(pa + k) * 16, py = -40 + Math.sin(pa + k) * 16; seg(g, [[105, -40], [px, py]], 4, '#3a3a44'); rr(g, px - 8, py - 3, 16, 6, 2); g.fillStyle = '#2a2a30'; g.fill(); }
+  // bell + streamers
+  circle(g, 146, -178, 5, chrome); for (let i = 0; i < 3; i++) seg(g, [[132, -172], [124 - i * 4, -150 + Math.sin(t * 5 + i) * 4]], 2, ['#f2c21a', '#1f8a5e', '#ffffff'][i]);
   g.restore();
 }
 // CNG auto-rickshaw (green), side view
@@ -151,9 +191,11 @@ export function globe(g, t, cx, cy, R, o = {}) {
 
 // ================= কাশেমের ভাইরাল দিন: props =================
 // pedalling pose for a rickshaw driver (figure origin on the ground under the saddle)
+// figure origin = rickshaw-local (95, 0); hip on the saddle (-138), feet on the pedals around (10,-40)
 export function pedalPose(t, speed = 5) {
-  const ph = t * speed, fF = [Math.sin(ph) * 14, -34 + Math.cos(ph) * 14], fB = [-Math.sin(ph) * 14, -34 - Math.cos(ph) * 14];
-  return { head: [16, -236], sh: [10, -200], hip: [0, -130], eF: [26, -170], hF: [44, -150], eB: [22, -172], hB: [40, -152], kF: [24, (fF[1] - 130) / 2 - 8], fF, kB: [22, (fB[1] - 130) / 2 - 8], fB };
+  const ph = t * speed * 0.9, fF = [10 + Math.cos(ph) * 16, -40 + Math.sin(ph) * 16], fB = [10 + Math.cos(ph + Math.PI) * 16, -40 + Math.sin(ph + Math.PI) * 16];
+  const knee = (f) => [lerp(0, f[0], 0.5) + 26, (f[1] - 138) / 2 - 6];
+  return { head: [34, -240], sh: [22, -206], hip: [0, -140], eF: [46, -186], hF: [44, -172], eB: [42, -188], hB: [38, -174], kF: knee(fF), fF, kB: knee(fB), fB };
 }
 export function bag(g, x, y, s = 1, o = {}) {
   const c = o.color || '#1c1c22'; g.save(); g.translate(x, y); g.scale(s, s); g.rotate(o.rot || 0);

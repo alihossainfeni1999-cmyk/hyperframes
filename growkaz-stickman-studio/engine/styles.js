@@ -29,6 +29,7 @@ export const STYLES = {
       dusk: { sky: ['#3a4a8a', '#c07a8a', '#f2a870', '#fbd89a'], key: '#ffc890', rim: '#ffd8a8', wall: '#6a4a44', floor: '#4a3630', dark: '#24181a', practical: '#ffd59a', grass: '#3f7a3c', road: '#4a4048', fog: '#d8a08a' },
       night: { sky: ['#0a1430', '#1a2a5a', '#2a3a70'], key: '#c9d4ff', rim: '#b8c8ff', wall: '#2a2e4a', floor: '#1e2236', dark: '#0e1020', practical: '#ffb860', grass: '#1f3f2c', road: '#24263a', fog: '#3a4270' },
       storm: { sky: ['#1a2236', '#3a4660', '#5a6680'], key: '#dfe6ff', rim: '#cfd9ff', wall: '#3a4054', floor: '#262a3a', dark: '#10121c', practical: '#bcd0ff', grass: '#2f5a42', road: '#2a2e3a', fog: '#6a7590' },
+      rain: { sky: ['#6f7f96', '#9aa8ba', '#c8d0da'], ambient: '#7a8496', key: '#eef2fa', rim: '#f4f6ff', wall: '#8a8478', floor: '#6a6a70', dark: '#2e3036', practical: '#ffd890', grass: '#4a7a4a', road: '#5c6068', fog: '#b4bcc8' },
     },
   },
   sheet: {

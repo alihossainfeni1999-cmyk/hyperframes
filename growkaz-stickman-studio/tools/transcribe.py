@@ -71,6 +71,9 @@ def main():
         print(f"  {s.start:7.2f}  {s.text.strip()[:90]}")
     if not words:
         sys.exit("no speech found in the voiceover")
+    import json as _json
+    os.makedirs(os.path.join(a.project, "timeline"), exist_ok=True)
+    _json.dump(words, open(os.path.join(a.project, "timeline", "whisper_raw.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     source = f"whisper:{model_name}"
     script = a.script or (os.path.join(a.project, cfg["script"]) if cfg.get("script") and cfg["script"].endswith((".txt", ".md")) else None)
     if script and os.path.exists(script):

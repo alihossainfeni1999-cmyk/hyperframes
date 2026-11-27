@@ -1,0 +1,784 @@
+{
+ "title": "কাশেমের ভাইরাল দিন",
+ "duration": 100.62,
+ "shots": [
+  {
+   "id": "k01",
+   "start": 0.0,
+   "end": 2.23,
+   "line": "ঢাকায় ঝুম বৃষ্টি।",
+   "scene": "Rainy Dhaka lane, rickshaws",
+   "bars": null,
+   "in": {
+    "type": "fade",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "thunder",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "rain",
+    "gain": -16
+   }
+  },
+  {
+   "id": "k02",
+   "start": 2.23,
+   "end": 4.33,
+   "line": "রিকশাচালক কাশেমের মন ভালো নেই।",
+   "scene": "Kashem sad on his rickshaw",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "amb": {
+    "name": "rain",
+    "gain": -16
+   }
+  },
+  {
+   "id": "k03",
+   "start": 4.33,
+   "end": 6.35,
+   "line": "গ্রামে বাবার চোখের অপারেশন,",
+   "scene": "Memory: father with a clouded eye",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "amb": {
+    "name": "wind",
+    "gain": -28
+   }
+  },
+  {
+   "id": "k04",
+   "start": 6.35,
+   "end": 8.89,
+   "line": "আর ছেলে রাজুর স্কুলের বেতন বাকি।",
+   "scene": "Raju holds the unpaid fee slip",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "k05",
+   "start": 8.89,
+   "end": 13.43,
+   "line": "আকাশের দিকে তাকিয়ে সে বলল, \"আল্লাহ, একটা পথ দেখাও।\"",
+   "scene": "Close-up: Kashem looks up, prays",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "amb": {
+    "name": "rain",
+    "gain": -18
+   }
+  },
+  {
+   "id": "k06",
+   "start": 13.43,
+   "end": 17.01,
+   "line": "হঠাৎ এক ভদ্রলোক রিকশায় উঠলেন, কানে মোবাইল।",
+   "scene": "Rahim hurries in on the phone, climbs aboard",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "footstep",
+     "gain": -12
+    },
+    {
+     "at": 0.6,
+     "name": "footstep",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "rain",
+    "gain": -16
+   }
+  },
+  {
+   "id": "k07",
+   "start": 17.01,
+   "end": 17.83,
+   "line": "ফার্মগেটে নেমে",
+   "scene": "Riding through the rain",
+   "bars": null,
+   "in": {
+    "type": "whip",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "whoosh",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -20
+   }
+  },
+  {
+   "id": "k08",
+   "start": 17.83,
+   "end": 20.33,
+   "line": "কথা বলতে বলতেই ভিড়ে হারিয়ে গেলেন।",
+   "scene": "Rahim walks into the umbrella crowd",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "amb": {
+    "name": "city",
+    "gain": -20
+   }
+  },
+  {
+   "id": "k10",
+   "start": 20.33,
+   "end": 21.13,
+   "line": "কাশেম দেখল,",
+   "scene": "Kashem notices",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "stinger",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "rain",
+    "gain": -18
+   }
+  },
+  {
+   "id": "k09",
+   "start": 21.13,
+   "end": 23.73,
+   "line": "সিটের ওপর পড়ে আছে একটা কালো ব্যাগ।",
+   "scene": "Insert: black bag on the seat",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "riser",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "rain",
+    "gain": -18
+   }
+  },
+  {
+   "id": "k11",
+   "start": 23.73,
+   "end": 27.07,
+   "line": "চায়ের দোকানের পাশে ব্যাগ খুলতেই তার হাত কাঁপতে লাগল।",
+   "scene": "Tea stall, opening the bag, hands shaking",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "amb": {
+    "name": "rain",
+    "gain": -18
+   }
+  },
+  {
+   "id": "k12",
+   "start": 27.07,
+   "end": 28.76,
+   "line": "ভেতরে... পাঁচ লাখ টাকা!",
+   "scene": "Insert: five lakh taka",
+   "bars": null,
+   "in": {
+    "type": "flash",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "shimmer",
+     "gain": -8
+    },
+    {
+     "at": 0.5,
+     "name": "counter",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "k13",
+   "start": 28.76,
+   "end": 32.98,
+   "line": "মজিদ চাচা ফিসফিস করে বললেন, \"কেউ দেখে নাই। রেখে দে।\"",
+   "scene": "Majid whispers: keep it",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "amb": {
+    "name": "rain",
+    "gain": -20
+   }
+  },
+  {
+   "id": "k14",
+   "start": 32.98,
+   "end": 35.52,
+   "line": "অনেকক্ষণ চুপ করে বসে রইল কাশেম।",
+   "scene": "Long silent hold",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "clock",
+     "gain": -18
+    }
+   ],
+   "amb": {
+    "name": "rain",
+    "gain": -22
+   }
+  },
+  {
+   "id": "k15",
+   "start": 35.52,
+   "end": 41.85,
+   "line": "তারপর মনে পড়ল বাবার কথা, \"পরের জিনিসে হাত দিলে পেট ভরে, কিন্তু মন ভরে না।\"",
+   "scene": "Golden flashback: father's words",
+   "bars": null,
+   "in": {
+    "type": "fade",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "shimmer",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -28
+   }
+  },
+  {
+   "id": "k16",
+   "start": 41.85,
+   "end": 43.96,
+   "line": "ব্যাগের ভিজিটিং কার্ড দেখে সে",
+   "scene": "Insert: visiting card",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "pop",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "rain",
+    "gain": -20
+   }
+  },
+  {
+   "id": "k17",
+   "start": 43.96,
+   "end": 45.23,
+   "line": "বৃষ্টির মধ্যেই ছুটল।",
+   "scene": "Kashem runs through the rain",
+   "bars": null,
+   "in": {
+    "type": "whip",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "whoosh",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "rain",
+    "gain": -14
+   }
+  },
+  {
+   "id": "k18",
+   "start": 45.23,
+   "end": 47.97,
+   "line": "অফিসের সামনে রহিম সাহেব দিশেহারা।",
+   "scene": "Rahim panicking outside his office",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "amb": {
+    "name": "rain",
+    "gain": -18
+   }
+  },
+  {
+   "id": "k19",
+   "start": 47.97,
+   "end": 49.17,
+   "line": "ব্যাগ ফেরত পেয়ে তিনি",
+   "scene": "Kashem holds out the bag",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "ding",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "rain",
+    "gain": -20
+   }
+  },
+  {
+   "id": "k20",
+   "start": 49.17,
+   "end": 51.47,
+   "line": "কাশেমকে জড়িয়ে ধরে কেঁদে ফেললেন।",
+   "scene": "The hug, Rahim cries",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "amb": {
+    "name": "rain",
+    "gain": -24
+   }
+  },
+  {
+   "id": "k21",
+   "start": 51.47,
+   "end": 54.29,
+   "line": "এক কলেজছাত্র পুরো ঘটনাটা ভিডিও করল।",
+   "scene": "Student records on his phone",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "blip",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "rain",
+    "gain": -24
+   }
+  },
+  {
+   "id": "k22",
+   "start": 54.29,
+   "end": 58.87,
+   "line": "রাতেই ভিডিও ভাইরাল। শিরোনাম, \"এই মানুষটাই আসল হিরো!\"",
+   "scene": "The post goes viral",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 1.0,
+     "name": "pop",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "k23",
+   "start": 58.87,
+   "end": 60.25,
+   "line": "এক কোটি ভিউ!",
+   "scene": "Counter: one crore views",
+   "bars": null,
+   "in": {
+    "type": "zoom",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "riser",
+     "gain": -12
+    },
+    {
+     "at": 0.6,
+     "name": "impact",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "k24",
+   "start": 60.25,
+   "end": 64.55,
+   "line": "সকালে কাশেমের বস্তির সামনে ক্যামেরা, মাইক আর সেলফির লাইন।",
+   "scene": "Media and selfie crowd at the bosti",
+   "bars": null,
+   "in": {
+    "type": "flash",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "murmur",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "murmur",
+    "gain": -18
+   }
+  },
+  {
+   "id": "k25",
+   "start": 64.55,
+   "end": 66.77,
+   "line": "কিন্তু তিন দিন রিকশা চালাতে না পেরে",
+   "scene": "Parked rickshaw, days pass",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "tick",
+     "gain": -16
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   }
+  },
+  {
+   "id": "k26",
+   "start": 66.77,
+   "end": 68.33,
+   "line": "ঘরে চাল ফুরিয়ে এলো।",
+   "scene": "Insert: empty rice pot",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "k27",
+   "start": 68.33,
+   "end": 72.29,
+   "line": "স্ত্রী সুমি বলল, \"এত মানুষ আসে, কেউ কি বাজার করে দিয়ে যায়?\"",
+   "scene": "Room at night, Sumi speaks",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "k28",
+   "start": 72.29,
+   "end": 76.05,
+   "line": "এক সপ্তাহ পর সবাই নতুন ভাইরাল ভিডিও নিয়ে ব্যস্ত।",
+   "scene": "Everyone scrolling their phones",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "amb": {
+    "name": "city",
+    "gain": -22
+   }
+  },
+  {
+   "id": "k29",
+   "start": 76.05,
+   "end": 77.87,
+   "line": "কেউ আর কাশেমকে চেনে না।",
+   "scene": "Kashem pedals past, nobody looks",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "amb": {
+    "name": "city",
+    "gain": -22
+   }
+  },
+  {
+   "id": "k30",
+   "start": 77.87,
+   "end": 82.79,
+   "line": "একদিন বিকেলে, কোনো ক্যামেরা ছাড়াই, রহিম সাহেব এসে তার হাতে একটা খাম দিলেন।",
+   "scene": "Golden afternoon, Rahim brings an envelope",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "footstep",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -26
+   }
+  },
+  {
+   "id": "k31",
+   "start": 82.79,
+   "end": 85.25,
+   "line": "ভেতরে রাজুর পুরো বছরের বেতন,",
+   "scene": "Insert: fee receipt",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "shimmer",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "k32",
+   "start": 85.25,
+   "end": 87.17,
+   "line": "আর বাবার অপারেশনের কাগজ।",
+   "scene": "Father smiling, eye operation done",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "ding",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -28
+   }
+  },
+  {
+   "id": "k33",
+   "start": 87.17,
+   "end": 89.95,
+   "line": "তিনি বললেন, \"ভিডিও সবাই ভুলে যাবে।",
+   "scene": "Rahim speaks",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "amb": {
+    "name": "city",
+    "gain": -28
+   }
+  },
+  {
+   "id": "k34",
+   "start": 89.95,
+   "end": 92.69,
+   "line": "কিন্তু আপনাকে আমি কোনোদিন ভুলব না।\"",
+   "scene": "Kashem tears of joy",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "amb": {
+    "name": "city",
+    "gain": -30
+   }
+  },
+  {
+   "id": "k35",
+   "start": 92.69,
+   "end": 95.03,
+   "line": "ভিডিও ভাইরাল হয় দুই দিনের জন্য।",
+   "scene": "The post is swiped away",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "swish",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "k36",
+   "start": 95.03,
+   "end": 100.62,
+   "line": "কিন্তু সততা... থেকে যায় সারাজীবন।",
+   "scene": "Sunset ride home, end title",
+   "bars": null,
+   "in": {
+    "type": "fade",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "shimmer",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -30
+   },
+   "captions": false
+  }
+ ],
+ "music": [
+  {
+   "start": 0,
+   "end": 23.7,
+   "mood": "sad",
+   "intensity": 0.35
+  },
+  {
+   "start": 23.7,
+   "end": 42,
+   "mood": "tension",
+   "intensity": 0.5
+  },
+  {
+   "start": 42,
+   "end": 54.3,
+   "mood": "hopeful",
+   "intensity": 0.55
+  },
+  {
+   "start": 54.3,
+   "end": 64.5,
+   "mood": "playful",
+   "intensity": 0.6
+  },
+  {
+   "start": 64.5,
+   "end": 77.9,
+   "mood": "sad",
+   "intensity": 0.35
+  },
+  {
+   "start": 77.9,
+   "end": 100.62,
+   "mood": "hopeful",
+   "intensity": 0.45
+  }
+ ],
+ "sfx": []
+}

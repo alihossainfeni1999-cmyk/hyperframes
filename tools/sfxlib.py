@@ -194,3 +194,19 @@ def hmm(d=0.6):
     t = t_axis(d)
     f = np.where(t < d / 2, 392.0, 466.0)
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / d) * 0.8
+
+
+# ---------- village story ----------
+def bird(f0=3800, d=0.18):
+    """Short songbird chirp: fast upward-downward sweep."""
+    t = t_axis(d)
+    f = f0 * (1 + 0.35 * np.sin(np.pi * t / d)) * (1 + 0.04 * np.sin(2 * np.pi * 40 * t))
+    return chirp_sine(f) * np.sin(np.pi * t / d) ** 2
+
+
+def footstep(soft=1.0):
+    d = 0.12
+    t = t_axis(d)
+    thud = np.sin(2 * np.pi * (90 + 40 * np.exp(-t * 50)) * t) * np.exp(-t * 40)
+    grit = band(rng.standard_normal(len(t)), 600, 3500) * np.exp(-t * 60) * 0.5
+    return norm(thud + grit) * soft

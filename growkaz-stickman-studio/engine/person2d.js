@@ -23,6 +23,18 @@ function pattern(g, pts, kind, col, step = 11) {
 }
 export const SKIN = { light: '#dcaa80', mid: '#c68c60', tan: '#b07650', dark: '#94603e' };
 
+// tapered sleeve along a polyline with a shoulder cap and a cuff line
+function sleeveShape(g, pts, w0, w1, col, sil, o = {}) {
+  const n = pts.length, L = [], R = [];
+  for (let i = 0; i < n; i++) { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], nn = nrm(a, b), w = lerp(w0, w1, i / (n - 1)) / 2; L.push(add(pts[i], nn, w)); R.push(add(pts[i], nn, -w)); }
+  const d0 = nrm(pts[1], pts[0]), cap = add(pts[0], [d0[1], -d0[0]], -w0 * 0.15);
+  const poly2 = [...L, ...R.reverse(), cap];
+  shape(g, poly2, sil || col, sil, 2);
+  if (sil) return;
+  if (o.pattern) pattern(g, poly2, o.pattern, o.patColor, o.pattern === 'stripe' ? 12 : 10);
+  if (o.shadeA) { g.save(); g.beginPath(); g.moveTo(...poly2[0]); for (const q of poly2.slice(1)) g.lineTo(...q); g.closePath(); g.clip(); g.fillStyle = alpha('#000', o.shadeA); g.beginPath(); g.moveTo(...R[R.length - 1]); for (const q of R) g.lineTo(...q); for (const q of [...R].reverse()) g.lineTo(q[0] + (L[0][0] - R[R.length - 1][0]) * 0.35, q[1] + (L[0][1] - R[R.length - 1][1]) * 0.35); g.fill(); g.restore(); }
+  seg(g, [L[n - 1], R[0]], o.cuff || 1.6, o.cuffCol || alpha(OL, 0.5));
+}
 // ---------- side / 3-4 view body on the pose skeleton (facing +x) ----------
 export function personParts(g, o, p, of, pass, silCol) {
   const sil = pass === 'sil' ? silCol : null;
@@ -40,11 +52,12 @@ export function personParts(g, o, p, of, pass, silCol) {
   foot(p.kB, p.fB, true);
   if (of.backpack) { const n = nrm(p.sh, p.hip); shape(g, [add(p.sh, n, -14), add(p.sh, n, -38), add(lp(p.sh, p.hip, 0.85), n, -40), add(lp(p.sh, p.hip, 0.85), n, -14)].map((q) => [q[0] - 4, q[1] + 4]), of.backpack, sil); }
   limb(g, [p.sh, p.eB, p.hB], armW - 1, skinFar, sil);
-  if (!noSl) limb(g, longSl ? [p.sh, p.eB, lp(p.eB, p.hB, 0.82)] : [p.sh, lp(p.sh, p.eB, 0.85)], armW + 4, top === 'saree' ? shade(of.blouse || '#2f8a4a', -0.25) : top === 'coat' ? '#d8d6e0' : tcFar, sil);
+  if (!noSl) sleeveShape(g, longSl ? [p.sh, p.eB, lp(p.eB, p.hB, 0.8)] : [p.sh, lp(p.sh, p.eB, top === 'saree' ? 0.5 : 0.78)], 25, longSl ? 17 : 21, top === 'saree' ? shade(of.blouse || '#2f8a4a', -0.25) : top === 'coat' ? '#d8d6e0' : tcFar, sil, { pattern: top === 'saree' ? null : of.pattern, patColor: of.patColor || alpha(shade(tcFar, -0.35), 0.5) });
   hand(g, p.eB, p.hB, 7.5, skinFar, sil);
   // --- near leg
   limb(g, [p.hip, p.kF, p.fF], legW, legCol(false), sil); if (lower === 'shorts') limb(g, [p.hip, lp(p.hip, p.kF, 1.05)], legW + 4, lc, sil);
   foot(p.kF, p.fF, false);
+  if (lower === 'pants' && !sil) { const bn = nrm(p.sh, p.hip); seg(g, [add(p.hip, bn, 20), add(p.hip, bn, -20)], 7, '#3a2a20'); }
   // --- lungi / saree skirt over both legs
   if (lower === 'lungi' || top === 'saree') {
     const k = top === 'saree' ? 0.9 : 0.74, bF = lp(p.kF, p.fF, k), bB = lp(p.kB, p.fB, k), [hx, hy] = p.hip;
@@ -57,14 +70,16 @@ export function personParts(g, o, p, of, pass, silCol) {
   // --- torso
   const n = nrm(p.sh, p.hip), sw = 24, hw = 22, ext = top === 'panjabi' ? 52 : top === 'coat' ? 48 : top === 'genji' ? 6 : 12;
   const bot = add(p.hip, [p.hip[0] - p.sh[0], p.hip[1] - p.sh[1]].map(v => v / Math.hypot(p.hip[0] - p.sh[0], p.hip[1] - p.sh[1])), ext);
-  const tpts = [add(p.sh, n, sw), add(lp(p.sh, p.hip, 0.15), n, sw + 1), add(bot, n, hw + (ext > 30 ? 6 : 0)), add(bot, n, -hw - (ext > 30 ? 6 : 0)), add(lp(p.sh, p.hip, 0.15), n, -sw - 1), add(p.sh, n, -sw)];
+  const up = [p.sh[0] - p.hip[0], p.sh[1] - p.hip[1]].map(v => v / (Math.hypot(p.hip[0] - p.sh[0], p.hip[1] - p.sh[1]) || 1));
+  const tpts = [add(add(p.sh, n, sw - 8), up, 6), add(lp(p.sh, p.hip, 0.12), n, sw + 1), add(lp(p.sh, p.hip, 0.55), n, sw - 1), add(bot, n, hw + (ext > 30 ? 6 : 0)), add(add(bot, n, 0), up, -2), add(bot, n, -hw - (ext > 30 ? 6 : 0)), add(lp(p.sh, p.hip, 0.6), n, -sw + 1), add(lp(p.sh, p.hip, 0.3), n, -sw - 4), add(lp(p.sh, p.hip, 0.1), n, -sw - 1), add(add(p.sh, n, -sw + 8), up, 6)];
   limb(g, [p.sh, [H[0] - 2, H[1] + 18]], 12, skin, sil);                                   // neck
   if (top === 'saree') { shape(g, tpts, of.blouse || '#2f8a4a', sil);
     if (!sil) { const pal = [add(p.sh, n, -sw + 2), add(p.sh, n, -sw + 18), add(lp(p.sh, p.hip, 1.02), n, sw), add(lp(p.sh, p.hip, 1.02), n, sw - 22)]; shape(g, pal, of.topColor || '#c8302a', null, 2); seg(g, [pal[1], pal[2]], 4, of.color2 || '#f2c21a'); } }
   else { const col = top === 'coat' ? '#f2f0f4' : tc; shape(g, tpts, col, sil);
     if (!sil) { g.save(); g.beginPath(); g.moveTo(...tpts[0]); for (const q of tpts.slice(1)) g.lineTo(...q); g.closePath(); g.clip(); g.fillStyle = alpha('#000', 0.13); g.beginPath(); g.moveTo(...add(p.sh, n, -sw)); g.lineTo(...add(p.sh, n, -sw + 12)); g.lineTo(...add(bot, n, -hw + 12)); g.lineTo(...add(bot, n, -hw - 8)); g.fill(); g.restore(); }
     if (!sil) { pattern(g, tpts, of.pattern, of.patColor || alpha(shade(col, -0.35), 0.5), of.pattern === 'stripe' ? 12 : 10);
-      if (['shirt', 'polo', 'uniform', 'coat', 'panjabi'].includes(top)) { const c1 = add(p.sh, n, 8), c2 = add(p.sh, n, -6); shape(g, [c2, [p.sh[0] + 4, p.sh[1] + 12], c1, [p.sh[0] + 2, p.sh[1] - 3]], shade(col, 0.12), null, 1.6);
+      if (['shirt', 'polo', 'uniform', 'coat', 'panjabi'].includes(top)) { const nk = add(p.sh, up, 8); shape(g, top === 'panjabi' ? [add(nk, n, 8), add(nk, n, -9), add(add(nk, n, -9), up, -7), add(add(nk, n, 8), up, -7)] : [add(nk, n, 9), add(nk, n, -10), add(add(nk, n, -14), up, -14), add(add(nk, n, -2), up, -8)], shade(col, 0.12), null, 1.6);
+        if (top === 'shirt' || top === 'uniform') { const pk = add(lp(p.sh, p.hip, 0.3), n, -10); rr(g, pk[0] - 6, pk[1] - 6, 12, 13, 2); g.strokeStyle = alpha(OL, 0.5); g.lineWidth = 1.3; g.stroke(); }
         const pl0 = lp(p.sh, p.hip, 0.12), pl1 = top === 'panjabi' ? lp(p.sh, p.hip, 0.55) : bot; seg(g, [add(pl0, n, 3), add(pl1, n, 3)], 1.6, alpha(OL, 0.5)); for (let i = 0; i < 3; i++) circle(g, ...add(lp(pl0, pl1, 0.15 + i * 0.3), n, 6), 1.8, alpha(OL, 0.6)); }
       if (top === 'coat') { shape(g, [add(lp(p.sh, p.hip, 0.1), n, -4), add(lp(p.sh, p.hip, 0.1), n, 10), add(lp(p.sh, p.hip, 1.0), n, 8), add(lp(p.sh, p.hip, 1.0), n, -6)], of.topColor || '#5ab8a0', null, 1.4); }
       if (top === 'uniform') { seg(g, [add(p.hip, n, -hw), add(p.hip, n, hw)], 6, '#1a1a22'); rr(g, p.hip[0] - 4, p.hip[1] - 4, 8, 8, 2); g.fillStyle = '#c8a040'; g.fill(); circle(g, ...add(lp(p.sh, p.hip, 0.3), n, 10), 4, '#c8a040'); }
@@ -78,7 +93,7 @@ export function personParts(g, o, p, of, pass, silCol) {
   if (of.backpack && !sil) { seg(g, [add(p.sh, n, -6), add(lp(p.sh, p.hip, 0.8), n, -2)], 4, shade(of.backpack, -0.3)); }
   // --- near arm
   limb(g, [p.sh, p.eF, p.hF], armW, skin, sil);
-  if (!noSl) limb(g, longSl ? [p.sh, p.eF, lp(p.eF, p.hF, 0.82)] : [p.sh, lp(p.sh, p.eF, 0.85)], armW + 4, top === 'saree' ? (of.blouse || '#2f8a4a') : top === 'coat' ? '#f2f0f4' : tc, sil);
+  if (!noSl) { const sc = top === 'saree' ? (of.blouse || '#2f8a4a') : top === 'coat' ? '#f2f0f4' : tc; sleeveShape(g, longSl ? [p.sh, p.eF, lp(p.eF, p.hF, 0.8)] : [p.sh, lp(p.sh, p.eF, top === 'saree' ? 0.5 : 0.78)], 26, longSl ? 18 : 22, sc, sil, { pattern: top === 'saree' ? null : of.pattern, patColor: of.patColor || alpha(shade(sc, -0.35), 0.5), shadeA: 0.12, cuff: top === 'polo' ? 3.5 : 1.6, cuffCol: top === 'polo' ? shade(sc, 0.15) : null }); }
   if (of.bangles && !sil) { const b = lp(p.eF, p.hF, 0.82); seg(g, [add(b, nrm(p.eF, p.hF), -7), add(b, nrm(p.eF, p.hF), 7)], 3, '#e8b040'); }
   hand(g, p.eF, p.hF, 8.5, skin, sil);
   // --- head
@@ -172,28 +187,76 @@ function headwear(g, x, y, r, of, facing) {
 export function personFront(g, x, y, s, of, o = {}) {
   const back = o.view === 'back', skin = of.skin || SKIN.mid, tc = of.topColor || '#4a7ab8', lc = of.lowerColor || '#2a3450', top = of.top || 'shirt', lower = of.lower || 'pants';
   const k = (of.kid ? 0.74 : 1) * s; g.save(); g.translate(x, y); g.scale(k, k);
-  const legC = lower === 'pants' ? lc : lower === 'pajama' ? (of.lowerColor || '#ece6da') : skin;
-  // legs + feet
-  for (const sx of [-1, 1]) { limb(g, [[sx * 12, -100], [sx * 13, -50], [sx * 13, -6]], 19, legC); if (lower === 'shorts') limb(g, [[sx * 11, -100], [sx * 12, -55]], 21, lc);
-    seg(g, [[sx * 12, -4], [sx * 20, -2]], 12, of.feet === 'shoe' ? (of.shoeColor || '#f2efe8') : skin); if (of.feet !== 'bare') seg(g, [[sx * 4, 4], [sx * 26, 4]], 4, of.feet === 'shoe' ? '#d8d0c4' : '#5a3a24'); }
-  if (lower === 'lungi' || top === 'saree') { const col = top === 'saree' ? tc : lc, pts = [[-27, -112], [27, -112], [top === 'saree' ? 36 : 32, top === 'saree' ? -8 : -24], [top === 'saree' ? -36 : -32, top === 'saree' ? -8 : -24]]; shape(g, pts, col);
-    if (top === 'saree') { g.fillStyle = of.color2 || '#f2c21a'; g.fillRect(-36, -18, 72, 7); } else { pattern(g, pts, 'check', alpha(shade(col, -0.38), 0.55), 12); seg(g, [[-29, -108], [29, -108]], 5, shade(col, -0.25)); if (!back) { poly(g, [[-6, -110], [8, -110], [2, -84]], shade(col, -0.3)); seg(g, [[4, -100], [14, -26]], 1.8, alpha(shade(col, -0.45), 0.6)); } } }
-  // arms
+  const dark = (c, a = 0.14) => { g.fillStyle = alpha('#000', a); return c; };
+  const clipFill = (pts, fn) => { g.save(); g.beginPath(); g.moveTo(...pts[0]); for (const q of pts.slice(1)) g.lineTo(...q); g.closePath(); g.clip(); fn(); g.restore(); };
+  // ---------- legs + feet ----------
+  for (const sx of [-1, 1]) { limb(g, [[sx * 12, -100], [sx * 13, -50], [sx * 13, -6]], 17, skin);
+    seg(g, [[sx * 12, -4], [sx * 20, -2]], 12, of.feet === 'shoe' ? (of.shoeColor || '#f2efe8') : skin);
+    if (of.feet === 'shoe') { seg(g, [[sx * 4, 4], [sx * 26, 4]], 5, '#cfc6b8'); seg(g, [[sx * 9, -6], [sx * 17, -6]], 1.6, alpha(OL, 0.5)); }
+    else if (of.feet !== 'bare') { seg(g, [[sx * 4, 4], [sx * 26, 4]], 4, '#5a3a24'); seg(g, [[sx * 9, -9], [sx * 18, -4]], 3, '#5a3a24'); } }
+  if (lower === 'pants' || lower === 'pajama') { const col = lower === 'pajama' ? (of.lowerColor || '#ece6da') : lc;
+    for (const sx of [-1, 1]) { const lp2 = [[sx * 1, -112], [sx * 27, -112], [sx * 24, -50], [sx * 23, -8], [sx * 3, -8], [sx * 3, -60]]; shape(g, lp2, col); seg(g, [[sx * 14, -96], [sx * 13, -12]], 1.4, alpha(shade(col, -0.45), 0.55)); seg(g, [[sx * 4, -13], [sx * 22, -13]], 1.4, alpha(shade(col, -0.45), 0.5)); }
+    clipFill([[3, -112], [27, -112], [23, -8], [3, -8]], () => { g.fillStyle = alpha('#000', 0.12); g.fillRect(16, -120, 20, 120); });
+    if (lower === 'pants') { rr(g, -27, -116, 54, 9, 2); g.fillStyle = '#3a2a20'; g.fill(); rr(g, -5, -117, 10, 11, 2); g.fillStyle = '#c8a040'; g.fill(); } }
+  if (lower === 'shorts') { for (const sx of [-1, 1]) { const sp = [[0, -114], [sx * 27, -114], [sx * 29, -58], [sx * 4, -58], [sx * 2, -86]]; shape(g, sp, lc); seg(g, [[sx * 5, -63], [sx * 28, -63]], 1.5, alpha(shade(lc, -0.4), 0.6)); }
+    rr(g, -27, -118, 54, 8, 2); g.fillStyle = shade(lc, -0.35); g.fill(); }
+  if (lower === 'lungi' && top !== 'saree') { const col = lc, pts = [[-28, -114], [28, -114], [33, -60], [35, -22], [-35, -22], [-33, -60]];
+    shape(g, pts, col); pattern(g, pts, 'check', alpha(shade(col, -0.38), 0.55), 12);
+    clipFill(pts, () => { g.fillStyle = alpha('#000', 0.13); g.fillRect(18, -120, 30, 110); });
+    if (!back) { seg(g, [[10, -110], [22, -22]], 2, alpha(shade(col, -0.5), 0.7)); poly(g, [[10, -110], [16, -110], [24, -22], [20, -22]], alpha(shade(col, 0.15), 0.6)); }
+    rr(g, -30, -119, 60, 10, 4); g.fillStyle = shade(col, -0.22); g.fill(); g.strokeStyle = OL; g.lineWidth = 1.6; g.stroke();
+    if (!back) { poly(g, [[-4, -118], [10, -118], [5, -98]], shade(col, -0.3)); g.strokeStyle = OL; g.lineWidth = 1.2; g.stroke(); }
+    seg(g, [[-35, -23], [35, -23]], 2.4, alpha(shade(col, -0.5), 0.8)); }
+  if (top === 'saree') { const col = tc, pts = [[-27, -116], [27, -116], [33, -60], [37, -8], [-37, -8], [-33, -60]];
+    shape(g, pts, col); clipFill(pts, () => { g.fillStyle = alpha('#000', 0.12); g.fillRect(20, -120, 30, 120); });
+    if (!back) for (let i = -2; i <= 2; i++) { seg(g, [[i * 3 - 4, -100], [i * 7 - 4, -10]], 1.6, alpha(shade(col, -0.45), 0.7)); seg(g, [[i * 3 - 2, -100], [i * 7 - 1, -10]], 1.4, alpha(shade(col, 0.25), 0.5)); }
+    g.fillStyle = of.color2 || '#f2c21a'; g.fillRect(-37, -19, 74, 8); g.fillStyle = shade(of.color2 || '#f2c21a', -0.25); g.fillRect(-37, -22, 74, 2); }
+  // ---------- arm skin ----------
   const slC = top === 'saree' ? (of.blouse || '#2f8a4a') : top === 'coat' ? '#f2f0f4' : tc, longSl = of.sleeves ? of.sleeves === 'long' : ['panjabi', 'uniform', 'coat', 'hoodie'].includes(top);
-  for (const sx of [-1, 1]) { limb(g, [[sx * 27, -170], [sx * 35, -132], [sx * 37, -98]], 14, skin); if (top !== 'genji') limb(g, longSl ? [[sx * 27, -170], [sx * 35, -132], [sx * 36.5, -106]] : [[sx * 27, -170], [sx * 33, -142]], 18, slC); hand(g, [sx * 35, -132], [sx * 37, -98], 9, skin, null, -sx); }
-  // torso
-  const ext = top === 'panjabi' ? 52 : top === 'coat' ? 48 : 12, tp = [[-18, -184], [18, -184], [31, -174], [27 + (ext > 30 ? 6 : 0), -100 + ext], [-27 - (ext > 30 ? 6 : 0), -100 + ext], [-31, -174]];
+  for (const sx of [-1, 1]) limb(g, [[sx * 27, -170], [sx * 35, -132], [sx * 37, -98]], 14, skin);
+  // ---------- torso garment ----------
+  const ext = top === 'panjabi' ? 54 : top === 'coat' ? 48 : top === 'genji' ? 8 : 16;
+  const tp = [[-17, -185], [17, -185], [31, -175], [29, -140], [27 + (ext > 30 ? 7 : 0), -100 + ext], [0, -98 + ext + (ext > 30 ? 0 : 3)], [-27 - (ext > 30 ? 7 : 0), -100 + ext], [-29, -140], [-31, -175]];
   limb(g, [[0, -176], [0, -190]], 13, skin);
-  if (top === 'saree') { shape(g, tp, of.blouse || '#2f8a4a'); if (!back) { const pal = [[12, -183], [27, -174], [-10, -96], [-24, -100]]; shape(g, pal, tc, null, 2); seg(g, [[20, -176], [-17, -98]], 4, of.color2 || '#f2c21a'); } else shape(g, [[-18, -184], [18, -184], [31, -174], [27, -100], [-27, -100], [-31, -174]], tc, null, 2); }
-  else { const col = top === 'coat' ? '#f2f0f4' : tc; shape(g, tp, col); pattern(g, tp, of.pattern, of.patColor || alpha(shade(col, -0.35), 0.5), of.pattern === 'stripe' ? 12 : 10);
-    g.save(); g.beginPath(); g.moveTo(...tp[0]); for (const q of tp.slice(1)) g.lineTo(...q); g.closePath(); g.clip(); g.fillStyle = alpha('#000', 0.12); g.fillRect(12, -200, 40, 200); g.restore();
-    if (!back && top === 'shirt') { rr(g, -22, -158, 14, 14, 2); g.strokeStyle = alpha(OL, 0.55); g.lineWidth = 1.5; g.stroke(); }
-    if (!back && ['shirt', 'polo', 'uniform', 'coat', 'panjabi'].includes(top)) { shape(g, [[-12, -178], [0, -164], [12, -178], [0, -184]], shade(col, 0.12), null, 1.6); seg(g, [[0, -164], [0, top === 'panjabi' ? -130 : -92]], 1.6, alpha(OL, 0.5)); }
-    if (!back && top === 'coat') { shape(g, [[-8, -164], [8, -164], [8, -100], [-8, -100]], of.topColor || '#5ab8a0', null, 1.4); }
-    if (top === 'uniform') { seg(g, [[-22, -100], [22, -100]], 6, '#1a1a22'); if (!back) circle(g, -12, -150, 4, '#c8a040'); }
-    if (!back && of.stethoscope) { g.strokeStyle = '#2a2a34'; g.lineWidth = 3; g.beginPath(); g.moveTo(-12, -176); g.quadraticCurveTo(-14, -130, 0, -124); g.quadraticCurveTo(14, -130, 12, -176); g.stroke(); circle(g, 0, -122, 5, '#8a8a94'); } }
-  if (of.gamcha) { if (!back) { limb(g, [[-20, -178], [0, -172], [20, -178]], 10, of.gamcha); for (const sx of [-1, 1]) { const gp = [[sx * 12, -176], [sx * 24, -176], [sx * 24, -128], [sx * 12, -128]]; shape(g, gp, of.gamcha, null, 2); pattern(g, gp, 'check', alpha('#fff', 0.45), 7); } } else limb(g, [[-22, -178], [22, -178]], 12, of.gamcha); }
-  if (of.backpack) { if (back) { shape(g, [[-22, -172], [22, -172], [24, -110], [-24, -110]], of.backpack); rr(g, -14, -142, 28, 22, 4); g.fillStyle = shade(of.backpack, -0.2); g.fill(); g.strokeStyle = OL; g.lineWidth = 1.6; g.stroke(); } else for (const sx of [-1, 1]) seg(g, [[sx * 14, -176], [sx * 16, -122]], 5, shade(of.backpack, -0.2)); }
+  const col = top === 'saree' ? (of.blouse || '#2f8a4a') : top === 'coat' ? '#f2f0f4' : tc;
+  shape(g, tp, col);
+  if (top !== 'saree') pattern(g, tp, of.pattern, of.patColor || alpha(shade(col, -0.35), 0.5), of.pattern === 'stripe' ? 12 : 10);
+  clipFill(tp, () => { g.fillStyle = alpha('#000', 0.12); g.fillRect(14, -200, 40, 210); g.fillStyle = alpha('#fff', 0.08); g.fillRect(-31, -200, 10, 210); });
+  if (!back) {
+    if (top === 'genji') { g.fillStyle = skin; g.beginPath(); g.moveTo(-11, -185); g.quadraticCurveTo(0, -150, 11, -185); g.fill(); g.strokeStyle = OL; g.lineWidth = 1.8; g.stroke();
+      for (const sx of [-1, 1]) { g.fillStyle = skin; g.beginPath(); g.moveTo(sx * 31, -176); g.quadraticCurveTo(sx * 18, -158, sx * 29, -140); g.lineTo(sx * 33, -150); g.closePath(); g.fill(); g.stroke(); } }
+    if (['shirt', 'uniform', 'coat'].includes(top)) { seg(g, [[1, -170], [1, -96 + ext]], 1.6, alpha(OL, 0.5)); for (let i = 0; i < 4; i++) circle(g, 4, -162 + i * 18, 1.9, alpha(OL, 0.65));
+      for (const sx of [-1, 1]) { shape(g, [[sx * 2, -170], [sx * 13, -186], [sx * 20, -183], [sx * 15, -168]], shade(col, 0.1), null, 1.6); }
+      if (top === 'shirt' || top === 'uniform') { rr(g, -24, -160, 15, 16, 2); g.strokeStyle = alpha(OL, 0.55); g.lineWidth = 1.4; g.stroke(); seg(g, [[-24, -155], [-9, -155]], 1.2, alpha(OL, 0.5)); if (of.kid) { circle(g, -16.5, -149, 4, '#2f6a3a'); circle(g, -16.5, -149, 2, '#f2c21a'); } } }
+    if (top === 'polo') { for (const sx of [-1, 1]) shape(g, [[sx * 2, -174], [sx * 14, -186], [sx * 22, -182], [sx * 12, -170]], shade(col, 0.15), null, 1.6); rr(g, -4, -176, 8, 24, 2); g.strokeStyle = alpha(OL, 0.6); g.lineWidth = 1.3; g.stroke(); circle(g, 0, -168, 1.6, OL); circle(g, 0, -159, 1.6, OL); }
+    if (top === 'panjabi') { rr(g, -11, -188, 22, 8, 3); g.fillStyle = shade(col, -0.06); g.fill(); g.strokeStyle = OL; g.lineWidth = 1.5; g.stroke(); seg(g, [[0, -180], [0, -136]], 6, shade(col, -0.05)); for (let i = 0; i < 3; i++) circle(g, 0, -172 + i * 13, 2, '#c8a040');
+      for (const sx of [-1, 1]) seg(g, [[sx * 32, -66], [sx * 30, -46]], 2, alpha(OL, 0.6)); }
+    if (top === 'coat') { shape(g, [[-9, -168], [9, -168], [8, -100], [-8, -100]], of.topColor || '#5ab8a0', null, 1.4); for (const sx of [-1, 1]) seg(g, [[sx * 8, -184], [sx * 13, -140]], 2, alpha(OL, 0.5)); rr(g, 12, -120, 14, 12, 2); g.strokeStyle = alpha(OL, 0.5); g.stroke(); }
+    if (top === 'saree') { const pal = [[10, -186], [30, -176], [-6, -94], [-27, -100]]; shape(g, pal, tc, null, 2); clipFill(pal, () => { g.fillStyle = alpha('#000', 0.1); g.fillRect(-30, -150, 60, 60); });
+      seg(g, [[12, -184], [-25, -99]], 4, of.color2 || '#f2c21a'); seg(g, [[29, -176], [-5, -95]], 4, of.color2 || '#f2c21a'); for (let i = 1; i < 4; i++) seg(g, [[10 + i * 5, -182 + i * 2.5], [-23 + i * 5, -98 + i * 1]], 1, alpha(shade(tc, -0.4), 0.5)); }
+    if (top === 'uniform') { seg(g, [[-27, -98], [27, -98]], 7, '#1a1a22'); rr(g, -5, -102, 10, 9, 2); g.fillStyle = '#c8a040'; g.fill(); circle(g, 16, -150, 4.5, '#c8a040'); }
+    if (of.stethoscope) { g.strokeStyle = '#2a2a34'; g.lineWidth = 3; g.beginPath(); g.moveTo(-12, -180); g.quadraticCurveTo(-14, -130, 0, -124); g.quadraticCurveTo(14, -130, 12, -180); g.stroke(); circle(g, 0, -122, 5, '#8a8a94'); }
+  } else {
+    if (['shirt', 'polo', 'uniform', 'coat'].includes(top)) { rr(g, -16, -190, 32, 8, 3); g.fillStyle = shade(col, 0.1); g.fill(); g.strokeStyle = OL; g.lineWidth = 1.5; g.stroke(); seg(g, [[-20, -170], [20, -170]], 1.3, alpha(OL, 0.4)); }
+    if (top === 'saree') { const pb = [[2, -186], [30, -178], [28, -96], [4, -100]]; shape(g, pb, tc, null, 2); seg(g, [[4, -184], [6, -100]], 4, of.color2 || '#f2c21a'); seg(g, [[29, -177], [27, -97]], 4, of.color2 || '#f2c21a'); }
+  }
+  // ---------- sleeves (over the shoulder seam) ----------
+  for (const sx of [-1, 1]) {
+    if (top === 'genji') continue;
+    if (longSl) { const sp = [[sx * 20, -183], [sx * 33, -176], [sx * 41, -132], [sx * 43, -108], [sx * 30, -106], [sx * 28, -132], [sx * 24, -160]]; shape(g, sp, slC); clipFill(sp, () => { g.fillStyle = alpha('#000', sx > 0 ? 0.14 : 0.04); g.fillRect(-60, -200, 120, 120); }); seg(g, [[sx * 30, -112], [sx * 43, -114]], 4, shade(slC, -0.2)); }
+    else { const L = top === 'saree' ? -158 : -140; const sp = [[sx * 20, -183], [sx * 33, -177], [sx * 41, L + 2], [sx * 26, L + 4], [sx * 24, -165]]; shape(g, sp, slC); if (top !== 'saree') pattern(g, sp, of.pattern, of.patColor || alpha(shade(slC, -0.35), 0.5), of.pattern === 'stripe' ? 12 : 10);
+      clipFill(sp, () => { g.fillStyle = alpha('#000', sx > 0 ? 0.14 : 0.04); g.fillRect(-60, -200, 120, 120); }); seg(g, [[sx * 26.5, L + 1], [sx * 40.5, L - 1]], top === 'polo' ? 4 : 2, top === 'polo' ? shade(slC, 0.15) : alpha(OL, 0.45)); }
+  }
+  for (const sx of [-1, 1]) { hand(g, [sx * 35, -132], [sx * 37, -98], 9, skin, null, -sx); if (of.bangles) seg(g, [[sx * 31, -110], [sx * 42, -110]], 3, '#e8b040'); }
+  // ---------- gamcha + backpack ----------
+  if (of.gamcha) { const gc = of.gamcha;
+    if (!back) { limb(g, [[-21, -180], [0, -173], [21, -180]], 11, gc);
+      for (const [sx, end] of [[-1, -130], [1, -140]]) { const gp = [[sx * 11, -178], [sx * 24, -180], [sx * 25, end], [sx * 12, end + 2]]; shape(g, gp, gc, null, 2); pattern(g, gp, 'check', alpha('#fff', 0.45), 7); clipFill(gp, () => { g.fillStyle = alpha('#000', 0.15); g.fillRect(sx > 0 ? 18 : -14, -190, 8, 80); });
+        for (let i = 0; i < 5; i++) seg(g, [[sx * (13 + i * 2.6), end + 1], [sx * (13 + i * 2.6), end + 7]], 1.4, shade(gc, -0.2)); } }
+    else { limb(g, [[-23, -180], [0, -184], [23, -180]], 12, gc); pattern(g, [[-23, -186], [23, -186], [23, -175], [-23, -175]], 'check', alpha('#fff', 0.4), 7); } }
+  if (of.backpack) { const bc = of.backpack;
+    if (back) { const bp = [[-23, -174], [23, -174], [25, -112], [-25, -112]]; shape(g, bp, bc); clipFill(bp, () => { g.fillStyle = alpha('#000', 0.15); g.fillRect(10, -180, 20, 80); }); rr(g, -15, -144, 30, 24, 4); g.fillStyle = shade(bc, -0.2); g.fill(); g.strokeStyle = OL; g.lineWidth = 1.6; g.stroke(); seg(g, [[-12, -140], [12, -140]], 1.4, '#d8d0c4'); seg(g, [[-8, -180], [8, -180]], 4, shade(bc, -0.3)); }
+    else for (const sx of [-1, 1]) { seg(g, [[sx * 15, -182], [sx * 18, -120]], 5.5, shade(bc, -0.15)); seg(g, [[sx * 18, -124], [sx * 18, -116]], 3, '#c8c0b0'); } }
   // head
   headFront(g, 0, of.kid ? -228 : -222, of.kid ? 36 : 31, of, { ...o, back });
   g.restore();

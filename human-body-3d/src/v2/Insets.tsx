@@ -7,7 +7,7 @@ const PW = 560, PH = 430;
 const ease = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x));
 const cl = (x: number) => Math.max(0, Math.min(1, x));
 const T: React.FC<{x: number; y: number; s?: number; c?: string; a?: 'start' | 'middle' | 'end'; children: React.ReactNode}> = ({x, y, s = 26, c = '#fff', a = 'middle', children}) => (
-  <text x={x} y={y} fontSize={s} fill={c} fontFamily='"MontserratX", "Arial Black", sans-serif' fontWeight={900} textAnchor={a} style={{paintOrder: 'stroke', stroke: '#02070f', strokeWidth: 5}}>{children}</text>
+  <text x={x} y={y} fontSize={s * 0.9} fill={c} fontFamily='"Inter", "Helvetica Neue", Arial, sans-serif' fontWeight={700} textAnchor={a} letterSpacing={1} style={{paintOrder: 'stroke', stroke: '#02070f', strokeWidth: 3}}>{children}</text>
 );
 const Arrow: React.FC<{x1: number; y1: number; x2: number; y2: number; c: string; w?: number; p?: number}> = ({x1, y1, x2, y2, c, w = 6, p = 1}) => {
   const x = x1 + (x2 - x1) * p, y = y1 + (y2 - y1) * p;
@@ -254,16 +254,17 @@ const REG: Record<string, D> = {
 export const INSET_KEYS = Object.keys(REG);
 
 /** Left-side explainer panel; clear of the bottom CC area. */
-export const Inset: React.FC<{id: string; lt: number; t: number; o: number}> = ({id, lt, t, o}) => {
+export const Inset: React.FC<{id: string; lt: number; t: number; o: number; top?: number; scale?: number}> = ({id, lt, t, o, top = 215, scale = 1}) => {
   const [k, v = ''] = id.split(':');
   const d = REG[k];
   if (!d || o <= 0.01) return null;
   const {title, color, body} = d(lt, t, v);
   const pop = 1 + 2.70158 * Math.pow(cl(lt / 0.35) - 1, 3) + 1.70158 * Math.pow(cl(lt / 0.35) - 1, 2);
+  // first-demo style: clean kicker title, thin border, no heavy outlines
   return (
-    <div style={{position: 'absolute', left: 70, top: 215, width: PW, opacity: o, transform: `scale(${0.85 + 0.15 * pop})`, transformOrigin: 'left center'}}>
-      <div style={{fontFamily: '"MontserratX", "Arial Black", sans-serif', fontWeight: 900, fontSize: 34, color, letterSpacing: 1, marginBottom: 8, textShadow: '0 3px 0 #000, 0 0 18px rgba(0,0,0,.8)'}}>{title}</div>
-      <div style={{width: PW, height: PH, borderRadius: 22, background: 'rgba(3,12,26,0.78)', border: `3px solid ${color}`, boxShadow: `0 0 30px ${color}55`, overflow: 'hidden'}}>
+    <div style={{position: 'absolute', left: 110, top, width: PW, opacity: o, transform: `scale(${scale * (0.94 + 0.06 * pop)})`, transformOrigin: 'left top'}}>
+      <div style={{fontFamily: '"Inter", "Helvetica Neue", Arial, sans-serif', fontWeight: 700, fontSize: 24, color, letterSpacing: 5, marginBottom: 10, textTransform: 'uppercase'}}>● {title}</div>
+      <div style={{width: PW, height: PH, borderRadius: 16, background: 'rgba(3,12,26,0.62)', border: `1.5px solid ${color}88`, overflow: 'hidden'}}>
         <svg width={PW} height={PH} viewBox={`0 0 ${PW} ${PH}`}>{body}</svg>
       </div>
     </div>

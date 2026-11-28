@@ -411,6 +411,7 @@ export const Demo: React.FC = () => {
 export const demoCamAt = camAt;
 export const DemoSystems = Systems;
 export const DemoHud = Hud;
+export const DemoTitle = Title;
 export const DEMO_FREEZE = FREEZE;
 export const demoOpeningState = (t: number) => {
   const explode = smooth(ramp(t, 17.0, 20.3)) * (1 - smooth(ramp(t, 33.9, 35.6)));

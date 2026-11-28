@@ -5,7 +5,7 @@ import {BodyState, CameraRig, Environment} from './three/Body';
 import {RealBody, LOOK} from './three/RealBody';
 import * as O from './Overlays';
 import TL from './timeline.json';
-import {demoCamAt, DemoSystems, DemoHud, demoOpeningState} from './Demo';
+import {demoCamAt, DemoSystems, DemoHud, DemoTitle, demoOpeningState} from './Demo';
 import {BEATS, Beat, Cam as BCam, FULL as BFULL} from './v2/beats';
 import {A as ANC, V3 as AV3} from './v2/anchors';
 import {Inset} from './v2/Insets';
@@ -164,6 +164,7 @@ const UNFREEZE = wordTime('s32', /^unfreeze/i);
 // "hit" moments: title slam, every chapter card, horn & freeze slams
 export const IMPACTS: number[] = [1.45, ...SCENES.filter((x) => x.visual === 'chapter').map((x) => x.start - 0.05), HORN1, HORN2, FREEZE, UNFREEZE].filter((x) => x > 0);
 const impactAt = (t: number) => {
+  if (t >= 0) return 0; // V2: no hit effects
   let v = 0;
   for (const a of IMPACTS) if (t >= a && t < a + 0.8) v = Math.max(v, Math.exp(-(t - a) * 6));
   return v;
@@ -317,57 +318,135 @@ const FlowLayer: React.FC<{t: number; pos: V3; target: V3}> = ({t, pos, target})
         const head = at(grow);
         return (
           <g key={j}>
-            <path d={d} fill="none" stroke="#000" strokeOpacity={0.45} strokeWidth={13} strokeDasharray={`${total * grow} ${total}`} strokeLinecap="round" />
-            <path d={d} fill="none" stroke={f.color} strokeWidth={7} strokeDasharray={`${total * grow} ${total}`} strokeLinecap="round" style={{filter: `drop-shadow(0 0 8px ${f.color})`}} />
-            {grow > 0.99 ? Array.from({length: 4}, (_, q) => { const p = at(((t - b.t) * 0.55 + q / 4) % 1); return <circle key={q} cx={p.x} cy={p.y} r={st.r} fill="#fff" stroke={f.color} strokeWidth={4} />; }) : null}
-            <polygon points={`0,0 -26,-13 -26,13`} fill={f.color} transform={`translate(${head.x} ${head.y}) rotate(${(head.a * 180) / Math.PI})`} stroke="#000" strokeWidth={2} />
+            <path d={d} fill="none" stroke="#000" strokeOpacity={0.35} strokeWidth={8} strokeDasharray={`${total * grow} ${total}`} strokeLinecap="round" />
+            <path d={d} fill="none" stroke={f.color} strokeWidth={4.5} strokeDasharray={`${total * grow} ${total}`} strokeLinecap="round" style={{filter: `drop-shadow(0 0 6px ${f.color})`}} />
+            {grow > 0.99 ? Array.from({length: 4}, (_, q) => { const p = at(((t - b.t) * 0.55 + q / 4) % 1); return <circle key={q} cx={p.x} cy={p.y} r={st.r * 0.7} fill="#fff" stroke={f.color} strokeWidth={3} />; }) : null}
+            <polygon points={`0,0 -20,-10 -20,10`} fill={f.color} transform={`translate(${head.x} ${head.y}) rotate(${(head.a * 180) / Math.PI})`} />
           </g>
         );
       })}
     </svg>
   );
 };
-const StatChip: React.FC<{t: number}> = ({t}) => {
-  const {b, i} = activeBeat(t);
-  if (!b?.stat) return null;
-  // keep the same stat on screen if the following beats repeat it
-  const o = win(t, b.t, beatEnd(i) + 0.15, 0.25);
-  const p = clamp((t - b.t) / 0.35);
-  const back = 1 + 2.70158 * Math.pow(p - 1, 3) + 1.70158 * Math.pow(p - 1, 2);
-  return (
-    <div style={{position: 'absolute', left: 70, top: 58, opacity: o, transform: `scale(${0.7 + 0.3 * back})`, transformOrigin: 'left top'}}>
-      <div style={{fontFamily: DISPLAY, fontSize: 92, lineHeight: '96px', color: b.stat.color, textShadow: `0 0 28px ${b.stat.color}88, 0 6px 0 rgba(0,0,0,.7)`, WebkitTextStroke: '2px rgba(0,0,0,.5)'}}>{b.stat.big}</div>
-      <div style={{fontFamily: HEAVY, fontWeight: 900, fontSize: 32, color: '#fff', letterSpacing: 2, textShadow: '0 3px 0 #000'}}>{b.stat.small}</div>
-    </div>
-  );
-};
-const InsetLayer: React.FC<{t: number}> = ({t}) => {
-  const {b, i} = activeBeat(t);
-  if (!b?.inset) return null;
-  // the panel keeps running (no restart) while consecutive beats show the same diagram
-  let k = i;
-  while (k > 0 && BEATS[k - 1].inset && BEATS[k - 1].inset!.split(':')[0] === b.inset.split(':')[0] && BEATS[k - 1].inset === b.inset && b.t - BEATS[k - 1].t < 15) k--;
-  const start = BEATS[k].t;
-  const o = win(t, start, beatEnd(i) + 0.15, 0.25);
-  return <Inset id={b.inset} lt={t - b.t} t={t} o={o} />;
-};
-const LabelLayer: React.FC<{t: number; pos: V3; target: V3}> = ({t, pos, target}) => {
+// ---------- first-demo style overlays ----------
+const FONT = '"Inter", "Helvetica Neue", Arial, sans-serif';
+const fadeOf = (t: number, a: number, b: number) => win(t, a, b, 0.25);
+/** Left column like the demo: "● ORGAN / NAME / sub", then the number row, then the diagram. */
+const LeftPanel: React.FC<{t: number}> = ({t}) => {
   const {b, i} = activeBeat(t);
   if (!b) return null;
   const end = Math.max(beatEnd(i), b.t + 0.6);
-  const out: React.ReactNode[] = [];
+  const o = fadeOf(t, b.t, end + 0.15);
+  if (o <= 0) return null;
+  const slide = (1 - smooth(clamp((t - b.t) / 0.35))) * -24;
+  let y = 150;
+  const items: React.ReactNode[] = [];
+  [b.label, b.label2].forEach((l, j) => {
+    if (!l) return;
+    const big = j === 0;
+    items.push(
+      <div key={'l' + j} style={{position: 'absolute', left: 110, top: y, opacity: smooth(clamp((t - b.t - j * 0.2) / 0.3)), transform: `translateX(${slide}px)`, fontFamily: FONT}}>
+        <div style={{fontSize: 20, letterSpacing: 6, color: l.color, fontWeight: 700}}>● {big ? 'ORGAN' : 'ALSO'}</div>
+        <div style={{fontSize: big ? 84 : 56, lineHeight: 1.05, fontWeight: 800, color: '#fff', textShadow: `0 0 30px ${l.color}`}}>{l.text}</div>
+        {l.sub ? <div style={{fontSize: big ? 30 : 26, color: '#cfe9ff', marginTop: 4}}>{l.sub}</div> : null}
+      </div>,
+    );
+    y += big ? (l.sub ? 165 : 128) : (l.sub ? 122 : 92);
+  });
+  if (b.stat) {
+    const st = b.stat;
+    const first = !b.label;
+    items.push(
+      <div key="st" style={{position: 'absolute', left: 110, top: y + (first ? 0 : 8), width: 560, opacity: smooth(clamp((t - b.t - 0.15) / 0.3)), transform: `translateX(${slide}px)`, fontFamily: FONT}}>
+        {first ? (
+          <>
+            <div style={{fontSize: 20, letterSpacing: 6, color: st.color, fontWeight: 700}}>● {st.small}</div>
+            <div style={{fontSize: 88, lineHeight: 1.05, fontWeight: 800, color: '#fff', fontVariantNumeric: 'tabular-nums'}}>{st.big}</div>
+          </>
+        ) : (
+          <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderBottom: '1px solid rgba(120,190,255,0.3)', padding: '10px 0'}}>
+            <div style={{fontSize: 22, letterSpacing: 3, color: st.color, fontWeight: 700, maxWidth: 300}}>{st.small}</div>
+            <div style={{fontSize: 40, fontWeight: 800, color: '#fff'}}>{st.big}</div>
+          </div>
+        )}
+      </div>,
+    );
+    y += first ? 130 : 80;
+  }
+  if (b.inset) {
+    let k = i;
+    while (k > 0 && BEATS[k - 1].inset === b.inset && b.t - BEATS[k - 1].t < 15) k--;
+    const top = Math.max(y + 16, 260);
+    const room = 860 - top;
+    const sc = Math.min(1, room / 470);
+    items.push(<Inset key="in" id={b.inset} lt={t - b.t} t={t} o={fadeOf(t, BEATS[k].t, end + 0.15)} top={top} scale={sc} />);
+  }
+  return <div style={{position: 'absolute', inset: 0, opacity: o}}>{items}</div>;
+};
+/** Thin ring on the named structure + a fine line to its name (demo-clean, no heavy callouts). */
+const Pointers: React.FC<{t: number; pos: V3; target: V3}> = ({t, pos, target}) => {
+  const {b, i} = activeBeat(t);
+  if (!b) return null;
+  const end = Math.max(beatEnd(i), b.t + 0.6);
+  const o = fadeOf(t, b.t + 0.1, end + 0.15);
+  if (o <= 0) return null;
+  const els: React.ReactNode[] = [];
+  let y = 150;
   [b.label, b.label2].forEach((l, j) => {
     if (!l) return;
     const p = O.project(ANC[l.at], pos, target, 35);
-    if (p.z < 0.02 || p.x < 80 || p.x > 1840 || p.y < 120 || p.y > 900) return;
-    let side = l.side ?? (b.inset ? 1 : -1);
-    if (j === 1) side = (l.side ?? 1) as 1 | -1;
-    if (side < 0 && p.x < 560) side = 1;
-    if (side > 0 && p.x > 1450) side = -1;
-    const r = Math.max(34, Math.min(120, 3.2 / Math.max(0.05, p.z) * 9));
-    out.push(<O.Callout key={j} t={t} a={b.t + 0.05 + j * 0.2} b={end} x={p.x} y={p.y} label={l.text} sub={l.sub} color={l.color} side={side as 1 | -1} r={r} />);
+    const big = j === 0;
+    const ty = y + (big ? 60 : 40);
+    y += big ? (l.sub ? 165 : 128) : (l.sub ? 122 : 92);
+    if (p.z < 0.02 || p.x < 0 || p.x > 1920 || p.y < 0 || p.y > 1080) return;
+    const r = Math.max(26, Math.min(80, (3.2 / Math.max(0.05, p.z)) * 6));
+    const ring = smooth(clamp((t - b.t - j * 0.2) / 0.35));
+    const line = smooth(clamp((t - b.t - 0.25 - j * 0.2) / 0.45));
+    const x0 = 560, x1 = p.x - r * 0.9, y1 = p.y;
+    els.push(
+      <g key={j} opacity={o}>
+        <circle cx={p.x} cy={p.y} r={r * ring} fill="none" stroke={l.color} strokeWidth={2.5} style={{filter: `drop-shadow(0 0 6px ${l.color})`}} />
+        <circle cx={p.x} cy={p.y} r={5} fill={l.color} />
+        {x1 > x0 + 40 ? <polyline points={`${x0},${ty} ${x0 + (x1 - x0) * 0.35},${ty} ${x0 + (x1 - x0) * 0.35 + (x1 - x0) * 0.65 * line},${ty + (y1 - ty) * line}`} fill="none" stroke={l.color} strokeWidth={1.8} opacity={0.85} /> : null}
+      </g>,
+    );
   });
-  return <>{out}</>;
+  return <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>{els}</svg>;
+};
+/** The demo's "● ORGAN / HEART / here..." chips for the opening. */
+const OpeningChip: React.FC<{td: number}> = ({td}) => {
+  const chips: Array<[number, number, string, string, string]> = [[21.75, 23.1, 'HEART', 'here...', '#ff3b4a'], [23.15, 24.7, 'BRAIN', '...there', '#ff7ac8']];
+  return (
+    <>
+      {chips.map(([a, b, label, sub, color]) => {
+        const o = win(td, a, b, 0.25);
+        if (o <= 0) return null;
+        return (
+          <div key={label} style={{position: 'absolute', left: 120, top: 380, opacity: o, fontFamily: FONT, transform: `translateX(${(1 - o) * -30}px)`}}>
+            <div style={{fontSize: 20, letterSpacing: 6, color, fontWeight: 700}}>● ORGAN</div>
+            <div style={{fontSize: 88, fontWeight: 800, color: '#fff', textShadow: `0 0 30px ${color}`}}>{label}</div>
+            <div style={{fontSize: 28, color: '#cfe9ff'}}>{sub}</div>
+          </div>
+        );
+      })}
+    </>
+  );
+};
+/** Chapter card in the demo's "CHAPTER 0 / ONE MOMENT" style. */
+const ChapterTag: React.FC<{t: number; s: Scene}> = ({t, s}) => {
+  const a = s.start - 0.3, b = s.start + s.dur + 0.6;
+  const o = win(t, a, b, 0.4);
+  if (o <= 0) return null;
+  const y = (1 - smooth(ramp(t, a, a + 0.8))) * 24;
+  return (
+    <AbsoluteFill style={{opacity: o, background: 'linear-gradient(90deg, rgba(2,7,15,0.75) 0%, rgba(2,7,15,0.35) 45%, rgba(2,7,15,0) 70%)'}}>
+      <div style={{position: 'absolute', left: 120, top: 380, transform: `translateY(${y}px)`, fontFamily: FONT}}>
+        <div style={{fontSize: 22, letterSpacing: 8, color: '#5fd3ff', fontWeight: 700}}>{s.label}</div>
+        <div style={{fontSize: 100, fontWeight: 800, color: '#fff', textShadow: '0 0 30px rgba(60,180,255,0.5)', textTransform: 'uppercase'}}>{s.sub}</div>
+        <div style={{width: 120 * smooth(ramp(t, a + 0.4, a + 1.2)), height: 4, background: '#38e1ff', marginTop: 18, boxShadow: '0 0 18px #38e1ff'}} />
+      </div>
+    </AbsoluteFill>
+  );
 };
 
 // ---------- main composition ----------
@@ -450,39 +529,28 @@ export const FullVideoV2: React.FC = () => {
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)'}} />
       <AbsoluteFill style={{background: `radial-gradient(ellipse at 80% 40%, rgba(255,40,40,${0.35 * flash}) 0%, rgba(255,0,0,${0.12 * flash}) 60%, rgba(0,0,0,0) 100%)`}} />
       <AbsoluteFill style={{background: `rgba(120,220,255,${0.08 * freeze})`, mixBlendMode: 'screen'}} />
-      <O.HudFrame t={t} />
-      <O.KineticTitle t={t} />
+      <DemoTitle t={t} />
       <Helix t={t} s={s} />
-      {s.visual === 'chapter' ? <ChapterCard t={t} s={s} /> : null}
+      {s.visual === 'chapter' ? <ChapterTag t={t} s={s} /> : null}
       {/* scene titles replaced by word-synced labels and stat cards */}
       {false && ap && s.visual !== 'chapter' ? (
         <O.Callout t={t} a={s.start + 1.2} b={Math.min(s.start + 9, s.start + s.dur)} x={ap.x} y={ap.y} label={s.label.replace(/^THE /, '')} color={COLORS[s.visual] ?? '#7cf0ff'} side={1} r={Math.max(40, Math.min(150, 4000 / Math.max(1, ap.z * 100)))} />
       ) : null}
-      <O.Slam t={t} a={HORN1} b={HORN1 + 1.1} text="BEEEP!" color={O.RED} />
-      <O.Slam t={t} a={HORN2} b={HORN2 + 1.1} text="BEEEP!" color={O.RED} />
-      <O.Slam t={t} a={FREEZE} b={FREEZE + 1.4} text="TIME FROZEN" color="#9fe8ff" top={70} />
-      <O.Slam t={t} a={UNFREEZE} b={UNFREEZE + 1.3} text="UNFREEZE" color={O.YELLOW} top={70} />
-      {heartOP ? <O.Callout t={td} a={21.75} b={23.1} x={heartOP.x} y={heartOP.y} label="HEART" sub="here..." color="#ff3b4a" side={-1} r={110} /> : null}
-      {brainOP ? <O.Callout t={td} a={23.15} b={24.7} x={brainOP.x} y={brainOP.y} label="BRAIN" sub="...there" color="#ff7ac8" side={-1} r={110} /> : null}
+      {ow > 0 ? <OpeningChip td={td} /> : null}
       {ow > 0 ? <DemoSystems t={td} /> : null}
       {ow > 0 ? <DemoHud t={td} sim={0} /> : null}
-      {opening && heartOP ? <O.Callout t={td} a={54.5} b={55.9} x={heartOP.x} y={heartOP.y} label="HEART" sub="beating faster" color="#ff3b4a" side={1} r={60} /> : null}
-      {opening ? <O.Callout t={td} a={56.0} b={57.4} x={O.project([0.0, 1.545, 0.07], pos, target, 35).x} y={O.project([0.0, 1.545, 0.07], pos, target, 35).y} label="PUPILS" sub="widen" color="#7cf0ff" side={1} r={55} /> : null}
-      {opening ? <O.Callout t={td} a={57.6} b={59.6} x={O.project([0.09, 1.3, 0.02], pos, target, 35).x} y={O.project([0.09, 1.3, 0.02], pos, target, 35).y} label="LUNGS" sub="faster breathing" color="#38e1ff" side={1} r={80} /> : null}
-      {opening ? <O.Callout t={td} a={59.8} b={61.6} x={O.project([-0.04, 1.13, 0.05], pos, target, 35).x} y={O.project([-0.04, 1.13, 0.05], pos, target, 35).y} label="LIVER" sub="releases sugar" color="#FFD400" side={1} r={60} /> : null}
       {ow < 1 ? <FlowLayer t={t} pos={pos} target={target} /> : null}
-      {ow < 1 ? <InsetLayer t={t} /> : null}
-      {ow < 1 ? <LabelLayer t={t} pos={pos} target={target} /> : null}
-      {ow < 1 ? <StatChip t={t} /> : null}
+      {ow < 1 ? <Pointers t={t} pos={pos} target={target} /> : null}
+      {ow < 1 ? <LeftPanel t={t} /> : null}
       {/* burned-in captions removed at the creator's request; subtitles ship as a separate SRT for YouTube CC */}
       </AbsoluteFill>
       <AbsoluteFill style={{background: '#fff', opacity: 0.55 * Math.pow(impactAt(t), 2), mixBlendMode: 'screen'}} />
       <AbsoluteFill style={{boxShadow: `inset 0 0 ${220 * impactAt(t)}px rgba(120,220,255,${0.6 * impactAt(t)})`}} />
-      <O.Watermark t={t} />
+      <div style={{position: 'absolute', right: 44, top: 30, fontFamily: FONT, fontSize: 18, letterSpacing: 6, color: 'rgba(220,240,255,0.75)', fontWeight: 600}}>FACTOMIND 3D · HUMAN BODY</div>
       <div style={{position: 'absolute', right: 40, bottom: 18, fontFamily: 'Inter, Arial', fontSize: 14, color: 'rgba(160,200,230,0.45)'}}>3D anatomy: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 JP</div>
       <AbsoluteFill style={{background: '#000', opacity: 1 - smooth(ramp(t, 0, 1.0))}} />
       <O.Outro t={t} start={outroStart} goal="full" />
-      <Audio src={staticFile('full_mix.m4a')} />
+      <Audio src={staticFile('full_mix_v2.m4a')} />
     </AbsoluteFill>
   );
 };

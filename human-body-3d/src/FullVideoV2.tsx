@@ -238,7 +238,7 @@ const Helix: React.FC<{t: number; s: Scene}> = ({t, s}) => {
 // and brain close-up/label (fully visible at demo 23.6) land exactly on the word; the zoom starts ~0.6 s before it.
 const OPEN_MAP: Array<[number, number]> = [
   // heart close-up 21.75–23.05 s, label to ~23.2 s ("A heart here" = 22.00–23.14); brain close-up 23.55–24.9 s, label to 25.4 s ("A brain there" = 23.46–24.54)
-  [0, 0], [6.073, 6.3], [17.02, 16.7], [21.75, 22.0], [23.05, 22.6], [23.55, 23.55], [24.9, 24.2], [25.4, 24.45], [27.3, 27.6],
+  [0, 0], [6.073, 6.3], [17.02, 16.7], [21.75, 22.0], [23.0, 22.6], [23.33, 23.55], [24.9, 24.2], [25.4, 24.45], [27.3, 27.6],
   [28.9, 29.1], [32.3, 32.1], [34.1, 33.9], [35.42, 35.8], [39.6, 39.5],
 ];
 // scene 2: [word time inside s02, demo time of the same word]
@@ -255,15 +255,17 @@ const toDemo = (t: number) => {
 };
 const S3_START = SCENES[2].start;
 // "take the whole thing apart, system by system": one system at a time (27.35–34.45 s, ≈1.2 s each)
-const SYS_FULL: Array<[number, string, string, string, string, keyof typeof ANC]> = [
-  [27.35, 'CIRCULATORY', 'heart & blood vessels', '#ff3b4a', 'heart', 'heart'],
-  [28.55, 'RESPIRATORY', 'lungs & airways', '#38e1ff', 'lung', 'leftLung'],
-  [29.75, 'NERVOUS', 'brain & nerves', '#ff7ac8', 'brain', 'brain'],
-  [30.95, 'DIGESTIVE', 'stomach & intestines', '#ffb347', 'gut', 'smallInt'],
-  [32.15, 'FILTERS', 'kidneys', '#c77dff', 'kidney', 'leftKidney'],
-  [33.35, 'METABOLIC', 'liver', '#ff7a4a', 'liver', 'liver'],
-];
-const SYS_END = 34.45;
+// spread evenly over "we are going to take the whole thing apart, system by system" (spoken 29.10–34.55 s);
+// the narration does not name the individual systems, so each gets an equal ~0.94 s slot ending at "put it back together"
+const SYS_START = 28.9, SYS_END = 34.55, SYS_STEP = (SYS_END - SYS_START) / 6;
+const SYS_FULL: Array<[number, string, string, string, string, keyof typeof ANC]> = ([
+  ['CIRCULATORY', 'heart & blood vessels', '#ff3b4a', 'heart', 'heart'],
+  ['RESPIRATORY', 'lungs & airways', '#38e1ff', 'lung', 'leftLung'],
+  ['NERVOUS', 'brain & nerves', '#ff7ac8', 'brain', 'brain'],
+  ['DIGESTIVE', 'stomach & intestines', '#ffb347', 'gut', 'smallInt'],
+  ['FILTERS', 'kidneys', '#c77dff', 'kidney', 'leftKidney'],
+  ['METABOLIC', 'liver', '#ff7a4a', 'liver', 'liver'],
+] as Array<[string, string, string, string, keyof typeof ANC]>).map((x, i) => [SYS_START + i * SYS_STEP, ...x] as [number, string, string, string, string, keyof typeof ANC]);
 const sysAt = (t: number) => {
   if (t < SYS_FULL[0][0] - 0.2 || t > SYS_END + 0.2) return -1;
   let k = 0;

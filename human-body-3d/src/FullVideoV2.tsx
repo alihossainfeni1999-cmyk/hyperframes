@@ -5,7 +5,8 @@ import {BodyState, CameraRig, Environment} from './three/Body';
 import {RealBody, LOOK} from './three/RealBody';
 import * as O from './Overlays';
 import TL from './timeline.json';
-import {demoCamAt, DemoSystems, DemoHud, DemoTitle, demoOpeningState} from './Demo';
+import {demoCamAt, DemoHud, DemoTitle, demoOpeningState} from './Demo';
+import {EXPLODE_DIR} from './three/RealBody';
 import {BEATS, Beat, Cam as BCam, FULL as BFULL} from './v2/beats';
 import {A as ANC, V3 as AV3} from './v2/anchors';
 import {Inset} from './v2/Insets';
@@ -236,7 +237,8 @@ const Helix: React.FC<{t: number; s: Scene}> = ({t, s}) => {
 // "heart" is spoken at 22.22 s and "brain" at 23.66 s, so the demo's heart close-up/label (fully visible at demo 22.05)
 // and brain close-up/label (fully visible at demo 23.6) land exactly on the word; the zoom starts ~0.6 s before it.
 const OPEN_MAP: Array<[number, number]> = [
-  [0, 0], [6.073, 6.3], [17.02, 16.7], [22.22, 22.05], [23.66, 23.6], [24.86, 24.6], [27.3, 27.6],
+  // heart close-up 21.75–23.05 s, label to ~23.2 s ("A heart here" = 22.00–23.14); brain close-up 23.55–24.9 s, label to 25.4 s ("A brain there" = 23.46–24.54)
+  [0, 0], [6.073, 6.3], [17.02, 16.7], [21.75, 22.0], [23.05, 22.6], [23.55, 23.55], [24.9, 24.2], [25.4, 24.45], [27.3, 27.6],
   [28.9, 29.1], [32.3, 32.1], [34.1, 33.9], [35.42, 35.8], [39.6, 39.5],
 ];
 // scene 2: [word time inside s02, demo time of the same word]
@@ -252,6 +254,22 @@ const toDemo = (t: number) => {
   return da + (t - a);
 };
 const S3_START = SCENES[2].start;
+// "take the whole thing apart, system by system": one system at a time (27.35–34.45 s, ≈1.2 s each)
+const SYS_FULL: Array<[number, string, string, string, string, keyof typeof ANC]> = [
+  [27.35, 'CIRCULATORY', 'heart & blood vessels', '#ff3b4a', 'heart', 'heart'],
+  [28.55, 'RESPIRATORY', 'lungs & airways', '#38e1ff', 'lung', 'leftLung'],
+  [29.75, 'NERVOUS', 'brain & nerves', '#ff7ac8', 'brain', 'brain'],
+  [30.95, 'DIGESTIVE', 'stomach & intestines', '#ffb347', 'gut', 'smallInt'],
+  [32.15, 'FILTERS', 'kidneys', '#c77dff', 'kidney', 'leftKidney'],
+  [33.35, 'METABOLIC', 'liver', '#ff7a4a', 'liver', 'liver'],
+];
+const SYS_END = 34.45;
+const sysAt = (t: number) => {
+  if (t < SYS_FULL[0][0] - 0.2 || t > SYS_END + 0.2) return -1;
+  let k = 0;
+  while (k < SYS_FULL.length - 1 && t >= SYS_FULL[k + 1][0]) k++;
+  return k;
+};
 // weight of the demo opening: 1 through scenes 1–2, then hands over to the word-synced beats
 const openW = (t: number) => 1 - smooth(ramp(t, S3_START - 0.35, S3_START + 1.2));
 
@@ -435,6 +453,37 @@ const OpeningChip: React.FC<{td: number}> = ({td}) => {
     </>
   );
 };
+/** System overview: one big "● SYSTEM / NAME / sub" at a time + a ring on the matching (separated) organ. */
+const SystemSpot: React.FC<{t: number; pos: V3; target: V3; explode: number}> = ({t, pos, target, explode}) => {
+  const k = sysAt(t);
+  if (k < 0) return null;
+  const [a0, name, sub, color, , at] = SYS_FULL[k];
+  const nxt = SYS_FULL[k + 1]?.[0] ?? SYS_END;
+  const o = win(t, a0 - 0.05, nxt + 0.05, 0.15);
+  const e = explode * explode * (3 - 2 * explode);
+  const dirKey: Record<string, string> = {heart: 'heart', leftLung: 'lungs', brain: 'brain', smallInt: 'gut', leftKidney: 'kidneys', liver: 'liver'};
+  const d = EXPLODE_DIR[dirKey[at]] ?? [0, 0, 0];
+  const c = ANC[at];
+  const p = O.project([c[0] + d[0] * e, c[1] + d[1] * e, c[2] + d[2] * e], pos, target, 35);
+  const ring = smooth(clamp((t - a0) / 0.3));
+  return (
+    <>
+      <div style={{position: 'absolute', left: 120, top: 330, opacity: o, fontFamily: FONT, transform: `translateX(${(1 - o) * -30}px)`}}>
+        <div style={{fontSize: 22, letterSpacing: 7, color: '#5fd3ff', fontWeight: 700}}>SYSTEM {k + 1} OF 6</div>
+        <div style={{fontSize: 22, letterSpacing: 6, color, fontWeight: 700, marginTop: 14}}>● SYSTEM</div>
+        <div style={{fontSize: 96, lineHeight: 1.05, fontWeight: 800, color: '#fff', textShadow: `0 0 30px ${color}`}}>{name}</div>
+        <div style={{fontSize: 32, color: '#cfe9ff', marginTop: 4}}>{sub}</div>
+      </div>
+      {p.z > 0.02 ? (
+        <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: o}}>
+          <circle cx={p.x} cy={p.y} r={46 * ring} fill="none" stroke={color} strokeWidth={3} style={{filter: `drop-shadow(0 0 8px ${color})`}} />
+          <circle cx={p.x} cy={p.y} r={6} fill={color} />
+          {p.x - 50 > 700 ? <polyline points={`700,${445} ${700 + (p.x - 50 - 700) * ring},${445 + (p.y - 445) * ring}`} fill="none" stroke={color} strokeWidth={2} opacity={0.85} /> : null}
+        </svg>
+      ) : null}
+    </>
+  );
+};
 /** Chapter card in the demo's "CHAPTER 0 / ONE MOMENT" style. */
 const ChapterTag: React.FC<{t: number; s: Scene}> = ({t, s}) => {
   const a = s.start - 0.3, b = s.start + s.dur + 0.6;
@@ -504,6 +553,16 @@ export const FullVideoV2: React.FC = () => {
     target = target.map((v, k) => lerp(v, d.target[k], ow)) as V3;
     const o = demoOpeningState(td);
     state.explode = lerp(state.explode, o.explode, ow);
+    const sk = sysAt(t);
+    if (sk >= 0) {
+      const [a0, , , , key] = SYS_FULL[sk];
+      const nxt = SYS_FULL[sk + 1]?.[0] ?? SYS_END;
+      const w = win(t, a0 - 0.05, nxt + 0.05, 0.15);
+      for (const k of Object.keys(o.hl)) (o.hl as Record<string, number>)[k] = 0;
+      (o.hl as Record<string, number>)[key] = w;
+      if (key === 'gut') (o.hl as Record<string, number>).stomach = w;
+      o.dim = Math.max(o.dim, 0.75);
+    }
     state.dim = lerp(state.dim, o.dim, ow);
     state.muscle = lerp(state.muscle, o.muscle, ow);
     state.sugar = lerp(state.sugar, o.sugar, ow);
@@ -540,7 +599,7 @@ export const FullVideoV2: React.FC = () => {
         <O.Callout t={t} a={s.start + 1.2} b={Math.min(s.start + 9, s.start + s.dur)} x={ap.x} y={ap.y} label={s.label.replace(/^THE /, '')} color={COLORS[s.visual] ?? '#7cf0ff'} side={1} r={Math.max(40, Math.min(150, 4000 / Math.max(1, ap.z * 100)))} />
       ) : null}
       {ow > 0 ? <OpeningChip td={td} /> : null}
-      {ow > 0 ? <DemoSystems t={td} /> : null}
+      {ow > 0 ? <SystemSpot t={t} pos={pos} target={target} explode={state.explode} /> : null}
       {ow > 0 ? <DemoHud t={td} sim={0} /> : null}
       {ow < 1 ? <FlowLayer t={t} pos={pos} target={target} /> : null}
       {ow < 1 ? <Pointers t={t} pos={pos} target={target} /> : null}

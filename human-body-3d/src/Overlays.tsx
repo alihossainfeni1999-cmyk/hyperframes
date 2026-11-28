@@ -207,7 +207,7 @@ export const Callout: React.FC<{t: number; a: number; b: number; x: number; y: n
       >
         <div style={{fontFamily: DISPLAY, fontSize: 64, color: '#fff', lineHeight: '70px', WebkitTextStroke: '2px rgba(0,0,0,0.6)', textShadow: `0 0 24px ${color}, 0 5px 0 rgba(0,0,0,0.7)`}}>{label}</div>
         {sub ? (
-          <div style={{display: 'inline-block', marginTop: 4, background: color, color: '#000', fontFamily: HEAVY, fontWeight: 900, fontSize: 24, padding: '4px 12px', borderRadius: 6, textTransform: 'uppercase'}}>{sub}</div>
+          <div style={{display: 'inline-block', marginTop: 4, background: color, color: '#000', fontFamily: HEAVY, fontWeight: 900, fontSize: 30, padding: '5px 14px', borderRadius: 7, textTransform: 'uppercase'}}>{sub}</div>
         ) : null}
       </div>
     </div>

@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {BodyState, CameraRig, Environment} from './three/Body';
-import {RealBody} from './three/RealBody';
+import {RealBody, LOOK} from './three/RealBody';
 import * as O from './Overlays';
 
 const CHUNKS_CACHE: {v: any} = {v: null};
@@ -267,6 +267,7 @@ const Tag: React.FC<{t: number; a: number; b: number; small: string; big: string
 
 // ---------- main ----------
 export const Demo: React.FC = () => {
+  LOOK.mode = 'xray';
   const frame = useCurrentFrame();
   const t = frame / FPS;
 
@@ -404,4 +405,40 @@ export const Demo: React.FC = () => {
       </Sequence>
     </AbsoluteFill>
   );
+};
+
+// ---------- reused by the full documentary's opening (scene 1) ----------
+export const demoCamAt = camAt;
+export const DemoSystems = Systems;
+export const DemoHud = Hud;
+export const DEMO_FREEZE = FREEZE;
+export const demoOpeningState = (t: number) => {
+  const explode = smooth(ramp(t, 17.0, 20.3)) * (1 - smooth(ramp(t, 33.9, 35.6)));
+  const sysHl = (key: string) => {
+    const s = SYSTEMS.find((q) => q[3] === key);
+    if (!s) return 0;
+    const i = SYSTEMS.indexOf(s);
+    const end = SYSTEMS[i + 1]?.[0] ?? 34;
+    return win(t, s[0], end + 0.2, 0.25);
+  };
+  const hl = {
+    heart: Math.max(win(t, 21.7, 23.1, 0.25), win(t, 54.4, 55.9, 0.3), sysHl('heart')),
+    brain: Math.max(win(t, 23.1, 24.6, 0.25), win(t, 56.2, 57.4, 0.3), sysHl('brain')),
+    lung: Math.max(win(t, 57.6, 59.6, 0.3), sysHl('lung')),
+    gut: sysHl('gut'),
+    kidney: sysHl('kidney'),
+    liver: Math.max(sysHl('liver'), win(t, 59.7, 61.3, 0.3) * 0.7),
+    stomach: sysHl('gut'),
+  };
+  return {
+    explode,
+    hl,
+    dim: Math.max(win(t, 21.6, 24.7, 0.3), win(t, 28.9, 34.1, 0.4) * 0.8, win(t, 54.3, 59.8, 0.4) * 0.6),
+    muscle: win(t, 35.8, 40.4, 0.4) * 0.35 + smooth(ramp(t, 21.9 + S2, 23.0 + S2)),
+    sugar: smooth(ramp(t, 19.72 + S2, 21.2 + S2)),
+    head: win(t, 56.0, 57.6, 0.3),
+    road: win(t, 44.3, 69.5, 0.6),
+    heartP: (e: number) => [0.022 + 0.45 * e, 1.251 + 0.08 * e, 0.026 + 0.42 * e] as [number, number, number],
+    brainP: (e: number) => [0, 1.579 + 0.3 * e, -0.005] as [number, number, number],
+  };
 };

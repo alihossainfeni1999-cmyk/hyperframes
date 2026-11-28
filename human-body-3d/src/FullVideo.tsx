@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {BodyState, CameraRig, Environment} from './three/Body';
-import {RealBody} from './three/RealBody';
+import {RealBody, LOOK} from './three/RealBody';
 import * as O from './Overlays';
 import TL from './timeline.json';
 import WORDS from './words.json';
@@ -227,6 +227,7 @@ const Helix: React.FC<{t: number; s: Scene}> = ({t, s}) => {
 
 // ---------- main composition ----------
 export const FullVideo: React.FC = () => {
+  LOOK.mode = 'xray';
   const frame = useCurrentFrame();
   const t = frame / FPS;
   const i = sceneAt(t);

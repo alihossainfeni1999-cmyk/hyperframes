@@ -17,6 +17,10 @@ export type BodyState = {
   spin: number; // body rotation (rad)
   cells: number; // 0..1 floating blood cells
   skel?: number; // 0..1 skeleton emphasis
+  skinFade?: number; // 0..1 extra skin fade for close-ups
+  cutaway?: number; // 0..1 remove the front body wall (skin + ribs) in the torso
+  cutLungs?: number; // 0..1 also cut the front of the lungs
+  gi?: number; // >0: hide built-in stomach/gut (HD GutParts drawn instead)
 };
 
 type Cam = {pos: [number, number, number]; target: [number, number, number]; fov: number};

@@ -1,20 +1,19 @@
 import React from 'react';
 import {AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Audio} from '@remotion/media';
-import {Bubble, Character, type Who} from './characters';
+import {Bubble, Character, SPECS, type Gesture, type Mood, type Who} from './characters';
 import {Card, Clinic, Complex, Courtyard, Desk} from './backgrounds';
 import timeline from './timeline.json';
 import mouthJson from './mouth.json';
 import script from './script.json';
 
-type Line = {i: number; who: string; text: string; start: number; end: number};
+type Line = {i: number; who: string; text: string; start: number; end: number; mood?: string; gesture?: string};
 type Scene = {id: string; bg: string; time: string; cast: string[]; walk: boolean; start: number; end: number; lines: Line[]};
 const SCENES = timeline.scenes as Scene[];
 const MOUTH = mouthJson as Record<string, number[]>;
 const FONT = "'Noto Sans Bengali', sans-serif";
 const GROUND = 905;
 const SCALE = 1.3;
-const HEIGHT: Record<Who, number> = {rahima: 340, sohel: 230, salma: 335, dadi: 315, doctor: 350};
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (v: number) => {
   const x = clamp(v);
@@ -24,10 +23,10 @@ const ease = (v: number) => {
 // Where everyone stands in each scene (x positions), who faces whom.
 type Stage = Partial<Record<Who, {x: number; facing: 1 | -1}>>;
 const STAGE: Record<string, Stage> = {
-  home_fever: {sohel: {x: 830, facing: 1}, rahima: {x: 1120, facing: -1}},
+  home_fever: {sohel: {x: 760, facing: 1}, rahima: {x: 1040, facing: -1}, karim: {x: 1380, facing: -1}},
   advice: {dadi: {x: 520, facing: 1}, sohel: {x: 800, facing: 1}, rahima: {x: 1060, facing: -1}, salma: {x: 1420, facing: -1}},
   walk: {rahima: {x: 980, facing: 1}, sohel: {x: 820, facing: 1}},
-  doctor: {doctor: {x: 840, facing: 1}, sohel: {x: 1230, facing: -1}, rahima: {x: 1430, facing: -1}},
+  doctor: {doctor: {x: 840, facing: 1}, nurse: {x: 380, facing: 1}, sohel: {x: 1230, facing: -1}, rahima: {x: 1430, facing: -1}},
   healthy: {dadi: {x: 560, facing: 1}, sohel: {x: 860, facing: 1}, rahima: {x: 1160, facing: -1}},
 };
 
@@ -89,17 +88,41 @@ export const Story: React.FC = () => {
         yJump = 0;
       }
     }
+    // Karim (father) leaves for the field right after his line
+    if (scene.id === 'home_fever' && who === 'karim') {
+      const myLine = scene.lines.find((l) => l.who === 'karim');
+      if (myLine && t > myLine.end + 0.2) {
+        const p = ease((t - myLine.end - 0.2) / 2.2);
+        x = st.x + 800 * p;
+        walk = t * 9;
+        facing = 1;
+      }
+    }
     const sick = who === 'sohel' && ['home_fever', 'advice', 'walk', 'doctor'].includes(scene.id);
-    const gesture = speaking ? 0.35 + 0.18 * Math.sin(t * 3.1 + k) : 0;
-    const armR = gesture;
-    return {who, x, facing, walk, yJump, sick, speaking, armR, k};
+    // acting: the speaker uses the line's mood + gesture; listeners react
+    let mood: Mood = sick ? 'sick' : scene.id === 'healthy' ? 'happy' : 'neutral';
+    let gesture: Gesture = sick && scene.id !== 'walk' && !speaking ? 'forehead' : 'none';
+    if (speaking && line) {
+      mood = sick && line.mood !== 'happy' ? 'sick' : ((line.mood as Mood) ?? 'neutral');
+      gesture = (line.gesture as Gesture) ?? 'explain';
+    } else if (line && !sick) {
+      if (who === 'rahima' && ['home_fever', 'advice'].includes(scene.id)) mood = 'worried';
+      if (who === 'rahima' && scene.id === 'doctor' && line.who === 'doctor') mood = 'worried';
+      if (who === 'dadi' && line.who === 'salma') mood = 'stern';
+      if (who === 'nurse' || who === 'doctor') mood = 'neutral';
+    }
+    if (walk !== null) gesture = 'none';
+    if (who === 'doctor' && !speaking) gesture = 'write';
+    const speakerX = line && stage[line.who as Who] ? stage[line.who as Who]!.x : null;
+    const gaze = speakerX === null || speakerX === x ? 0.3 : (speakerX > x ? 1 : -1) * facing;
+    return {who, x, facing, walk, yJump, speaking, mood, gesture, gaze, k};
   });
 
   const bubbleFor = () => {
     if (!line || line.who === 'narrator') return null;
     const p = people.find((q) => q.who === line.who);
     if (!p) return null;
-    const headTop = GROUND - HEIGHT[p.who] * SCALE;
+    const headTop = GROUND - SPECS[p.who].H * SCALE;
     const bx = clamp(p.x + (p.x < 960 ? 260 : -260), 430, 1490);
     const by = clamp(headTop - 150, 150, 600);
     const appear = ease((t - line.start) / 0.25) * ease((line.end + 0.15 - t) / 0.2);
@@ -122,7 +145,7 @@ export const Story: React.FC = () => {
               y={(p.who === 'doctor' ? GROUND - 40 : GROUND) + p.yJump}
               scale={SCALE}
               facing={p.facing}
-              pose={{mouth: mouthOf(p.who), blink: blinkAt(t, p.k * 3 + p.who.length), walk: p.walk, armR: p.armR, armL: p.speaking ? 0.12 : 0, sick: p.sick, smile: p.sick ? 0 : 0.6, headTilt: p.sick ? 0.06 : 0}}
+              pose={{t, mouth: mouthOf(p.who), speaking: p.speaking, blink: blinkAt(t, p.k * 3 + p.who.length), walk: p.walk, mood: p.mood, gesture: p.gesture, gaze: p.gaze}}
             />
           ))}
           {scene.bg === 'clinic' && <Desk />}

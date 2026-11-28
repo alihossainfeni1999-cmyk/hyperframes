@@ -8,6 +8,7 @@ import {MosquitoShort, mosquitoDuration} from './mosquito/MosquitoShort';
 import {FoodNoise, foodNoiseDuration} from './foodnoise/FoodNoise';
 import {FoodThumb} from './foodnoise/FoodThumb';
 import {Story, storyDuration} from './story/Story';
+import {CharacterSheet} from './story/CharacterSheet';
 
 export const Root: React.FC = () => (
   <>
@@ -26,6 +27,7 @@ export const Root: React.FC = () => (
     <Composition id="FoodThumbLandscape" component={FoodThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     {/* 2D Bangla village story: "জ্বর হলেই অ্যান্টিবায়োটিক?" (16:9) */}
     <Composition id="Story" component={Story} durationInFrames={storyDuration} fps={30} width={1920} height={1080} />
+    <Composition id="CharacterSheet" component={CharacterSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="Atlas" component={Atlas} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{rotY: 0.5}} />
     <Composition id="Short" component={Short} durationInFrames={1800} fps={30} width={1080} height={1920} />
     {/* Bangla version */}

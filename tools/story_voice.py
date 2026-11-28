@@ -72,7 +72,8 @@ for sc in SCRIPT['scenes']:
         env = np.array([np.sqrt(np.mean(x[i:i + hop] ** 2)) for i in range(0, len(x), hop)])
         env = np.clip(env / (np.percentile(env, 95) + 1e-6), 0, 1)
         mouth[f'{li}'] = [round(float(v), 2) for v in env]
-        lines.append({'i': li, 'who': ln['who'], 'text': ln['text'], 'start': round(t, 3), 'end': round(t + d, 3)})
+        lines.append({'i': li, 'who': ln['who'], 'text': ln['text'], 'start': round(t, 3), 'end': round(t + d, 3),
+                      'mood': ln.get('mood', 'neutral'), 'gesture': ln.get('gesture', 'explain')})
         pieces.append((t, base + '.wav'))
         print(f"{sc['id']:11s} {ln['who']:8s} {t:6.2f}s +{d:5.2f}s  {ln['text'][:40]}")
         t += d + GAP

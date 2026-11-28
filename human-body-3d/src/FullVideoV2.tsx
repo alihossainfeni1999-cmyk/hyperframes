@@ -232,9 +232,12 @@ const Helix: React.FC<{t: number; s: Scene}> = ({t, s}) => {
 
 // ---------- opening (scene 1) = the approved 1:15 demo's animation, retimed to this narration ----------
 // [full-video time, demo time] anchors at the same spoken phrase
+// anchored on the actual spoken words (Whisper on the final mix), not on sentence starts:
+// "heart" is spoken at 22.22 s and "brain" at 23.66 s, so the demo's heart close-up/label (fully visible at demo 22.05)
+// and brain close-up/label (fully visible at demo 23.6) land exactly on the word; the zoom starts ~0.6 s before it.
 const OPEN_MAP: Array<[number, number]> = [
-  [0, 0], [6.073, 6.3], [16.428, 16.7], [21.047, 21.8], [22.429, 23.2], [23.684, 24.6], [26.908, 27.6],
-  [28.871, 29.1], [31.781, 32.1], [33.312, 33.9], [35.445, 35.8], [39.914, 39.5],
+  [0, 0], [6.073, 6.3], [17.02, 16.7], [22.22, 22.05], [23.66, 23.6], [24.86, 24.6], [27.3, 27.6],
+  [28.9, 29.1], [32.3, 32.1], [34.1, 33.9], [35.42, 35.8], [39.6, 39.5],
 ];
 // scene 2: [word time inside s02, demo time of the same word]
 const S2W: Array<[number, number]> = [[0.0, 42.43], [2.6, 44.48], [4.8, 47.72], [7.8, 50.72], [11.0, 53.62], [13.9, 55.55], [15.8, 57.21], [17.5, 59.42], [19.7, 61.6], [21.8, 65.14], [25.4, 68.07], [29.0, 70.0], [30.7, 71.6]];

@@ -42,7 +42,7 @@ filt.append('[pad][key]sidechaincompress=threshold=0.02:ratio=10:attack=40:relea
 sfx = []
 for s in TL['scenes']:
     if s['visual'] == 'chapter':
-        sfx.append(('public/sfx/whoosh.wav', s['start'] - 0.5, 0.35))
+        sfx.append(('public/sfx/whoosh_v3.wav', s['start'] - 0.5, 0.35))
 for sid in ('s02', 's33'):
     h = word_t(sid, 'horn')
     if h:
@@ -57,7 +57,7 @@ for sid in ('s06', 's07'):
     while t < s['start'] + s['dur'] - 0.5:
         sfx.append(('public/sfx/beat.wav', t, 0.16))
         t += 60 / 68
-sfx.append(('public/sfx/whoosh.wav', DUR - 5.2, 0.45))
+sfx.append(('public/sfx/whoosh_v3.wav', DUR - 5.2, 0.45))
 # ---- V3: SFX locked to when big words / labels actually appear on screen ----
 hits = [1.45] + [s['start'] - 0.05 for s in TL['scenes'] if s['visual'] == 'chapter']
 for h in hits:
@@ -70,13 +70,13 @@ for sid in ('s02', 's33'):
         sfx.append(('public/sfx/drop.wav', h + 0.05, 0.42))
 uf = word_t('s32', 'unfreeze')
 if uf:
-    sfx.append(('public/sfx/revwhoosh.wav', uf - 1.1, 0.32))
+    sfx.append(('public/sfx/revwhoosh_v3.wav', uf - 1.1, 0.32))
     sfx.append(('public/sfx/boom.wav', uf, 0.42))
 if f:
     sfx.append(('public/sfx/boom.wav', f, 0.38))
 # opening: organs fly out / back in, HEART & BRAIN cards, the six system names
-sfx.append(('public/sfx/whoosh.wav', 17.1, 0.40))
-sfx.append(('public/sfx/revwhoosh.wav', 33.0, 0.32))
+sfx.append(('public/sfx/whoosh_v3.wav', 17.35, 0.85))
+sfx.append(('public/sfx/revwhoosh_v3.wav', 34.3, 0.80))
 sfx.append(('public/sfx/pop.wav', 21.8, 0.24))
 sfx.append(('public/sfx/pop.wav', 23.2, 0.24))
 for i in range(6):
@@ -93,7 +93,7 @@ for b in B:
         if b['label2']:
             sfx.append(('public/sfx/pop.wav', t + 0.23, 0.14))
     elif b['cam'] and b['cam'] != prev_cam and t - last_cam > 2.0:
-        sfx.append(('public/sfx/swish.wav', t - 0.15, 0.12))
+        sfx.append(('public/sfx/swish_v3.wav', t - 0.15, 0.25))
         last_cam = t
     prev_cam = b['cam'] or prev_cam
 lab = []
@@ -103,7 +103,7 @@ for j, (fn, st, vol) in enumerate(sfx):
     d = int(max(0, st) * 1000)
     filt.append(f'[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={vol},adelay={d}|{d}[s{j}]')
     lab.append(f'[s{j}]')
-filt.append(''.join(lab) + f'amix=inputs={len(lab)}:normalize=0,apad=whole_dur={DUR}[fx]')
+filt.append(''.join(lab) + f'amix=inputs={len(lab)}:normalize=0,volume=1.2,apad=whole_dur={DUR}[fx]')
 filt.append(f'[vox][duck][fx]amix=inputs=3:normalize=0,atrim=0:{DUR},loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[out]')
 subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y'] + inputs + ['-filter_complex', ';'.join(filt), '-map', '[out]', '-ac', '2', OUT], check=True)
 print('wrote', OUT, 'sfx', len(sfx))

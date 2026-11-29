@@ -227,7 +227,16 @@ const nvhD: D = (lt, t) => ({title: 'NERVES = CALLS · HORMONES = LETTERS', colo
     <T x={20} y={260} a="start" c={C.hormone}>HORMONE</T><rect x={180} y={230} width={360} height={50} rx={25} fill="#5a1620" />{Array.from({length: 4}, (_, i) => <rect key={i} x={190 + ((t * 60 + i * 90) % 340)} y={245} width={26} height={20} fill={C.hormone} />)}
     <T x={280} y={390} c="#fff" s={22}>FAST & LOCAL  vs  SLOW & EVERYWHERE</T></g>)});
 const dayD: D = (lt, t, v) => ({title: v === 'night' ? 'MELATONIN RISES AT NIGHT' : 'CORTISOL RISES IN THE MORNING', color: v === 'night' ? C.clock : C.hormone, body: (
-  <g><text x={280} y={230} fontSize={150} textAnchor="middle">{v === 'night' ? '🌙' : '🌅'}</text><T x={280} y={380} c={v === 'night' ? C.clock : C.hormone}>{v === 'night' ? '→ TIME TO SLEEP' : '→ WAKE UP · & UNDER STRESS'}</T></g>)});
+  <g>{v === 'night' ? (
+    <g><circle cx={280} cy={200} r={90} fill={C.clock} opacity={0.95} /><circle cx={318} cy={175} r={80} fill="#071426" />
+      {[[150, 110], [420, 130], [400, 270], [170, 280], [460, 210]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={4 + (i % 2) * 2} fill="#fff" opacity={0.5 + 0.5 * Math.abs(Math.sin(t * 2 + i))} />)}</g>
+  ) : (() => { const rise = Math.min(1, lt / 1.2); const cy = 300 - 90 * rise; return (
+    <g><clipPath id="hz"><rect x={0} y={0} width={560} height={300} /></clipPath>
+      <g clipPath="url(#hz)"><circle cx={280} cy={cy} r={85} fill={C.hormone} />
+        {Array.from({length: 9}, (_, i) => { const a = Math.PI + (i * Math.PI) / 8; return <line key={i} x1={280 + Math.cos(a) * 105} y1={cy + Math.sin(a) * 105} x2={280 + Math.cos(a) * 140} y2={cy + Math.sin(a) * 140} stroke={C.hormone} strokeWidth={8} strokeLinecap="round" opacity={rise} />; })}</g>
+      <line x1={60} y1={300} x2={500} y2={300} stroke="#cfe9ff" strokeWidth={4} />
+      <path d={`M470 ${270 - 40 * rise} l0 -60 m-18 18 l18 -18 l18 18`} fill="none" stroke={C.hormone} strokeWidth={6} strokeLinecap="round" />
+      <T x={110} y={335} s={22} c="#cfe9ff">SUNRISE</T></g>); })()}<T x={280} y={380} c={v === 'night' ? C.clock : C.hormone}>{v === 'night' ? '→ TIME TO SLEEP' : '→ WAKE UP · & UNDER STRESS'}</T></g>)});
 const clockD: D = (lt, t, v) => {
   const a = t * 0.8;
   return {title: v === 'rhythm' ? 'EVERYTHING RISES & FALLS' : v === 'jetlag' ? 'JET LAG: CLOCKS OUT OF SYNC' : 'A 24-HOUR CLOCK IN YOUR CELLS', color: C.clock, body: (

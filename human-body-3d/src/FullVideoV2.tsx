@@ -355,6 +355,20 @@ const FlowLayer: React.FC<{t: number; pos: V3; target: V3}> = ({t, pos, target})
 const FONT = '"Inter", "Helvetica Neue", Arial, sans-serif';
 const fadeOf = (t: number, a: number, b: number) => win(t, a, b, 0.25);
 /** Left column like the demo: "● ORGAN / NAME / sub", then the number row, then the diagram. */
+// header word above each name: only real organs say ORGAN
+const TAGS: Array<[string, string[]]> = [
+  ['ORGAN', ['HEART', 'BRAIN', 'LUNGS', 'LIVER', 'KIDNEY', 'KIDNEYS', 'STOMACH', 'SMALL INTESTINE', 'GUT', 'PANCREAS', 'SKIN', 'EYE', 'THYROID', 'EARS']],
+  ['HORMONE', ['MELATONIN', 'CORTISOL', 'ADRENALINE', 'SEROTONIN', 'HORMONES', 'SLOW: HORMONES']],
+  ['SIGNAL', ['FAST: NERVES', 'NERVES', 'VAGUS NERVE', 'GUT NERVES', 'REST & DIGEST']],
+  ['BODY CLOCK', ['MASTER CLOCK', 'LIVER CLOCK', 'GUT CLOCK', 'CLOCKS & MESSENGERS', 'MORNING LIGHT']],
+  ['ITS JOB', ['THE PUMP', 'THE CONTROL CENTRE', 'THE AIR EXCHANGE', 'THE DEFENCE FORCE', 'THE FRAME', 'THE SECOND BRAIN']],
+  ['HEARTBEAT', ['LUB', 'DUB']],
+  ['WHAT HAPPENS', ['O₂ IN', 'CO₂ OUT', 'AIR ↔ BLOOD', 'TO THE BODY', 'TO THE LUNGS', 'BREATHING SLOWS', 'HEART RATE ↓', 'O₂ + NUTRIENTS OUT', 'BLOOD BACK TO GUT', 'TEMPERATURE', 'RED · HOT · SWOLLEN', 'PLANNING', 'TOUCH & MOVEMENT', 'VISION']],
+  ['ON YOUR BODY', ['DEMODEX MITES']],
+];
+const tagOf = (text: string) => { for (const [k, list] of TAGS) if (list.includes(text)) return k; return 'BODY PART'; };
+// shrink a one-line headline so it never wraps into the line below
+const fitPx = (text: string, max: number, width: number) => Math.min(max, Math.floor(width / (Math.max(1, text.length) * 0.64)));
 const LeftPanel: React.FC<{t: number}> = ({t}) => {
   const {b, i} = activeBeat(t);
   if (!b) return null;
@@ -369,8 +383,8 @@ const LeftPanel: React.FC<{t: number}> = ({t}) => {
     const big = j === 0;
     items.push(
       <div key={'l' + j} style={{position: 'absolute', left: 110, top: y, opacity: smooth(clamp((t - b.t - j * 0.2) / 0.3)), transform: `translateX(${slide}px)`, fontFamily: FONT}}>
-        <div style={{fontSize: 20, letterSpacing: 6, color: l.color, fontWeight: 700}}>● {big ? 'ORGAN' : 'ALSO'}</div>
-        <div style={{fontSize: big ? 84 : 56, lineHeight: 1.05, fontWeight: 800, color: '#fff', textShadow: `0 0 30px ${l.color}`}}>{l.text}</div>
+        <div style={{fontSize: 20, letterSpacing: 6, color: l.color, fontWeight: 700}}>● {big ? tagOf(l.text) : 'ALSO'}</div>
+        <div style={{fontSize: fitPx(l.text, big ? 84 : 56, 640), whiteSpace: 'nowrap', lineHeight: 1.05, fontWeight: 800, color: '#fff', textShadow: `0 0 30px ${l.color}`}}>{l.text}</div>
         {l.sub ? <div style={{fontSize: big ? 30 : 26, color: '#cfe9ff', marginTop: 4}}>{l.sub}</div> : null}
       </div>,
     );
@@ -383,18 +397,18 @@ const LeftPanel: React.FC<{t: number}> = ({t}) => {
       <div key="st" style={{position: 'absolute', left: 110, top: y + (first ? 0 : 8), width: 560, opacity: smooth(clamp((t - b.t - 0.15) / 0.3)), transform: `translateX(${slide}px)`, fontFamily: FONT}}>
         {first ? (
           <>
-            <div style={{fontSize: 20, letterSpacing: 6, color: st.color, fontWeight: 700}}>● {st.small}</div>
-            <div style={{fontSize: 88, lineHeight: 1.05, fontWeight: 800, color: '#fff', fontVariantNumeric: 'tabular-nums'}}>{st.big}</div>
+            <div style={{fontSize: 20, letterSpacing: 6, color: st.color, fontWeight: 700, whiteSpace: 'nowrap'}}>● {st.small}</div>
+            <div style={{fontSize: fitPx(st.big, 88, 640), lineHeight: 1.05, fontWeight: 800, color: '#fff', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums'}}>{st.big}</div>
           </>
         ) : (
-          <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderBottom: '1px solid rgba(120,190,255,0.3)', padding: '10px 0'}}>
-            <div style={{fontSize: 22, letterSpacing: 3, color: st.color, fontWeight: 700, maxWidth: 300}}>{st.small}</div>
-            <div style={{fontSize: 40, fontWeight: 800, color: '#fff'}}>{st.big}</div>
+          <div style={{borderBottom: '1px solid rgba(120,190,255,0.3)', padding: '8px 0 10px'}}>
+            <div style={{fontSize: fitPx(st.big, 44, 600), fontWeight: 800, color: '#fff', whiteSpace: 'nowrap', lineHeight: 1.1}}>{st.big}</div>
+            <div style={{fontSize: 22, letterSpacing: 3, color: st.color, fontWeight: 700, whiteSpace: 'nowrap', marginTop: 2}}>{st.small}</div>
           </div>
         )}
       </div>,
     );
-    y += first ? 130 : 80;
+    y += first ? 130 : 100;
   }
   if (b.inset) {
     let k = i;
@@ -594,7 +608,7 @@ export const FullVideoV2: React.FC = () => {
       <AbsoluteFill style={{background: `radial-gradient(ellipse at 80% 40%, rgba(255,40,40,${0.35 * flash}) 0%, rgba(255,0,0,${0.12 * flash}) 60%, rgba(0,0,0,0) 100%)`}} />
       <AbsoluteFill style={{background: `rgba(120,220,255,${0.08 * freeze})`, mixBlendMode: 'screen'}} />
       <DemoTitle t={t} />
-      <Helix t={t} s={s} />
+      {/* old v1 helix removed: it drew over the DNA diagram */}
       {s.visual === 'chapter' ? <ChapterTag t={t} s={s} /> : null}
       {/* scene titles replaced by word-synced labels and stat cards */}
       {false && ap && s.visual !== 'chapter' ? (

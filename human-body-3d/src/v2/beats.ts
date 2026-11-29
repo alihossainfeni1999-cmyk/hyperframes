@@ -116,7 +116,7 @@ export const BEATS: Beat[] = ([
   {t: W('s12', 'rising'), cam: NECK, hl: {lung: 0.8, brain: 1}, dim: 0.5, label: L('brainstem', 'BRAINSTEM', C.brain, 'CO₂ ↑ → breathe'),
     flows: [{pts: ['heart', 'aortaArch', 'brainstem'], color: C.co2, kind: 'blood'}, {pts: ['brainstem', 'bronchi', 'leftLung'], color: C.nerve, kind: 'nerve'}]},
   // ---- s14 brain ----
-  {t: W('s14', 'brain'), cam: HEAD, hl: {brain: 1}, dim: 0.5, head: 1, label: L('brain', 'BRAIN', C.brain, '≈ 1.5 kg'), stat: {big: '2% → 20%', small: 'OF WEIGHT → OF ENERGY', color: C.brain}},
+  {t: W('s14', 'brain'), cam: HEAD, hl: {brain: 1}, dim: 0.5, head: 1, label: L('brain', 'BRAIN', C.brain, '≈ 1.5 kg'), stat: {big: '2% → 20%', small: 'OF BODY WEIGHT → OF ENERGY', color: C.brain}},
   {t: W('s14', 'eighty'), cam: HEAD, hl: {brain: 1}, dim: 0.5, head: 1, inset: 'network', stat: {big: '86 BILLION', small: 'NEURONS', color: C.brain}},
   {t: W('s14', 'back'), cam: HEADSIDE, hl: {brain: 1}, dim: 0.5, head: 1, label: L('visual', 'VISION', C.eye, 'back of the brain')},
   {t: W('s14', 'strip'), cam: HEADSIDE, hl: {brain: 1}, dim: 0.5, head: 1, label: L('motor', 'TOUCH & MOVEMENT', C.muscle, 'strip across the top')},

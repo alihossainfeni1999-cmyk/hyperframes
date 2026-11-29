@@ -39,17 +39,17 @@ export const Cam: React.FC<{ pos: V3; target: V3; up?: V3; fov?: number }> = ({ 
 const XRAY = new THREE.Color("#5fd4ff");
 export const BodyMat: React.FC<{ color: string; xray?: number; rough?: number }> = ({ color, xray = 0, rough = 0.75 }) => {
   const c = useMemo(() => new THREE.Color(color).lerp(XRAY, xray * 0.85), [color, xray]);
-  const opacity = 1 - 0.86 * xray;
+  const opacity = 1 - 0.84 * xray;
   return (
     <meshStandardMaterial
       color={c}
       roughness={rough}
       emissive={XRAY}
-      emissiveIntensity={xray * 0.35}
+      emissiveIntensity={xray * 0.22}
       transparent={xray > 0.001}
       opacity={opacity}
       depthWrite={xray < 0.5}
-      side={xray > 0.5 ? THREE.DoubleSide : THREE.FrontSide}
+      
     />
   );
 };

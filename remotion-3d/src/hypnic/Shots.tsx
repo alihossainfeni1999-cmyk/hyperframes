@@ -60,6 +60,10 @@ const NightLights: React.FC<{ k?: number }> = ({ k = 1 }) => (
   </>
 );
 
+// Match-cut framing: offset of the camera from its target (stairs space).
+const STAIR_OFF: V3 = [0.12, 0.32, 1.45];
+const STAIR_TGT = 0.17; // target sits this far above the ankle -> foot in lower half
+
 // ---------------------------------------------------------------- 1. Stairs
 export const StairsShot: React.FC = () => {
   const t = useT(SHOTS.stairs[0]);
@@ -69,20 +73,22 @@ export const StairsShot: React.FC = () => {
   const ax = lerp(-0.28, 0.2, slide) + drop * 0.12;
   const ay = 0.09 - 0.45 * drop * drop;
   const ankle = -0.9 * ramp(t, 0.35, 1.05); // toes tip down as it falls
-  const target: V3 = [ax, ay + 0.22, 0];
-  const camY = lerp(0.12, ay + 0.22, ramp(t, 0.2, 1.1)); // camera drifts down with the foot
-  const camTarget: V3 = [lerp(-0.05, ax, ramp(t, 0, 1.1)), camY, 0];
+  // camera follows the ankle; offset mirrored exactly in the bed shot for the match cut
+  const follow = ramp(t, 0.15, 1.1);
+  const camTarget: V3 = [lerp(-0.02, ax, follow), lerp(0.16, ay, follow) + STAIR_TGT, 0];
   return (
-    <Canvas bg="#05070e" fog={[1.2, 4.5]}>
-      <Cam pos={[camTarget[0] + 0.02, camTarget[1] + 0.02, 1.0]} target={camTarget} fov={42} />
-      <ambientLight intensity={0.18} color="#7d94c8" />
-      <directionalLight position={[-1.5, 2.5, 1.5]} intensity={1.8} color="#a8c6ff" castShadow />
-      <pointLight position={[0.8, 0.6, -0.6]} intensity={4} color="#4f7fd6" distance={3} />
+    <Canvas bg="#060912" fog={[1.6, 5]}>
+      <Cam pos={[camTarget[0] + STAIR_OFF[0], camTarget[1] + STAIR_OFF[1], STAIR_OFF[2]]} target={camTarget} fov={42} />
+      <ambientLight intensity={0.35} color="#8fa6d8" />
+      <hemisphereLight args={["#5d7fc0", "#0b0f1a", 0.6]} />
+      <directionalLight position={[-1.2, 2.5, 2.2]} intensity={2.6} color="#b4ccff" castShadow />
+      <pointLight position={[0.9, 0.9, -0.8]} intensity={6} color="#4f7fd6" distance={4} />
+      <spotLight position={[-0.6, 0.6, -0.9]} intensity={8} angle={0.6} penumbra={0.8} color="#7aa6ff" distance={3} />
       {/* steps descending toward +x */}
       {[0, 1, 2, 3].map((i) => (
         <mesh key={i} position={[0.1 + i * 0.3 - 0.75, -i * 0.2 - 0.6, 0]} receiveShadow castShadow>
           <boxGeometry args={[1.5, 1.2, 1.4]} />
-          <meshStandardMaterial color="#596273" roughness={0.95} />
+          <meshStandardMaterial color="#737d90" roughness={0.9} />
         </mesh>
       ))}
       {/* edge highlight */}
@@ -101,7 +107,7 @@ export const StairsShot: React.FC = () => {
           <group key={g} position={[ax - g * 0.004, g === 0 ? ay : gy, 0]} visible={g === 0 || drop > 0.05}>
             <mesh position={[0, 0.26, 0]}>
               <capsuleGeometry args={[0.058, 0.4, 6, 14]} />
-              <meshStandardMaterial color="#33406a" transparent={g > 0} opacity={g === 0 ? 1 : 0.18} />
+              <meshStandardMaterial color="#3d4f86" transparent={g > 0} opacity={g === 0 ? 1 : 0.18} />
             </mesh>
             <group rotation={[0, 0, ankle]}>
               <Foot />
@@ -109,10 +115,6 @@ export const StairsShot: React.FC = () => {
           </group>
         );
       })}
-      <mesh position={[target[0], -2, -1.5]}>
-        <planeGeometry args={[8, 8]} />
-        <meshBasicMaterial color="#070a14" />
-      </mesh>
     </Canvas>
   );
 };
@@ -130,15 +132,15 @@ export const BedCloseShot: React.FC = () => {
   const pull = ramp(lt, 0.5, 2.9);
   const up = lerpV([-1, 0, 0], [0, 1, 0], roll);
   const shake = lt < 0.3 ? (1 - lt / 0.3) * 0.02 : 0;
-  const tClose: V3 = [base[0] - 0.22, base[1], base[2]];
+  const tClose: V3 = [base[0] - STAIR_TGT, base[1], 0];
   const target = lerpV(tClose, [0.35, 0.62, 0], pull);
-  const pos = lerpV([tClose[0] + 0.02, tClose[1] - 0.02, tClose[2] + 1.0], [1.4, 1.75, 1.75], pull);
+  const pos = lerpV([tClose[0] - STAIR_OFF[1], tClose[1] + STAIR_OFF[0], STAIR_OFF[2]], [1.4, 1.75, 1.75], pull);
   pos[0] += Math.sin(lt * 90) * shake;
   pos[1] += Math.cos(lt * 77) * shake;
   return (
     <Canvas bg="#070a14" fog={[2, 8]}>
       <Cam pos={pos} target={target} up={up} fov={42} />
-      <NightLights />
+      <NightLights k={1.5} />
       <Bedroom />
       <group position={PERSON_POS} rotation={LYING}>
         <Person pose={pose} blanket={1} />
@@ -172,7 +174,7 @@ export const BedroomShot: React.FC = () => {
   return (
     <Canvas bg="#070a14" fog={[2.5, 9]}>
       <Cam pos={pos} target={lerpV(footTarget, faceTarget, pan)} fov={lerp(44, 34, pan)} />
-      <NightLights />
+      <NightLights k={1.35} />
       <Bedroom />
       <group position={PERSON_POS} rotation={LYING}>
         <Person pose={pose} eyes={eyes} blanket={1} />
@@ -207,7 +209,7 @@ const Brain: React.FC<{ glow: number; k: number }> = ({ glow, k }) => (
     </mesh>
     {/* brainstem */}
     <mesh position={BRAINSTEM} rotation={[0, 0, Math.PI / 2 - 0.25]}>
-      <capsuleGeometry args={[0.022, 0.085, 6, 12]} />
+      <capsuleGeometry args={[0.014, 0.055, 6, 12]} />
       <meshStandardMaterial color="#ffc46b" emissive="#ffae3d" emissiveIntensity={0.4 + glow * 2.6} transparent opacity={k} />
     </mesh>
     <pointLight position={BRAINSTEM} intensity={glow * 1.8} color="#ffb04a" distance={0.6} />
@@ -269,10 +271,10 @@ const NerveNet: React.FC<{ t: number; k: number }> = ({ t, k }) => {
       const pts: THREE.Vector3[] = [];
       const p = new THREE.Vector3(...BRAINSTEM);
       const dir = new THREE.Vector3(rand(i) - 0.5, rand(i + 9) - 0.5, rand(i + 17) - 0.5).normalize();
-      for (let s = 0; s < 6; s++) {
+      for (let s = 0; s < 8; s++) {
         pts.push(p.clone());
         dir.add(new THREE.Vector3(rand(i * 7 + s) - 0.5, rand(i * 5 + s + 3) - 0.5, rand(i * 3 + s + 11) - 0.5).multiplyScalar(0.8)).normalize();
-        p.addScaledVector(dir, 0.02 + rand(i + s) * 0.02);
+        p.addScaledVector(dir, 0.035 + rand(i + s) * 0.035);
       }
       return pts;
     });
@@ -311,17 +313,15 @@ export const XrayShot: React.FC = () => {
   const xray = ramp(t, 8.65, 9.4);
   const zoom = ramp(t, 9.0, 13.6);
   const glow = ramp(t, wordTime("hypnic", 8.6) - 0.2, wordTime("hypnic", 8.6) + 0.6);
-  const pos = lerpV([0.9, 2.6, 2.1], [-0.42, 0.88, 0.5], zoom);
+  const pos = lerpV([0.9, 2.6, 2.1], [-0.42, 1.25, 0.62], zoom);
   const target = lerpV([-0.15, 0.62, 0], BRAINSTEM, zoom);
   const scan = (t - 8.6) / 0.8; // scan line sweeping the body
   return (
     <Canvas bg="#04070f" fog={[2, 9]}>
-      <Cam pos={pos} target={target} fov={lerp(40, 32, zoom)} />
+      <Cam pos={pos} target={target} fov={lerp(40, 36, zoom)} />
       <NightLights k={1 - xray * 0.6} />
       <XrayLights />
-      <group>
-        <Bedroom dim={1 - xray} />
-      </group>
+      {xray < 0.6 ? <Bedroom dim={1 - xray} /> : null}
       <group position={PERSON_POS} rotation={LYING}>
         <Person xray={xray} blanket={1 - xray} />
       </group>
@@ -344,9 +344,9 @@ export const NervesShot: React.FC = () => {
   const tilt = ramp(t, tTilt, tTilt + 2.0);
   const relax = ramp(t, wordTime("relax", 19) - 0.4, wordTime("relax", 19) + 0.8);
   const orbit = (t - SHOTS.nerves[0]) * 0.12;
-  const headPos: V3 = [BRAINSTEM[0] + 0.3 * Math.sin(orbit + 0.3), BRAINSTEM[1] + 0.2, 0.32 * Math.cos(orbit + 0.3)];
+  const headPos: V3 = [BRAINSTEM[0] + 0.2 + 0.15 * Math.sin(orbit), BRAINSTEM[1] + 0.55, 0.45 * Math.cos(orbit + 0.4)];
   const legTarget = toWorld(0.02, -0.28, 0.095);
-  const legPos: V3 = [legTarget[0] + 0.15, legTarget[1] + 0.35, 0.55];
+  const legPos: V3 = [legTarget[0] + 0.12, legTarget[1] + 0.42, 0.5];
   const pos = lerpV(headPos, legPos, tilt);
   const target = lerpV(BRAINSTEM, legTarget, tilt);
   const misfire = wordTime("misfire", 16);
@@ -355,8 +355,6 @@ export const NervesShot: React.FC = () => {
     <Canvas bg="#04070f" fog={[1.5, 6]}>
       <Cam pos={pos} target={target} fov={lerp(34, 40, tilt)} />
       <XrayLights />
-      <NightLights k={0.35} />
-      <Bedroom dim={0} />
       <group position={PERSON_POS} rotation={LYING}>
         <Person xray={1} />
       </group>
@@ -447,7 +445,7 @@ export const TableShot: React.FC = () => {
   const camA: V3 = lerpV([-0.3, 1.05, 0.25], [-0.55, 0.9, -0.3], push);
   const camB: V3 = [0.7, 1.7, 1.6];
   const pos = lerpV(camA, camB, reveal);
-  const target = lerpV([table[0], top + 0.08, table[2]], [-0.35, 0.62, 0], reveal);
+  const target = lerpV([table[0], top + 0.2, table[2]], [-0.35, 0.75, 0], reveal);
   const breathe = Math.sin(t * 1.4) * 0.01;
   // cup lands on the table at the start of the shot
   const land = ramp(t, 27.74, 28.15);

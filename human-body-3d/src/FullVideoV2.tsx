@@ -628,7 +628,7 @@ export const FullVideoV2: React.FC = () => {
       <div style={{position: 'absolute', right: 40, bottom: 18, fontFamily: 'Inter, Arial', fontSize: 14, color: 'rgba(160,200,230,0.45)'}}>3D anatomy: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 JP</div>
       <AbsoluteFill style={{background: '#000', opacity: 1 - smooth(ramp(t, 0, 1.0))}} />
       <O.Outro t={t} start={outroStart} goal="full" />
-      <Audio src={staticFile('full_mix_v2.m4a')} />
+      <Audio src={staticFile('full_mix_v3.m4a')} />
     </AbsoluteFill>
   );
 };

@@ -2,9 +2,10 @@
 
 | ফাইল | কী |
 |---|---|
-| `final_short.mp4` | চূড়ান্ত ভিডিও, 1080×1920, 30fps, ৩৪ সেকেন্ড, ভয়েস + সাউন্ড + ক্যাপশন বসানো |
+| `final_short.mp4` | চূড়ান্ত ভিডিও, 1080×1920, 30fps, ৪২ সেকেন্ড, ভয়েস + সাউন্ড + ক্যাপশন + Subscribe/Like/Comment এন্ড কার্ড |
 | `captions.srt` | YouTube-এ আলাদা subtitle হিসেবে আপলোডের জন্য |
-| `../voiceovers/hypnic-jerk-take1.mp3` | ব্যবহৃত ভয়েসওভার (ElevenLabs, Steven – Deep Documentary Narrator) |
+| `../voiceovers/hypnic-jerk-take1.mp3` | মূল ভয়েসওভার (ElevenLabs, Steven – Deep Documentary Narrator) |
+| `../voiceovers/hypnic-jerk-cta.mp3` | শেষের কমেন্ট/লাইক/সাবস্ক্রাইব লাইন, ৩২.২ সেকেন্ডে বসানো |
 
 ## আপলোড প্যাকেজ
 
@@ -26,10 +27,11 @@
 | 0:00–0:01.1 | সিঁড়ির ধাপ মিস করে পা শূন্যে |
 | 0:01.1–0:04 | ম্যাচ-কাট: বিছানায় একই পা ঝাঁকি খায়, ক্যামেরা ঘুরে বিছানা দেখায় |
 | 0:04–0:08.6 | শোবার ঘর: পা কেঁপে ওঠে, চোখ খুলে যায় |
-| 0:08.6–0:14.2 | X-ray, brainstem-এ অ্যাম্বার আলো, ৭০% কাউন্টার |
+| 0:08.6–0:14.2 | X-ray (fresnel glow শেল), brainstem-এ অ্যাম্বার আলো, ৭০% কাউন্টার |
 | 0:14.2–0:21.8 | স্নায়ুর নেটওয়ার্কে পালস → পায়ের পেশি শিথিল |
 | 0:21.8–0:27.7 | পেশি তন্তুর ক্লোজ-আপ: শিথিল → রিফ্লেক্স সংকোচন |
-| 0:27.7–0:34 | ঘড়ি ১১:৩০ ও কফি → শান্ত ঘুম |
+| 0:27.7–0:32.6 | ঘড়ি ১১:৩০ ও কফি → শান্ত ঘুম |
+| 0:32.6–0:42 | এন্ড কার্ড: HAS THIS HAPPENED TO YOU? → COMMENT, LIKE, SUBSCRIBE (কার্সর ক্লিক + বেল) |
 
 ## আবার রেন্ডার করতে
 
@@ -39,9 +41,9 @@ npm install
 B=/path/to/chrome-headless-shell   # অথবা বাদ দিন, Remotion নিজে ডাউনলোড করবে
 npx remotion render HypnicJerk out/hypnic_video.mp4 --muted --gl=swangle --browser-executable=$B
 python3 scripts/hypnic_sfx.py out/hypnic_sfx.wav
-ffmpeg -i out/hypnic_video.mp4 -i ../voiceovers/hypnic-jerk-take1.mp3 -i out/hypnic_sfx.wav \
-  -filter_complex "[1:a]aresample=48000,volume=1.0[v];[2:a]volume=0.55[s];[v][s]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5[a]" \
-  -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest ../hypnic-jerk/final_short.mp4
+ffmpeg -i out/hypnic_video.mp4 -i ../voiceovers/hypnic-jerk-take1.mp3 -i ../voiceovers/hypnic-jerk-cta.mp3 -i out/hypnic_sfx.wav \
+  -filter_complex "[1:a]aresample=48000[v1];[2:a]aresample=48000,adelay=32200|32200[v2];[v1][v2]amix=inputs=2:duration=longest:normalize=0[v];[3:a]volume=0.55[s];[v][s]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5[a]" \
+  -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -t 42 ../hypnic-jerk/final_short.mp4
 ```
 
 কোড: `remotion-3d/src/hypnic/` (Three.js দৃশ্য, ক্যাপশন, টাইমিং)।

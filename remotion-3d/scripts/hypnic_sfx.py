@@ -14,7 +14,7 @@ import wave
 import numpy as np
 
 SR = 48000
-DUR = 34.0
+DUR = 42.0
 N = int(SR * DUR)
 rng = np.random.default_rng(7)
 
@@ -23,6 +23,11 @@ T_KICK = 7.21
 T_MISFIRE = 18.76
 T_SPARK = 25.52
 T_CUP = 27.8
+# outro (end card) cues, keep in sync with timing.ts / HypnicJerk.tsx
+T_ENDCARD = 32.6
+T_COMMENT = 34.82
+T_LIKE = 37.2
+T_CLICK = 38.465 + 0.75
 
 
 def t_axis(n):
@@ -166,6 +171,29 @@ tt = t_axis(n)
 clink = sum(g * np.sin(2 * np.pi * f * tt) for f, g in [(2150, 1), (3400, 0.5), (5100, 0.25)]) * env(n, 0.001, 0.09)
 knock = np.sin(2 * np.pi * 180 * tt) * env(n, 0.001, 0.04)
 add(clink * 0.12 + knock * 0.5, T_CUP)
+
+# ---- outro: soft rise into the end card, pops for comment/like, click + bell for subscribe
+n = int(1.2 * SR)
+rise = bp_fast(rng.standard_normal(n), 600, 5000) * (t_axis(n) / 1.2) ** 2 * np.exp(-np.maximum(0, t_axis(n) - 1.1) * 40)
+add(rise * 0.22, T_ENDCARD - 1.1)
+
+
+def pop(freq):
+    n = int(0.3 * SR)
+    tt = t_axis(n)
+    return np.sin(2 * np.pi * (freq * tt + 900 * tt**2)) * env(n, 0.002, 0.05)
+
+
+add(pop(520) * 0.35, T_COMMENT, pan=0.25)
+add(pop(660) * 0.35, T_LIKE, pan=-0.25)
+n = int(0.2 * SR)
+click = bp_fast(rng.standard_normal(n), 2000, 9000) * env(n, 0.0005, 0.008)
+add(click * 0.9, T_CLICK)
+n = int(2.0 * SR)
+tt = t_axis(n)
+bell = sum(g * np.sin(2 * np.pi * f * tt) for f, g in [(1568, 1), (2349, 0.5), (3136, 0.3)]) * env(n, 0.002, 0.5)
+bell *= 1 + 0.3 * np.sin(2 * np.pi * 9 * tt)
+add(bell * 0.1, T_CLICK + 0.05)
 
 # ---- normalise & write
 peak = np.max(np.abs(out))

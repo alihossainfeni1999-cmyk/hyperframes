@@ -205,7 +205,7 @@ const Brain: React.FC<{ glow: number; k: number }> = ({ glow, k }) => (
     {/* brain mass inside the head */}
     <mesh position={toWorld(0.0, 0.82)}>
       <sphereGeometry args={[0.105, 24, 18]} />
-      <meshStandardMaterial color="#9fdcff" emissive="#3a8cc4" emissiveIntensity={0.6} transparent opacity={0.35 * k} depthWrite={false} />
+      <meshBasicMaterial color="#2f7fb8" transparent opacity={0.45 * k} depthWrite={false} blending={THREE.AdditiveBlending} />
     </mesh>
     {/* brainstem */}
     <mesh position={BRAINSTEM} rotation={[0, 0, Math.PI / 2 - 0.25]}>
@@ -436,7 +436,7 @@ export const MuscleShot: React.FC = () => {
 export const TableShot: React.FC = () => {
   const t = useT(SHOTS.table[0]);
   const clock = useClockTexture("11:30");
-  const reveal = ramp(t, wordTime("sleep", 29) + 0.6, 33.2);
+  const reveal = ramp(t, wordTime("sleep", 29) + 0.4, 32.5);
   const push = ramp(t, 27.74, 30.5);
   const table: V3 = [-1.0, 0.0, -0.95];
   const top = 0.62;

@@ -37,19 +37,58 @@ export const Cam: React.FC<{ pos: V3; target: V3; up?: V3; fov?: number }> = ({ 
 
 // ---------- X-ray aware material ----------
 const XRAY = new THREE.Color("#5fd4ff");
+
+// Fresnel "x-ray" shell: only silhouettes glow, the inside stays see-through.
+const XRAY_VERT = /* glsl */ `
+  varying vec3 vN;
+  varying vec3 vV;
+  void main() {
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vN = normalize(normalMatrix * normal);
+    vV = normalize(-mv.xyz);
+    gl_Position = projectionMatrix * mv;
+  }
+`;
+const XRAY_FRAG = /* glsl */ `
+  uniform vec3 uColor;
+  uniform float uStrength;
+  varying vec3 vN;
+  varying vec3 vV;
+  void main() {
+    float f = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 2.6);
+    float a = (f * 0.9 + 0.015) * uStrength;
+    gl_FragColor = vec4(uColor * (0.35 + f * 1.1), a);
+  }
+`;
+
+const XrayMat: React.FC<{ strength: number }> = ({ strength }) => {
+  const uniforms = useMemo(() => ({ uColor: { value: XRAY.clone() }, uStrength: { value: 0 } }), []);
+  uniforms.uStrength.value = strength;
+  return (
+    <shaderMaterial
+      vertexShader={XRAY_VERT}
+      fragmentShader={XRAY_FRAG}
+      uniforms={uniforms}
+      transparent
+      depthWrite={false}
+      blending={THREE.AdditiveBlending}
+    />
+  );
+};
+
+/** Solid body that dissolves into a fresnel x-ray shell as `xray` goes 0 -> 1. */
 export const BodyMat: React.FC<{ color: string; xray?: number; rough?: number }> = ({ color, xray = 0, rough = 0.75 }) => {
-  const c = useMemo(() => new THREE.Color(color).lerp(XRAY, xray * 0.85), [color, xray]);
-  const opacity = 1 - 0.84 * xray;
+  if (xray > 0.5) return <XrayMat strength={(xray - 0.5) * 2} />;
+  const opacity = 1 - 1.7 * xray;
   return (
     <meshStandardMaterial
-      color={c}
+      color={color}
       roughness={rough}
       emissive={XRAY}
-      emissiveIntensity={xray * 0.22}
+      emissiveIntensity={xray * 0.6}
       transparent={xray > 0.001}
       opacity={opacity}
-      depthWrite={xray < 0.5}
-      
+      depthWrite={xray < 0.25}
     />
   );
 };
@@ -148,12 +187,12 @@ export const Person: React.FC<{
         <group key={ez} position={[0.118, 0.815, ez]} scale={[1, eyeOpen, 1]}>
           <mesh>
             <sphereGeometry args={[0.022, 14, 10]} />
-            <meshStandardMaterial color={eyes > 0.2 ? "#f4f4f4" : "#8a6a58"} transparent opacity={1 - xray * 0.85} />
+            <meshStandardMaterial color={eyes > 0.2 ? "#f4f4f4" : "#8a6a58"} transparent opacity={Math.max(0, 1 - xray * 2)} />
           </mesh>
           {eyes > 0.2 ? (
             <mesh position={[0.017, 0, 0]}>
               <sphereGeometry args={[0.009, 10, 8]} />
-              <meshBasicMaterial color="#111" transparent opacity={1 - xray * 0.85} />
+              <meshBasicMaterial color="#111" transparent opacity={Math.max(0, 1 - xray * 2)} />
             </mesh>
           ) : null}
         </group>

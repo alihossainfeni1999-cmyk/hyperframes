@@ -1,5 +1,6 @@
 import { Composition } from "remotion";
 import { Video, videoSchemaDefaults } from "./Video";
+import { HypnicJerk, HYPNIC_FRAMES } from "./hypnic/HypnicJerk";
 
 const FPS = 30;
 const DURATION_SECONDS = 10;
@@ -27,6 +28,8 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         defaultProps={videoSchemaDefaults}
       />
+      {/* Short: Why You Feel Like You're Falling Before Sleep (hypnic jerk) */}
+      <Composition id="HypnicJerk" component={HypnicJerk} durationInFrames={HYPNIC_FRAMES} fps={30} width={1080} height={1920} />
     </>
   );
 };

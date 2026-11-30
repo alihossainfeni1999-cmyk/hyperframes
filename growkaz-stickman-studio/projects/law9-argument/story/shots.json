@@ -1,0 +1,961 @@
+{
+ "title": "Law 9 Win Through Actions",
+ "duration": 110.0,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0.0,
+   "end": 1.8,
+   "line": "তর্কে সে জিতেছিল।",
+   "scene": "Cold open: Arjun standing at the meeting table pointing at the screen, smug; boss seated, slow push",
+   "set": "meeting",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.05,
+     "name": "stinger",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s02",
+   "start": 1.8,
+   "end": 3.7,
+   "line": "মিটিংয়ের সবাই চুপ।",
+   "scene": "Wide: the whole table silent, everyone frozen, dust hangs, cool tint",
+   "set": "meeting",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s03",
+   "start": 3.7,
+   "end": 6.45,
+   "line": "কিন্তু পরের সপ্তাহে প্রজেক্টটা গেল অন্য কারো হাতে।",
+   "scene": "Insert: a gold project folder slides away from red sleeve to a purple sleeve",
+   "set": "insert",
+   "bars": null,
+   "in": {
+    "type": "whip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "whoosh",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s04",
+   "start": 6.45,
+   "end": 8.55,
+   "line": "বেঙ্গালুরুর একটা সফটওয়্যার কোম্পানি।",
+   "scene": "Establishing: Bengaluru glass tower at dusk, lit windows, skyline, push-in, label",
+   "set": "city",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "shimmer",
+     "gain": -16
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -24
+   }
+  },
+  {
+   "id": "s05",
+   "start": 8.55,
+   "end": 11.2,
+   "line": "অর্জুন সেখানকার সবচেয়ে মেধাবী ইঞ্জিনিয়ার।",
+   "scene": "Arjun at his desk with two glowing monitors of code, callout name",
+   "set": "desk",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "blip",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s06",
+   "start": 11.2,
+   "end": 13.1,
+   "line": "নতুন একটা অ্যাপের কাজ শুরু হবে।",
+   "scene": "Insert: phone screen, new app wireframe draws itself",
+   "set": "insert",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "pop",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s07",
+   "start": 13.1,
+   "end": 15.6,
+   "line": "মিটিংয়ে বস নিজের পরিকল্পনা বোঝাচ্ছিলেন।",
+   "scene": "Boss at the screen presenting a 3-box plan, team seated",
+   "set": "meeting",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s08",
+   "start": 15.6,
+   "end": 16.9,
+   "line": "হঠাৎ অর্জুন বলল,",
+   "scene": "Arjun stands up abruptly, heads turn",
+   "set": "meeting",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "hit",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s09",
+   "start": 16.9,
+   "end": 19.15,
+   "line": "\"স্যার, এই পরিকল্পনা কাজ করবে",
+   "scene": "Big face Arjun speaking the line, determined",
+   "set": "face",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s10",
+   "start": 19.15,
+   "end": 21.2,
+   "line": "না।\" তারপর একে একে যুক্তি।",
+   "scene": "Arjun at the whiteboard, points tick in one by one",
+   "set": "meeting",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 1.0,
+     "name": "tick",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s11",
+   "start": 21.2,
+   "end": 22.0,
+   "line": "হিসাব।",
+   "scene": "Insert: calculation numbers stamp in",
+   "set": "insert",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "counter",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s12",
+   "start": 22.0,
+   "end": 22.95,
+   "line": "উদাহরণ।",
+   "scene": "Insert: example chart crashes down",
+   "set": "insert",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.15,
+     "name": "blip",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s13",
+   "start": 22.95,
+   "end": 26.15,
+   "line": "সবার সামনে সে প্রমাণ করে দিল, বস ভুল।",
+   "scene": "OTS: blurred colleague fg; boss's plan on screen gets a big red cross, all eyes on the boss",
+   "set": "meeting",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 2.5,
+     "name": "impact",
+     "gain": -6
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s14",
+   "start": 26.15,
+   "end": 27.2,
+   "line": "বসের মুখ লাল।",
+   "scene": "Big face boss, face flushing red",
+   "set": "face",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.05,
+     "name": "heartbeat",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s15",
+   "start": 27.2,
+   "end": 29.8,
+   "line": "শুধু বললেন, \"ঠিক আছে, দেখা যাক।\"",
+   "scene": "Boss crosses arms, tight smile, says the line looking away",
+   "set": "meeting",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s16",
+   "start": 29.8,
+   "end": 32.55,
+   "line": "অর্জুন ভাবল, সে জিতে গেছে।",
+   "scene": "Arjun sits back smug, gold sparkle of 'victory', scope bars",
+   "set": "meeting",
+   "bars": "scope",
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.8,
+     "name": "ding",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s17",
+   "start": 32.55,
+   "end": 34.15,
+   "line": "একই মিটিংয়ে ছিল মীরা।",
+   "scene": "Camera slides to the end of the table: Meera quiet, notebook, callout name",
+   "set": "meeting",
+   "bars": null,
+   "in": {
+    "type": "whip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s18",
+   "start": 34.15,
+   "end": 36.1,
+   "line": "পরিকল্পনাটা তারও পছন্দ হয়নি।",
+   "scene": "Big face Meera, doubtful, plan reflected",
+   "set": "face",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s19",
+   "start": 36.1,
+   "end": 38.05,
+   "line": "কিন্তু সে একটা কথাও বলেনি।",
+   "scene": "Meera writing silently; blurred Arjun gesturing in the foreground",
+   "set": "meeting",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s20",
+   "start": 38.05,
+   "end": 41.6,
+   "line": "সেই রাতে সে বসের পরিকল্পনা থেকেই ছোট একটা নমুনা বানাল।",
+   "scene": "Night office: empty floor, Meera alone at desk in monitor glow, city lights",
+   "set": "night",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.5
+   },
+   "sfx": [],
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s21",
+   "start": 41.6,
+   "end": 44.3,
+   "line": "শুধু ভেতরে কয়েকটা জিনিস বদলে দিল।",
+   "scene": "Insert monitor: the boss's 3-box plan, two boxes swap and turn gold",
+   "set": "insert",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 1.2,
+     "name": "blip",
+     "gain": -12
+    },
+    {
+     "at": 2.0,
+     "name": "blip",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s22",
+   "start": 44.3,
+   "end": 46.5,
+   "line": "পরদিন বসকে আলাদা করে দেখাল,",
+   "scene": "Morning: boss cabin, Meera walks in holding a tablet",
+   "set": "cabin",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "footstep",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s23",
+   "start": 46.5,
+   "end": 49.6,
+   "line": "\"স্যার, আপনার আইডিয়াটা একটু অন্যভাবে চালিয়ে দেখলাম।\"",
+   "scene": "Two-shot: Meera shows the tablet and speaks, boss leans in",
+   "set": "cabin",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s24",
+   "start": 49.6,
+   "end": 50.9,
+   "line": "বস খুশি।",
+   "scene": "Big face boss, happy",
+   "set": "face",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "shimmer",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s25",
+   "start": 50.9,
+   "end": 52.55,
+   "line": "প্রজেক্ট গেল মীরার হাতে।",
+   "scene": "Insert: gold folder lands in a purple sleeve, glow",
+   "set": "insert",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "ding",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s26",
+   "start": 52.55,
+   "end": 55.4,
+   "line": "আর মজার কথা হলো, মীরা যা বদলেছিল,",
+   "scene": "Blueprint: Meera's changed diagram draws on (top half)",
+   "set": "blueprint",
+   "bars": null,
+   "in": {
+    "type": "zoom",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "riser",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "start": 55.4,
+   "end": 57.85,
+   "line": "অর্জুনও মিটিংয়ে ঠিক সেটাই বলেছিল।",
+   "scene": "Blueprint: Arjun's whiteboard diagram (bottom) matches it exactly",
+   "set": "blueprint",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": []
+  },
+  {
+   "id": "s28",
+   "start": 57.85,
+   "end": 58.8,
+   "line": "একই কথা।",
+   "scene": "Freeze: the two diagrams overlap, glowing equals sign",
+   "set": "blueprint",
+   "bars": "scope",
+   "in": {
+    "type": "flash",
+    "dur": 0.25
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "freeze",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s29",
+   "start": 58.8,
+   "end": 60.35,
+   "line": "শুধু বলার ধরন আলাদা।",
+   "scene": "Split screen: Arjun arguing loudly vs Meera quietly showing",
+   "set": "split",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s30",
+   "start": 60.35,
+   "end": 63.95,
+   "line": "তর্কে জিতলে মানুষ মাথা নাড়ে, কিন্তু মন দেয় না।",
+   "scene": "Blueprint: a figure nods yes, but his heart stays locked",
+   "set": "blueprint",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "sfx": []
+  },
+  {
+   "id": "s31",
+   "start": 63.95,
+   "end": 68.0,
+   "line": "সবার সামনে কাউকে ভুল প্রমাণ করলে সে আর আপনার যুক্তি শোনে না।",
+   "scene": "Spotlight: one man in the middle of a circle of watchers; argument bubbles bounce off his shield",
+   "set": "spot",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 1.6,
+     "name": "hit",
+     "gain": -12
+    },
+    {
+     "at": 2.4,
+     "name": "hit",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s32",
+   "start": 68.0,
+   "end": 70.2,
+   "line": "সে তখন নিজের সম্মান বাঁচাতে ব্যস্ত।",
+   "scene": "He clutches a glowing crown (his honour), arms crossed, defensive",
+   "set": "spot",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": []
+  },
+  {
+   "id": "s33",
+   "start": 70.2,
+   "end": 72.4,
+   "line": "আর সেই অপমান সে সহজে ভোলে",
+   "scene": "Big face boss in the dark, narrowed eyes, the insult remembered",
+   "set": "face",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "heartbeat",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s34",
+   "start": 72.4,
+   "end": 76.55,
+   "line": "না। Robert Greene তাঁর The 48 Laws of Power বইয়ে এটাকেই বলেছেন,",
+   "scene": "Insert: a book glows on a desk under a lamp",
+   "set": "insert",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "shimmer",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s35",
+   "start": 76.55,
+   "end": 81.0,
+   "line": "Law 9: Win Through Your Actions, Never Through Argument.",
+   "scene": "Title card: LAW 9 / WIN THROUGH YOUR ACTIONS / NEVER THROUGH ARGUMENT",
+   "set": "title",
+   "bars": "scope",
+   "in": {
+    "type": "flash",
+    "dur": 0.25
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "stinger",
+     "gain": -6
+    }
+   ],
+   "captions": false
+  },
+  {
+   "id": "s36",
+   "start": 81.0,
+   "end": 83.45,
+   "line": "তর্ক দিয়ে নয়, কাজ দিয়ে জিতুন।",
+   "scene": "Big Bengali line: tarko diye noy, kaaj diye jitun",
+   "set": "title",
+   "bars": null,
+   "in": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "sfx": [],
+   "captions": false
+  },
+  {
+   "id": "s37",
+   "start": 83.45,
+   "end": 85.6,
+   "line": "এর মানে সত্যি কথা চেপে যাওয়া নয়।",
+   "scene": "Meera speaks up honestly, her speech bubble glows (not hiding the truth)",
+   "set": "cabin",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s38",
+   "start": 85.6,
+   "end": 89.1,
+   "line": "এর মানে, দ্বিমত থাকলে সবার সামনে লড়াই না করে",
+   "scene": "Public fight at the table gets a red cross",
+   "set": "meeting",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 2.6,
+     "name": "hit",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s39",
+   "start": 89.1,
+   "end": 90.25,
+   "line": "আলাদা করে বলুন।",
+   "scene": "One-on-one, calm, warm light, green check",
+   "set": "cabin",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "ding",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s40",
+   "start": 90.25,
+   "end": 93.05,
+   "line": "আর সম্ভব হলে মুখে না বলে করে দেখান।",
+   "scene": "Insert: tablet demo, a chart rising",
+   "set": "insert",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "powerup",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s41",
+   "start": 93.05,
+   "end": 96.45,
+   "line": "মানুষ নিজের চোখে যা দেখে, সেটাই বিশ্বাস করে।",
+   "scene": "Big face boss, wide eyes, screen glow reflected",
+   "set": "face",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s42",
+   "start": 96.45,
+   "end": 98.8,
+   "line": "তর্কে জেতা যায় এক মিনিটে।",
+   "scene": "Insert: stopwatch ticks a single minute, a small trophy",
+   "set": "insert",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "clock",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s43",
+   "start": 98.8,
+   "end": 101.35,
+   "line": "কিন্তু সেই জেতার দাম দিতে হয় অনেক দিন।",
+   "scene": "Dusk: Arjun alone at his desk, calendar pages fly away",
+   "set": "desk",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "wind",
+     "gain": -18
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s44",
+   "start": 101.35,
+   "end": 110.0,
+   "line": "আপনিও কি কখনো তর্কে জিতে আসলে হেরে গেছেন? কমেন্টে লিখুন। আর এমন আরও গল্প পেতে পেজটা ফলো করে রাখুন।",
+   "scene": "End screen: the question, comment bubble, follow pill, cast",
+   "set": "end",
+   "bars": null,
+   "in": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 3.4,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 5.9,
+     "name": "pop",
+     "gain": -12
+    }
+   ],
+   "captions": false
+  }
+ ],
+ "music": [
+  {
+   "start": 0,
+   "end": 3.7,
+   "mood": "tension",
+   "intensity": 0.5
+  },
+  {
+   "start": 3.7,
+   "end": 32.55,
+   "mood": "tension",
+   "intensity": 0.45
+  },
+  {
+   "start": 32.55,
+   "end": 52.55,
+   "mood": "mystery",
+   "intensity": 0.35
+  },
+  {
+   "start": 52.55,
+   "end": 72.4,
+   "mood": "wonder",
+   "intensity": 0.45
+  },
+  {
+   "start": 72.4,
+   "end": 96.45,
+   "mood": "hopeful",
+   "intensity": 0.4
+  },
+  {
+   "start": 96.45,
+   "end": 110.0,
+   "mood": "sad",
+   "intensity": 0.3
+  }
+ ],
+ "sfx": []
+}

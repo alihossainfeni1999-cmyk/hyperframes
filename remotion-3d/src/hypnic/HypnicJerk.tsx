@@ -1,6 +1,36 @@
 import { AbsoluteFill, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { BedCloseShot, BedroomShot, MuscleShot, NervesShot, StairsShot, TableShot, XrayShot } from "./Shots";
-import { CTA_START, DURATION_S, FPS, SHOTS, WORDS, wordTime } from "./timing";
+import "@fontsource/noto-sans-bengali/800.css";
+import "@fontsource/noto-sans-bengali/900.css";
+import { useEffect, useState } from "react";
+import { continueRender, delayRender } from "remotion";
+import { CTA_START, CUES, DURATION_S, FPS, LANG, SHOTS, WORDS } from "./timing";
+
+const BN = LANG === "bn";
+const bnDigits = (s: string) => (BN ? s.replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]) : s);
+const TXT = BN
+  ? {
+      adults: "প্রাপ্তবয়স্কের",
+      triggers: ["ক্যাফেইন", "মানসিক চাপ", "ঘুমের ঘাটতি"],
+      q1: "আপনারও কি",
+      q2: "এমন হয়েছে?",
+      tagline: "বিজ্ঞান ও মজার তথ্য",
+      like: "লাইক",
+      comment: "কমেন্ট",
+      sub: "ফলো করুন",
+      subbed: "ফলো করছেন",
+    }
+  : {
+      adults: "OF ADULTS",
+      triggers: ["CAFFEINE", "STRESS", "FATIGUE"],
+      q1: "HAS THIS",
+      q2: "HAPPENED TO YOU?",
+      tagline: "Science & Facts",
+      like: "LIKE",
+      comment: "COMMENT",
+      sub: "SUBSCRIBE",
+      subbed: "SUBSCRIBED",
+    };
 
 const f = (s: number) => Math.round(s * FPS);
 
@@ -15,16 +45,36 @@ const SHOT_LIST: [keyof typeof SHOTS, React.FC][] = [
 ];
 
 type Cap = { from: number; to: number; text: string; accent?: string; sub?: string };
-const CAPTIONS: Cap[] = [
-  { from: 0, to: 4.0, text: "FALLING", accent: "BEFORE SLEEP?" },
-  { from: 4.0, to: 8.6, text: "SUDDEN", accent: "LEG KICK" },
-  { from: wordTime("hypnic", 8) - 0.1, to: 14.15, text: "HYPNIC JERK", sub: "≈70% OF ADULTS" },
-  { from: 14.15, to: 21.83, text: "POSSIBLE", accent: "NERVE MISFIRE" },
-  { from: 21.83, to: 25.45, text: "RELAXING…", accent: "OR FALLING?" },
-  { from: 25.45, to: 27.74, text: "A HARMLESS", accent: "REFLEX" },
-];
+const CAPTIONS: Cap[] = BN
+  ? [
+      { from: 0, to: SHOTS.bedroom[0], text: "ঘুমের আগে", accent: "পড়ে যাচ্ছেন?" },
+      { from: SHOTS.bedroom[0], to: SHOTS.xray[0], text: "হঠাৎ", accent: "পায়ের ঝাঁকুনি" },
+      { from: CUES.hypnic - 0.1, to: SHOTS.nerves[0], text: "হিপনিক জার্ক", sub: "yes" },
+      { from: SHOTS.nerves[0], to: SHOTS.muscle[0], text: "সম্ভাব্য", accent: "স্নায়ুর ভুল সংকেত" },
+      { from: SHOTS.muscle[0], to: CUES.spark - 0.1, text: "শিথিলতা…", accent: "নাকি পড়ে যাওয়া?" },
+      { from: CUES.spark - 0.1, to: SHOTS.table[0], text: "একটি নিরীহ", accent: "রিফ্লেক্স" },
+    ]
+  : [
+      { from: 0, to: SHOTS.bedroom[0], text: "FALLING", accent: "BEFORE SLEEP?" },
+      { from: SHOTS.bedroom[0], to: SHOTS.xray[0], text: "SUDDEN", accent: "LEG KICK" },
+      { from: CUES.hypnic - 0.1, to: SHOTS.nerves[0], text: "HYPNIC JERK", sub: "yes" },
+      { from: SHOTS.nerves[0], to: SHOTS.muscle[0], text: "POSSIBLE", accent: "NERVE MISFIRE" },
+      { from: SHOTS.muscle[0], to: 25.45, text: "RELAXING…", accent: "OR FALLING?" },
+      { from: 25.45, to: SHOTS.table[0], text: "A HARMLESS", accent: "REFLEX" },
+    ];
 
-const FONT = "Inter, 'Inter Display', Arial, sans-serif";
+const FONT = "Inter, 'Inter Display', 'Noto Sans Bengali', Arial, sans-serif";
+
+/** Hold the render until the Bengali webfont is ready (it ships via @fontsource). */
+const useBengaliFont = () => {
+  const [handle] = useState(() => (BN ? delayRender("Loading Noto Sans Bengali") : null));
+  useEffect(() => {
+    if (handle === null) return;
+    Promise.all([document.fonts.load('800 60px "Noto Sans Bengali"'), document.fonts.load('900 60px "Noto Sans Bengali"')])
+      .catch(() => undefined)
+      .then(() => continueRender(handle));
+  }, [handle]);
+};
 
 const KeyCaption: React.FC<{ cap: Cap }> = ({ cap }) => {
   const frame = useCurrentFrame();
@@ -57,11 +107,11 @@ const KeyCaption: React.FC<{ cap: Cap }> = ({ cap }) => {
 // "≈70% OF ADULTS" with a count-up and 10 figures, 7 lit
 const Counter: React.FC = () => {
   const frame = useCurrentFrame();
-  const startF = f(wordTime("seventy", 10) - wordTime("hypnic", 8) + 0.1);
+  const startF = f(CUES.seventy - CUES.hypnic + 0.1);
   const k = interpolate(frame, [startF, startF + 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <div style={{ marginTop: 26, opacity: k > 0 ? 1 : 0 }}>
-      <div style={{ fontSize: 76, color: "#7fe0ff" }}>≈{Math.round(70 * k)}% OF ADULTS</div>
+      <div style={{ fontSize: 76, color: "#7fe0ff" }}>≈{bnDigits(String(Math.round(70 * k)))}% {TXT.adults}</div>
       <div style={{ display: "flex", gap: 14, justifyContent: "center", marginTop: 18 }}>
         {Array.from({ length: 10 }).map((_, i) => {
           const on = i < 7 && frame > startF + 6 + i * 3;
@@ -83,9 +133,9 @@ const TriggerList: React.FC = () => {
   const { fps } = useVideoConfig();
   const base = SHOTS.table[0];
   const items: [string, number][] = [
-    ["CAFFEINE", wordTime("caffeine", 27)],
-    ["STRESS", wordTime("stress", 27)],
-    ["FATIGUE", wordTime("poor", 27)],
+    [TXT.triggers[0], CUES.caffeine],
+    [TXT.triggers[1], CUES.stress],
+    [TXT.triggers[2], CUES.poor],
   ];
   const fade = interpolate(frame, [f(SHOTS.table[1] - 0.6 - base), f(SHOTS.table[1] - base)], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
@@ -122,7 +172,7 @@ const Subtitles: React.FC = () => {
   const chunks: (typeof WORDS)[] = [];
   WORDS.forEach((w, i) => {
     const last = chunks[chunks.length - 1];
-    if (!last || last.length >= 3 || w.start - last[last.length - 1].end > 0.25 || /[,.?]$/.test(WORDS[i - 1]?.text ?? "")) chunks.push([w]);
+    if (!last || last.length >= 3 || w.start - last[last.length - 1].end > 0.25 || /[,.?।]$/.test(WORDS[i - 1]?.text ?? "")) chunks.push([w]);
     else last.push(w);
   });
   const chunk = chunks.find((c, i) => t >= c[0].start && t < (chunks[i + 1]?.[0].start ?? c[c.length - 1].end + 0.4));
@@ -161,7 +211,7 @@ const Fx: React.FC = () => {
     .map((c) => Math.max(0, 1 - Math.abs(t - c) / 0.18))
     .reduce((a, b) => Math.max(a, b), 0);
   const end = interpolate(t, [DURATION_S - 0.7, DURATION_S], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const spark = Math.max(0, 1 - Math.abs(t - wordTime("sparking", 25) - 0.05) / 0.12) * 0.35;
+  const spark = Math.max(0, 1 - Math.abs(t - CUES.spark - 0.05) / 0.12) * 0.35;
   return (
     <>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6) 100%)" }} />
@@ -173,9 +223,9 @@ const Fx: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- Outro: comment / like / subscribe
-const T_COMMENT = wordTime("comments", CTA_START);
-const T_LIKE = wordTime("like", CTA_START + 4);
-const T_SUB = wordTime("subscribe", CTA_START);
+const T_COMMENT = CUES.comment;
+const T_LIKE = CUES.like;
+const T_SUB = CUES.sub;
 const T_CLICK = T_SUB + 0.75;
 
 const ThumbIcon: React.FC<{ fill: string }> = ({ fill }) => (
@@ -265,8 +315,8 @@ const EndCard: React.FC = () => {
       })}
       <AbsoluteFill style={{ alignItems: "center", top: 430 }}>
         <div style={{ opacity: q, transform: `scale(${0.8 + 0.2 * q})`, textAlign: "center", fontWeight: 900, lineHeight: 1.04 }}>
-          <div style={{ fontSize: 92 }}>HAS THIS</div>
-          <div style={{ fontSize: 92, color: "#ffc857" }}>HAPPENED TO YOU?</div>
+          <div style={{ fontSize: 92 }}>{TXT.q1}</div>
+          <div style={{ fontSize: 92, color: "#ffc857" }}>{TXT.q2}</div>
         </div>
         {/* channel badge */}
         <div style={{ display: "flex", alignItems: "center", gap: 26, marginTop: 70, opacity: enter }}>
@@ -288,7 +338,7 @@ const EndCard: React.FC = () => {
           </div>
           <div>
             <div style={{ fontSize: 58, fontWeight: 900 }}>Factomind 3D</div>
-            <div style={{ fontSize: 36, fontWeight: 600, opacity: 0.7 }}>Science &amp; Facts</div>
+            <div style={{ fontSize: 36, fontWeight: 600, opacity: 0.7 }}>{TXT.tagline}</div>
           </div>
         </div>
         {/* buttons */}
@@ -299,7 +349,7 @@ const EndCard: React.FC = () => {
               t >= T_LIKE,
               <>
                 <ThumbIcon fill={t >= T_LIKE ? "#ffc857" : "white"} />
-                <span style={{ fontSize: 50, fontWeight: 800 }}>LIKE</span>
+                <span style={{ fontSize: 50, fontWeight: 800 }}>{TXT.like}</span>
               </>,
               pulse(T_LIKE),
             )}
@@ -308,7 +358,7 @@ const EndCard: React.FC = () => {
               t >= T_COMMENT,
               <>
                 <CommentIcon fill={t >= T_COMMENT ? "#ffc857" : "white"} />
-                <span style={{ fontSize: 50, fontWeight: 800 }}>COMMENT</span>
+                <span style={{ fontSize: 50, fontWeight: 800 }}>{TXT.comment}</span>
               </>,
               pulse(T_COMMENT),
             )}
@@ -334,7 +384,7 @@ const EndCard: React.FC = () => {
                 boxShadow: clicked ? "none" : "0 0 50px rgba(255,31,45,0.55)",
               }}
             >
-              {clicked ? "SUBSCRIBED" : "SUBSCRIBE"}
+              {clicked ? TXT.subbed : TXT.sub}
             </div>
             <div style={{ transform: `rotate(${bellRing}deg)`, opacity: clicked ? 1 : 0.0, transformOrigin: "50% 10%" }}>
               <BellIcon fill="#ffc857" />
@@ -367,11 +417,12 @@ const EndCard: React.FC = () => {
  * shot timings (public/flow/base.mp4, built by hypnic-jerk/flow-clips/build_base.sh).
  */
 export const HypnicJerk: React.FC<{ flow?: boolean }> = ({ flow = false }) => {
+  useBengaliFont();
   return (
     <AbsoluteFill style={{ backgroundColor: "#05070e" }}>
       {flow ? (
         <Sequence from={0} durationInFrames={f(SHOTS.table[1])} name="flow-footage">
-          <OffthreadVideo src={staticFile("flow/base.mp4")} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          <OffthreadVideo src={staticFile(BN ? "flow/base_bn.mp4" : "flow/base.mp4")} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         </Sequence>
       ) : (
         SHOT_LIST.map(([key, Shot]) => {

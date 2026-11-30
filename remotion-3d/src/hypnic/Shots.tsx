@@ -20,7 +20,7 @@ import {
   rand,
   useClockTexture,
 } from "./three-kit";
-import { SHOTS, T_KICK, T_SPARK, wordTime } from "./timing";
+import { CUES, SHOTS, T_KICK, T_SPARK } from "./timing";
 
 /** Absolute time (s) inside a <Sequence from={start}> */
 const useT = (start: number) => {
@@ -312,7 +312,7 @@ export const XrayShot: React.FC = () => {
   const t = useT(SHOTS.xray[0]);
   const xray = ramp(t, 8.65, 9.4);
   const zoom = ramp(t, 9.0, 13.6);
-  const glow = ramp(t, wordTime("hypnic", 8.6) - 0.2, wordTime("hypnic", 8.6) + 0.6);
+  const glow = ramp(t, CUES.hypnic - 0.2, CUES.hypnic + 0.6);
   const pos = lerpV([0.9, 2.6, 2.1], [-0.42, 1.25, 0.62], zoom);
   const target = lerpV([-0.15, 0.62, 0], BRAINSTEM, zoom);
   const scan = (t - 8.6) / 0.8; // scan line sweeping the body
@@ -340,16 +340,16 @@ export const XrayShot: React.FC = () => {
 // ---------------------------------------------------------------- 5. Nerve misfire -> tilt down to leg muscle
 export const NervesShot: React.FC = () => {
   const t = useT(SHOTS.nerves[0]);
-  const tTilt = wordTime("muscles", 18) - 1.6;
+  const tTilt = CUES.muscles - 1.6;
   const tilt = ramp(t, tTilt, tTilt + 2.0);
-  const relax = ramp(t, wordTime("relax", 19) - 0.4, wordTime("relax", 19) + 0.8);
+  const relax = ramp(t, CUES.relax - 0.4, CUES.relax + 0.8);
   const orbit = (t - SHOTS.nerves[0]) * 0.12;
   const headPos: V3 = [BRAINSTEM[0] + 0.2 + 0.15 * Math.sin(orbit), BRAINSTEM[1] + 0.55, 0.45 * Math.cos(orbit + 0.4)];
   const legTarget = toWorld(0.02, -0.28, 0.095);
   const legPos: V3 = [legTarget[0] + 0.12, legTarget[1] + 0.42, 0.5];
   const pos = lerpV(headPos, legPos, tilt);
   const target = lerpV(BRAINSTEM, legTarget, tilt);
-  const misfire = wordTime("misfire", 16);
+  const misfire = CUES.misfire;
   const flash = Math.max(0, 1 - Math.abs(t - misfire - 0.1) / 0.35);
   return (
     <Canvas bg="#04070f" fog={[1.5, 6]}>
@@ -436,7 +436,7 @@ export const MuscleShot: React.FC = () => {
 export const TableShot: React.FC = () => {
   const t = useT(SHOTS.table[0]);
   const clock = useClockTexture("11:30");
-  const reveal = ramp(t, wordTime("sleep", 29) + 0.4, 32.5);
+  const reveal = ramp(t, CUES.sleep + 0.4, SHOTS.table[1] - 0.1);
   const push = ramp(t, 27.74, 30.5);
   const table: V3 = [-1.0, 0.0, -0.95];
   const top = 0.62;

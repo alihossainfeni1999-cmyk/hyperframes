@@ -13,21 +13,24 @@ import wave
 
 import numpy as np
 
+import json
+
 SR = 48000
-DUR = 42.0
-N = int(SR * DUR)
 rng = np.random.default_rng(7)
 
-# keep in sync with src/hypnic/timing.ts
-T_KICK = 7.21
-T_MISFIRE = 18.76
-T_SPARK = 25.52
-T_CUP = 27.8
-# outro (end card) cues, keep in sync with timing.ts / HypnicJerk.tsx
-T_ENDCARD = 32.6
-T_COMMENT = 34.82
-T_LIKE = 37.2
-T_CLICK = 38.465 + 0.75
+# Default (English) cues; pass a JSON file as the 2nd argument to override them
+# (scripts/hypnic_cues.ts prints it from src/hypnic/timing.ts for either language).
+C = dict(
+    dur=42.0, bedroom=4.0, kick=7.21, xray=8.6, muscle=21.83, misfire=18.76,
+    spark=25.52, cup=27.8, endcard=32.6, comment=34.82, like=37.2, click=38.465 + 0.75,
+)
+if len(sys.argv) > 2:
+    C.update(json.load(open(sys.argv[2])))
+DUR = C["dur"]
+N = int(SR * DUR)
+T_KICK, T_MISFIRE, T_SPARK, T_CUP = C["kick"], C["misfire"], C["spark"], C["cup"]
+T_ENDCARD, T_COMMENT, T_LIKE, T_CLICK = C["endcard"], C["comment"], C["like"], C["click"]
+T_BED, T_XRAY, T_MUSCLE = C["bedroom"], C["xray"], C["muscle"]
 
 
 def t_axis(n):
@@ -86,8 +89,8 @@ t = t_axis(N)
 pad = np.zeros(N)
 for f, g in [(110, 1), (164.8, 0.6), (220, 0.35), (329.6, 0.2)]:
     pad += g * np.sin(2 * np.pi * f * t + np.sin(2 * np.pi * 0.11 * t) * 0.8)
-pad_env = np.clip((t - 3.6) / 2.5, 0, 1) * np.clip((DUR - t) / 2.0, 0, 1)
-pad_env *= 0.55 + 0.45 * np.clip((t - 27.6) / 2, 0, 1)  # warmer at the calm ending
+pad_env = np.clip((t - (T_BED - 0.4)) / 2.5, 0, 1) * np.clip((DUR - t) / 2.0, 0, 1)
+pad_env *= 0.55 + 0.45 * np.clip((t - (T_CUP - 0.2)) / 2, 0, 1)  # warmer at the calm ending
 add(lp_fast(pad, 900) * pad_env * 0.045, 0)
 
 # ---- 0.0 wind whoosh (rising) while falling
@@ -111,7 +114,7 @@ def beat():
     return np.sin(2 * np.pi * 52 * tt) * env(n, 0.005, 0.07)
 
 
-bt = 4.2
+bt = T_BED + 0.2
 while bt < T_KICK - 0.3:
     add(beat() * 0.55, bt)
     add(beat() * 0.35, bt + 0.22)
@@ -127,7 +130,7 @@ hit = np.sin(2 * np.pi * (90 * tt - 60 * tt**2)) * env(n, 0.002, 0.15)
 add(sting * 0.16 + whoosh * 0.5 + hit * 0.8, T_KICK - 0.02)
 
 # ---- documentary drone 8.6 -> 21.8
-d0, d1 = 8.6, 21.9
+d0, d1 = T_XRAY, T_MUSCLE + 0.07
 n = int((d1 - d0) * SR)
 tt = t_axis(n)
 drone = (
@@ -140,10 +143,10 @@ add(drone * 0.12, d0)
 # x-ray scan swell at 8.6
 n = int(1.0 * SR)
 sw = bp_fast(rng.standard_normal(n), 1500, 7000) * np.sin(np.pi * t_axis(n) / 1.0) ** 2
-add(sw * 0.25, 8.6, pan=0.3)
+add(sw * 0.25, T_XRAY, pan=0.3)
 
 # ---- electric pulses around the "misfire"
-for k, at in enumerate([16.6, 17.4, T_MISFIRE - 0.1, T_MISFIRE + 0.12, T_MISFIRE + 0.5, 19.3, 20.1]):
+for k, at in enumerate([T_MISFIRE + d for d in (-2.16, -1.36, -0.1, 0.12, 0.5, 0.54, 1.34)]):
     n = int(0.25 * SR)
     tt = t_axis(n)
     z = np.sign(np.sin(2 * np.pi * (1200 + 300 * k) * tt)) * rng.standard_normal(n) * 0.5
@@ -154,7 +157,7 @@ for k, at in enumerate([16.6, 17.4, T_MISFIRE - 0.1, T_MISFIRE + 0.12, T_MISFIRE
 n = int(2.4 * SR)
 tt = t_axis(n)
 hush = lp_fast(rng.standard_normal(n), 1500) * np.sin(np.pi * tt / 2.4) ** 2
-add(hush * 0.18, 21.8)
+add(hush * 0.18, T_MUSCLE)
 
 # ---- reflex snap at T_SPARK
 n = int(1.2 * SR)

@@ -47,3 +47,15 @@ ffmpeg -i out/hypnic_video.mp4 -i ../voiceovers/hypnic-jerk-take1.mp3 -i ../voic
 ```
 
 কোড: `remotion-3d/src/hypnic/` (Three.js দৃশ্য, ক্যাপশন, টাইমিং)।
+
+## বাংলা ভার্সন (`final_short_bn.mp4`)
+
+- ভয়েস: ElevenLabs "Rahat" (`../voiceovers/hypnic-jerk-bn.mp3` + `hypnic-jerk-bn-cta.mp3`, CTA ৩৮.৬ সেকেন্ডে)
+- ফুটেজ: একই ৭টা Google Flow ক্লিপ, বাংলা ভয়েসের সময়ে কাটা (`flow-clips/build_base_bn.sh`)
+- শেষে "সাবস্ক্রাইব"-এর বদলে **ফলো**
+- সাবটাইটেল: `captions_bn.srt`
+- **Title:** ঘুমানোর আগে কেন মনে হয় পড়ে যাচ্ছেন?
+- **Pinned comment:** আপনার কি বেশি ক্লান্ত থাকলে বা রাতে কফি খাওয়ার পর এমন হয়?
+- **Description:** ঘুমিয়ে পড়ার ঠিক আগে হঠাৎ পড়ে যাওয়ার অনুভূতি আর পায়ের ঝাঁকুনি — একে বলে হিপনিক জার্ক। প্রায় ৭০% প্রাপ্তবয়স্কের এটা হয়। গবেষকদের ধারণা, পেশি শিথিল হওয়ার সময় ব্রেনস্টেমে স্নায়ুর ক্ষণিক ভুল সংকেত এর কারণ হতে পারে। এটি ক্ষতিকর নয়, তবে দেরিতে ক্যাফেইন, মানসিক চাপ বা কম ঘুমে বাড়তে পারে। সূত্র: Sleep Foundation (2025); NIH/PMC (2023). #shorts #বিজ্ঞান #ঘুম #hypnicjerk
+
+রেন্ডার: `REMOTION_LANG=bn npx remotion render HypnicJerkFlow ...`, সাউন্ড: `REMOTION_LANG=bn npx tsx scripts/hypnic_cues.ts > out/cues_bn.json && python3 scripts/hypnic_sfx.py out/hypnic_sfx_bn.wav out/cues_bn.json`

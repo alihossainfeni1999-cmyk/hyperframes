@@ -30,6 +30,8 @@ export const RemotionRoot: React.FC = () => {
       />
       {/* Short: Why You Feel Like You're Falling Before Sleep (hypnic jerk) */}
       <Composition id="HypnicJerk" component={HypnicJerk} durationInFrames={HYPNIC_FRAMES} fps={30} width={1080} height={1920} />
+      {/* Same Short using Google Flow (Veo) footage for the shots */}
+      <Composition id="HypnicJerkFlow" component={HypnicJerk} durationInFrames={HYPNIC_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ flow: true }} />
     </>
   );
 };

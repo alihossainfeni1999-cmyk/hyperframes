@@ -1,4 +1,4 @@
-import { AbsoluteFill, Sequence, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { BedCloseShot, BedroomShot, MuscleShot, NervesShot, StairsShot, TableShot, XrayShot } from "./Shots";
 import { CTA_START, DURATION_S, FPS, SHOTS, WORDS, wordTime } from "./timing";
 
@@ -362,17 +362,27 @@ const EndCard: React.FC = () => {
   );
 };
 
-export const HypnicJerk: React.FC = () => {
+/**
+ * flow=false: Three.js shots. flow=true: Google Flow (Veo) footage pre-cut to the same
+ * shot timings (public/flow/base.mp4, built by hypnic-jerk/flow-clips/build_base.sh).
+ */
+export const HypnicJerk: React.FC<{ flow?: boolean }> = ({ flow = false }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: "#05070e" }}>
-      {SHOT_LIST.map(([key, Shot]) => {
-        const [a, b] = SHOTS[key];
-        return (
-          <Sequence key={key} from={f(a)} durationInFrames={f(b) - f(a)} name={key}>
-            <Shot />
-          </Sequence>
-        );
-      })}
+      {flow ? (
+        <Sequence from={0} durationInFrames={f(SHOTS.table[1])} name="flow-footage">
+          <OffthreadVideo src={staticFile("flow/base.mp4")} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        </Sequence>
+      ) : (
+        SHOT_LIST.map(([key, Shot]) => {
+          const [a, b] = SHOTS[key];
+          return (
+            <Sequence key={key} from={f(a)} durationInFrames={f(b) - f(a)} name={key}>
+              <Shot />
+            </Sequence>
+          );
+        })
+      )}
       {CAPTIONS.map((c) => (
         <Sequence key={c.from} from={f(c.from)} durationInFrames={f(c.to) - f(c.from)} layout="none">
           <KeyCaption cap={c} />

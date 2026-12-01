@@ -1,54 +1,23 @@
-# Remotion video
+# Fake Memory Short (Remotion)
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+30-second 9:16 Short for Factomind 3D: "Your favorite memory? It might be partly fake."
 
-Welcome to your Remotion project!
+## Structure
+
+- `src/FakeMemoryShort.tsx`: the full video, six 5-second scenes in a `<Series>` plus the music bed
+- `src/scenes/Scene1Hook.tsx` … `Scene6WhichOne.tsx`: one file per scene (Flow clip, narration line, animated caption). Each is also registered on its own in the **FakeMemory-Scenes** folder, so it can be previewed and edited separately in Studio.
+- `src/Caption.tsx`: caption font, colors, and the word pop-in animation
+- `src/SceneMedia.tsx`: plays a scene's clip and cuts its sentence out of the voiceover
+- `src/timing.ts`: scene length, narration timings, and the music ducking curve
+
+Assets live in `public/`: `clips/clip1-6.mp4` (Google Flow), `audio/voiceover.mp3`, `audio/music.mp3`, `fonts/`.
 
 ## Commands
 
-**Install Dependencies**
-
-```console
-npm i --loglevel=error
+```bash
+npm i
+npm run dev            # Remotion Studio
+npm run render:short   # render, then normalize loudness to -14 LUFS -> ../final/fake_memory_short_remotion.mp4
 ```
 
-**Start Preview**
-
-```console
-npm run dev
-```
-
-**Render video**
-
-```console
-npx remotion render
-```
-
-**Upgrade Remotion**
-
-```console
-npx remotion upgrade
-```
-
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+To swap a clip, replace `public/clips/clipN.mp4`. To change a caption, edit the words in that scene's file.

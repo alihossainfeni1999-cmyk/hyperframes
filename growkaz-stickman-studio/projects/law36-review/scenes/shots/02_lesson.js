@@ -213,7 +213,10 @@ registerShot('s33', { draw(g, t, info) {
   const cb = ease.outBack(prog(t, lw(info, 229) - 0.15, lw(info, 229) + 0.25));
   if (cb > 0) { g.save(); g.translate(E.W / 2, E.H * 0.46); g.scale(cb, cb); speech(g, 0, 0, 560, 140, '#f4efe6', { str: 'কমেন্টে লিখুন', size: 58, tail: [-160, 100] }); g.restore(); }
   const fp = ease.outBack(prog(t, lw(info, 237) - 0.15, lw(info, 237) + 0.25));
-  if (fp > 0) { g.save(); g.translate(E.W / 2, E.H * 0.59); g.scale(fp, fp); rr(g, -230, -55, 460, 110, 55); g.fillStyle = '#1877f2'; g.fill(); text(g, '+ ফলো করুন', 0, 4, { size: 58, color: '#ffffff', font: FONTS.ui, weight: 900 }); g.restore(); }
+  if (fp > 0) { g.save(); g.translate(E.W / 2, E.H * 0.59); g.scale(fp, fp); rr(g, -280, -60, 560, 120, 60); g.fillStyle = '#e0302a'; g.fill();
+    rr(g, -232, -30, 84, 60, 16); g.fillStyle = '#ffffff'; g.fill(); poly(g, [[-200, -16], [-200, 16], [-174, 0]], '#e0302a');   // play logo
+    text(g, 'সাবস্ক্রাইব', 50, 4, { size: 60, color: '#ffffff', font: FONTS.ui, weight: 900 }); g.restore();
+    if (t > lw(info, 237) + 0.6) { const c = ease.out(prog(t, lw(info, 237) + 0.6, lw(info, 237) + 1.0)); g.save(); g.translate(E.W / 2 + 170, E.H * 0.59 + 70); g.rotate(-0.3); g.globalAlpha *= c; poly(g, [[0, 0], [0, 70], [18, 54], [34, 86], [46, 80], [30, 48], [54, 46]], '#ffffff'); g.restore(); } }
   const cast = [MINJUN, GRANNY, TROLL], y0 = E.H * 0.86, gap = V(150, 250);
   cast.forEach((of, i) => { const kk = ease.out(prog(t, 0.4 + i * 0.12, 0.9 + i * 0.12)); drawFigure(g, { x: E.W / 2 + (i - 1) * gap, y: y0 + (1 - kk) * 40, s: V(0.9, 1.3), facing: i === 2 ? -1 : 1, outfit: of, pose: breathe(i === 0 ? POSES.facepalm : i === 1 ? POSES.relaxed : POSES.phone, t, 1, i), prop: i === 2 ? 'phone' : undefined, expr: i === 0 ? 'sad' : i === 1 ? 'happy' : 'smirk', alpha: kk, rim: { color: '#ffb070', dir: [0, 1] } }); });
   FX.dust(g, t, { count: 30, color: '#ffd0a0', a: 0.3 });

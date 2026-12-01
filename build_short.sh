@@ -22,8 +22,21 @@ for i in 0 1 2 3 4 5; do
     -af "apad=whole_dur=5" -ar 48000 -ac 2 "$TMP/a$i.wav"
 done
 printf "file 'a%d.wav'\n" 0 1 2 3 4 5 > "$TMP/alist.txt"
-ffmpeg -y -loglevel error -f concat -safe 0 -i "$TMP/alist.txt" \
-  -af "loudnorm=I=-14:TP=-1.5:LRA=11" -ar 48000 "$TMP/voice.wav"
+ffmpeg -y -loglevel error -f concat -safe 0 -i "$TMP/alist.txt" -ar 48000 "$TMP/vo_raw.wav"
+
+# Background music (optional): sits ~18 dB under the voice and ducks further
+# while the narrator speaks; fades out over the last 1.5 s. Mix then -14 LUFS.
+MUSIC=music/background.mp3
+if [[ -f "$MUSIC" ]]; then
+  ffmpeg -y -loglevel error -i "$TMP/vo_raw.wav" -i "$MUSIC" -filter_complex \
+    "[0:a]asplit=2[vo][sc];\
+     [1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:30,apad=whole_dur=30,volume=0.22,afade=t=out:st=28.5:d=1.5[m];\
+     [m][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md];\
+     [vo][md]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11" \
+    -ar 48000 "$TMP/voice.wav"
+else
+  ffmpeg -y -loglevel error -i "$TMP/vo_raw.wav" -af "loudnorm=I=-14:TP=-1.5:LRA=11" -ar 48000 "$TMP/voice.wav"
+fi
 
 # 2) video: normalise each clip to 1080x1920/30fps/5s with its caption
 for i in 0 1 2 3 4 5; do

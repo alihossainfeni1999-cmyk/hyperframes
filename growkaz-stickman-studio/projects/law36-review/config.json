@@ -6,7 +6,7 @@
  "style": "retro",
  "voiceover": "input/voiceover.mp3",
  "script": "input/script.txt",
- "duration": 102.844,
+ "duration": 104.3,
  "captions": true,
  "bars": null,
  "fadeIn": 0.5,
@@ -19,5 +19,9 @@
   "enabled": true,
   "gainDb": -6
  },
- "loudness": -14
+ "loudness": -14,
+ "captionStyle": {
+  "size": 66,
+  "max": 3
+ }
 }

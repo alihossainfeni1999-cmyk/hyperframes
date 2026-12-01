@@ -149,8 +149,8 @@ export function alley(g, t, cam, o = {}) {
   // queues
   const s = o.s ?? V(1.1, 1.55), rim = { color: M.rim, dir: [0, -1], w: 3.5 };
   layer(g, cam, 1, (g) => {
-    for (let i = 0; i < (o.queueA || 0); i++) drawFigure(g, { x: A + V(260, 250) + i * 95 * s * 0.8, y: GY + 30, s: s * (0.92 + (i % 3) * 0.05), facing: -1, outfit: { top: 'none', head: ['none', 'bun', 'curly', 'capBack'][i % 4] }, pose: breathe(i % 3 === 1 ? POSES.phone : POSES.relaxed, t, 1, i), prop: i % 3 === 1 ? 'phone' : undefined, expr: 'neutral', rim });
-    for (let i = 0; i < (o.queueB || 0); i++) drawFigure(g, { x: B - V(260, 250) - i * 95 * s * 0.8, y: GY + 30, s: s * (0.92 + (i % 3) * 0.05), facing: 1, outfit: { top: 'none', head: ['curly', 'none', 'capBack', 'bun'][i % 4] }, pose: breathe(POSES.relaxed, t, 1, i + 9), expr: 'smile', rim });
+    for (let i = 0; i < (o.queueA || 0); i++) drawFigure(g, { x: A + V(260, 250) + i * 95 * s * 0.8, y: GY + 30, s: s * (0.92 + (i % 3) * 0.05), facing: -1, outfit: { top: 'none', head: ['none', 'bun', 'curly', 'capBack'][i % 4], headColor: '#2a2630' }, pose: breathe(i % 3 === 1 ? POSES.phone : POSES.relaxed, t, 1, i), prop: i % 3 === 1 ? 'phone' : undefined, expr: 'neutral', rim });
+    for (let i = 0; i < (o.queueB || 0); i++) drawFigure(g, { x: B - V(260, 250) - i * 95 * s * 0.8, y: GY + 30, s: s * (0.92 + (i % 3) * 0.05), facing: 1, outfit: { top: 'none', head: ['curly', 'none', 'capBack', 'bun'][i % 4], headColor: '#2a2630' }, pose: breathe(POSES.relaxed, t, 1, i + 9), expr: 'smile', rim });
     o.extra?.(g, GY, M, s);
   });
   FX.rain(g, t, { count: 0 });

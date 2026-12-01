@@ -1,0 +1,688 @@
+{
+ "title": "Law 36 Ignoring Is The Best Revenge",
+ "duration": 104.3,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0.0,
+   "end": 3.15,
+   "line": "একটা খারাপ রিভিউ লিখেছিল মাত্র একজন।",
+   "scene": "Dark room: a hooded reviewer types on a glowing phone, one star pops",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 2.3,
+     "name": "pop",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s02",
+   "start": 3.15,
+   "end": 6.45,
+   "line": "কিন্তু দোকানটার সর্বনাশ করল মালিক নিজেই।",
+   "scene": "Alley: Min-jun's shop sign flickers off and the shutter crashes down",
+   "bars": "scope",
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.9,
+     "name": "impact",
+     "gain": -6
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s03",
+   "start": 6.45,
+   "end": 9.7,
+   "line": "সিউলের এক গলিতে ছোট্ট একটা ফ্রাইড চিকেনের দোকান।",
+   "scene": "Establishing: Seoul alley at night, two chicken shops, queues, label",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "shimmer",
+     "gain": -16
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s04",
+   "start": 9.7,
+   "end": 11.1,
+   "line": "মালিক মিন-জুন।",
+   "scene": "Inside: Min-jun at the fryer, steam, callout name",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s05",
+   "start": 11.1,
+   "end": 13.1,
+   "line": "বারো বছর ধরে একই রেসিপি।",
+   "scene": "Insert: worn recipe notebook, '১২ বছর' badge",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "pop",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s06",
+   "start": 13.1,
+   "end": 15.0,
+   "line": "দোকানের সামনে রোজ লাইন।",
+   "scene": "Alley: long queue in front of Min-jun's shop",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "amb": {
+    "name": "city",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s07",
+   "start": 15.0,
+   "end": 17.25,
+   "line": "একদিন অনলাইনে একটা রিভিউ এল।",
+   "scene": "Inside: phone buzzes on the counter, Min-jun picks it up",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "phonebuzz",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s08",
+   "start": 17.25,
+   "end": 20.75,
+   "line": "\"চিকেন ঠান্ডা, মালিক অভদ্র। এক তারা।\"",
+   "scene": "Insert phone: the one-star review card",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 2.5,
+     "name": "blip",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s09",
+   "start": 20.75,
+   "end": 23.6,
+   "line": "যে লিখেছে, তার ফলোয়ার মাত্র বারো জন।",
+   "scene": "The reviewer alone in a tiny dark room, '১২ ফলোয়ার'",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 2.2,
+     "name": "pop",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s10",
+   "start": 23.6,
+   "end": 25.7,
+   "line": "মিন-জুনের মাথা গরম হয়ে গেল।",
+   "scene": "Big face Min-jun, angry, steam from his head",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "heartbeat",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "start": 25.7,
+   "end": 28.65,
+   "line": "সে লম্বা উত্তর লিখল, \"তুমি মিথ্যা বলছ!\"",
+   "scene": "Insert phone: a long angry reply scrolls, shouty bubble, a small fire appears",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 1.6,
+     "name": "hit",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "start": 28.65,
+   "end": 29.98,
+   "line": "তারপর আরেকটা পোস্ট।",
+   "scene": "Another post slaps onto the phone, the fire grows",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "hit",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "start": 29.98,
+   "end": 32.45,
+   "line": "তারপর রাগ করে একটা ভিডিও।",
+   "scene": "Min-jun films an angry selfie video, REC dot, fire bigger",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "blip",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s14",
+   "start": 32.45,
+   "end": 35.7,
+   "line": "এক সপ্তাহে সেই ভিডিও দেখল বিশ লাখ মানুষ।",
+   "scene": "Views counter races to 20 lakh",
+   "bars": null,
+   "in": {
+    "type": "whip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "counter",
+     "gain": -10
+    },
+    {
+     "at": 2.4,
+     "name": "impact",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "start": 35.7,
+   "end": 37.95,
+   "line": "আসল রিভিউ নিয়ে কেউ কথা বলছে না।",
+   "scene": "Feed full of angry-face videos; the original review shrinks and fades in a corner",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": []
+  },
+  {
+   "id": "s16",
+   "start": 37.95,
+   "end": 40.5,
+   "line": "সবাই বলছে, \"এই সেই রাগী মালিক।\"",
+   "scene": "Crowd of silhouettes laughing at their phones, bubbles 'রাগী মালিক'",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "amb": {
+    "name": "murmur",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s17",
+   "start": 40.5,
+   "end": 44.8,
+   "line": "যারা কোনোদিন ওই চিকেন খায়নি, তারাও এক তারা দিতে লাগল।",
+   "scene": "One-star icons rain on the shop; the rating drains",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 2.3,
+     "name": "stinger",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s18",
+   "start": 44.8,
+   "end": 47.25,
+   "line": "একই গলিতে আরেকটা দোকান।",
+   "scene": "Alley pans to the second shop (green awning), the grandmother at her door",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s19",
+   "start": 47.25,
+   "end": 50.1,
+   "line": "একই মাসে সেখানেও একটা খারাপ রিভিউ এসেছিল।",
+   "scene": "Insert: her phone shows a one-star review too",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "phonebuzz",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s20",
+   "start": 50.1,
+   "end": 51.75,
+   "line": "মালিক কোনো উত্তর দেননি।",
+   "scene": "She calmly turns the phone face down; empty reply box",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s21",
+   "start": 51.75,
+   "end": 55.25,
+   "line": "শুধু চুপচাপ খাবার গরম রাখার মেশিনটা বদলে ফেলেছিলেন।",
+   "scene": "She wheels in a new glowing food warmer, the old one rolls away",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 2.3,
+     "name": "ding",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s22",
+   "start": 55.25,
+   "end": 57.7,
+   "line": "দুই দিনে সবাই রিভিউটা ভুলে গেল।",
+   "scene": "Two days later: the review card dissolves, queue at her shop",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 1.0,
+     "name": "shimmer",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s23",
+   "start": 57.7,
+   "end": 62.1,
+   "line": "ছোট একটা খোঁচাকে যত গুরুত্ব দেবেন, সেটা তত বড় হবে।",
+   "scene": "Blueprint: a tiny spark; each piece of attention is a log; the fire grows huge",
+   "bars": null,
+   "in": {
+    "type": "zoom",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 2.0,
+     "name": "riser",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "s24",
+   "start": 62.1,
+   "end": 66.5,
+   "line": "রাগ করে উত্তর দিলে আসলে সবাইকে জানিয়ে দেন, \"এটা আমার গায়ে লেগেছে।\"",
+   "scene": "Min-jun in a spotlight with a bullseye on his chest, saying the line",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": []
+  },
+  {
+   "id": "s25",
+   "start": 66.5,
+   "end": 68.95,
+   "line": "আর মানুষ ঠিক সেটাই দেখতে ভিড় করে।",
+   "scene": "A crowd rushes in with raised phones, flashes",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "murmur",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "s26",
+   "start": 68.95,
+   "end": 73.5,
+   "line": "Robert Greene তাঁর The 48 Laws of Power বইয়ে এটাকেই বলেছেন,",
+   "scene": "Insert: the book under a lamp, ROBERT GREENE",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "shimmer",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "start": 73.5,
+   "end": 79.35,
+   "line": "Law 36: Disdain Things You Cannot Have: Ignoring Them Is the Best Revenge.",
+   "scene": "Title card: LAW 36 / DISDAIN THINGS YOU CANNOT HAVE / IGNORING THEM IS THE BEST REVENGE",
+   "bars": "scope",
+   "in": {
+    "type": "flash",
+    "dur": 0.25
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "stinger",
+     "gain": -6
+    }
+   ],
+   "captions": false
+  },
+  {
+   "id": "s28",
+   "start": 79.35,
+   "end": 81.8,
+   "line": "উপেক্ষাই সবচেয়ে বড় প্রতিশোধ।",
+   "scene": "Big Bengali line: উপেক্ষাই সবচেয়ে বড় প্রতিশোধ",
+   "bars": null,
+   "in": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "sfx": [],
+   "captions": false
+  },
+  {
+   "id": "s29",
+   "start": 81.8,
+   "end": 84.55,
+   "line": "এর মানে সব সমালোচনা কানে না তোলা নয়।",
+   "scene": "The grandmother listens carefully to a customer's complaint",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s30",
+   "start": 84.55,
+   "end": 86.55,
+   "line": "ভুল থাকলে চুপচাপ ঠিক করুন।",
+   "scene": "She fixes it quietly, green check",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.8,
+     "name": "ding",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s31",
+   "start": 86.55,
+   "end": 91.7,
+   "line": "কিন্তু ছোট অপমান আর উসকানির পেছনে নিজের সময় আর সম্মান খরচ করবেন না।",
+   "scene": "Min-jun chases a buzzing one-star with a swatter, clock spinning; red cross",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 4.6,
+     "name": "hit",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s32",
+   "start": 91.7,
+   "end": 95.1,
+   "line": "আগুনে কাঠ না দিলে, আগুন নিজেই নিভে যায়।",
+   "scene": "A fire with no more wood fades to embers and smoke",
+   "bars": "scope",
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "sfx": [],
+   "amb": {
+    "name": "wind",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s33",
+   "start": 95.1,
+   "end": 104.3,
+   "line": "আপনি হলে কী করতেন, উত্তর দিতেন নাকি চুপ থাকতেন? কমেন্টে লিখুন। আর এমন আরও গল্প পেতে পেজটা ফলো করে রাখুন।",
+   "scene": "End screen: the question, comment bubble, follow pill, cast",
+   "bars": null,
+   "in": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 3.6,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 6.4,
+     "name": "pop",
+     "gain": -12
+    }
+   ],
+   "captions": false
+  }
+ ],
+ "music": [
+  {
+   "start": 0,
+   "end": 6.45,
+   "mood": "tension",
+   "intensity": 0.5
+  },
+  {
+   "start": 6.45,
+   "end": 23.6,
+   "mood": "playful",
+   "intensity": 0.35
+  },
+  {
+   "start": 23.6,
+   "end": 44.8,
+   "mood": "tension",
+   "intensity": 0.55
+  },
+  {
+   "start": 44.8,
+   "end": 57.7,
+   "mood": "calm",
+   "intensity": 0.3
+  },
+  {
+   "start": 57.7,
+   "end": 79.35,
+   "mood": "mystery",
+   "intensity": 0.45
+  },
+  {
+   "start": 79.35,
+   "end": 104.3,
+   "mood": "hopeful",
+   "intensity": 0.35
+  }
+ ],
+ "sfx": []
+}

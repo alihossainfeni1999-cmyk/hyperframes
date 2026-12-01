@@ -1,0 +1,21 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter Display Black,118,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,-1,0,0,100,100,2,0,1,9,7,2,60,60,470,1
+Style: Sub,Inter Display Black,62,&H00000000,&H00000000,&H0040D6FF,&H0040D6FF,-1,-1,0,0,100,100,3,0,3,14,0,2,60,60,360,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:04.95,Cap,,0,0,0,,{\fad(0,180)\blur1.2}{\alpha&HFF&\fscx40\fscy40\1c&HFFFFFF&\t(0,1,\alpha&H00&)\t(0,150,\fscx118\fscy118)\t(150,260,\fscx100\fscy100)}IS {\alpha&HFF&\fscx40\fscy40\1c&HFFFFFF&\t(170,171,\alpha&H00&)\t(170,320,\fscx118\fscy118)\t(320,430,\fscx100\fscy100)}IT {\alpha&HFF&\fscx40\fscy40\1c&H3B3BFF&\t(340,341,\alpha&H00&)\t(340,490,\fscx118\fscy118)\t(490,600,\fscx100\fscy100)\t(700,760,\frz7)\t(760,820,\frz-7)\t(820,880,\frz5)\t(880,940,\frz-4)\t(940,1000,\frz0)}REAL?
+Dialogue: 0,0:00:05.15,0:00:09.95,Cap,,0,0,0,,{\fad(0,180)\blur1.2\move(540,1500,540,1450,0,260)\an2}{\alpha&HFF&\fscx40\fscy40\1c&HFFFFFF&\t(0,1,\alpha&H00&)\t(0,150,\fscx118\fscy118)\t(150,260,\fscx100\fscy100)}NOT {\alpha&HFF&\fscx40\fscy40\1c&HFFFFFF&\t(170,171,\alpha&H00&)\t(170,320,\fscx118\fscy118)\t(320,430,\fscx100\fscy100)}A {\alpha&HFF&\fscx40\fscy40\1c&H40D6FF&\t(340,341,\alpha&H00&)\t(340,490,\fscx118\fscy118)\t(490,600,\fscx100\fscy100)}VIDEO
+Dialogue: 0,0:00:10.15,0:00:14.95,Cap,,0,0,0,,{\fad(0,180)\blur1.2}{\alpha&HFF&\fscx40\fscy40\1c&H3CC8FF&\t(0,1,\alpha&H00&)\t(0,150,\fscx118\fscy118)\t(150,260,\fscx100\fscy100)\frx-90\t(0,260,\frx0)}REBUILT {\alpha&HFF&\fscx40\fscy40\1c&HFFFFFF&\t(170,171,\alpha&H00&)\t(170,320,\fscx118\fscy118)\t(320,430,\fscx100\fscy100)\frx-90\t(170,430,\frx0)}EVERY {\alpha&HFF&\fscx40\fscy40\1c&HFFFFFF&\t(340,341,\alpha&H00&)\t(340,490,\fscx118\fscy118)\t(490,600,\fscx100\fscy100)\frx-90\t(340,600,\frx0)}TIME
+Dialogue: 0,0:00:15.15,0:00:19.95,Cap,,0,0,0,,{\fad(0,180)\blur1.2\t(900,990,\3c&HFFA33B&)\t(1080,1170,\3c&H3B3BFF&)\t(1260,1350,\3c&HFFA33B&)\t(1440,1530,\3c&H3B3BFF&)\t(1620,1710,\3c&H000000&)}{\alpha&HFF&\fscx40\fscy40\1c&HFFA33B&\t(0,1,\alpha&H00&)\t(0,150,\fscx118\fscy118)\t(150,260,\fscx100\fscy100)}BLUE... {\alpha&HFF&\fscx40\fscy40\1c&HFFFFFF&\t(340,341,\alpha&H00&)\t(340,490,\fscx118\fscy118)\t(490,600,\fscx100\fscy100)}OR {\alpha&HFF&\fscx40\fscy40\1c&H3B3BFF&\t(510,511,\alpha&H00&)\t(510,660,\fscx118\fscy118)\t(660,770,\fscx100\fscy100)}RED?
+Dialogue: 0,0:00:20.15,0:00:24.95,Cap,,0,0,0,,{\fad(0,180)\blur1.2\blur18\t(0,600,\blur1.2)}{\alpha&HFF&\fscx40\fscy40\1c&H3B3BFF&\t(0,1,\alpha&H00&)\t(0,150,\fscx118\fscy118)\t(150,260,\fscx100\fscy100)}NEVER {\alpha&HFF&\fscx40\fscy40\1c&HFFFFFF&\t(170,171,\alpha&H00&)\t(170,320,\fscx118\fscy118)\t(320,430,\fscx100\fscy100)}HAPPENED
+Dialogue: 0,0:00:25.15,0:00:29.95,Cap,,0,0,0,,{\fad(0,180)\blur1.2}{\alpha&HFF&\fscx40\fscy40\1c&H40D6FF&\t(0,1,\alpha&H00&)\t(0,150,\fscx118\fscy118)\t(150,260,\fscx100\fscy100)}WHICH {\alpha&HFF&\fscx40\fscy40\1c&HFFFFFF&\t(170,171,\alpha&H00&)\t(170,320,\fscx118\fscy118)\t(320,430,\fscx100\fscy100)\t(500,650,\fscy88)\t(650,800,\fscy100)}ONE?
+Dialogue: 1,0:00:26.20,0:00:29.95,Sub,,0,0,0,,{\fad(120,180)\fscx60\fscy60\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}COMMENT BELOW

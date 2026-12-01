@@ -1,5 +1,5 @@
 {
- "source": "whisper:medium(bn+hi)+bn-char-align+anchors",
+ "source": "whisper:medium(bn+hi)+bn-char-align+anchors+cta-splice",
  "words": [
   {
    "word": "একটা",
@@ -1158,48 +1158,48 @@
   },
   {
    "word": "আর",
-   "start": 99.68,
-   "end": 99.848
+   "start": 99.69,
+   "end": 99.831
   },
   {
    "word": "এমন",
-   "start": 99.863,
-   "end": 100.116
+   "start": 99.843,
+   "end": 100.055
   },
   {
    "word": "আরও",
-   "start": 100.138,
-   "end": 100.39
+   "start": 100.073,
+   "end": 100.285
   },
   {
    "word": "গল্প",
-   "start": 100.412,
-   "end": 100.749
+   "start": 100.303,
+   "end": 100.585
   },
   {
    "word": "পেতে",
-   "start": 100.778,
-   "end": 101.115
+   "start": 100.61,
+   "end": 100.892
   },
   {
-   "word": "পেজটা",
-   "start": 101.144,
-   "end": 101.565
+   "word": "চ্যানেলটা",
+   "start": 100.917,
+   "end": 101.551
   },
   {
-   "word": "ফলো",
-   "start": 101.602,
-   "end": 101.854
+   "word": "সাবস্ক্রাইব",
+   "start": 101.607,
+   "end": 102.383
   },
   {
    "word": "করে",
-   "start": 101.876,
-   "end": 102.129
+   "start": 102.45,
+   "end": 102.662
   },
   {
    "word": "রাখুন।",
-   "start": 102.151,
-   "end": 102.656
+   "start": 102.68,
+   "end": 103.103
   }
  ]
 }

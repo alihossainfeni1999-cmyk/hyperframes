@@ -29,7 +29,7 @@
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
-    "render:short": "remotion render FakeMemoryShort out/fake_memory_short.mp4 --codec=h264 --crf=18 && ffmpeg -y -loglevel error -i out/fake_memory_short.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 320k -movflags +faststart ../final/fake_memory_short_remotion.mp4"
+    "render:short": "remotion render FakeMemoryShort out/fake_memory_short.mp4 --codec=h264 --crf=18 && ffmpeg -y -loglevel error -i out/fake_memory_short.mp4 -t 30 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 320k -movflags +faststart ../final/fake_memory_short_remotion.mp4"
   },
   "allowScripts": {
     "esbuild": false

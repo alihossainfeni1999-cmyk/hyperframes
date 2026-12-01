@@ -1,4 +1,5 @@
 import { Composition, Folder } from "remotion";
+import { MemoryDemo3D } from "./demo3d/MemoryDemo3D";
 import { FakeMemoryShort } from "./FakeMemoryShort";
 import { Scene1Hook } from "./scenes/Scene1Hook";
 import { Scene2NotAVideo } from "./scenes/Scene2NotAVideo";
@@ -18,6 +19,14 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Scene5NeverHappened" component={Scene5NeverHappened} width={1080} height={1920} fps={30} durationInFrames={150} />
         <Composition id="Scene6WhichOne" component={Scene6WhichOne} width={1080} height={1920} fps={30} durationInFrames={150} />
       </Folder>
+      <Composition
+        id="MemoryDemo3D"
+        component={MemoryDemo3D}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={300}
+      />
       <Composition
         id="FakeMemoryShort"
         component={FakeMemoryShort}

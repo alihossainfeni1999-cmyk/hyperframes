@@ -33,6 +33,6 @@ done
 filters+="${alabels}amix=inputs=6:normalize=0,apad,atrim=0:30,loudnorm=I=-14:TP=-1.5:LRA=11[aout]"
 
 ffmpeg -y -hide_banner -loglevel error "${inputs[@]}" -filter_complex "$filters" \
-  -map "[vout]" -map "[aout]" -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -r 30 \
+  -map "[vout]" -map "[aout]" -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -r 30 \
   -c:a aac -b:a 320k -ar 48000 -movflags +faststart -t 30 "$OUT"
 echo "Wrote $OUT"

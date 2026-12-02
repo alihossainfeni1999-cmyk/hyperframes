@@ -1,0 +1,793 @@
+{
+ "title": "যদি পৃথিবী ঘোরা থামিয়ে দেয়",
+ "duration": 176.991,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0.0,
+   "end": 2.859,
+   "line": "এই মুহূর্তে আপনি হয়তো চুপচাপ বসে আছেন।",
+   "scene": "Wide: YOU sits still on a chair by the big night window, city lights, slow push",
+   "set": "room",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s02",
+   "start": 2.859,
+   "end": 5.272,
+   "line": "কিন্তু আসলে আপনি ছুটছেন।",
+   "scene": "bigFace YOU, calm -> eyes widen, faint speed streaks behind",
+   "set": "room",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s03",
+   "start": 5.272,
+   "end": 6.78,
+   "line": "প্রচণ্ড গতিতে।",
+   "scene": "Whip out to space: Earth spinning fast, speed lines",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "whip",
+    "dur": 0.35,
+    "dir": 1
+   }
+  },
+  {
+   "id": "s04",
+   "start": 6.78,
+   "end": 9.271,
+   "line": "পৃথিবী নিজের অক্ষে এত জোরে ঘুরছে যে,",
+   "scene": "Globe close, axis line + gold spin arrow drawing on",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s05",
+   "start": 9.271,
+   "end": 12.074,
+   "line": "বিষুবরেখার কাছে দাঁড়ানো একজন মানুষ ছুটছে",
+   "scene": "Equator glows; tiny figure standing on the equator, motion trail",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s06",
+   "start": 12.074,
+   "end": 16.211,
+   "line": "ঘণ্টায় প্রায় এক হাজার ছয়শো সত্তর কিলোমিটার বেগে।",
+   "scene": "Readout counts up to ১৬৭০ km/h over a dark grid",
+   "set": "void",
+   "bars": "none",
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s07",
+   "start": 16.211,
+   "end": 20.633,
+   "line": "আর বাংলাদেশে বসে আপনি ছুটছেন ঘণ্টায় প্রায় দেড় হাজার কিলোমিটার।",
+   "scene": "Globe pushes in to a pin on Bangladesh, readout ১৫০০ km/h",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s08",
+   "start": 20.633,
+   "end": 23.488,
+   "line": "একটা যাত্রীবাহী বিমানের চেয়েও বেশি জোরে।",
+   "scene": "Compare bars: বিমান ৯০০ vs আপনি ১৫০০ km/h, plane icon",
+   "set": "blueprint",
+   "bars": "none",
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s09",
+   "start": 23.488,
+   "end": 24.695,
+   "line": "তাহলে প্রশ্ন হলো,",
+   "scene": "bigFace YOU thinking, room blurred",
+   "set": "room",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s10",
+   "start": 24.695,
+   "end": 26.205,
+   "line": "এই ঘূর্ণন যদি হঠাৎ,",
+   "scene": "Globe spinning, camera slowly circling, tension",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s11",
+   "start": 26.205,
+   "end": 27.915,
+   "line": "মাত্র এক সেকেন্ডের মধ্যে",
+   "scene": "A clock hand ticks ONE second, label ১ সেকেন্ড",
+   "set": "void",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s12",
+   "start": 27.915,
+   "end": 28.999,
+   "line": "থেমে যায়...",
+   "scene": "FREEZE: globe stops dead, spin arrow snaps red, frozen particles",
+   "set": "space",
+   "bars": "scope",
+   "in": {
+    "type": "flash",
+    "dur": 0.4
+   }
+  },
+  {
+   "id": "s13",
+   "start": 28.999,
+   "end": 30.347,
+   "line": "তাহলে কী হবে?",
+   "scene": "Title card over the frozen Earth: যদি পৃথিবী ঘোরা থামিয়ে দেয়?",
+   "set": "title",
+   "bars": "scope",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false
+  },
+  {
+   "id": "s14",
+   "start": 30.347,
+   "end": 31.573,
+   "line": "পৃথিবী থামবে।",
+   "scene": "Wide evening street, people walking; ground lurches (shake)",
+   "set": "street",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   }
+  },
+  {
+   "id": "s15",
+   "start": 31.573,
+   "end": 32.644,
+   "line": "কিন্তু তার উপরের কোনো কিছুই থামবে না।",
+   "scene": "Medium: YOU and passers-by freeze, shocked, starting to tilt east",
+   "set": "street",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s16",
+   "start": 32.644,
+   "end": 34.249,
+   "line": "মানুষ, গাড়ি,",
+   "scene": "Fast pan: people and a car slide/fly to the right (east), speed lines",
+   "set": "street",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s17",
+   "start": 34.249,
+   "end": 36.005,
+   "line": "বাড়ি, গাছপালা,",
+   "scene": "Trees bend hard east, roof panels peel off",
+   "set": "street",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s18",
+   "start": 36.005,
+   "end": 40.307,
+   "line": "সমুদ্রের পানি, এমনকি বাতাস।",
+   "scene": "Water spray and wind streaks racing right",
+   "set": "stormland",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s19",
+   "start": 40.307,
+   "end": 43.862,
+   "line": "সবকিছু আগের গতিতেই ছুটতে থাকবে পূর্ব দিকে।",
+   "scene": "Frozen globe, everything on it streaming east, big পূর্ব arrow",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s20",
+   "start": 43.862,
+   "end": 45.341,
+   "line": "ভাবুন, চলন্ত বাস",
+   "scene": "Bus interior: passengers incl. YOU and KID standing, city sliding past",
+   "set": "bus",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s21",
+   "start": 45.341,
+   "end": 49.447,
+   "line": "হঠাৎ ব্রেক কষলে যাত্রীরা যেভাবে সামনে ছিটকে পড়ে।",
+   "scene": "Brake! everyone lurches forward, shake",
+   "set": "bus",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s22",
+   "start": 49.447,
+   "end": 52.874,
+   "line": "শুধু এবার বাসের গতি ঘণ্টায় দেড় হাজার কিলোমিটার।",
+   "scene": "Bus at insane speed with speed lines, readout বাসের গতি ১৫০০ km/h",
+   "set": "street",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s23",
+   "start": 52.874,
+   "end": 55.321,
+   "line": "সবচেয়ে ভয়ংকর হবে বাতাস।",
+   "scene": "Establishing: dark storm sky over the city, howling wind",
+   "set": "stormland",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   }
+  },
+  {
+   "id": "s24",
+   "start": 55.321,
+   "end": 57.755,
+   "line": "পুরো বায়ুমণ্ডল তখনো ঘুরছে।",
+   "scene": "Diagram: solid Earth stopped, atmosphere ring still racing round",
+   "set": "blueprint",
+   "bars": "none",
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s25",
+   "start": 57.755,
+   "end": 60.54,
+   "line": "ফলে পৃথিবীর বুকে বয়ে যাবে এমন এক ঝড়,",
+   "scene": "Debris storm, lightning",
+   "set": "stormland",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s26",
+   "start": 60.54,
+   "end": 64.92,
+   "line": "যার কাছে ইতিহাসের সবচেয়ে শক্তিশালী ঘূর্ণিঝড়ও কিছুই না।",
+   "scene": "Compare bars: ঘূর্ণিঝড় (small) vs এই ঝড় (huge)",
+   "set": "blueprint",
+   "bars": "none",
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s27",
+   "start": 64.92,
+   "end": 67.054,
+   "line": "এই বাতাস ভবন উপড়ে ফেলবে,",
+   "scene": "Buildings tilt and crumble east",
+   "set": "stormland",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s28",
+   "start": 67.054,
+   "end": 68.088,
+   "line": "বন উড়িয়ে নেবে,",
+   "scene": "Forest ripped away, trees flying",
+   "set": "stormland",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s29",
+   "start": 68.088,
+   "end": 70.948,
+   "line": "মাটির উপরের প্রায় সবকিছু মুছে দেবে।",
+   "scene": "Flattened wasteland, dust settling",
+   "set": "stormland",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s30",
+   "start": 70.948,
+   "end": 72.537,
+   "line": "সমুদ্রও থেমে থাকবে না।",
+   "scene": "Establishing coastal city at night, sea starts to rise",
+   "set": "coast",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s31",
+   "start": 72.537,
+   "end": 76.113,
+   "line": "আকাশছোঁয়া ঢেউ আছড়ে পড়বে মহাদেশের উপর।",
+   "scene": "A sky-high wave rears up behind the skyline",
+   "set": "coast",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s32",
+   "start": 76.113,
+   "end": 79.485,
+   "line": "উপকূলের শহরগুলো ডুবে যাবে মুহূর্তের মধ্যে।",
+   "scene": "The wave sweeps over the city",
+   "set": "coast",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s33",
+   "start": 79.485,
+   "end": 81.662,
+   "line": "পৃথিবীর বেশিরভাগ মানুষের জন্য,",
+   "scene": "Dark Earth, city lights going out one by one",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s34",
+   "start": 81.662,
+   "end": 84.065,
+   "line": "প্রথম কয়েক মিনিটেই সব শেষ।",
+   "scene": "Line: সব শেষ fades in on black",
+   "set": "void",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s35",
+   "start": 84.065,
+   "end": 87.074,
+   "line": "কিন্তু ধরা যাক, কোনোভাবে আপনি বেঁচে গেলেন।",
+   "scene": "Calm after: YOU rises from rubble, dust drifting",
+   "set": "stormland",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.5
+   }
+  },
+  {
+   "id": "s36",
+   "start": 87.074,
+   "end": 88.036,
+   "line": "তারপর কী?",
+   "scene": "bigFace YOU, confused, looking up",
+   "set": "stormland",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s37",
+   "start": 88.036,
+   "end": 91.11,
+   "line": "তখন একটা দিন হবে প্রায় এক বছরের সমান।",
+   "scene": "Globe frozen with the sun: day side never turns; readout ১ দিন = ১ বছর",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s38",
+   "start": 91.11,
+   "end": 94.071,
+   "line": "পৃথিবীর একপাশে টানা ছয় মাস দিন।",
+   "scene": "Split world wipes in: left label ৬ মাস দিন",
+   "set": "split",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s39",
+   "start": 94.071,
+   "end": 96.373,
+   "line": "অন্যপাশে টানা ছয় মাস রাত।",
+   "scene": "Right side: ৬ মাস রাত",
+   "set": "split",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s40",
+   "start": 96.373,
+   "end": 99.501,
+   "line": "দিনের দিকটা পুড়বে প্রচণ্ড গরমে।",
+   "scene": "Push into the scorching desert, heat shimmer, YOU shields eyes",
+   "set": "split",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s41",
+   "start": 99.501,
+   "end": 102.029,
+   "line": "রাতের দিকটা জমে যাবে বরফে।",
+   "scene": "Push into the frozen side, snow, YOU shivers",
+   "set": "split",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s42",
+   "start": 102.029,
+   "end": 104.895,
+   "line": "এরপর ঘটবে আরও অদ্ভুত একটা ব্যাপার।",
+   "scene": "Slow mysterious push on the globe",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s43",
+   "start": 104.895,
+   "end": 108.775,
+   "line": "ঘূর্ণনের কারণে পৃথিবীর মাঝখানটা একটু ফুলে আছে।",
+   "scene": "Blueprint Earth bulging at the equator, dimension arrows",
+   "set": "blueprint",
+   "bars": "none",
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s44",
+   "start": 108.775,
+   "end": 112.725,
+   "line": "আর এই ফোলা অংশেই আটকে আছে সমুদ্রের অনেকটা পানি।",
+   "scene": "Ocean water highlighted in the bulge",
+   "set": "blueprint",
+   "bars": "none",
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s45",
+   "start": 112.725,
+   "end": 117.29,
+   "line": "ঘূর্ণন থামলে সেই পানি গড়িয়ে যাবে উত্তর আর দক্ষিণ মেরুর দিকে।",
+   "scene": "Water flows to the poles (animated), arrows N and S",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s46",
+   "start": 117.29,
+   "end": 120.48,
+   "line": "দুই মেরুতে তৈরি হবে দুটো বিশাল সমুদ্র।",
+   "scene": "Two polar oceans, labels",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s47",
+   "start": 120.48,
+   "end": 125.849,
+   "line": "আর মাঝখানে জেগে উঠবে পৃথিবীকে ঘিরে থাকা এক বিশাল শুকনো মহাদেশ।",
+   "scene": "A dry continent belts the equator",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s48",
+   "start": 125.849,
+   "end": 127.158,
+   "line": "অনেক বিজ্ঞানীর ধারণা,",
+   "scene": "Lab: DOC by the globe model, thinking",
+   "set": "lab",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   }
+  },
+  {
+   "id": "s49",
+   "start": 127.158,
+   "end": 130.348,
+   "line": "পৃথিবীর চৌম্বক ক্ষেত্রও দুর্বল হয়ে যেতে পারে।",
+   "scene": "Magnetic field lines around Earth, dimming",
+   "set": "blueprint",
+   "bars": "none",
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s50",
+   "start": 130.348,
+   "end": 134.86,
+   "line": "এই অদৃশ্য ঢালটাই আমাদের সূর্যের ক্ষতিকর বিকিরণ থেকে রক্ষা করে।",
+   "scene": "Shield deflecting solar particles from the sun",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s51",
+   "start": 134.86,
+   "end": 138.403,
+   "line": "ঢাল দুর্বল হলে, আকাশ থেকেই নেমে আসবে বিপদ।",
+   "scene": "Shield flickers, red particles get through",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s52",
+   "start": 138.403,
+   "end": 139.793,
+   "line": "তবে চিন্তার কিছু নেই।",
+   "scene": "DOC smiles, reassuring gesture to YOU",
+   "set": "lab",
+   "bars": null,
+   "in": {
+    "type": "fade",
+    "dur": 0.5
+   }
+  },
+  {
+   "id": "s53",
+   "start": 139.793,
+   "end": 144.4,
+   "line": "পৃথিবীকে হঠাৎ থামিয়ে দেওয়ার মতো কোনো শক্তি আমাদের আশপাশে নেই।",
+   "scene": "DOC shakes head, crossed arms; YOU relieved",
+   "set": "lab",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s54",
+   "start": 144.4,
+   "end": 148.99,
+   "line": "হ্যাঁ, পৃথিবী আসলেই একটু একটু করে ধীর হচ্ছে, চাঁদের টানে।",
+   "scene": "Earth and Moon, tidal pull lines, spin slowing gently",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s55",
+   "start": 148.99,
+   "end": 155.124,
+   "line": "কিন্তু এতই ধীরে যে, প্রতি একশো বছরে দিন লম্বা হয় মাত্র দুই মিলিসেকেন্ডের মতো।",
+   "scene": "Readout: ১০০ বছরে +২ মিলিসেকেন্ড",
+   "set": "void",
+   "bars": "none",
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s56",
+   "start": 155.124,
+   "end": 158.936,
+   "line": "মানে, এক সেকেন্ডের হাজার ভাগের মাত্র দুই ভাগ।",
+   "scene": "One-second bar with a tiny 0.002 sliver highlighted",
+   "set": "blueprint",
+   "bars": "none",
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s57",
+   "start": 158.936,
+   "end": 162.354,
+   "line": "তাই পরের বার যখন চুপচাপ বসে থাকবেন, মনে রাখবেন,",
+   "scene": "Back in the room: YOU sits calmly again",
+   "set": "room",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   }
+  },
+  {
+   "id": "s58",
+   "start": 162.354,
+   "end": 166.217,
+   "line": "আপনি আসলে প্রচণ্ড গতিতে মহাকাশে ঘুরে চলেছেন।",
+   "scene": "Pull out from Bangladesh to the spinning Earth in space",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s59",
+   "start": 166.217,
+   "end": 169.464,
+   "line": "আর এই ঘূর্ণনটাই আমাদের দিন দেয়, রাত দেয়,",
+   "scene": "Day and night sweep across the globe",
+   "set": "space",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s60",
+   "start": 169.464,
+   "end": 172.031,
+   "line": "সমুদ্রকে জায়গামতো ধরে রাখে।",
+   "scene": "Calm moonlit sea and city",
+   "set": "coast",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s61",
+   "start": 172.031,
+   "end": 172.919,
+   "line": "এক কথায়,",
+   "scene": "Rooftop at dusk: YOU sits, looking at the stars",
+   "set": "rooftop",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "s62",
+   "start": 172.919,
+   "end": 176.991,
+   "line": "এই ঘূর্ণনটাই আমাদের বাঁচিয়ে রেখেছে।",
+   "scene": "Pull back: final line glows over the sky, fade out",
+   "set": "rooftop",
+   "bars": "scope",
+   "in": {
+    "type": "cut"
+   }
+  }
+ ],
+ "music": [
+  {
+   "start": 0,
+   "end": 28.999,
+   "mood": "wonder",
+   "intensity": 0.35
+  },
+  {
+   "start": 28.999,
+   "end": 52.874,
+   "mood": "tension",
+   "intensity": 0.55
+  },
+  {
+   "start": 52.874,
+   "end": 84.065,
+   "mood": "epic",
+   "intensity": 0.85
+  },
+  {
+   "start": 84.065,
+   "end": 138.403,
+   "mood": "mystery",
+   "intensity": 0.5
+  },
+  {
+   "start": 138.403,
+   "end": 176.991,
+   "mood": "hopeful",
+   "intensity": 0.4
+  }
+ ],
+ "sfx": []
+}

@@ -1,0 +1,17 @@
+{
+ "fps": 30,
+ "duration": {"en": 35},
+ "sections": {"en": [0, 4.8, 10.0, 15.0, 20.2, 24.2, 28.4, 35]},
+ "cues": {"hours": [0, 24, 36, 48, 60, 72, 264]},
+ "lines": {
+  "en": [
+   "What if you just stopped sleeping? Here's what happens, hour by hour.",
+   "After twenty-four hours awake, you can be as impaired as a legally drunk driver.",
+   "Your brain starts microsleeping: blackouts of seconds you may not even notice.",
+   "In one study, the amygdala, an emotion hub, reacted sixty percent more.",
+   "In mice, sleep helps the brain flush out waste.",
+   "By day three, some people start hallucinating.",
+   "The record is about eleven days. Don't try it. Go to sleep."
+  ]
+ }
+}

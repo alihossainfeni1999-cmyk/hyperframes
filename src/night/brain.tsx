@@ -12,6 +12,7 @@ export const KEYS = (Object.keys(BRAIN) as PartKey[]).filter((k) => k !== 'skin'
 export const BRAIN_CENTER: [number, number, number] = [-0.6, -89.6, 1565.4];
 
 const geos = new Map<string, THREE.BufferGeometry>();
+export const brainGeo = (k: string) => geos.get(k) ?? null;
 export const useBrainLoaded = () => {
   const [ready, setReady] = useState(geos.size === Object.keys(BRAIN).length);
   const [handle] = useState(() => (ready ? null : delayRender('load brain', {timeoutInMilliseconds: 120000})));

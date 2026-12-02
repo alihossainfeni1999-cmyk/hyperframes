@@ -6,6 +6,7 @@ import {Atlas} from './short/Atlas';
 import {Night, nightDuration} from './night/Night';
 import {MosquitoShort, mosquitoDuration} from './mosquito/MosquitoShort';
 import {FoodNoise, foodNoiseDuration} from './foodnoise/FoodNoise';
+import {NoSleep, noSleepDuration} from './nosleep/NoSleep';
 import {FoodThumb} from './foodnoise/FoodThumb';
 import {Story, storyDuration} from './story/Story';
 import {CharacterSheet} from './story/CharacterSheet';
@@ -22,6 +23,7 @@ export const Root: React.FC = () => (
     {/* Factomind 3D: "Why do mosquitoes bite some people more?" */}
     <Composition id="Mosquito" component={MosquitoShort} durationInFrames={mosquitoDuration} fps={30} width={1080} height={1920} />
     {/* Factomind 3D: "What is food noise?" */}
+    <Composition id="NoSleep" component={NoSleep} durationInFrames={noSleepDuration} fps={30} width={1080} height={1920} />
     <Composition id="FoodNoise" component={FoodNoise} durationInFrames={foodNoiseDuration} fps={30} width={1080} height={1920} />
     <Composition id="FoodThumbVertical" component={FoodThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="FoodThumbLandscape" component={FoodThumb} durationInFrames={1} fps={30} width={1280} height={720} />

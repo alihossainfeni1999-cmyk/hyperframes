@@ -67,7 +67,7 @@ export const rigInfo = (name: RbName) => {
   return r ? {bones: [...r.bones.keys()], height: r.height} : null;
 };
 
-export type RbPose = {t?: number; armDown?: number; slap?: number; headYaw?: number; headPitch?: number; test?: number[]};
+export type RbPose = {t?: number; armDown?: number; slap?: number; headYaw?: number; headPitch?: number; test?: number[]; bones?: Record<string, [number, number, number]>};
 const q = new THREE.Quaternion();
 const e = new THREE.Euler();
 const rot = (r: Rig, bone: string, x: number, y: number, z: number) => {
@@ -92,6 +92,7 @@ export const Human: React.FC<{name: RbName; height?: number; pose?: RbPose}> = (
   rot(r, 'Bip01 L Forearm', 0, 0, -0.18);
   rot(r, 'Bip01 R UpperArm', 0, -0.7 - br + 0.1 * slap, -0.08 - 0.9 * slap);
   rot(r, 'Bip01 R Forearm', 0, 0, -0.18 - 1.45 * slap);
+  if (pose.bones) for (const [b, v] of Object.entries(pose.bones)) rot(r, b, v[0], v[1], v[2]);
   if (test) {
     rot(r, 'Bip01 L UpperArm', test[0], test[1], test[2]);
     rot(r, 'Bip01 R UpperArm', test[3], test[4], test[5]);

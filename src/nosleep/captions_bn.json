@@ -1,0 +1,506 @@
+[
+ {
+  "text": "ঘুম",
+  "startMs": 340,
+  "endMs": 667,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "বন্ধ",
+  "startMs": 667,
+  "endMs": 1060,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "করলে",
+  "startMs": 1060,
+  "endMs": 1453,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "কী",
+  "startMs": 1453,
+  "endMs": 1715,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "হবে?",
+  "startMs": 1715,
+  "endMs": 2304,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "ঘণ্টায়",
+  "startMs": 2304,
+  "endMs": 2893,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "ঘণ্টায়",
+  "startMs": 2893,
+  "endMs": 3482,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "দেখুন।",
+  "startMs": 3482,
+  "endMs": 4202,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "চব্বিশ",
+  "startMs": 4990,
+  "endMs": 5452,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "ঘণ্টা",
+  "startMs": 5452,
+  "endMs": 5857,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "না",
+  "startMs": 5857,
+  "endMs": 6088,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "ঘুমালে,",
+  "startMs": 6088,
+  "endMs": 6782,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "আপনার",
+  "startMs": 6782,
+  "endMs": 7187,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "অবস্থা",
+  "startMs": 7187,
+  "endMs": 7649,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "হতে",
+  "startMs": 7649,
+  "endMs": 7938,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "পারে",
+  "startMs": 7938,
+  "endMs": 8285,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "মাতাল",
+  "startMs": 8285,
+  "endMs": 8690,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "চালকের",
+  "startMs": 8690,
+  "endMs": 9152,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "মতো।",
+  "startMs": 9152,
+  "endMs": 9673,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "মস্তিষ্ক",
+  "startMs": 10190,
+  "endMs": 10726,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "তখন",
+  "startMs": 10726,
+  "endMs": 10994,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "কয়েক",
+  "startMs": 10994,
+  "endMs": 11369,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "সেকেন্ডের",
+  "startMs": 11369,
+  "endMs": 11959,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "জন্য",
+  "startMs": 11959,
+  "endMs": 12281,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "ঘুমিয়ে",
+  "startMs": 12281,
+  "endMs": 12763,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "পড়ে,",
+  "startMs": 12763,
+  "endMs": 13299,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "আপনি",
+  "startMs": 13299,
+  "endMs": 13621,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "টেরও",
+  "startMs": 13621,
+  "endMs": 13943,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "পান",
+  "startMs": 13943,
+  "endMs": 14211,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "না।",
+  "startMs": 14211,
+  "endMs": 14639,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "এক",
+  "startMs": 15190,
+  "endMs": 15408,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "গবেষণায়,",
+  "startMs": 15408,
+  "endMs": 16170,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "আবেগের",
+  "startMs": 16170,
+  "endMs": 16606,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "কেন্দ্র",
+  "startMs": 16606,
+  "endMs": 17096,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "অ্যামিগডালা",
+  "startMs": 17096,
+  "endMs": 17803,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "ষাট",
+  "startMs": 17803,
+  "endMs": 18076,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "শতাংশ",
+  "startMs": 18076,
+  "endMs": 18457,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "বেশি",
+  "startMs": 18457,
+  "endMs": 18783,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "সাড়া",
+  "startMs": 18783,
+  "endMs": 19164,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "দিয়েছে।",
+  "startMs": 19164,
+  "endMs": 19872,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "ইঁদুরের",
+  "startMs": 20390,
+  "endMs": 20949,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "গবেষণা",
+  "startMs": 20949,
+  "endMs": 21445,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "বলছে,",
+  "startMs": 21445,
+  "endMs": 22066,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "ঘুম",
+  "startMs": 22066,
+  "endMs": 22377,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "মগজ",
+  "startMs": 22377,
+  "endMs": 22687,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "পরিষ্কার",
+  "startMs": 22687,
+  "endMs": 23308,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "করে।",
+  "startMs": 23308,
+  "endMs": 23867,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "তিন",
+  "startMs": 24390,
+  "endMs": 24656,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "দিনের",
+  "startMs": 24656,
+  "endMs": 25029,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "মাথায়",
+  "startMs": 25029,
+  "endMs": 25455,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "অনেকে",
+  "startMs": 25455,
+  "endMs": 25827,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "হ্যালুসিনেশন",
+  "startMs": 25827,
+  "endMs": 26573,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "দেখে।",
+  "startMs": 26573,
+  "endMs": 27105,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "রেকর্ড",
+  "startMs": 28590,
+  "endMs": 29089,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "প্রায়",
+  "startMs": 29089,
+  "endMs": 29587,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "এগারো",
+  "startMs": 29587,
+  "endMs": 30023,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "দিন।",
+  "startMs": 30023,
+  "endMs": 30584,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "চেষ্টা",
+  "startMs": 30584,
+  "endMs": 31083,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "করবেন",
+  "startMs": 31083,
+  "endMs": 31519,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "না।",
+  "startMs": 31519,
+  "endMs": 32018,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "এখনই",
+  "startMs": 32018,
+  "endMs": 32391,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "ঘুমাতে",
+  "startMs": 32391,
+  "endMs": 32890,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "যান।",
+  "startMs": 32890,
+  "endMs": 33451,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ }
+]

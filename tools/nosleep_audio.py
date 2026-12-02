@@ -12,9 +12,10 @@ import sfxlib as fx  # noqa: E402
 SR = fx.SR
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 TL = json.load(open(os.path.join(ROOT, 'src', 'nosleep', 'timeline.json')))
-S, DUR = TL['sections']['en'], TL['duration']['en']
+LANG = sys.argv[1] if len(sys.argv) > 1 else 'en'
+S, DUR = TL['sections'][LANG], TL['duration'][LANG]
 N = int(DUR * SR)
-OUT = os.path.join(ROOT, 'public', 'nosleep', 'en')
+OUT = os.path.join(ROOT, 'public', 'nosleep', LANG)
 midi = lambda m: 440.0 * 2 ** ((m - 69) / 12)
 AMY, BLACK, JERK = 17.6, S[2] + 2.1, S[2] + 4.2
 

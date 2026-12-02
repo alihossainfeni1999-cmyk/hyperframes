@@ -10,10 +10,13 @@ import {useBrainLoaded} from '../night/brain';
 import {AmygdalaScene, FlushScene, OutroScene} from './scenes3d';
 import timeline from './timeline.json';
 import capEn from './captions_en.json';
+import capBn from './captions_bn.json';
 
 const FONT = '"Inter Display", "Arial Black", sans-serif';
-const caps = capEn as (Caption & {line: number})[];
-const S = timeline.sections.en;
+type Cap = Caption & {line: number};
+const CAPS = {en: capEn as Cap[], bn: capBn as Cap[]};
+const bnNum = (n: number | string) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[+d]);
+const S = timeline.sections.en; // bn uses the same section times
 const HOURS = timeline.cues.hours;
 
 type Shot = {from: number; to: number; clip?: string; at?: number; three?: 'amy' | 'flush' | 'outro'; fx?: 'blackout' | 'halluc'};
@@ -28,8 +31,8 @@ export const SHOTS: Shot[] = [
   {from: S[5], to: S[6], clip: 'v4', at: 0.0, fx: 'halluc'},
   {from: S[6], to: S[7], three: 'outro'},
 ];
-const HEAD = ['WHAT IF YOU STOP SLEEPING?', '24 HOURS: LIKE BEING DRUNK', '36 HOURS: MICROSLEEPS', '48 HOURS: EMOTIONS OVERLOAD', '60 HOURS: NO BRAIN CLEANUP', '72 HOURS: HALLUCINATIONS', 'THE WORLD RECORD'];
-const NOTE = [
+const HEAD_EN = ['WHAT IF YOU STOP SLEEPING?', '24 HOURS: LIKE BEING DRUNK', '36 HOURS: MICROSLEEPS', '48 HOURS: EMOTIONS OVERLOAD', '60 HOURS: NO BRAIN CLEANUP', '72 HOURS: HALLUCINATIONS', 'THE WORLD RECORD'];
+const NOTE_EN = [
   '',
   'Dawson & Reid, Nature 1997 · ≈0.10% BAC performance',
   'Brief lapses of a few seconds',
@@ -39,7 +42,24 @@ const NOTE = [
   'Randy Gardner, 1964 · do not try this',
 ];
 
-export const NoSleep: React.FC = () => {
+const TXT = {
+  en: {
+    head: HEAD_EN, note: NOTE_EN, num: (n: number | string) => String(n), font: FONT,
+    awake: 'AWAKE', hours: (h: string) => `${h} H`, amy: 'AMYGDALA REACTION', waste: 'WASTE OUT', wasteSub: 'WHILE YOU SLEEP',
+    days: (d: string) => `${d} DAYS`, daysSub: '264 HOURS WITHOUT SLEEP', sleep: '😴 GO TO SLEEP', sub: '🔔 SUBSCRIBE · FACTOMIND 3D', capSize: 82,
+  },
+  bn: {
+    head: ['ঘুম বন্ধ করলে কী হবে?', '২৪ ঘণ্টা: মাতালের মতো', '৩৬ ঘণ্টা: মাইক্রোস্লিপ', '৪৮ ঘণ্টা: আবেগ বেসামাল', '৬০ ঘণ্টা: মগজ পরিষ্কার হয় না', '৭২ ঘণ্টা: হ্যালুসিনেশন', 'বিশ্ব রেকর্ড'],
+    note: ['', 'Dawson & Reid, Nature 1997 · রক্তে ~০.১০% অ্যালকোহলের সমান', 'কয়েক সেকেন্ডের অজান্তে ঘুম', 'Yoo et al., 2007 · এক রাত না ঘুমানোর পর · প্রতীকী আলো', 'ইঁদুরের গবেষণা (Xie et al., 2013) · প্রতীকী চিত্র', 'প্রায় ৩ দিন না ঘুমালে দৃষ্টিভ্রম দেখা দিতে পারে', 'Randy Gardner, 1964 · নিজে চেষ্টা করবেন না'],
+    num: bnNum, font: '"Noto Sans Bengali", "Inter Display", sans-serif',
+    awake: 'জেগে আছেন', hours: (h: string) => `${h} ঘণ্টা`, amy: 'অ্যামিগডালার সাড়া', waste: 'বর্জ্য বাইরে', wasteSub: 'ঘুমের সময়',
+    days: (d: string) => `${d} দিন`, daysSub: '২৬৪ ঘণ্টা না ঘুমিয়ে', sleep: '😴 এখনই ঘুমাতে যান', sub: '🔔 সাবস্ক্রাইব করুন · FACTOMIND 3D', capSize: 70,
+  },
+};
+type L = (typeof TXT)['en'];
+
+export const NoSleep: React.FC<{lang?: 'en' | 'bn'}> = ({lang = 'en'}) => {
+  const L = TXT[lang] as L;
   const frame = useCurrentFrame();
   const {fps, width, height, durationInFrames} = useVideoConfig();
   const sec = frame / fps;
@@ -52,7 +72,7 @@ export const NoSleep: React.FC = () => {
   const bg = shot.three === 'amy' ? 'radial-gradient(ellipse at 50% 45%, #3a0d14 0%, #0b0306 72%)' : shot.three === 'flush' ? 'radial-gradient(ellipse at 50% 45%, #0c2a40 0%, #03080e 72%)' : 'radial-gradient(ellipse at 50% 30%, #13204a 0%, #04060f 75%)';
 
   return (
-    <AbsoluteFill style={{background: '#000', fontFamily: FONT, fontWeight: 900}}>
+    <AbsoluteFill style={{background: '#000', fontFamily: L.font, fontWeight: 900}}>
       {SHOTS.filter((s) => s.clip).map((s) => (
         <Sequence key={s.clip} from={Math.round(s.from * fps)} durationInFrames={Math.round((s.to - s.from) * fps)}>
           <ClipLayer shot={s} />
@@ -75,16 +95,16 @@ export const NoSleep: React.FC = () => {
       {/* cut flash */}
       <AbsoluteFill style={{background: 'white', opacity: SHOTS.slice(1).reduce((o, s) => Math.max(o, 0.35 * (1 - ramp(sec, s.from, s.from + 0.18)) * (sec >= s.from ? 1 : 0)), 0), pointerEvents: 'none'}} />
       <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.6) 100%)'}} />
-      <AwakeCounter sec={sec} idx={idx} local={local} />
-      <Headline text={HEAD[idx]} local={local} />
-      {shot.three === 'amy' && <Big text={`+${Math.round(60 * ramp(sl, 0.4, 1.8))}%`} sub="AMYGDALA REACTION" color="#ff4a4a" sl={sl} />}
-      {shot.three === 'flush' && <Big text="WASTE OUT" sub="WHILE YOU SLEEP" color="#5fd4ff" sl={sl} />}
-      {shot.three === 'outro' && <Outro sl={sl} />}
-      {NOTE[idx] && <Note text={NOTE[idx]} />}
+      <AwakeCounter sec={sec} idx={idx} local={local} L={L} />
+      <Headline text={L.head[idx]} local={local} />
+      {shot.three === 'amy' && <Big text={`+${L.num(Math.round(60 * ramp(sl, 0.4, 1.8)))}%`} sub={L.amy} color="#ff4a4a" sl={sl} />}
+      {shot.three === 'flush' && <Big text={L.waste} sub={L.wasteSub} color="#5fd4ff" sl={sl} />}
+      {shot.three === 'outro' && <Outro sl={sl} L={L} />}
+      {L.note[idx] && <Note text={L.note[idx]} />}
       <div style={{position: 'absolute', top: 44, left: 44, fontSize: 28, color: 'rgba(255,255,255,0.8)', letterSpacing: 2}}>FACTOMIND 3D</div>
-      <Captions ms={sec * 1000} />
+      <Captions ms={sec * 1000} caps={CAPS[lang]} size={L.capSize} />
       <div style={{position: 'absolute', bottom: 0, left: 0, height: 12, width: `${(frame / durationInFrames) * 100}%`, background: 'linear-gradient(90deg,#5fd4ff,#ff4a4a)'}} />
-      <Audio src={staticFile('nosleep/en/mix.wav')} />
+      <Audio src={staticFile(`nosleep/${lang}/mix.wav`)} />
     </AbsoluteFill>
   );
 };
@@ -118,7 +138,7 @@ const ClipLayer: React.FC<{shot: Shot}> = ({shot}) => {
 const stroke = (px: number): React.CSSProperties => ({WebkitTextStroke: `${px}px #000`, paintOrder: 'stroke fill', textShadow: '0 8px 30px rgba(0,0,0,0.85)'});
 const glass: React.CSSProperties = {background: 'rgba(10,14,24,0.55)', border: '2px solid rgba(255,255,255,0.3)', borderRadius: 40, backdropFilter: 'blur(14px)', boxShadow: '0 20px 60px rgba(0,0,0,0.5)'};
 
-const AwakeCounter: React.FC<{sec: number; idx: number; local: number}> = ({sec, idx, local}) => {
+const AwakeCounter: React.FC<{sec: number; idx: number; local: number; L: L}> = ({sec, idx, local, L}) => {
   const prev = idx === 0 ? 0 : HOURS[idx - 1];
   const h = Math.round(prev + (HOURS[idx] - prev) * ramp(local, 0, 0.8));
   const hot = Math.min(1, h / 72);
@@ -127,8 +147,8 @@ const AwakeCounter: React.FC<{sec: number; idx: number; local: number}> = ({sec,
     <div style={{position: 'absolute', top: 96, width: '100%', textAlign: 'center'}}>
       <span style={{display: 'inline-flex', alignItems: 'center', gap: 18, padding: '10px 30px', ...glass, borderColor: `rgba(255,${Math.round(200 - 140 * hot)},${Math.round(200 - 140 * hot)},0.7)`}}>
         <span style={{width: 18, height: 18, borderRadius: 9, background: '#ff3b3b', opacity: blink, boxShadow: '0 0 14px #ff3b3b'}} />
-        <span style={{fontSize: 34, color: 'rgba(255,255,255,0.85)', letterSpacing: 3}}>AWAKE</span>
-        <span style={{fontSize: 46, color: 'white', fontVariantNumeric: 'tabular-nums'}}>{h} H</span>
+        <span style={{fontSize: 34, color: 'rgba(255,255,255,0.85)', letterSpacing: L.capSize === 82 ? 3 : 0}}>{L.awake}</span>
+        <span style={{fontSize: 46, color: 'white', fontVariantNumeric: 'tabular-nums'}}>{L.hours(L.num(h))}</span>
       </span>
     </div>
   );
@@ -149,24 +169,24 @@ const Big: React.FC<{text: string; sub: string; color: string; sl: number}> = ({
   return (
     <div style={{position: 'absolute', top: 1180, width: '100%', textAlign: 'center', opacity: a, transform: `scale(${0.85 + 0.15 * a})`}}>
       <div style={{fontSize: 150, color, ...stroke(6), lineHeight: 1}}>{text}</div>
-      <div style={{fontSize: 40, color: 'white', letterSpacing: 4, marginTop: 8, ...stroke(3)}}>{sub}</div>
+      <div style={{fontSize: 40, color: 'white', letterSpacing: /[^\x00-\x7F]/.test(sub) ? 0 : 4, marginTop: 8, ...stroke(3)}}>{sub}</div>
     </div>
   );
 };
 
-const Outro: React.FC<{sl: number}> = ({sl}) => {
+const Outro: React.FC<{sl: number; L: L}> = ({sl, L}) => {
   const a = ramp(sl, 0.2, 0.7);
   const b = ramp(sl, 2.6, 3.1);
   const days = Math.round(11 * ramp(sl, 0.2, 1.4));
   return (
     <>
       <div style={{position: 'absolute', top: 330, width: '100%', textAlign: 'center', opacity: a}}>
-        <div style={{fontSize: 190, color: 'white', lineHeight: 1, ...stroke(6)}}>{days} DAYS</div>
-        <div style={{fontSize: 40, color: 'rgba(255,255,255,0.85)', letterSpacing: 3, marginTop: 10, ...stroke(3)}}>264 HOURS WITHOUT SLEEP</div>
+        <div style={{fontSize: 190, color: 'white', lineHeight: 1, ...stroke(6)}}>{L.days(L.num(days))}</div>
+        <div style={{fontSize: 40, color: 'rgba(255,255,255,0.85)', letterSpacing: L.capSize === 82 ? 3 : 0, marginTop: 10, ...stroke(3)}}>{L.daysSub}</div>
       </div>
       <div style={{position: 'absolute', top: 1270, left: 130, right: 130, padding: '24px 36px', textAlign: 'center', opacity: b, transform: `translateY(${(1 - b) * 40}px)`, ...glass}}>
-        <div style={{fontSize: 60, color: 'white'}}>😴 GO TO SLEEP</div>
-        <div style={{display: 'inline-block', marginTop: 14, padding: '8px 28px', borderRadius: 14, background: '#ff0033', color: 'white', fontSize: 36}}>🔔 SUBSCRIBE · FACTOMIND 3D</div>
+        <div style={{fontSize: 60, color: 'white'}}>{L.sleep}</div>
+        <div style={{display: 'inline-block', marginTop: 14, padding: '8px 28px', borderRadius: 14, background: '#ff0033', color: 'white', fontSize: 36}}>{L.sub}</div>
       </div>
     </>
   );
@@ -176,14 +196,14 @@ const Note: React.FC<{text: string}> = ({text}) => (
   <div style={{position: 'absolute', bottom: 60, width: '100%', textAlign: 'center', fontSize: 26, fontWeight: 600, color: 'rgba(255,255,255,0.7)', textShadow: '0 2px 8px #000'}}>{text}</div>
 );
 
-const Captions: React.FC<{ms: number}> = ({ms}) => {
+const Captions: React.FC<{ms: number; caps: Cap[]; size: number}> = ({ms, caps, size}) => {
   const i = caps.findIndex((c) => ms >= c.startMs && ms < c.endMs);
   if (i === -1) return null;
   const lineWords = caps.filter((c) => c.line === caps[i].line);
   const pos = lineWords.indexOf(caps[i]);
   const group = lineWords.slice(Math.floor(pos / 3) * 3, Math.floor(pos / 3) * 3 + 3);
   return (
-    <div style={{position: 'absolute', top: 1520, width: '100%', padding: '0 60px', boxSizing: 'border-box', textAlign: 'center', fontSize: 82, lineHeight: 1.2, color: 'white', textTransform: 'uppercase', ...stroke(6)}}>
+    <div style={{position: 'absolute', top: 1520, width: '100%', padding: '0 60px', boxSizing: 'border-box', textAlign: 'center', fontSize: size, lineHeight: 1.25, color: 'white', textTransform: 'uppercase', ...stroke(6)}}>
       {group.map((w) => (
         <span key={w.startMs} style={{color: w === caps[i] ? '#ffd84d' : 'white', display: 'inline-block', margin: '0 16px', transform: `scale(${w === caps[i] ? 1.1 : 1})`}}>
           {w.text.replace(/[.,!?:"]+/g, '')}

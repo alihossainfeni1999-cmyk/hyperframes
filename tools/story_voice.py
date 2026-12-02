@@ -1,4 +1,4 @@
-"""Voices for the 2D Bangla story: one Google Bangla TTS take per line, each speaker given its own
+"""Voices for the 2D Bangla story: ElevenLabs takes in public/story/el/lNN.mp3 when present, else one Google Bangla TTS take per line, each speaker given its own
 voice with rubberband pitch/formant shifting, then laid out into scenes.
 
   python3 tools/story_voice.py
@@ -63,8 +63,15 @@ for sc in SCRIPT['scenes']:
     for ln in sc['lines']:
         sp = SCRIPT['speakers'][ln['who']]
         base = os.path.join(TMP, f'l{li:02d}')
-        tts(ln['text'], base)
-        voice(base + '.raw.wav', base + '.wav', sp['pitch'], sp['tempo'])
+        el = os.path.join(OUT, 'el', f'l{li:02d}.mp3')
+        if os.path.exists(el):  # ElevenLabs take: keep the natural voice, only trim + tidy (Sohel nudged younger)
+            af = ('silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,'
+                  + (f"rubberband=pitch={sp.get('el_pitch', 1)}:formant=shifted:pitchq=quality," if sp.get('el_pitch') else '')
+                  + 'highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=80,loudnorm=I=-18:TP=-2')
+            sh('ffmpeg', '-y', '-v', 'error', '-i', el, '-af', af, '-ar', str(SR), '-ac', '1', base + '.wav')
+        else:
+            tts(ln['text'], base)
+            voice(base + '.raw.wav', base + '.wav', sp['pitch'], sp['tempo'])
         d = dur(base + '.wav')
         sr, x = wavfile.read(base + '.wav')
         x = x.astype(np.float32) / 32768.0

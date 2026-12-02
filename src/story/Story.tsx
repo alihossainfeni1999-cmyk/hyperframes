@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Audio} from '@remotion/media';
-import {Bubble, Character, SPECS, type Gesture, type Mood, type Who} from './characters';
+import {Bubble, bubbleHeight, Character, SPECS, type Gesture, type Mood, type Who} from './characters';
 import {Card, Clinic, Complex, Courtyard, Desk} from './backgrounds';
 import timeline from './timeline.json';
 import mouthJson from './mouth.json';
@@ -124,7 +124,10 @@ export const Story: React.FC = () => {
     if (!p) return null;
     const headTop = GROUND - SPECS[p.who].H * SCALE;
     const bx = clamp(p.x + (p.x < 960 ? 260 : -260), 430, 1490);
-    const by = clamp(headTop - 150, 150, 600);
+    // keep the whole bubble above every head on stage, so it never covers a face
+    const topHead = Math.min(...people.map((q) => GROUND - SPECS[q.who].H * SCALE));
+    const h = bubbleHeight(line.text);
+    const by = Math.max(h / 2 + 24, Math.min(headTop - 150, topHead - 36 - h / 2));
     const appear = ease((t - line.start) / 0.25) * ease((line.end + 0.15 - t) / 0.2);
     return <Bubble text={line.text} x={bx} y={by} tailX={p.x + (bx > p.x ? 40 : -40)} tailY={headTop - 20} appear={appear} />;
   };

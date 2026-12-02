@@ -348,17 +348,22 @@ export const Character: React.FC<{who: Who; x: number; y: number; scale?: number
 };
 
 /** Speech bubble with a tail pointing at the speaker's head. */
-export const Bubble: React.FC<{text: string; x: number; y: number; tailX: number; tailY: number; appear: number}> = ({text, x, y, tailX, tailY, appear}) => {
-  const words = text.split(' ');
+const wrapBubble = (text: string) => {
   const lines: string[] = [];
   let cur = '';
-  for (const w of words) {
+  for (const w of text.split(' ')) {
     if ((cur + ' ' + w).trim().length > 26 && cur) {
       lines.push(cur);
       cur = w;
     } else cur = (cur + ' ' + w).trim();
   }
   if (cur) lines.push(cur);
+  return lines;
+};
+export const bubbleHeight = (text: string) => wrapBubble(text).length * 50 + 40;
+
+export const Bubble: React.FC<{text: string; x: number; y: number; tailX: number; tailY: number; appear: number}> = ({text, x, y, tailX, tailY, appear}) => {
+  const lines = wrapBubble(text);
   const lh = 50;
   const w = Math.min(760, Math.max(...lines.map((l) => l.length)) * 24 + 70);
   const h = lines.length * lh + 40;

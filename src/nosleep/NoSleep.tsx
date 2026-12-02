@@ -54,7 +54,7 @@ const TXT = {
     note: ['', 'Dawson & Reid, Nature 1997 · রক্তে ~০.১০% অ্যালকোহলের সমান', 'কয়েক সেকেন্ডের অজান্তে ঘুম', 'Yoo et al., 2007 · এক রাত না ঘুমানোর পর · প্রতীকী আলো', 'ইঁদুরের গবেষণা (Xie et al., 2013) · প্রতীকী চিত্র', 'প্রায় ৩ দিন না ঘুমালে দৃষ্টিভ্রম দেখা দিতে পারে', 'Randy Gardner, 1964 · নিজে চেষ্টা করবেন না'],
     num: bnNum, font: '"Noto Sans Bengali", "Inter Display", sans-serif',
     awake: 'জেগে আছেন', hours: (h: string) => `${h} ঘণ্টা`, amy: 'অ্যামিগডালার সাড়া', waste: 'বর্জ্য বাইরে', wasteSub: 'ঘুমের সময়',
-    days: (d: string) => `${d} দিন`, daysSub: '২৬৪ ঘণ্টা না ঘুমিয়ে', sleep: '😴 এখনই ঘুমাতে যান', sub: '🔔 সাবস্ক্রাইব করুন · FACTOMIND 3D', capSize: 70,
+    days: (d: string) => `${d} দিন`, daysSub: '২৬৪ ঘণ্টা না ঘুমিয়ে', sleep: '😴 এখনই ঘুমাতে যান', sub: '🔔 সাবস্ক্রাইব করুন · FACTOMIND 3D', capSize: 78,
   },
 };
 type L = (typeof TXT)['en'];
@@ -202,14 +202,20 @@ const Note: React.FC<{text: string}> = ({text}) => (
 const Captions: React.FC<{ms: number; caps: Cap[]; size: number}> = ({ms, caps, size}) => {
   const i = caps.findIndex((c) => ms >= c.startMs && ms < c.endMs);
   if (i === -1) return null;
+  // phrase chunks: break after punctuation, or after 4 words
   const lineWords = caps.filter((c) => c.line === caps[i].line);
-  const pos = lineWords.indexOf(caps[i]);
-  const group = lineWords.slice(Math.floor(pos / 3) * 3, Math.floor(pos / 3) * 3 + 3);
+  const chunks: Cap[][] = [[]];
+  lineWords.forEach((w, k) => {
+    chunks[chunks.length - 1].push(w);
+    if ((/[!?।,.]$/.test(w.text) || chunks[chunks.length - 1].length === 4) && k < lineWords.length - 1) chunks.push([]);
+  });
+  const group = chunks.find((c) => c.includes(caps[i]))!;
+  const pop = Math.min(1, (ms - group[0].startMs) / 120);
   return (
-    <div style={{position: 'absolute', top: 1520, width: '100%', padding: '0 60px', boxSizing: 'border-box', textAlign: 'center', fontSize: size, lineHeight: 1.25, color: 'white', textTransform: 'uppercase', ...stroke(6)}}>
+    <div style={{position: 'absolute', top: 1520, width: '100%', padding: '0 60px', boxSizing: 'border-box', textAlign: 'center', fontSize: size, lineHeight: 1.25, color: 'white', textTransform: 'uppercase', transform: `scale(${0.85 + 0.15 * pop})`, ...stroke(6)}}>
       {group.map((w) => (
         <span key={w.startMs} style={{color: w === caps[i] ? '#ffd84d' : 'white', display: 'inline-block', margin: '0 16px', transform: `scale(${w === caps[i] ? 1.1 : 1})`}}>
-          {w.text.replace(/[.,!?:"]+/g, '')}
+          {w.text.replace(/[.,!?:"।]+/g, '')}
         </span>
       ))}
     </div>

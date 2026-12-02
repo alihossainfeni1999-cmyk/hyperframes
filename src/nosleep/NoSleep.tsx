@@ -47,14 +47,14 @@ const TXT = {
   en: {
     head: HEAD_EN, note: NOTE_EN, num: (n: number | string) => String(n), font: FONT,
     awake: 'AWAKE', hours: (h: string) => `${h} H`, amy: 'AMYGDALA REACTION', waste: 'WASTE OUT', wasteSub: 'WHILE YOU SLEEP',
-    days: (d: string) => `${d} DAYS`, daysSub: '264 HOURS WITHOUT SLEEP', sleep: '😴 GO TO SLEEP', sub: '🔔 SUBSCRIBE · FACTOMIND 3D', capSize: 82,
+    days: (d: string) => `${d} DAYS`, daysSub: '264 HOURS WITHOUT SLEEP', sleep: '😴 GO TO SLEEP', sub: '🔔 SUBSCRIBE · FACTOMIND 3D', brand: 'FACTOMIND 3D', pre: '', capSize: 82,
   },
   bn: {
     head: ['ঘুম বন্ধ করলে কী হবে?', '২৪ ঘণ্টা: মাতালের মতো', '৩৬ ঘণ্টা: মাইক্রোস্লিপ', '৪৮ ঘণ্টা: আবেগ বেসামাল', '৬০ ঘণ্টা: মগজ পরিষ্কার হয় না', '৭২ ঘণ্টা: হ্যালুসিনেশন', 'বিশ্ব রেকর্ড'],
     note: ['', 'Dawson & Reid, Nature 1997 · রক্তে ~০.১০% অ্যালকোহলের সমান', 'কয়েক সেকেন্ডের অজান্তে ঘুম', 'Yoo et al., 2007 · এক রাত না ঘুমানোর পর · প্রতীকী আলো', 'ইঁদুরের গবেষণা (Xie et al., 2013) · প্রতীকী চিত্র', 'প্রায় ৩ দিন না ঘুমালে দৃষ্টিভ্রম দেখা দিতে পারে', 'Randy Gardner, 1964 · নিজে চেষ্টা করবেন না'],
     num: bnNum, font: '"Noto Sans Bengali", "Inter Display", sans-serif',
     awake: 'জেগে আছেন', hours: (h: string) => `${h} ঘণ্টা`, amy: 'অ্যামিগডালার সাড়া', waste: 'বর্জ্য বাইরে', wasteSub: 'ঘুমের সময়',
-    days: (d: string) => `${d} দিন`, daysSub: '২৬৪ ঘণ্টা না ঘুমিয়ে', sleep: '😴 এখনই ঘুমাতে যান', sub: '🔔 সাবস্ক্রাইব করুন · FACTOMIND 3D', capSize: 78,
+    days: (d: string) => `${d} দিন`, daysSub: '২৬৪ ঘণ্টা না ঘুমিয়ে', sleep: '😴 এখনই ঘুমাতে যান', sub: '🔔 FACTOMIND 3D BANGLA', brand: 'FACTOMIND 3D BANGLA', pre: 'ঘুমানোর আগে ফলো করুন 👇', capSize: 78,
   },
 };
 type L = (typeof TXT)['en'];
@@ -104,7 +104,7 @@ export const NoSleep: React.FC<{lang?: 'en' | 'bn'}> = ({lang = 'en'}) => {
       {shot.three === 'flush' && <Big text={L.waste} sub={L.wasteSub} color="#5fd4ff" sl={sl} />}
       {shot.three === 'outro' && <Outro sl={sl} L={L} />}
       {L.note[idx] && <Note text={L.note[idx]} />}
-      <div style={{position: 'absolute', top: 44, left: 44, fontSize: 28, color: 'rgba(255,255,255,0.8)', letterSpacing: 2}}>FACTOMIND 3D</div>
+      <div style={{position: 'absolute', top: 44, left: 44, fontSize: 28, color: 'rgba(255,255,255,0.8)', letterSpacing: 2}}>{L.brand}</div>
       <Captions ms={sec * 1000} caps={CAPS[lang]} size={L.capSize} />
       <div style={{position: 'absolute', bottom: 0, left: 0, height: 12, width: `${(frame / durationInFrames) * 100}%`, background: 'linear-gradient(90deg,#5fd4ff,#ff4a4a)'}} />
       <Audio src={staticFile(`nosleep/${lang}/mix.wav`)} />
@@ -187,9 +187,31 @@ const Outro: React.FC<{sl: number; L: L}> = ({sl, L}) => {
         <div style={{fontSize: 190, color: 'white', lineHeight: 1, ...stroke(6)}}>{L.days(L.num(days))}</div>
         <div style={{fontSize: 40, color: 'rgba(255,255,255,0.85)', letterSpacing: L.capSize === 82 ? 3 : 0, marginTop: 10, ...stroke(3)}}>{L.daysSub}</div>
       </div>
+      {L.pre ? (
+        <FollowFirst sl={sl} L={L} />
+      ) : (
       <div style={{position: 'absolute', top: 1270, left: 130, right: 130, padding: '24px 36px', textAlign: 'center', opacity: b, transform: `translateY(${(1 - b) * 40}px)`, ...glass}}>
         <div style={{fontSize: 60, color: 'white'}}>{L.sleep}</div>
-        <div style={{display: 'inline-block', marginTop: 14, padding: '8px 28px', borderRadius: 14, background: '#ff0033', color: 'white', fontSize: 36}}>{L.sub}</div>
+        <div style={{display: 'inline-block', marginTop: 14, padding: '8px 28px', borderRadius: 14, background: '#ff0033', color: 'white', fontSize: L.sub.length > 30 ? 32 : 36, whiteSpace: 'nowrap'}}>{L.sub}</div>
+      </div>
+      )}
+    </>
+  );
+};
+
+// Bangla outro: "follow before you sleep" first, then "go to sleep now".
+const FollowFirst: React.FC<{sl: number; L: L}> = ({sl, L}) => {
+  const a = ramp(sl, 2.2, 2.6);
+  const p = ramp(sl, 2.5, 2.9);
+  const pop = 0.6 + 0.4 * p + 0.12 * Math.sin(Math.PI * p);
+  const beat = sl > 2.9 ? 1 + 0.04 * Math.max(0, Math.sin((sl - 2.9) * 7)) : 1;
+  const z = ramp(sl, 3.5, 3.9);
+  return (
+    <>
+      <div style={{position: 'absolute', top: 1180, left: 90, right: 90, padding: '24px 30px 26px', textAlign: 'center', opacity: a, transform: `translateY(${(1 - a) * 40}px)`, ...glass}}>
+        <div style={{fontSize: 56, color: '#ffd84a', ...stroke(3)}}>{L.pre}</div>
+        <div style={{display: 'inline-block', marginTop: 16, padding: '12px 34px', borderRadius: 18, background: '#ff0033', color: 'white', fontSize: 46, whiteSpace: 'nowrap', letterSpacing: 1, transform: `scale(${pop * beat})`, boxShadow: `0 0 ${30 + 30 * (beat - 1) * 25}px rgba(255,0,51,0.7)`, opacity: p}}>{L.sub}</div>
+        <div style={{marginTop: 18, height: 64 * z, overflow: 'hidden', fontSize: 52, color: 'white', opacity: z, transform: `scale(${0.85 + 0.15 * z})`}}>{L.sleep}</div>
       </div>
     </>
   );

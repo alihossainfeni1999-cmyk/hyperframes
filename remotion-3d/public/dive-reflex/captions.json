@@ -1,0 +1,856 @@
+[
+{
+"text": "Put",
+"startMs": 0,
+"endMs": 60,
+"timestampMs": -54,
+"confidence": 1
+},
+{
+"text": " your",
+"startMs": 40,
+"endMs": 200,
+"timestampMs": 110,
+"confidence": 1
+},
+{
+"text": " face",
+"startMs": 200,
+"endMs": 600,
+"timestampMs": 360,
+"confidence": 1
+},
+{
+"text": " in",
+"startMs": 600,
+"endMs": 760,
+"timestampMs": 660,
+"confidence": 1
+},
+{
+"text": " cold",
+"startMs": 760,
+"endMs": 1160,
+"timestampMs": 920,
+"confidence": 1
+},
+{
+"text": " water...",
+"startMs": 1160,
+"endMs": 1890,
+"timestampMs": 1485,
+"confidence": 1
+},
+{
+"text": " and",
+"startMs": 1890,
+"endMs": 2050,
+"timestampMs": 1930,
+"confidence": 1
+},
+{
+"text": " your",
+"startMs": 2050,
+"endMs": 2210,
+"timestampMs": 2090,
+"confidence": 1
+},
+{
+"text": " heart",
+"startMs": 2210,
+"endMs": 2690,
+"timestampMs": 2410,
+"confidence": 1
+},
+{
+"text": " slows",
+"startMs": 2690,
+"endMs": 3090,
+"timestampMs": 2850,
+"confidence": 1
+},
+{
+"text": " down.",
+"startMs": 3090,
+"endMs": 3746,
+"timestampMs": 3330,
+"confidence": 1
+},
+{
+"text": " On",
+"startMs": 3746,
+"endMs": 3986,
+"timestampMs": 3786,
+"confidence": 1
+},
+{
+"text": " purpose.",
+"startMs": 3986,
+"endMs": 4834,
+"timestampMs": 4347,
+"confidence": 1
+},
+{
+"text": " Nerves",
+"startMs": 4834,
+"endMs": 5194,
+"timestampMs": 4994,
+"confidence": 1
+},
+{
+"text": " in",
+"startMs": 5194,
+"endMs": 5314,
+"timestampMs": 5214,
+"confidence": 1
+},
+{
+"text": " your",
+"startMs": 5314,
+"endMs": 5474,
+"timestampMs": 5354,
+"confidence": 1
+},
+{
+"text": " face",
+"startMs": 5474,
+"endMs": 5954,
+"timestampMs": 5634,
+"confidence": 1
+},
+{
+"text": " send",
+"startMs": 5954,
+"endMs": 6194,
+"timestampMs": 6034,
+"confidence": 1
+},
+{
+"text": " an",
+"startMs": 6194,
+"endMs": 6514,
+"timestampMs": 6234,
+"confidence": 1
+},
+{
+"text": " alarm",
+"startMs": 6514,
+"endMs": 6914,
+"timestampMs": 6634,
+"confidence": 1
+},
+{
+"text": " straight",
+"startMs": 6914,
+"endMs": 7274,
+"timestampMs": 7074,
+"confidence": 1
+},
+{
+"text": " to",
+"startMs": 7274,
+"endMs": 7394,
+"timestampMs": 7294,
+"confidence": 1
+},
+{
+"text": " your",
+"startMs": 7394,
+"endMs": 7554,
+"timestampMs": 7434,
+"confidence": 1
+},
+{
+"text": " brainstem.",
+"startMs": 7554,
+"endMs": 8400,
+"timestampMs": 7874,
+"confidence": 1
+},
+{
+"text": " It",
+"startMs": 8400,
+"endMs": 8560,
+"timestampMs": 8440,
+"confidence": 1
+},
+{
+"text": " fires",
+"startMs": 8560,
+"endMs": 8960,
+"timestampMs": 8720,
+"confidence": 1
+},
+{
+"text": " back",
+"startMs": 8960,
+"endMs": 9280,
+"timestampMs": 9080,
+"confidence": 1
+},
+{
+"text": " through",
+"startMs": 9280,
+"endMs": 9480,
+"timestampMs": 9360,
+"confidence": 1
+},
+{
+"text": " the",
+"startMs": 9480,
+"endMs": 9600,
+"timestampMs": 9500,
+"confidence": 1
+},
+{
+"text": " vagus",
+"startMs": 9600,
+"endMs": 10080,
+"timestampMs": 9800,
+"confidence": 1
+},
+{
+"text": " nerve,",
+"startMs": 10080,
+"endMs": 10560,
+"timestampMs": 10280,
+"confidence": 1
+},
+{
+"text": " and",
+"startMs": 10560,
+"endMs": 10720,
+"timestampMs": 10600,
+"confidence": 1
+},
+{
+"text": " your",
+"startMs": 10720,
+"endMs": 10880,
+"timestampMs": 10760,
+"confidence": 1
+},
+{
+"text": " heartbeat",
+"startMs": 10880,
+"endMs": 11360,
+"timestampMs": 11080,
+"confidence": 1
+},
+{
+"text": " can",
+"startMs": 11360,
+"endMs": 11600,
+"timestampMs": 11440,
+"confidence": 1
+},
+{
+"text": " drop",
+"startMs": 11600,
+"endMs": 11960,
+"timestampMs": 11720,
+"confidence": 1
+},
+{
+"text": " by",
+"startMs": 11960,
+"endMs": 12160,
+"timestampMs": 12020,
+"confidence": 1
+},
+{
+"text": " ten",
+"startMs": 12160,
+"endMs": 12400,
+"timestampMs": 12240,
+"confidence": 1
+},
+{
+"text": " to",
+"startMs": 12400,
+"endMs": 12800,
+"timestampMs": 12520,
+"confidence": 1
+},
+{
+"text": " twenty-five",
+"startMs": 12800,
+"endMs": 13440,
+"timestampMs": 13040,
+"confidence": 1
+},
+{
+"text": " percent.",
+"startMs": 13440,
+"endMs": 14157,
+"timestampMs": 13720,
+"confidence": 1
+},
+{
+"text": " Blood",
+"startMs": 14157,
+"endMs": 14397,
+"timestampMs": 14237,
+"confidence": 1
+},
+{
+"text": " vessels",
+"startMs": 14397,
+"endMs": 14797,
+"timestampMs": 14557,
+"confidence": 1
+},
+{
+"text": " in",
+"startMs": 14797,
+"endMs": 14957,
+"timestampMs": 14837,
+"confidence": 1
+},
+{
+"text": " your",
+"startMs": 14957,
+"endMs": 15117,
+"timestampMs": 14997,
+"confidence": 1
+},
+{
+"text": " arms",
+"startMs": 15117,
+"endMs": 15397,
+"timestampMs": 15237,
+"confidence": 1
+},
+{
+"text": " and",
+"startMs": 15397,
+"endMs": 15517,
+"timestampMs": 15417,
+"confidence": 1
+},
+{
+"text": " legs",
+"startMs": 15517,
+"endMs": 15997,
+"timestampMs": 15677,
+"confidence": 1
+},
+{
+"text": " squeeze",
+"startMs": 15997,
+"endMs": 16557,
+"timestampMs": 16237,
+"confidence": 1
+},
+{
+"text": " shut,",
+"startMs": 16557,
+"endMs": 17197,
+"timestampMs": 16837,
+"confidence": 1
+},
+{
+"text": " rerouting",
+"startMs": 17197,
+"endMs": 17837,
+"timestampMs": 17477,
+"confidence": 1
+},
+{
+"text": " oxygen-rich",
+"startMs": 17837,
+"endMs": 18637,
+"timestampMs": 18197,
+"confidence": 1
+},
+{
+"text": " blood",
+"startMs": 18637,
+"endMs": 18957,
+"timestampMs": 18757,
+"confidence": 1
+},
+{
+"text": " to",
+"startMs": 18957,
+"endMs": 19117,
+"timestampMs": 18997,
+"confidence": 1
+},
+{
+"text": " your",
+"startMs": 19117,
+"endMs": 19277,
+"timestampMs": 19157,
+"confidence": 1
+},
+{
+"text": " heart",
+"startMs": 19277,
+"endMs": 19677,
+"timestampMs": 19437,
+"confidence": 1
+},
+{
+"text": " and",
+"startMs": 19677,
+"endMs": 19837,
+"timestampMs": 19717,
+"confidence": 1
+},
+{
+"text": " brain.",
+"startMs": 19837,
+"endMs": 20462,
+"timestampMs": 20101,
+"confidence": 1
+},
+{
+"text": " Your",
+"startMs": 20462,
+"endMs": 20702,
+"timestampMs": 20542,
+"confidence": 1
+},
+{
+"text": " spleen",
+"startMs": 20702,
+"endMs": 21182,
+"timestampMs": 20902,
+"confidence": 1
+},
+{
+"text": " contracts,",
+"startMs": 21182,
+"endMs": 22142,
+"timestampMs": 21622,
+"confidence": 1
+},
+{
+"text": " pushing",
+"startMs": 22142,
+"endMs": 22382,
+"timestampMs": 22222,
+"confidence": 1
+},
+{
+"text": " a",
+"startMs": 22382,
+"endMs": 22462,
+"timestampMs": 22402,
+"confidence": 1
+},
+{
+"text": " reserve",
+"startMs": 22462,
+"endMs": 22942,
+"timestampMs": 22662,
+"confidence": 1
+},
+{
+"text": " of",
+"startMs": 22942,
+"endMs": 23102,
+"timestampMs": 22982,
+"confidence": 1
+},
+{
+"text": " red",
+"startMs": 23102,
+"endMs": 23342,
+"timestampMs": 23182,
+"confidence": 1
+},
+{
+"text": " blood",
+"startMs": 23342,
+"endMs": 23582,
+"timestampMs": 23422,
+"confidence": 1
+},
+{
+"text": " cells",
+"startMs": 23582,
+"endMs": 23982,
+"timestampMs": 23742,
+"confidence": 1
+},
+{
+"text": " into",
+"startMs": 23982,
+"endMs": 24142,
+"timestampMs": 24022,
+"confidence": 1
+},
+{
+"text": " your",
+"startMs": 24142,
+"endMs": 24302,
+"timestampMs": 24182,
+"confidence": 1
+},
+{
+"text": " bloodstream.",
+"startMs": 24302,
+"endMs": 25050,
+"timestampMs": 24625,
+"confidence": 1
+},
+{
+"text": " But",
+"startMs": 25050,
+"endMs": 25210,
+"timestampMs": 25090,
+"confidence": 1
+},
+{
+"text": " that",
+"startMs": 25210,
+"endMs": 25450,
+"timestampMs": 25290,
+"confidence": 1
+},
+{
+"text": " burning",
+"startMs": 25450,
+"endMs": 25850,
+"timestampMs": 25610,
+"confidence": 1
+},
+{
+"text": " urge",
+"startMs": 25850,
+"endMs": 26130,
+"timestampMs": 25970,
+"confidence": 1
+},
+{
+"text": " to",
+"startMs": 26130,
+"endMs": 26250,
+"timestampMs": 26150,
+"confidence": 1
+},
+{
+"text": " breathe?",
+"startMs": 26250,
+"endMs": 26988,
+"timestampMs": 26561,
+"confidence": 1
+},
+{
+"text": " It's",
+"startMs": 26988,
+"endMs": 27228,
+"timestampMs": 27068,
+"confidence": 1
+},
+{
+"text": " not",
+"startMs": 27228,
+"endMs": 27388,
+"timestampMs": 27268,
+"confidence": 1
+},
+{
+"text": " from",
+"startMs": 27388,
+"endMs": 27548,
+"timestampMs": 27428,
+"confidence": 1
+},
+{
+"text": " running",
+"startMs": 27548,
+"endMs": 27788,
+"timestampMs": 27628,
+"confidence": 1
+},
+{
+"text": " out",
+"startMs": 27788,
+"endMs": 27948,
+"timestampMs": 27828,
+"confidence": 1
+},
+{
+"text": " of",
+"startMs": 27948,
+"endMs": 28068,
+"timestampMs": 27988,
+"confidence": 1
+},
+{
+"text": " oxygen.",
+"startMs": 28068,
+"endMs": 28729,
+"timestampMs": 28328,
+"confidence": 1
+},
+{
+"text": " It's",
+"startMs": 28729,
+"endMs": 29129,
+"timestampMs": 28849,
+"confidence": 1
+},
+{
+"text": " carbon",
+"startMs": 29129,
+"endMs": 29369,
+"timestampMs": 29209,
+"confidence": 1
+},
+{
+"text": " dioxide",
+"startMs": 29369,
+"endMs": 30089,
+"timestampMs": 29689,
+"confidence": 1
+},
+{
+"text": " building",
+"startMs": 30089,
+"endMs": 30409,
+"timestampMs": 30209,
+"confidence": 1
+},
+{
+"text": " up",
+"startMs": 30409,
+"endMs": 30569,
+"timestampMs": 30449,
+"confidence": 1
+},
+{
+"text": " in",
+"startMs": 30569,
+"endMs": 30649,
+"timestampMs": 30589,
+"confidence": 1
+},
+{
+"text": " your",
+"startMs": 30649,
+"endMs": 30809,
+"timestampMs": 30689,
+"confidence": 1
+},
+{
+"text": " blood.",
+"startMs": 30809,
+"endMs": 31497,
+"timestampMs": 31028,
+"confidence": 1
+},
+{
+"text": " Soon,",
+"startMs": 31497,
+"endMs": 32057,
+"timestampMs": 31737,
+"confidence": 1
+},
+{
+"text": " your",
+"startMs": 32057,
+"endMs": 32297,
+"timestampMs": 32137,
+"confidence": 1
+},
+{
+"text": " diaphragm",
+"startMs": 32297,
+"endMs": 32857,
+"timestampMs": 32537,
+"confidence": 1
+},
+{
+"text": " starts",
+"startMs": 32857,
+"endMs": 33177,
+"timestampMs": 32977,
+"confidence": 1
+},
+{
+"text": " to",
+"startMs": 33177,
+"endMs": 33417,
+"timestampMs": 33257,
+"confidence": 1
+},
+{
+"text": " spasm,",
+"startMs": 33417,
+"endMs": 34137,
+"timestampMs": 33737,
+"confidence": 1
+},
+{
+"text": " begging",
+"startMs": 34137,
+"endMs": 34617,
+"timestampMs": 34337,
+"confidence": 1
+},
+{
+"text": " for",
+"startMs": 34617,
+"endMs": 34777,
+"timestampMs": 34657,
+"confidence": 1
+},
+{
+"text": " air.",
+"startMs": 34777,
+"endMs": 35324,
+"timestampMs": 35011,
+"confidence": 1
+},
+{
+"text": " This",
+"startMs": 35324,
+"endMs": 35804,
+"timestampMs": 35484,
+"confidence": 1
+},
+{
+"text": " is",
+"startMs": 35804,
+"endMs": 35924,
+"timestampMs": 35844,
+"confidence": 1
+},
+{
+"text": " the",
+"startMs": 35924,
+"endMs": 36044,
+"timestampMs": 35944,
+"confidence": 1
+},
+{
+"text": " mammalian",
+"startMs": 36044,
+"endMs": 36764,
+"timestampMs": 36324,
+"confidence": 1
+},
+{
+"text": " dive",
+"startMs": 36764,
+"endMs": 37084,
+"timestampMs": 36884,
+"confidence": 1
+},
+{
+"text": " reflex.",
+"startMs": 37084,
+"endMs": 38044,
+"timestampMs": 37524,
+"confidence": 1
+},
+{
+"text": " The",
+"startMs": 38044,
+"endMs": 38244,
+"timestampMs": 38084,
+"confidence": 1
+},
+{
+"text": " same",
+"startMs": 38244,
+"endMs": 38444,
+"timestampMs": 38304,
+"confidence": 1
+},
+{
+"text": " survival",
+"startMs": 38444,
+"endMs": 38924,
+"timestampMs": 38644,
+"confidence": 1
+},
+{
+"text": " system",
+"startMs": 38924,
+"endMs": 39484,
+"timestampMs": 39124,
+"confidence": 1
+},
+{
+"text": " seals",
+"startMs": 39484,
+"endMs": 39884,
+"timestampMs": 39644,
+"confidence": 1
+},
+{
+"text": " and",
+"startMs": 39884,
+"endMs": 40124,
+"timestampMs": 39964,
+"confidence": 1
+},
+{
+"text": " whales",
+"startMs": 40124,
+"endMs": 40524,
+"timestampMs": 40284,
+"confidence": 1
+},
+{
+"text": " rely",
+"startMs": 40524,
+"endMs": 40924,
+"timestampMs": 40684,
+"confidence": 1
+},
+{
+"text": " on.",
+"startMs": 40924,
+"endMs": 41234,
+"timestampMs": 41059,
+"confidence": 1
+},
+{
+"text": " And",
+"startMs": 41234,
+"endMs": 41354,
+"timestampMs": 41254,
+"confidence": 1
+},
+{
+"text": " it's",
+"startMs": 41354,
+"endMs": 41714,
+"timestampMs": 41434,
+"confidence": 1
+},
+{
+"text": " still",
+"startMs": 41714,
+"endMs": 41994,
+"timestampMs": 41814,
+"confidence": 1
+},
+{
+"text": " wired",
+"startMs": 41994,
+"endMs": 42554,
+"timestampMs": 42154,
+"confidence": 1
+},
+{
+"text": " inside",
+"startMs": 42554,
+"endMs": 42874,
+"timestampMs": 42674,
+"confidence": 1
+},
+{
+"text": " you.",
+"startMs": 42874,
+"endMs": 43524,
+"timestampMs": 43074,
+"confidence": 1
+}
+]

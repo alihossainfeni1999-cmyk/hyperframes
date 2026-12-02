@@ -100,7 +100,7 @@ registerShot('s21', { draw(g, t, info) {
 
 // s22 — now the bus is doing 1500 km/h
 registerShot('s22', { draw(g, t, info) {
-  const cam = { z: 1.0, x: 900 * t };
+  const cam = { z: 1.0, x: 200 * t };
   const { GY, M } = street(g, t, cam);
   layer(g, { z: 1 }, 1, (g) => { const bx = E.W * 0.42, by = GY - 20; rr(g, bx - 280, by - 230, 560, 210, 26); g.fillStyle = '#c4462e'; g.fill(); for (let i = 0; i < 5; i++) { rr(g, bx - 250 + i * 100, by - 205, 80, 70, 8); g.fillStyle = alpha(M.practical, 0.75); g.fill(); } circle(g, bx - 170, by - 15, 38, '#0e0c14'); circle(g, bx + 170, by - 15, 38, '#0e0c14'); glow(g, bx + 280, by - 70, 90, M.practical, 0.7);
     for (let i = 0; i < 14; i++) seg(g, [[bx - 320 - i * 40 - (t * 3000 + i * 97) % 300, by - 220 + i * 15], [bx - 520 - i * 40 - (t * 3000 + i * 97) % 300, by - 220 + i * 15]], 3, alpha('#ffffff', 0.35)); });

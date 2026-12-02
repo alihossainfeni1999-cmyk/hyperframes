@@ -9,7 +9,7 @@ import { globe, bn } from '../sets/common.js';
 import { YOU, DOC } from '../cast.js';
 
 const wt = (w, info, d = 0.3) => (wordTime(w, info.shot.start) ?? info.shot.start + d) - info.shot.start;
-const label = (g, str, x, y, a, color = S().ui.gold, size = V(64, 66)) => text(g, str, x, y, { size, color, font: FONTS.ui, weight: 900, stroke: 10, strokeColor: 'rgba(10,8,20,.85)', glow: 20, glowColor: alpha(color, 0.6), alpha: a });
+const label = (g, str, x, y, a, color = S().ui.gold, size = V(64, 52)) => text(g, str, x, y, { size, color, font: FONTS.ui, weight: 900, stroke: 10, strokeColor: 'rgba(10,8,20,.85)', glow: 20, glowColor: alpha(color, 0.6), alpha: a });
 
 // s37 — frozen Earth with the sun: 1 day = 1 year
 registerShot('s37', { draw(g, t, info) {
@@ -54,8 +54,8 @@ registerShot('s43', { draw(g, t, info) {
   g.setLineDash([10, 10]); ring(g, cx, cy, R, 2, alpha(c, 0.4)); g.setLineDash([]);
   g.strokeStyle = c; g.lineWidth = 5; g.beginPath(); g.ellipse(cx, cy, R * (1 + b), R * (1 - b * 0.3), 0, 0, Math.PI * 2); g.stroke();
   seg(g, [[cx - R * 1.3, cy], [cx + R * 1.3, cy]], 2, alpha(c, 0.5));
-  UI.dimension(g, t, { x1: cx + R, y1: cy - V(40, 40), x2: cx + R * (1 + b), y2: cy - V(40, 40), str: 'ফোলা অংশ', color: ui.gold, start: 1.2 });
-  UI.callout(g, t, { at: [cx, cy - R], to: [cx - R * 0.9, cy - R - 60], str: 'মেরু', start: 0.8 }); UI.callout(g, t, { at: [cx - R * (1 + b), cy], to: [cx - R * 1.45, cy + R * 0.6], str: 'বিষুবরেখা', start: 1.0 });
+  UI.dimension(g, t, { x1: cx + R, y1: cy - V(40, 40), x2: cx + R * (1 + b), y2: cy - V(40, 40), str: '', color: ui.gold, start: 1.2 }); text(g, 'ফোলা অংশ', E.vertical ? cx : cx + R * 1.5, E.vertical ? cy + R + 330 : cy - 40, { size: V(40, 50), color: ui.gold, font: FONTS.ui, weight: 800, alpha: ease.out(prog(t, 1.4, 1.8)) });
+  UI.callout(g, t, { at: [cx, cy - R], to: [cx - V(R * 0.9, 60), cy - R - V(60, 120)], str: 'মেরু', start: 0.8 }); UI.callout(g, t, { at: [cx - R * (1 + b), cy], to: [cx - V(R * 1.45, 40), cy + R * V(0.6, 1.4)], str: 'বিষুবরেখা', start: 1.0 });
 } });
 
 // s44 — ocean water held in the bulge
@@ -65,7 +65,7 @@ registerShot('s44', { draw(g, t, info) {
   const k = ease.out(prog(t, wt('পানি', info, 1) - 0.3, wt('পানি', info, 1) + 0.6)); g.fillStyle = alpha('#3a8ae0', 0.55 * k); g.fillRect(cx - R * 1.3, cy - R * 0.35, R * 2.6, R * 0.7); g.restore();
   g.strokeStyle = c; g.lineWidth = 5; g.beginPath(); g.ellipse(cx, cy, R * (1 + b), R * (1 - b * 0.3), 0, 0, Math.PI * 2); g.stroke();
   for (let i = 0; i < 6; i++) { const x = cx - R + i * R * 0.4 + Math.sin(t * 2 + i) * 8; g.strokeStyle = alpha('#cfe6ff', 0.6 * k); g.lineWidth = 3; g.beginPath(); g.arc(x, cy, 16, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
-  UI.callout(g, t, { at: [cx + R * 0.6, cy], to: [cx + R * 1.3, cy - R * 0.8], str: 'সমুদ্রের পানি', color: '#9fd0ff', start: wt('পানি', info, 1) });
+  UI.callout(g, t, { at: [cx + R * 0.6, cy], to: [cx + V(R * 1.3, 40), cy - R * V(0.8, 1.6)], str: 'সমুদ্রের পানি', color: '#9fd0ff', start: wt('পানি', info, 1) });
 } });
 
 // s45 — water flows to the poles
@@ -79,7 +79,7 @@ registerShot('s45', { draw(g, t, info) {
 registerShot('s46', { draw(g, t, info) {
   const cam = { z: 1.1 + 0.04 * t / info.dur };
   const { gx, gy, r } = space(g, t, cam, { rot: 0.34, oceanPoles: 1, night: 0.5 });
-  layer(g, cam, 1, (g) => { UI.callout(g, t, { at: [gx + r * 0.3, gy - r * 0.75], to: [gx + r * 1.1, gy - r * 1.0], str: 'উত্তরের সমুদ্র', color: '#9fd0ff', start: 0.3, size: V(40, 40) }); UI.callout(g, t, { at: [gx + r * 0.3, gy + r * 0.75], to: [gx + r * 1.1, gy + r * 1.0], str: 'দক্ষিণের সমুদ্র', color: '#9fd0ff', start: 0.6, size: V(40, 40) }); });
+  layer(g, cam, 1, (g) => { UI.callout(g, t, { at: [gx + r * 0.3, gy - r * 0.75], to: [gx + V(r * 1.1, 20), gy - r * V(1.0, 1.45)], str: 'উত্তরের সমুদ্র', color: '#9fd0ff', start: 0.3, size: V(40, 40) }); UI.callout(g, t, { at: [gx + r * 0.3, gy + r * 0.75], to: [gx + V(r * 1.1, 20), gy + r * V(1.0, 1.45)], str: 'দক্ষিণের সমুদ্র', color: '#9fd0ff', start: 0.6, size: V(40, 40) }); });
 } });
 
 // s47 — a dry continent belts the equator
@@ -87,7 +87,7 @@ registerShot('s47', { draw(g, t, info) {
   const cam = { z: 1.1 + 0.06 * t / info.dur, x: 30 * t };
   const { gx, gy, r } = space(g, t, cam, { rot: 0.36, oceanPoles: 1, night: 0.5 });
   layer(g, cam, 1, (g) => { const k = ease.out(prog(t, wt('মহাদেশ', info, 1.4) - 0.4, wt('মহাদেশ', info, 1.4))); g.save(); g.globalAlpha *= k; g.strokeStyle = S().ui.gold; g.lineWidth = 5; g.beginPath(); g.ellipse(gx, gy, r * 1.02, r * 0.3, 0, 0, Math.PI * 2); g.stroke(); g.restore();
-    UI.callout(g, t, { at: [gx - r * 0.6, gy], to: [gx - r * 1.3, gy + r * 0.8], str: 'এক বিশাল মহাদেশ', color: S().ui.gold, start: wt('মহাদেশ', info, 1.4) - 0.3, size: V(44, 42) }); });
+    UI.callout(g, t, { at: [gx - r * 0.6, gy], to: [gx - V(r * 1.3, 20), gy + r * V(0.8, 1.5)], str: 'এক বিশাল মহাদেশ', color: S().ui.gold, start: wt('মহাদেশ', info, 1.4) - 0.3, size: V(44, 42) }); });
 } });
 
 // s48 — lab: DOC by the globe model, thinking

@@ -74,7 +74,8 @@
    "bars": "none",
    "in": {
     "type": "cut"
-   }
+   },
+   "captions": false
   },
   {
    "id": "s07",
@@ -86,7 +87,8 @@
    "bars": null,
    "in": {
     "type": "cut"
-   }
+   },
+   "captions": false
   },
   {
    "id": "s08",
@@ -98,7 +100,8 @@
    "bars": "none",
    "in": {
     "type": "cut"
-   }
+   },
+   "captions": false
   },
   {
    "id": "s09",
@@ -134,7 +137,8 @@
    "bars": null,
    "in": {
     "type": "cut"
-   }
+   },
+   "captions": false
   },
   {
    "id": "s12",
@@ -147,7 +151,8 @@
    "in": {
     "type": "flash",
     "dur": 0.4
-   }
+   },
+   "captions": false
   },
   {
    "id": "s13",
@@ -269,7 +274,8 @@
    "bars": null,
    "in": {
     "type": "cut"
-   }
+   },
+   "captions": false
   },
   {
    "id": "s23",
@@ -294,7 +300,8 @@
    "bars": "none",
    "in": {
     "type": "cut"
-   }
+   },
+   "captions": false
   },
   {
    "id": "s25",
@@ -318,7 +325,8 @@
    "bars": "none",
    "in": {
     "type": "cut"
-   }
+   },
+   "captions": false
   },
   {
    "id": "s27",
@@ -414,7 +422,8 @@
    "bars": null,
    "in": {
     "type": "cut"
-   }
+   },
+   "captions": false
   },
   {
    "id": "s35",
@@ -451,7 +460,8 @@
    "bars": null,
    "in": {
     "type": "cut"
-   }
+   },
+   "captions": false
   },
   {
    "id": "s38",
@@ -463,7 +473,8 @@
    "bars": null,
    "in": {
     "type": "cut"
-   }
+   },
+   "captions": false
   },
   {
    "id": "s39",
@@ -475,7 +486,8 @@
    "bars": null,
    "in": {
     "type": "cut"
-   }
+   },
+   "captions": false
   },
   {
    "id": "s40",
@@ -523,7 +535,8 @@
    "bars": "none",
    "in": {
     "type": "cut"
-   }
+   },
+   "captions": false
   },
   {
    "id": "s44",
@@ -535,7 +548,8 @@
    "bars": "none",
    "in": {
     "type": "cut"
-   }
+   },
+   "captions": false
   },
   {
    "id": "s45",
@@ -559,7 +573,8 @@
    "bars": null,
    "in": {
     "type": "cut"
-   }
+   },
+   "captions": false
   },
   {
    "id": "s47",
@@ -571,7 +586,8 @@
    "bars": null,
    "in": {
     "type": "cut"
-   }
+   },
+   "captions": false
   },
   {
    "id": "s48",
@@ -596,7 +612,8 @@
    "bars": "none",
    "in": {
     "type": "cut"
-   }
+   },
+   "captions": false
   },
   {
    "id": "s50",
@@ -657,7 +674,8 @@
    "bars": null,
    "in": {
     "type": "cut"
-   }
+   },
+   "captions": false
   },
   {
    "id": "s55",
@@ -669,7 +687,8 @@
    "bars": "none",
    "in": {
     "type": "cut"
-   }
+   },
+   "captions": false
   },
   {
    "id": "s56",
@@ -681,7 +700,8 @@
    "bars": "none",
    "in": {
     "type": "cut"
-   }
+   },
+   "captions": false
   },
   {
    "id": "s57",
@@ -718,7 +738,8 @@
    "bars": null,
    "in": {
     "type": "cut"
-   }
+   },
+   "captions": false
   },
   {
    "id": "s60",
@@ -754,7 +775,8 @@
    "bars": "scope",
    "in": {
     "type": "cut"
-   }
+   },
+   "captions": false
   }
  ],
  "music": [

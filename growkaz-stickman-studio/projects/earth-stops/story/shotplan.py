@@ -76,6 +76,8 @@ PLAN = [
  ('এই ঘূর্ণনটাই আমাদের বাঁচিয়ে', 's62', 'rooftop', 'Pull back: final line glows over the sky, fade out', {'bars': 'scope'}),
 ]
 
+NOCAP = {'s06', 's07', 's08', 's11', 's12', 's13', 's22', 's24', 's26', 's34', 's37', 's38', 's39', 's43', 's44', 's46', 's47', 's49', 's54', 's55', 's56', 's59', 's62'}
+
 def find(phrase, after):
     toks = [clean(t) for t in phrase.split()]
     for i in range(after, len(W) - len(toks) + 1):
@@ -94,6 +96,7 @@ for n, (ph, sid, st, scene, extra) in enumerate(PLAN):
     shot = {'id': sid, 'start': round(starts[n], 3), 'end': round(end, 3), 'line': ' '.join(w['word'] for w in words[i0:i1]), 'scene': scene, 'set': st,
             'bars': extra.get('bars'), 'in': extra.get('in', {'type': 'cut'})}
     if 'captions' in extra: shot['captions'] = extra['captions']
+    if sid in NOCAP: shot['captions'] = False   # big on-screen text already shows these words
     shots.append(shot)
 music = [{'start': 0, 'end': shots[12]['start'], 'mood': 'wonder', 'intensity': 0.35},
          {'start': shots[12]['start'], 'end': shots[22]['start'], 'mood': 'tension', 'intensity': 0.55},

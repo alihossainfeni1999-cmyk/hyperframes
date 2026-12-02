@@ -24,7 +24,7 @@ registerShot('s24', { draw(g, t, info) {
   const ar = R + V(70, 80); ring(g, cx, cy, ar, 2, alpha(ui.gold, 0.25));
   for (let i = 0; i < 10; i++) { const a = t * 1.6 + i * Math.PI / 5; g.strokeStyle = ui.gold; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.arc(cx, cy, ar, a, a + 0.32); g.stroke();
     const ex = cx + Math.cos(a + 0.32) * ar, ey = cy + Math.sin(a + 0.32) * ar, ang = a + 0.32 + Math.PI / 2; poly(g, [[ex + Math.cos(ang) * 16, ey + Math.sin(ang) * 16], [ex + Math.cos(ang + 2.5) * 14, ey + Math.sin(ang + 2.5) * 14], [ex + Math.cos(ang - 2.5) * 14, ey + Math.sin(ang - 2.5) * 14]], ui.gold); }
-  UI.callout(g, t, { at: [cx + ar * 0.7, cy - ar * 0.7], to: [cx + ar + V(160, 40), cy - ar - 40], str: 'বায়ুমণ্ডল এখনো ঘুরছে', color: ui.gold, start: wt('বায়ুমণ্ডল', info, 0.3), size: V(42, 40) });
+  UI.callout(g, t, { at: [cx + ar * 0.7, cy - ar * 0.7], to: [cx + V(ar + 160, 20), cy - ar - V(40, 140)], str: 'বায়ুমণ্ডল এখনো ঘুরছে', color: ui.gold, start: wt('বায়ুমণ্ডল', info, 0.3), size: V(42, 40) });
   g.restore();
 } });
 

@@ -1,0 +1,23 @@
+{
+ "title": "যদি পৃথিবী ঘোরা থামিয়ে দেয়",
+ "aspect": "16:9",
+ "resolution": "1080p",
+ "fps": 24,
+ "style": "emerald",
+ "voiceover": "input/voiceover.mp3",
+ "script": "input/script.txt",
+ "duration": 175.491,
+ "captions": true,
+ "bars": null,
+ "fadeIn": 0.5,
+ "fadeOut": 0.8,
+ "music": {
+  "enabled": true,
+  "gainDb": -17
+ },
+ "sfx": {
+  "enabled": false,
+  "gainDb": -6
+ },
+ "loudness": -14
+}

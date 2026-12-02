@@ -31,7 +31,7 @@ for i, w in enumerate(words):
     cur.append(w)
     nxt = words[i + 1] if i + 1 < len(words) else None
     gap = nxt["start"] - w["end"] if nxt else 9
-    strong = re.search(r"[.?!…:;]['\"”’)]*$", w["word"]) or gap > 0.7
+    strong = re.search(r"[.?!…:;।]['\"”’)]*$", w["word"]) or gap > 0.7
     if strong or not nxt:
         phr.append(cur); cur = []
 def dur(p): return p[-1]["end"] - p[0]["start"]
@@ -45,7 +45,7 @@ for p in phr:
         q = stack.pop(0)
         if dur(q) <= a.max or len(q) < 4:
             out.append(q); continue
-        cands = [k for k in range(2, len(q) - 1) if re.search(r"[,–—]$", q[k - 1]["word"]) or q[k]["word"].lower() in ("and", "but", "then", "so", "because", "while", "when", "until", "which")]
+        cands = [k for k in range(2, len(q) - 1) if re.search(r"[,–—]$", q[k - 1]["word"]) or q[k]["word"].lower() in ("and", "but", "then", "so", "because", "while", "when", "until", "which", "আর", "কিন্তু", "তাহলে", "তাই", "ফলে", "মানে")]
         mid = q[0]["start"] + dur(q) / 2
         k = min(cands, key=lambda k: abs(q[k]["start"] - mid)) if cands else min(range(2, len(q) - 1), key=lambda k: abs(q[k]["start"] - mid))
         stack[:0] = [q[:k], q[k:]]

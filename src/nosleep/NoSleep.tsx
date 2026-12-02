@@ -16,12 +16,12 @@ const FONT = '"Inter Display", "Arial Black", sans-serif';
 type Cap = Caption & {line: number};
 const CAPS = {en: capEn as Cap[], bn: capBn as Cap[]};
 const bnNum = (n: number | string) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[+d]);
-const S = timeline.sections.en; // bn uses the same section times
+const SECTIONS = timeline.sections as Record<'en' | 'bn', number[]>;
 const HOURS = timeline.cues.hours;
 
 type Shot = {from: number; to: number; clip?: string; at?: number; three?: 'amy' | 'flush' | 'outro'; fx?: 'blackout' | 'halluc'};
 // global seconds; `at` = where to start inside the source clip
-export const SHOTS: Shot[] = [
+const makeShots = (S: number[]): Shot[] => [
   {from: 0, to: S[1], clip: 'v1', at: 0.2},
   {from: S[1], to: S[2], clip: 'v2', at: 0.4},
   {from: S[2], to: S[3], clip: 'v5', at: 0.8, fx: 'blackout'},
@@ -31,6 +31,7 @@ export const SHOTS: Shot[] = [
   {from: S[5], to: S[6], clip: 'v4', at: 0.0, fx: 'halluc'},
   {from: S[6], to: S[7], three: 'outro'},
 ];
+const SHOTS_BY = {en: makeShots(SECTIONS.en), bn: makeShots(SECTIONS.bn)};
 const HEAD_EN = ['WHAT IF YOU STOP SLEEPING?', '24 HOURS: LIKE BEING DRUNK', '36 HOURS: MICROSLEEPS', '48 HOURS: EMOTIONS OVERLOAD', '60 HOURS: NO BRAIN CLEANUP', '72 HOURS: HALLUCINATIONS', 'THE WORLD RECORD'];
 const NOTE_EN = [
   '',
@@ -63,6 +64,8 @@ export const NoSleep: React.FC<{lang?: 'en' | 'bn'}> = ({lang = 'en'}) => {
   const frame = useCurrentFrame();
   const {fps, width, height, durationInFrames} = useVideoConfig();
   const sec = frame / fps;
+  const S = SECTIONS[lang];
+  const SHOTS = SHOTS_BY[lang];
   let idx = S.findIndex((s, i) => sec >= s && sec < S[i + 1]);
   if (idx < 0) idx = 6;
   const local = sec - S[idx];

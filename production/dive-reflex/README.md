@@ -53,7 +53,16 @@ npx remotion render DiveReflex out/dive-raw.mp4 --gl=swangle --concurrency=4 --m
 tools/finish.sh ../../remotion-3d/out/dive-raw.mp4 ../../remotion-3d/public/dive-reflex/mix.wav output/factomind-dive-reflex-short.mp4
 ```
 
+Thumbnail + cover: render clean frames 300 and 1265 (`clean: true` prop hides HUD/captions), then
+`python3 tools/make_thumbnail.py f0300.jpg f1265.jpg output/`.
+
 Contact-sheet stills for QC: `node tools/stills.mjs <outDir> <frame> [frame…]`, run from `remotion-3d/`.
+
+## QC results (final MP4)
+- 1080×1920, 30 fps, 1320 frames, 44.0 s, H.264 High, AAC 48 kHz stereo, 61 MB
+- No black frames (blackdetect), no frozen frames >0.5 s (freezedetect), no silences >0.4 s
+- Loudness −13.9 LUFS integrated, −1.5 dBTP peak
+- Captions cross-checked against Whisper word timings (±0.1 s)
 
 ## Notes
 - Bloom is applied in FFmpeg (step 6). In-browser post-processing outputs black frames under software WebGL (SwiftShader).

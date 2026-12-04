@@ -1,5 +1,6 @@
 import { Composition } from "remotion";
 import { Video, videoSchemaDefaults } from "./Video";
+import { HeadRush } from "./headrush/HeadRush";
 
 const FPS = 30;
 const DURATION_SECONDS = 10;
@@ -26,6 +27,15 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={videoSchemaDefaults}
+      />
+      {/* Factomind 3D: "Why Do You See Stars When You Stand Up Fast?" (first 10 s test) */}
+      <Composition
+        id="HeadRushTest"
+        component={HeadRush}
+        durationInFrames={FPS * 10}
+        fps={FPS}
+        width={1080}
+        height={1920}
       />
     </>
   );

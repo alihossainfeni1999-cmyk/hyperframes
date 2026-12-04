@@ -1,6 +1,7 @@
 import { Composition } from "remotion";
 import { Video, videoSchemaDefaults } from "./Video";
 import { HeadRush } from "./headrush/HeadRush";
+import { HEADRUSH_FRAMES, HeadRushReal } from "./headrush/HeadRushReal";
 
 const FPS = 30;
 const DURATION_SECONDS = 10;
@@ -33,6 +34,15 @@ export const RemotionRoot: React.FC = () => {
         id="HeadRushTest"
         component={HeadRush}
         durationInFrames={FPS * 10}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      {/* Factomind 3D: full Short from AI stills + voiceover */}
+      <Composition
+        id="HeadRushShort"
+        component={HeadRushReal}
+        durationInFrames={HEADRUSH_FRAMES}
         fps={FPS}
         width={1080}
         height={1920}

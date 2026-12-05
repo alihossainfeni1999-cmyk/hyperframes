@@ -571,7 +571,7 @@ shot(38, 0, 1, (g, D) => {
   const S = person('shirin', c); const sm = sewingMachine(c); el('rect', { x: 700, y: 760, width: 460, height: 30, fill: '#6E5038' }, c); el('rect', { x: 720, y: 790, width: 24, height: 100, fill: '#5A402C' }, c); el('rect', { x: 1116, y: 790, width: 24, height: 100, fill: '#5A402C' }, c);
   const t = tag(c, 1530, 470, 'জামা সেলাই: ৳১৫০', '#7A5A2E');
   return (lt) => { cam(c, lt, D, 1.0, 1.08, 960, 600); set(sm.g, { transform: 'translate(930,760)' }); sm.update(lt);
-    pose(S, { x: 960, y: 890, mode: 'sit', chair: true, hands: { L: [-120, -250 + Math.sin(lt * 10) * 6], R: [60, -250] }, look: [-4, 6], tilt: 4, blink: B(lt, 1), smile: 0 }); t.show(D * 0.45, lt); };
+    pose(S, { x: 960, y: 955, mode: 'sit', hands: { L: [-120, -250 + Math.sin(lt * 10) * 6], R: [60, -250] }, look: [-4, 6], tilt: 4, blink: B(lt, 1), smile: 0 }); t.show(D * 0.45, lt); };
 });
 // ---------- line 39: Rafi hides ----------
 shot(39, 0, 1, (g, D) => {

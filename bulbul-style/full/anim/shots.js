@@ -23,8 +23,8 @@ shot(0, 0.6, 1, (g, D) => {
   const R = person('rafiq', c), M = person('mitu', c); table(c, 960, 700);
   const bill = el('g', { transform: 'translate(960,560)' }, c); const bi = el('g', {}, bill); el('rect', { x: -110, y: -70, width: 220, height: 140, rx: 10, fill: '#FBF8EE', stroke: '#3B302A', 'stroke-width': 4 }, bi); txt(bi, 0, -30, 'বিল', 30, '#3B302A', 400); txt(bi, 0, 20, '৳১২০০', 52, '#C0392B');
   return (lt) => { cam(c, lt, D, 1.0, 1.08, 960, 560);
-    pose(R, { x: 700, y: 980, mode: 'sit', hands: { L: [-20, -250], R: [60, -260] }, look: [8, 0], blink: B(lt, 1), open: say(lt, 0.5, 2.5) * 0.6, smile: 0.8 });
-    pose(M, { x: 1220, y: 990, mode: 'sit', hands: { L: [-60, -260], R: [20, -250] }, look: [-8, 0], tilt: -4, blink: B(lt, 2), open: say(lt, 2.0, 3.5) * 0.7, smile: 1 });
+    pose(R, { x: 560, y: 1000, mode: 'sit', chair: true, hands: { L: [-20, -250], R: [60, -260] }, look: [8, 0], blink: B(lt, 1), open: say(lt, 0.5, 2.5) * 0.6, smile: 0.8 });
+    pose(M, { x: 1360, y: 1000, mode: 'sit', chair: true, hands: { L: [-60, -260], R: [20, -250] }, look: [-8, 0], tilt: -4, blink: B(lt, 2), open: say(lt, 2.0, 3.5) * 0.7, smile: 1 });
     set(bi, { transform: `scale(${Math.max(0.001, pop(lt, D - 3.2))})` }); };
 });
 // ---------- line 1: tea, rickshaw, empty desk ----------
@@ -69,8 +69,8 @@ shot(2, 0, 1, (g, D) => {
   const b = bubble(c, 1260, 300, 'তুমি এত ভালো কেন?', 48, 'bl'); const th = thought(c, 520, 260, 'আমি আসলেই ভালো!', 44);
   const lamp = el('circle', { cx: 960, cy: 300, r: 700, fill: G.lamp, opacity: 0.6 }, c);
   return (lt) => { cam(c, lt, D, 1.0, 1.08, 960, 560);
-    pose(M, { x: 1100, y: 975, mode: 'sit', hands: { L: [-60, -250], R: [30, -230] }, look: [-8, 0], tilt: -5, blink: B(lt, 2), open: say(lt, 0.3, 2.0) * 0.7, smile: 1 });
-    pose(R, { x: 820, y: 975, mode: 'sit', hands: { L: [-40, -220], R: [40, -220] }, look: [6, -2], tilt: 4, blink: B(lt, 1), smile: lt > 2.2 ? 1 : 0.5, blush: ramp(lt, 2, 3) * 0.6 });
+    pose(M, { x: 1100, y: 872, mode: 'sit', chair: 'none', hands: { L: [-60, -250], R: [30, -230] }, look: [-8, 0], tilt: -5, blink: B(lt, 2), open: say(lt, 0.3, 2.0) * 0.7, smile: 1 });
+    pose(R, { x: 820, y: 872, mode: 'sit', chair: 'none', hands: { L: [-40, -220], R: [40, -220] }, look: [6, -2], tilt: 4, blink: B(lt, 1), smile: lt > 2.2 ? 1 : 0.5, blush: ramp(lt, 2, 3) * 0.6 });
     b.show(0.4, lt); th.show(4.2, lt); };
 });
 // ---------- line 3: salary lie + birthday phone ----------
@@ -214,8 +214,8 @@ shot(10, 0.46, 0.7, (g, D) => {
   [[-140], [140]].forEach(([dx]) => { el('ellipse', { cx: 960 + dx, cy: 704, rx: 90, ry: 20, fill: '#fff' }, c); el('ellipse', { cx: 960 + dx, cy: 694, rx: 66, ry: 18, fill: '#E7B04A' }, c); for (let i = 0; i < 5; i++) el('circle', { cx: 940 + dx + i * 10, cy: 690 - (i % 2) * 6, r: 6, fill: '#B5432F' }, c); });
   const t = tag(c, 960, 160, 'বিরিয়ানি', '#B5432F');
   return (lt) => { cam(c, lt, D, 1.0, 1.06, 960, 600);
-    pose(R, { x: 700, y: 980, mode: 'sit', hands: { R: [80, -250 - Math.max(0, Math.sin(lt * 3)) * 40], L: [-20, -250] }, look: [6, 2], blink: B(lt, 1), smile: 0.8, open: Math.max(0, Math.sin(lt * 3)) * 0.4 });
-    pose(M, { x: 1220, y: 990, mode: 'sit', hands: { L: [-80, -250], R: [20, -250] }, look: [-8, 0], blink: B(lt, 2), smile: 1, open: say(lt, 0.5, 2.0) * 0.5 });
+    pose(R, { x: 560, y: 1000, mode: 'sit', chair: true, hands: { R: [80, -250 - Math.max(0, Math.sin(lt * 3)) * 40], L: [-20, -250] }, look: [6, 2], blink: B(lt, 1), smile: 0.8, open: Math.max(0, Math.sin(lt * 3)) * 0.4 });
+    pose(M, { x: 1360, y: 1000, mode: 'sit', chair: true, hands: { L: [-80, -250], R: [20, -250] }, look: [-8, 0], blink: B(lt, 2), smile: 1, open: say(lt, 0.5, 2.0) * 0.5 });
     t.show(0.3, lt); };
 });
 shot(10, 0.7, 1, (g, D) => {
@@ -340,8 +340,8 @@ shot(19, 0.38, 1, (g, D) => {
   const pop2 = el('g', { transform: 'translate(1050,800)' }, c); el('path', { d: 'M-34,0 L34,0 L26,-80 L-26,-80 Z', fill: '#C0392B' }, pop2); for (let i = 0; i < 5; i++) el('circle', { cx: -22 + i * 11, cy: -86, r: 12, fill: '#FBF3DA' }, pop2);
   tint(c, '#000', 0.25); const q = caption(c, 'মোবাইলটা একবারও বাজে নাই', 960, 46);
   return (lt) => { set(cn.scr, { fill: ['#9FB8D8', '#D8B89F', '#B8D89F', '#D89FB8'][Math.floor(lt / 1.3) % 4] }); cam(c, lt, D, 1.0, 1.08, 960, 640);
-    pose(R, { x: 860, y: 1120, mode: 'sit', hands: { L: [-30, -230], R: [60, -230] }, look: [0, -6], blink: B(lt, 1), smile: 0.7, open: Math.abs(Math.sin(lt)) < 0.2 ? 0.5 : 0 });
-    pose(M, { x: 1100, y: 1120, mode: 'sit', hands: { L: [-80, -240], R: [40, -220] }, look: [0, -6], tilt: -6, blink: B(lt, 2), smile: 1, open: Math.abs(Math.sin(lt * 1.2 + 1)) < 0.2 ? 0.6 : 0 });
+    pose(R, { x: 860, y: 1040, mode: 'sit', chair: true, hands: { L: [-30, -230], R: [60, -230] }, look: [0, -6], blink: B(lt, 1), smile: 0.7, open: Math.abs(Math.sin(lt)) < 0.2 ? 0.5 : 0 });
+    pose(M, { x: 1100, y: 1040, mode: 'sit', chair: true, hands: { L: [-80, -240], R: [40, -220] }, look: [0, -6], tilt: -6, blink: B(lt, 2), smile: 1, open: Math.abs(Math.sin(lt * 1.2 + 1)) < 0.2 ? 0.6 : 0 });
     q.show(D * 0.45, D - 0.2, lt); };
 });
 // ---------- line 20: return bus "your Abba is busy" ----------
@@ -570,7 +570,7 @@ shot(38, 0, 1, (g, D) => {
   const S = person('shirin', c); const sm = sewingMachine(c); el('rect', { x: 700, y: 760, width: 460, height: 30, fill: '#6E5038' }, c); el('rect', { x: 720, y: 790, width: 24, height: 100, fill: '#5A402C' }, c); el('rect', { x: 1116, y: 790, width: 24, height: 100, fill: '#5A402C' }, c);
   const t = tag(c, 1530, 470, 'জামা সেলাই: ৳১৫০', '#7A5A2E');
   return (lt) => { cam(c, lt, D, 1.0, 1.08, 960, 600); set(sm.g, { transform: 'translate(930,760)' }); sm.update(lt);
-    pose(S, { x: 960, y: 980, mode: 'sit', hands: { L: [-120, -250 + Math.sin(lt * 10) * 6], R: [60, -250] }, look: [-4, 6], tilt: 4, blink: B(lt, 1), smile: 0 }); t.show(D * 0.45, lt); };
+    pose(S, { x: 960, y: 890, mode: 'sit', chair: true, hands: { L: [-120, -250 + Math.sin(lt * 10) * 6], R: [60, -250] }, look: [-4, 6], tilt: 4, blink: B(lt, 1), smile: 0 }); t.show(D * 0.45, lt); };
 });
 // ---------- line 39: Rafi hides ----------
 shot(39, 0, 1, (g, D) => {
@@ -626,7 +626,7 @@ shot(43, 0, 0.55, (g, D) => {
   const b = bubble(c, 1300, 230, 'রাফির আব্বা হিসাবে আপনার জায়গা আছে।', 38, 'bl');
   return (lt) => { set(r.flame, { ry: 18 * (1 + 0.1 * Math.sin(lt * 23)) }); cam(c, lt, D, 1.0, 1.06, 960, 600);
     pose(S, { x: 1200, y: 900, mode: 'sit', floor: 180, hands: { L: [-30, -215], R: [30, -215] }, look: [-4, 0], blink: B(lt, 2), open: say(lt, 0.3, D - 0.3) * 0.5, smile: -0.1 });
-    pose(K, { x: 1400, y: 880, mode: 'sit', floor: 120, hands: { L: [-30, -200], R: [30, -200] }, closed: true, smile: 0 });
+    pose(K, { x: 1400, y: 880, mode: 'sit', floor: 180, hands: { L: [-30, -200], R: [30, -200] }, closed: true, smile: 0 });
     pose(R, { x: 820, y: 920, mode: 'sit', floor: 50, hands: { L: [-30, -230], R: [30, -230] }, look: [8, 2], blink: B(lt, 1), smile: -0.7, brow: 1 }); b.show(0.4, lt); };
 });
 shot(43, 0.55, 1, (g, D) => {

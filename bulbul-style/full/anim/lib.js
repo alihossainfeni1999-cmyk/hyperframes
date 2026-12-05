@@ -162,19 +162,31 @@ const line = (l, A, B) => set(l, { x1: A[0], y1: A[1], x2: B[0], y2: B[1] });
 function pose(P, o) {
   const k = P.k;
   set(P.root, { transform: `translate(${o.x},${o.y}) rotate(${o.rot || 0}) scale(${(o.s || 1) * k.scale})` });
-  set(P.inner, { transform: `translate(0,${-(o.bob || 0)}) rotate(${o.lean || 0} 0 -200)` });
   const mode = o.mode || 'stand';
+  // sit styles: chair (o.chair: body drops onto a seat), cross-legged on the floor (floor<=140), legs dangling off furniture (bed/chouki)
+  const chair = mode === 'sit' && o.chair;
+  const cross = mode === 'sit' && !chair && o.floor != null && o.floor <= 140;
+  const fl0 = chair ? 112 : (o.floor || 200);
+  const drop = chair ? 200 - fl0 : cross ? 200 - fl0 : 0;
+  set(P.inner, { transform: `translate(0,${drop - (o.bob || 0)}) rotate(${o.lean || 0} 0 -200)` });
+  if (mode === 'sit' && chair && o.chair !== 'none') {
+    if (!P.chair) { P.chair = el('g', {}, P.inner); P.inner.insertBefore(P.chair, P.inner.firstChild); const cc = '#6E4E36', cd = '#563B28';
+      el('rect', { x: -84, y: -372, width: 168, height: 176, rx: 12, fill: cd }, P.chair); el('rect', { x: -104, y: -206, width: 208, height: 22, rx: 6, fill: cc }, P.chair);
+      [-90, 76].forEach(x => el('rect', { x, y: -186, width: 14, height: 98, fill: cd }, P.chair)); }
+    set(P.chair, { opacity: 1 });
+  } else if (P.chair) set(P.chair, { opacity: 0 });
   let footY = 0;
   P.legs.forEach(L => {
     const hip = [L.side * 22, -200]; let knee, foot;
-    if (mode === 'sit') { const fl = o.floor || 200; knee = [L.side * 34, -188]; foot = [L.side * 36, -200 + fl]; footY = -200 + fl; }
+    if (cross) { knee = [L.side * 84, -200 + fl0 - 22]; foot = [-L.side * 18, -200 + fl0 - 4]; footY = -200 + fl0; }
+    else if (mode === 'sit') { const fl = fl0; knee = [L.side * (chair ? 46 : 34), -186]; foot = [L.side * (chair ? 44 : 36), -200 + fl]; footY = -200 + fl; }
     else if (mode === 'walk') { const ph = (o.phase || 0) + (L.side > 0 ? Math.PI : 0); const lift = Math.max(0, Math.sin(ph)) * 26; foot = [L.side * 24 + Math.cos(ph) * 10, -lift]; knee = [L.side * 25, -100 - lift * 0.6]; }
     else { foot = [L.side * 26, 0]; knee = [L.side * 25, -100]; }
     line(L.th, hip, knee); line(L.sh, knee, foot); set(L.foot, { cx: foot[0] + L.side * 6, cy: foot[1] + 2 });
   });
-  set(P.shadow, { cy: footY + 3, opacity: o.rot ? 0 : 1 });
+  set(P.shadow, { cy: footY + 3, rx: cross ? 110 : 72, opacity: o.rot ? 0 : 1 });
   if (P.skirt) {
-    const by = mode === 'sit' ? -200 + (o.floor || 200) - 10 : -8; const w = mode === 'sit' ? 78 : 68;
+    const by = mode === 'sit' ? -200 + fl0 - (cross ? 2 : 10) : -8; const w = cross ? 104 : mode === 'sit' ? 80 : 68;
     const d = `M-46,-222 L46,-222 Q${w - 6},${(by - 222) / 2} ${w},${by} L${-w},${by} Q${-w + 6},${(by - 222) / 2} -46,-222 Z`;
     set(P.skirt, { d }); set(P.skirtBorder, { d: `M${-w + 2},${by - 6} L${w - 2},${by - 6}` });
     set(P.pleats, { d: `M-10,-200 L-16,${by} M6,-200 L4,${by} M20,-200 L26,${by}` });

@@ -31,6 +31,20 @@ if (args.mids) {
     await page.evaluate(t => window.seek(t), t);
     await page.screenshot({ path: path.join(DIR, 'stills', `t${String(t).padStart(5, '0')}.png`) });
   }
+} else if (args.sitonly) {
+  // re-render only frames belonging to scenes whose code poses someone sitting
+  const out = path.join(DIR, 'frames'); const p0 = await open();
+  const ranges = await p0.evaluate(() => scenes.filter(s => s.build.toString().includes("mode: 'sit'")).map(s => [s.start, s.end + XF])); await p0.close();
+  const fr = new Set(); for (const [a, b] of ranges) for (let f = Math.floor(a * FPS); f <= Math.ceil(b * FPS); f++) fr.add(f);
+  const list = [...fr].sort((a, b) => a - b); let done = 0; console.log('frames to redo', list.length);
+  await Promise.all(Array.from({ length: WORKERS }, async (_, w) => {
+    const page = await open();
+    for (let k = w; k < list.length; k += WORKERS) { const f = list[k];
+      await page.evaluate(t => window.seek(t), f / FPS);
+      await page.screenshot({ path: path.join(out, `${String(f).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 92 });
+      if (++done % 200 === 0) console.log(`${done}/${list.length}`); }
+  }));
+  console.log('frames', list.length);
 } else {
   const out = path.join(DIR, 'frames'); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
   const p0 = await open(); const dur = await p0.evaluate(() => window.DURATION); await p0.close();

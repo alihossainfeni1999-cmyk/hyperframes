@@ -178,7 +178,8 @@ function pose(P, o) {
   let footY = 0;
   P.legs.forEach(L => {
     const hip = [L.side * 22, -200]; let knee, foot;
-    if (cross) { knee = [L.side * 84, -200 + fl0 - 22]; foot = [-L.side * 18, -200 + fl0 - 4]; footY = -200 + fl0; }
+    if (o.feet) { foot = (L.side < 0 ? o.feet.L : o.feet.R); knee = ik(hip, foot, 100, 100, 1)[0]; footY = -200 + fl0; }
+    else if (cross) { knee = [L.side * 84, -200 + fl0 - 22]; foot = [-L.side * 18, -200 + fl0 - 4]; footY = -200 + fl0; }
     else if (mode === 'sit') { const fl = fl0; knee = [L.side * (chair ? 46 : 34), -186]; foot = [L.side * (chair ? 44 : 36), -200 + fl]; footY = -200 + fl; }
     else if (mode === 'walk') { const ph = (o.phase || 0) + (L.side > 0 ? Math.PI : 0); const lift = Math.max(0, Math.sin(ph)) * 26; foot = [L.side * 24 + Math.cos(ph) * 10, -lift]; knee = [L.side * 25, -100 - lift * 0.6]; }
     else { foot = [L.side * 26, 0]; knee = [L.side * 25, -100]; }

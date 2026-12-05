@@ -458,13 +458,13 @@ shot(29, 0, 1, (g, D) => {
   const c = layer(g); el('rect', { width: 1920, height: 1080, fill: '#1B2238' }, c); moon(c, 1500, 180, 44);
   const trees = el('g', {}, c); for (let k = 0; k < 2; k++) for (let i = 0; i < 9; i++) { const x = k * 1920 + i * 230; el('rect', { x: x - 8, y: 420, width: 16, height: 220, fill: '#141A2A' }, trees); el('circle', { cx: x, cy: 420, r: 90, fill: '#141A2A' }, trees); }
   el('rect', { y: 640, width: 1920, height: 440, fill: '#2A2A36' }, c); el('rect', { y: 760, width: 1920, height: 160, fill: '#3A3A44' }, c);
-  const vn = van(c); const A = person('amma', vn.g), S = person('shirin', vn.g), K = person('kashem', vn.g); const ln = el('g', { transform: 'translate(-250,-90)' }, vn.g); lantern(ln);
+  const vn = van(c); const S = person('shirin', vn.g), A = person('amma', vn.g), K = person('kashem', vn.g); const ln = el('g', { transform: 'translate(80,-84)' }, vn.g); lantern(ln);
   const glow = el('circle', { cx: 700, cy: 760, r: 500, fill: G.lamp, opacity: 0.5 }, c);
   const b = bubble(c, 520, 330, 'রফিক আইছে? রফিকরে খবর দিছস?', 40, 'br');
   return (lt) => { set(trees, { transform: `translate(${-((lt * 120) % 1920)},0)` }); vn.update(lt); cam(c, lt, D, 1.0, 1.06, 900, 640);
     set(vn.g, { transform: `translate(900,880)` }); set(glow, { cx: 700 });
-    pose(A, { x: -40, y: -96, rot: -90, s: 0.8, hands: { R: [16, -232], L: [-16, -232] }, closed: lt < D * 0.55, blink: 0.6, open: say(lt, D * 0.55, D - 0.5) * 0.4, smile: -0.6, brow: 1 });
-    pose(S, { x: -290, y: -62, s: 0.8, mode: 'sit', floor: 30, hands: { L: [40, -180], R: [90, -200] }, look: [8, 4], tilt: 8, blink: B(lt, 1), smile: -0.6, brow: 1, tears: 0.7, tt: lt });
+    pose(A, { x: 60, y: -96, rot: -90, s: 0.8, hands: { R: [16, -232], L: [-16, -232] }, closed: lt < D * 0.55, blink: 0.6, open: say(lt, D * 0.55, D - 0.5) * 0.4, smile: -0.6, brow: 1 });
+    pose(S, { x: -400, y: -78, s: 0.8, mode: 'sit', floor: 30, hands: { L: [40, -180], R: [90, -200] }, look: [8, 4], tilt: 8, blink: B(lt, 1), smile: -0.6, brow: 1, tears: 0.7, tt: lt });
     const a = lt * 340 * Math.PI / 180, pc = [19, -25], pr = 27;
     pose(K, { x: 160, y: -10, s: 0.8, mode: 'sit', lean: 8, feet: { L: [pc[0] - pr * Math.cos(a), pc[1] - pr * Math.sin(a)], R: [pc[0] + pr * Math.cos(a), pc[1] + pr * Math.sin(a)] }, hands: { L: [84, -238], R: [96, -244] }, look: [8, 0], blink: B(lt, 2), smile: -0.3, brow: 0.6 });
     b.show(D * 0.55, lt); };

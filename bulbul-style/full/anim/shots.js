@@ -462,7 +462,7 @@ shot(29, 0, 1, (g, D) => {
   const glow = el('circle', { cx: 700, cy: 760, r: 500, fill: G.lamp, opacity: 0.5 }, c);
   const b = bubble(c, 520, 330, 'রফিক আইছে? রফিকরে খবর দিছস?', 40, 'br');
   return (lt) => { set(trees, { transform: `translate(${-((lt * 120) % 1920)},0)` }); vn.update(lt); cam(c, lt, D, 1.0, 1.06, 900, 640);
-    set(vn.g, { transform: `translate(900,880)` }); set(glow, { cx: 700 });
+    set(vn.g, { transform: `translate(900,${880 - Math.abs(Math.sin(lt * 7)) * 4})` }); set(glow, { cx: 700 });
     pose(A, { x: 60, y: -96, rot: -90, s: 0.8, hands: { R: [16, -232], L: [-16, -232] }, closed: lt < D * 0.55, blink: 0.6, open: say(lt, D * 0.55, D - 0.5) * 0.4, smile: -0.6, brow: 1 });
     pose(S, { x: -400, y: -78, s: 0.8, mode: 'sit', floor: 30, hands: { L: [40, -180], R: [90, -200] }, look: [8, 4], tilt: 8, blink: B(lt, 1), smile: -0.6, brow: 1, tears: 0.7, tt: lt });
     const a = lt * 340 * Math.PI / 180, pc = [19, -25], pr = 27;
@@ -578,7 +578,7 @@ shot(39, 0, 1, (g, D) => {
   const c = layer(g); const v = villageDay(c); const R = person('rafiqSad', c), K = person('rafi', c), S = person('shirin', c);
   const q = caption(c, 'যেন অচেনা কোনো লোক', 960, 46);
   return (lt) => { v.update(lt); cam(c, lt, D, 1.0, 1.06, 960, 640); const hide = ramp(lt, 1.5, 3);
-    pose(R, { x: 700, y: 950, mode: 'sit', floor: 70, hands: { L: [-160, -280], R: [160, -280] }, look: [8, 0], blink: B(lt, 1), smile: lt < 2 ? 0.5 : -0.4, brow: lt > 2 ? 0.7 : 0 });
+    pose(R, { x: 700, y: 950, mode: 'sit', floor: 70, hands: { L: [-60, -180], R: [lerp(172, 70, ramp(lt, 1.8, 2.6)), lerp(-200, -185, ramp(lt, 1.8, 2.6))] }, look: [8, 0], blink: B(lt, 1), smile: lt < 2 ? 0.5 : -0.4, brow: lt > 2 ? 0.7 : 0 });
     pose(K, { x: lerp(1000, 1260, hide), y: 960, hands: { L: [-60, -200], R: [60, -200] }, look: [-8, 0], blink: B(lt, 3), smile: -0.3, brow: 0.4 });
     pose(S, { x: 1150, y: 940, hands: { L: [-30, -215], R: [30, -215] }, look: [-2, 0], blink: B(lt, 2), smile: -0.2 });
     q.show(D * 0.4, D - 0.2, lt); };
@@ -593,7 +593,7 @@ shot(40, 0.45, 1, (g, D) => {
   const c = layer(g); const v = villageDay(c); const R = person('rafiqSad', c), K = person('rafi', c); const nb = el('g', {}, c); schoolBag(nb, '#3E5C8A', false);
   const b = bubble(c, 1260, 380, 'থ্যাংক ইউ।', 44, 'bl');
   return (lt) => { v.update(lt); cam(c, lt, D, 1.0, 1.08, 960, 640); const give = ramp(lt, 0.4, 2.2);
-    pose(R, { x: 760, y: 950, mode: 'sit', floor: 70, hands: { R: [lerp(80, 160, give), -260], L: [-40, -220] }, look: [8, 0], blink: B(lt, 1), smile: 0.4 });
+    pose(R, { x: 760, y: 950, mode: 'sit', floor: 70, hands: { R: [lerp(80, 150, give), lerp(-200, -235, give)], L: [-50, -180] }, look: [8, 0], blink: B(lt, 1), smile: 0.4 });
     pose(K, { x: 1080, y: 960, hands: { L: [lerp(-60, -180, give), lerp(-200, -300, give)], R: [60, -200] }, look: [-6, 2], blink: B(lt, 3), open: say(lt, 3.2, 4.2) * 0.5, smile: 0 });
     const H = K.arms[0].H; set(nb, { transform: `translate(${lt < 2.2 ? 760 + lerp(80, 160, give) + 60 : 1080 + H[0] * 0.58},${lt < 2.2 ? 950 - 260 + 60 : 960 + H[1] * 0.58 + 40}) scale(0.4)` });
     b.show(3.2, lt); };
@@ -605,7 +605,7 @@ shot(41, 0, 1, (g, D) => {
   const b = bubble(c, 560, 300, 'আমারে মাফ কইরা দাও শিরিন...', 42, 'br');
   return (lt) => { set(r.flame, { ry: 18 * (1 + 0.1 * Math.sin(lt * 23)) }); cam(c, lt, D, 1.0, 1.1, 960, 600);
     pose(S, { x: 1200, y: 900, mode: 'sit', floor: 180, hands: { L: [-30, -215], R: [30, -215] }, look: [-2, 0], blink: B(lt, 2), smile: -0.1 });
-    pose(R, { x: 860, y: 920, mode: 'sit', floor: 50, hands: { L: [180, -300], R: [200, -290] }, tilt: -6, look: [8, -2], blink: B(lt, 1), open: say(lt, 1, D * 0.8) * 0.6, smile: -0.8, brow: 1, tears: 1, tt: lt });
+    pose(R, { x: 1000, y: 920, mode: 'sit', floor: 50, lean: 16, hands: { L: [110, -160], R: [140, -150] }, tilt: -6, look: [8, -2], blink: B(lt, 1), open: say(lt, 1, D * 0.8) * 0.6, smile: -0.8, brow: 1, tears: 1, tt: lt });
     b.show(1, lt); };
 });
 // ---------- line 42: "your number is still in my phone" ----------

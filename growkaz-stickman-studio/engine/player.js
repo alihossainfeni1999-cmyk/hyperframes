@@ -16,6 +16,13 @@ async function loadFonts() {
     ['Nunito', '800', 'nunito/files/nunito-latin-800-normal.woff2'], ['Nunito', '900', 'nunito/files/nunito-latin-900-normal.woff2'],
     ['Playfair Display', '900', 'playfair-display/files/playfair-display-latin-900-italic.woff2', 'italic']];
   for (const [fam, w, file, style] of F) { try { const ff = new FontFace(fam, `url(/node_modules/@fontsource/${file})`, { weight: w, style: style || 'normal' }); await ff.load(); document.fonts.add(ff); } catch (e) { console.log('font missing', fam, w); } }
+  // Bengali: Hind Siliguri is registered under every UI family name for the Bengali code points only,
+  // so any text() call with Bengali words renders proper conjuncts without changing the scenes.
+  const BN = 'U+0964-0965, U+0980-09FE, U+200C-200D, U+25CC';
+  const HS = (w) => `hind-siliguri/files/hind-siliguri-bengali-${w}-normal.woff2`;
+  const B = [['Fredoka', '600', HS(600)], ['Fredoka', '700', HS(700)], ['Nunito', '800', HS(700)], ['Nunito', '900', HS(700)],
+    ['Playfair Display', '900', HS(700), 'italic'], ['Hind Siliguri', '500', HS(500)], ['Hind Siliguri', '700', HS(700)]];
+  for (const [fam, w, file, style] of B) { try { const ff = new FontFace(fam, `url(/node_modules/@fontsource/${file})`, { weight: w, style: style || 'normal', unicodeRange: BN }); await ff.load(); document.fonts.add(ff); } catch (e) { console.log('bengali font missing', fam, w); } }
 }
 async function boot() {
   const cfg = await (await fetch(`${PROJ}/config.json`)).json();

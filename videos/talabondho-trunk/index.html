@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>তালাবন্ধ ট্রাঙ্কের রহস্য</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a production pack for one episode of a Bengali family-drama channel
+   IDEA the editor's shooting script: a 5-minute timeline strip on top, then numbered 10-second shots with hanging timecodes
+   PICTURE a full-width timeline of 30 ten-second cells, coloured by the five story acts, each cell jumping to its scene
+   COLOUR white ground, shutter green #2f6f62, red-oxide #8e3424, alta red #c8102e accent, turmeric and kantha blue for acts
+   TYPE Galada display + Hind Siliguri text
+   LAYOUT title and figures across the top, timeline full width beneath; story column, then scene list, then subtitles */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111513);--ink:light-dark(#1b1a18,#ecebe6);--soft:light-dark(#5d5a55,#a9a69f);--line:light-dark(#e4e1db,#2b302d);--card:light-dark(#ffffff,#181d1a);--code:light-dark(#f5f6f4,#0c0f0d);--alta:light-dark(#c8102e,#ff5a6e);--green:#2f6f62}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:20px}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Galada,"Hind Siliguri",serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,56px)}
+h2{font-size:clamp(28px,3.4vw,38px)}
+.lede{color:var(--soft);max-width:64ch;margin:8px 0 0}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 40px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.figs div{border-top:3px solid var(--green);padding-top:6px}
+.figs b{display:block;font-size:clamp(22px,2.6vw,30px);line-height:1.1;white-space:nowrap}
+.figs span{font-size:13px;color:var(--soft)}
+.tl{margin-top:28px}
+.acts{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px}
+.acts a{display:block;height:64px;border-radius:4px;background:var(--c);position:relative;text-decoration:none;color:#fff;font-size:12px;text-align:center;padding-top:42px;transition:transform .15s}
+.acts a:hover,.acts a:focus-visible{transform:translateY(-4px);outline:none;box-shadow:0 0 0 2px var(--ink)}
+.actnames{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px;margin-top:8px;font-size:13px}
+.actnames div{border-left:2px solid var(--c);padding-left:6px;line-height:1.3}
+.actnames b{display:block;font-size:14px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:4px}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:15px}
+.links a{color:var(--alta)}
+.story{max-width:70ch}
+.story p{margin:0 0 14px}
+.sc{display:grid;grid-template-columns:110px minmax(0,1fr);gap:0 24px;padding:22px 0;border-top:1px solid var(--line)}
+.time{font-weight:700;font-size:22px;line-height:1.1;white-space:nowrap}
+.time span{display:block;font-size:13px;font-weight:500;color:var(--soft);margin-top:4px}
+.time i{display:block;width:34px;height:6px;border-radius:3px;background:var(--c);margin-top:8px}
+.vis{font-weight:700;margin:0}
+.who{font-size:14px;color:var(--soft);margin:2px 0 8px}
+.vo{margin:0;padding:10px 14px;border-left:3px solid var(--alta);background:color-mix(in srgb,var(--alta) 6%,var(--bg));border-radius:0 8px 8px 0}
+.line{margin:8px 0 0;font-size:15px}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--green);font-weight:700;min-height:32px;display:flex;align-items:center}
+:root[data-theme=dark] summary{color:#7cc4b4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) summary{color:#7cc4b4}}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0 6px;font-weight:700;font-size:15px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre.srt{max-height:520px;overflow:auto}
+button{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--alta);background:transparent;color:var(--alta);cursor:pointer;white-space:nowrap}
+button:hover{background:var(--alta);color:#fff}
+button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.bar .btns{display:flex;flex-wrap:wrap;gap:8px}
+.tips{padding-left:1.2em;max-width:75ch;margin:12px 0 0}
+.tips li{margin-bottom:6px}
+.note{font-size:13px;color:var(--soft)}
+@media(max-width:900px){.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.acts a{height:44px;padding-top:0;font-size:0}.actnames{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}.actnames div{grid-column:auto!important}.sc{grid-template-columns:minmax(0,1fr)}.time{margin-bottom:8px}.time span,.time i{display:inline-block;margin:0 0 0 8px;vertical-align:middle}}
+@media(prefers-reduced-motion:reduce){.acts a{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="head">
+    <div>
+      <h1>তালাবন্ধ ট্রাঙ্কের রহস্য</h1>
+      <p class="lede">কিপটে শাশুড়ি মালতী দেবী রাতে চুপিচুপি একটা পুরোনো ট্রাঙ্ক খোলেন। পাড়ায় গুজব, ভেতরে লুকোনো সোনা। আসলে আছে ত্রিশ বছর আগের এক ত্যাগের গল্প। ৫ মিনিটের পুরো প্রোডাকশন প্যাক: গল্প, ৩০টি সিন, প্রম্পট আর সাবটাইটেল।</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+  <div class="tl" aria-label="৫ মিনিটের টাইমলাইন">
+    <div class="acts" id="acts"></div>
+    <div class="ticks"><span>০:০০</span><span>১:০০</span><span>২:০০</span><span>৩:০০</span><span>৪:০০</span><span>৫:০০</span></div>
+    <div class="actnames" id="actnames"></div>
+  </div>
+  <nav class="links"><a href="#story">পুরো গল্প</a><a href="#scenes">সিন-বাই-সিন ও প্রম্পট</a><a href="#srt">.srt সাবটাইটেল</a><a href="https://claude.ai/artifact/C6xFeX1Dj2GjQgDthJGjux">চরিত্রের রেফারেন্স শিট</a></nav>
+</div></header>
+
+<section class="band" id="story" style="padding-top:0"><div class="wrap">
+  <div class="bar"><h2>পুরো গল্প (ভয়েসওভার স্ক্রিপ্ট)</h2><div class="btns"><button data-copy="storytext">গল্প কপি</button></div></div>
+  <div class="story" id="storytext"></div>
+</div></section>
+
+<section class="band" id="scenes" style="padding-top:0"><div class="wrap">
+  <div class="bar"><h2>সিন-বাই-সিন তালিকা</h2><div class="btns"><button data-all="image">সব ছবির প্রম্পট কপি</button><button data-all="video">সব ভিডিও প্রম্পট কপি</button></div></div>
+  <p class="lede" style="margin-bottom:12px">প্রতিটি সিন ১০ সেকেন্ড। ছবির প্রম্পট দিয়ে আগে স্থির ছবি বানান, তারপর সেই ছবিকে প্রথম ফ্রেম বা রেফারেন্স হিসেবে দিয়ে ভিডিও প্রম্পট চালান। তাহলে চরিত্রের চেহারা সবচেয়ে বেশি এক থাকে।</p>
+  <div id="list"></div>
+</div></section>
+
+<section class="band" id="srt" style="padding-top:0"><div class="wrap">
+  <div class="bar"><h2>বাংলা .srt সাবটাইটেল</h2><div class="btns"><button data-copy="srttext">সাবটাইটেল কপি</button></div></div>
+  <p class="lede" style="margin-bottom:12px">প্রতিটি ১০ সেকেন্ডের সিনকে ৫ সেকেন্ডের দুটো লাইনে ভাগ করা হয়েছে, যাতে পড়তে সুবিধা হয়। কপি করে একটা টেক্সট ফাইলে পেস্ট করুন, নাম দিন <code>subtitles.srt</code> (UTF-8)।</p>
+  <pre class="srt" id="srttext"></pre>
+  <ul class="tips">
+    <li>অনেক ভিডিও মডেল বাংলা লেখা ঠিকমতো আঁকতে পারে না। ভিডিওতে ভুল অক্ষর দেখা গেলে প্রম্পট থেকে "Clean white Bengali subtitles at the bottom of the screen" অংশটা মুছে দিন, সাবটাইটেল পরে এডিটরে .srt থেকে বসান।</li>
+    <li>ফ্ল্যাশব্যাকের দুটি সিনে (২১, ২২) মালতী দেবীর বয়স কম দেখানো হয়েছে, তাই সেখানে আলাদা বিবরণ আছে।</li>
+    <li>টাকা দেখানোর জায়গায় পাসবই, খাম আর হিসাবের খাতা রাখা হয়েছে, যাতে সেফটি ফিল্টারে আটকে না যায়।</li>
+  </ul>
+</div></section>
+
+<script id="data" type="application/json">{
+ "title": "তালাবন্ধ ট্রাঙ্কের রহস্য",
+ "title_en": "The Secret of the Locked Trunk",
+ "words": 679,
+ "total": 300,
+ "scenes": [
+  {
+   "n": 1,
+   "t0": 0,
+   "t1": 10,
+   "bn": "গভীর রাত। অন্ধকার বারান্দা থেকে রিয়া দেখছে, শাশুড়ি চাবি দিয়ে পুরোনো টিনের ট্রাঙ্ক খুলছেন।",
+   "vo": "রাত তখন একটা। গোটা বাড়ি ঘুমিয়ে। হঠাৎ রিয়া দেখল, শাশুড়ি মালতী দেবী চুপিচুপি ঠাকুরঘরের পাশের পুরোনো ট্রাঙ্কটা খুলছেন।",
+   "a": "malati",
+   "chars": [
+    "মালতী দেবী",
+    "রিয়া"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the dark corridor of a modest old Bengali home at 1 a.m., beside a small prayer room.\nMalati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, kneels and quietly turns a key in an old black tin trunk, glancing over her shoulder,\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, watches from behind a half-open door, eyes wide with curiosity.\nSlow push-in camera.\nMysterious blue moonlight with a single warm oil-lamp glow, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the dark corridor of a modest old Bengali home at 1 a.m., beside a small prayer room.\nMalati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, kneels and quietly turns a key in an old black tin trunk, glancing over her shoulder,\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, watches from behind a half-open door, eyes wide with curiosity.\nSlow push-in camera.\nClean white Bengali subtitles at the bottom of the screen, mysterious blue moonlight with a single warm oil-lamp glow, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "মালতী দেবী"
+  },
+  {
+   "n": 2,
+   "t0": 10,
+   "t1": 20,
+   "bn": "মেঝে ক্যাঁচ করে ওঠে। মালতী দেবী ট্রাঙ্ক বন্ধ করে রেগে ঘুরে দাঁড়ান।",
+   "vo": "মেঝের কাঠ ক্যাঁচ করে উঠতেই মালতী দেবী ট্রাঙ্ক বন্ধ করে ঘুরে দাঁড়ালেন। রাগে গলা কাঁপছে। 'ওই বাক্সে কোনোদিন হাত দেবে না, বুঝেছ?'",
+   "line": "ওই বাক্সে কোনোদিন হাত দেবে না!",
+   "a": "malati",
+   "chars": [
+    "মালতী দেবী",
+    "রিয়া"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the dark corridor of a modest old Bengali home at night.\nMalati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, slams the tin trunk shut and turns around angrily, pointing a finger,\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, freezes in shock with one hand over her mouth.\nQuick zoom on Malati's face.\nTense dramatic moonlight, deep shadows, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the dark corridor of a modest old Bengali home at night.\nMalati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, slams the tin trunk shut and turns around angrily, pointing a finger, speaking in Bengali: \"ওই বাক্সে কোনোদিন হাত দেবে না!\",\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, freezes in shock with one hand over her mouth.\nQuick zoom on Malati's face.\nClean white Bengali subtitles at the bottom of the screen, tense dramatic moonlight, deep shadows, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "মালতী দেবী"
+  },
+  {
+   "n": 3,
+   "t0": 20,
+   "t1": 30,
+   "bn": "বিছানায় শুয়ে রিয়া ছাদের দিকে তাকিয়ে। মাথার ওপর প্রশ্নচিহ্নের মতো ট্রাঙ্কের ছবি।",
+   "vo": "রিয়া সারারাত ঘুমোতে পারল না। কী আছে ওই ট্রাঙ্কে? সোনা? পুরোনো চিঠি? নাকি এমন কোনো গোপন কথা, যা এ বাড়ির কেউ জানে না?",
+   "a": "riya",
+   "chars": [
+    "রিয়া",
+    "অয়ন"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in a small bedroom in a modest old Bengali home at night.\nRiya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, lies awake in bed staring at the ceiling, thinking hard, a faint thought bubble showing the locked tin trunk.\nAyan sleeps beside her, back to camera. Slow overhead shot. (Ayan is Ayan, a 30-year-old Bengali man, medium-brown skin, neatly trimmed short beard, average build, black rectangular glasses, short neat side-parted hair, wearing a light blue formal office shirt with rolled-up sleeves, dark grey trousers and a black belt, wristwatch.)\nQuiet suspense, soft blue night light from the window, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in a small bedroom in a modest old Bengali home at night.\nRiya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, lies awake in bed staring at the ceiling, thinking hard, a faint thought bubble showing the locked tin trunk.\nAyan sleeps beside her, back to camera. Slow overhead shot. (Ayan is Ayan, a 30-year-old Bengali man, medium-brown skin, neatly trimmed short beard, average build, black rectangular glasses, short neat side-parted hair, wearing a light blue formal office shirt with rolled-up sleeves, dark grey trousers and a black belt, wristwatch.)\nClean white Bengali subtitles at the bottom of the screen, quiet suspense, soft blue night light from the window, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "রিয়া"
+  },
+  {
+   "n": 4,
+   "t0": 30,
+   "t1": 40,
+   "bn": "সকালের রান্নাঘর। মালতী দেবী আলুর খোসাও জমিয়ে রাখছেন। দরজায় ডেলিভারির পার্সেল।",
+   "vo": "পরদিন সকাল। মালতী দেবী রান্নাঘরে বসে আলুর খোসাও জমিয়ে রাখছেন, কিছুই যেন নষ্ট না হয়। আর তখনই দরজায় এল রিয়ার আরও একটা অনলাইন পার্সেল।",
+   "a": "malati",
+   "chars": [
+    "মালতী দেবী",
+    "রিয়া"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the sunlit kitchen of a modest old Bengali home in the morning.\nMalati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, sits on a low stool carefully saving potato peels in a steel bowl,\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, happily receives a cardboard parcel at the doorway, holding her smartphone.\nBright warm morning light, light comedy, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the sunlit kitchen of a modest old Bengali home in the morning.\nMalati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, sits on a low stool carefully saving potato peels in a steel bowl,\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, happily receives a cardboard parcel at the doorway, holding her smartphone.\nClean white Bengali subtitles at the bottom of the screen, bright warm morning light, light comedy, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "মালতী দেবী"
+  },
+  {
+   "n": 5,
+   "t0": 40,
+   "t1": 50,
+   "bn": "মালতী দেবী পার্সেলের দিকে ভুরু কুঁচকে তাকান, রিয়া হেসে বোঝায়।",
+   "vo": "মালতী দেবী ভুরু কুঁচকে বললেন, 'আবার পার্সেল? টাকা কি গাছে ধরে, বউমা?' রিয়া হেসে বলল, 'মা, সেলে ছিল, একদম অর্ধেক দাম!'",
+   "line": "আবার পার্সেল? টাকা কি গাছে ধরে?",
+   "a": "malati",
+   "chars": [
+    "মালতী দেবী",
+    "রিয়া"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the sunlit kitchen of a modest old Bengali home.\nMalati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, frowns at the parcel with hands on her hips,\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, laughs and hugs the parcel to her chest.\nWarm morning light, playful family comedy, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the sunlit kitchen of a modest old Bengali home.\nMalati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, frowns at the parcel with hands on her hips, speaking in Bengali: \"আবার পার্সেল? টাকা কি গাছে ধরে?\",\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, laughs and hugs the parcel to her chest.\nClean white Bengali subtitles at the bottom of the screen, warm morning light, playful family comedy, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "মালতী দেবী"
+  },
+  {
+   "n": 6,
+   "t0": 50,
+   "t1": 60,
+   "bn": "খাবার টেবিলে অয়ন। একপাশে মা, অন্যপাশে বউ। সে মাথা চুলকায়।",
+   "vo": "অফিসের ব্যাগ কাঁধে অয়ন খেতে বসল। একদিকে মা, অন্যদিকে বউ। বেচারা মাথা চুলকে বলল, 'তোমরা দুজনেই ঠিক। এবার একটু শান্তিতে খেতে দাও।'",
+   "line": "তোমরা দুজনেই ঠিক!",
+   "a": "ayan",
+   "chars": [
+    "অয়ন",
+    "মালতী দেবী",
+    "রিয়া"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the small dining area of a modest old Bengali home in the morning.\nAyan, a 30-year-old Bengali man, medium-brown skin, neatly trimmed short beard, average build, black rectangular glasses, short neat side-parted hair, wearing a light blue formal office shirt with rolled-up sleeves, dark grey trousers and a black belt, wristwatch, sits at the table with an office bag on his shoulder, scratching his head with an awkward smile,\nwhile Malati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, stands on one side with arms folded while Riya stands on the other side pouting.\nRiya stands on the other side of the table pouting, holding her phone. (Riya is Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other.)\nLight comedy, warm daylight, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the small dining area of a modest old Bengali home in the morning.\nAyan, a 30-year-old Bengali man, medium-brown skin, neatly trimmed short beard, average build, black rectangular glasses, short neat side-parted hair, wearing a light blue formal office shirt with rolled-up sleeves, dark grey trousers and a black belt, wristwatch, sits at the table with an office bag on his shoulder, scratching his head with an awkward smile, speaking in Bengali: \"তোমরা দুজনেই ঠিক!\",\nwhile Malati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, stands on one side with arms folded while Riya stands on the other side pouting.\nRiya stands on the other side of the table pouting, holding her phone. (Riya is Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other.)\nClean white Bengali subtitles at the bottom of the screen, light comedy, warm daylight, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "অয়ন"
+  },
+  {
+   "n": 7,
+   "t0": 60,
+   "t1": 70,
+   "bn": "মালতী দেবী দেয়ালে নিয়মের তালিকা টাঙাচ্ছেন। পাখা, আলো, বাজারের হিসাব।",
+   "vo": "অয়ন বেরোতেই মালতী দেবী ঘোষণা করলেন নতুন নিয়ম। দুপুরে পাখা চলবে একটা, রাত দশটার পর আলো বন্ধ, আর বাজারের সব হিসাব থাকবে তাঁর খাতায়।",
+   "line": "আজ থেকে নতুন নিয়ম!",
+   "a": "malati",
+   "chars": [
+    "মালতী দেবী",
+    "রিয়া"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the living room of a modest old Bengali home at midday.\nMalati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, pins a handwritten list of house rules on the wall and taps it firmly,\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, reads the list with a comically shocked face.\nA ceiling fan and a light switch are visible.\nBright, comic, slightly strict mood, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the living room of a modest old Bengali home at midday.\nMalati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, pins a handwritten list of house rules on the wall and taps it firmly, speaking in Bengali: \"আজ থেকে নতুন নিয়ম!\",\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, reads the list with a comically shocked face.\nA ceiling fan and a light switch are visible.\nClean white Bengali subtitles at the bottom of the screen, bright, comic, slightly strict mood, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "মালতী দেবী"
+  },
+  {
+   "n": 8,
+   "t0": 70,
+   "t1": 80,
+   "bn": "বারান্দায় রিয়া ফোনে বান্ধবীর সঙ্গে কথা বলে আর হেসে ফেলে।",
+   "vo": "রিয়া বারান্দায় গিয়ে বান্ধবীকে ফোন করল, 'জানিস, আমার শাশুড়ি চায়ের চিনিও চামচ মেপে দেন!' বলতে বলতে নিজেই হেসে ফেলল সে।",
+   "line": "চায়ের চিনিও চামচ মেপে দেন!",
+   "a": "riya",
+   "chars": [
+    "রিয়া"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the small balcony of a modest old Bengali home with potted plants, afternoon.\nRiya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, talks on her smartphone, then bursts out laughing.\nA cup of tea on the balcony rail.\nSunny afternoon, light-hearted, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the small balcony of a modest old Bengali home with potted plants, afternoon.\nRiya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, talks on her smartphone, then bursts out laughing, speaking in Bengali: \"চায়ের চিনিও চামচ মেপে দেন!\".\nA cup of tea on the balcony rail.\nClean white Bengali subtitles at the bottom of the screen, sunny afternoon, light-hearted, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "রিয়া"
+  },
+  {
+   "n": 9,
+   "t0": 80,
+   "t1": 90,
+   "bn": "পাশের বাড়ির জানালায় মিনু বৌদি, পান চিবোতে চিবোতে ফিসফিস করেন।",
+   "vo": "পাশের বাড়ির জানালা থেকে তখন উঁকি দিচ্ছেন মিনু বৌদি। পান চিবোতে চিবোতে ফিসফিস করে বললেন, 'শুনলাম কাল রাতে খুব চেঁচামেচি? ট্রাঙ্কের ব্যাপার নাকি?'",
+   "line": "ট্রাঙ্কের ব্যাপার নাকি?",
+   "a": "minu",
+   "chars": [
+    "মিনু বৌদি",
+    "রিয়া"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the gap between two neighbouring Bengali houses, seen across a balcony and a barred window.\nMinu Boudi, a 40-year-old nosy Bengali neighbour, dusky skin, round chubby face, lips red from chewing paan, single braid over her shoulder, small nose stud, medium red bindi, shankha-pola bangles, wearing a green and yellow printed cotton saree with the pallu tucked at the waist, leans out of her barred window chewing paan, whispering with a sly smile,\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, turns around on her balcony, surprised.\nSunny afternoon, comic gossip mood, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the gap between two neighbouring Bengali houses, seen across a balcony and a barred window.\nMinu Boudi, a 40-year-old nosy Bengali neighbour, dusky skin, round chubby face, lips red from chewing paan, single braid over her shoulder, small nose stud, medium red bindi, shankha-pola bangles, wearing a green and yellow printed cotton saree with the pallu tucked at the waist, leans out of her barred window chewing paan, whispering with a sly smile, speaking in Bengali: \"ট্রাঙ্কের ব্যাপার নাকি?\",\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, turns around on her balcony, surprised.\nClean white Bengali subtitles at the bottom of the screen, sunny afternoon, comic gossip mood, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "মিনু বৌদি"
+  },
+  {
+   "n": 10,
+   "t0": 90,
+   "t1": 100,
+   "bn": "মিনু বৌদি গলা নামিয়ে গুজব শোনান। রিয়া অবাক।",
+   "vo": "রিয়া অবাক। মিনু বৌদি গলা আরও নামিয়ে বললেন, 'সবাই বলে, ওই ট্রাঙ্কে তোমার শ্বশুরমশাইয়ের লুকোনো সোনা আছে। শাশুড়ি কাউকে ভাগ দেবেন না।'",
+   "line": "ওই ট্রাঙ্কে লুকোনো সোনা আছে!",
+   "a": "minu",
+   "chars": [
+    "মিনু বৌদি",
+    "রিয়া"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the gap between two neighbouring Bengali houses, balcony and window.\nMinu Boudi, a 40-year-old nosy Bengali neighbour, dusky skin, round chubby face, lips red from chewing paan, single braid over her shoulder, small nose stud, medium red bindi, shankha-pola bangles, wearing a green and yellow printed cotton saree with the pallu tucked at the waist, covers her mouth with her hand and whispers secretively,\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, leans closer, eyebrows raised in disbelief.\nAfternoon light, gossip and suspicion, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the gap between two neighbouring Bengali houses, balcony and window.\nMinu Boudi, a 40-year-old nosy Bengali neighbour, dusky skin, round chubby face, lips red from chewing paan, single braid over her shoulder, small nose stud, medium red bindi, shankha-pola bangles, wearing a green and yellow printed cotton saree with the pallu tucked at the waist, covers her mouth with her hand and whispers secretively, speaking in Bengali: \"ওই ট্রাঙ্কে লুকোনো সোনা আছে!\",\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, leans closer, eyebrows raised in disbelief.\nClean white Bengali subtitles at the bottom of the screen, afternoon light, gossip and suspicion, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "মিনু বৌদি"
+  },
+  {
+   "n": 11,
+   "t0": 100,
+   "t1": 110,
+   "bn": "কমলা পিসির আগমন। গা-ভর্তি গয়না, হাতে মিষ্টির বাক্স, নাক উঁচু।",
+   "vo": "সেদিন বিকেলেই হাজির কমলা পিসি। গা-ভর্তি সোনার গয়না, হাতে মিষ্টির বাক্স। ঢুকেই চারদিকে চোখ বুলিয়ে বললেন, 'এ কী হাল বাড়ির! পুরোনো পর্দা, ভাঙা সোফা!'",
+   "line": "এ কী হাল বাড়ির!",
+   "a": "kamala",
+   "chars": [
+    "কমলা পিসি",
+    "মালতী দেবী"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the front door and living room of a modest old Bengali home, late afternoon.\nKamala Pishi, a 55-year-old showy Bengali aunt, fair skin, heavy build, dark red lipstick, chin slightly raised, dyed black hair in a big bun with a gold hairpin, large red bindi, wearing a deep magenta silk saree with a wide gold zari border, heavy gold necklace, jhumka earrings, many gold bangles on both wrists, sweeps in through the front door holding a sweet box, looking around with her nose in the air,\nwhile Malati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, greets her stiffly with folded hands.\nGold bangles jingle; old curtains and a worn sofa behind.\nGolden late-afternoon light, dramatic entrance, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the front door and living room of a modest old Bengali home, late afternoon.\nKamala Pishi, a 55-year-old showy Bengali aunt, fair skin, heavy build, dark red lipstick, chin slightly raised, dyed black hair in a big bun with a gold hairpin, large red bindi, wearing a deep magenta silk saree with a wide gold zari border, heavy gold necklace, jhumka earrings, many gold bangles on both wrists, sweeps in through the front door holding a sweet box, looking around with her nose in the air, speaking in Bengali: \"এ কী হাল বাড়ির!\",\nwhile Malati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, greets her stiffly with folded hands.\nGold bangles jingle; old curtains and a worn sofa behind.\nClean white Bengali subtitles at the bottom of the screen, golden late-afternoon light, dramatic entrance, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "কমলা পিসি"
+  },
+  {
+   "n": 12,
+   "t0": 110,
+   "t1": 120,
+   "bn": "কমলা পিসি রিয়াকে একপাশে ডেকে কানে কানে উসকানি দেন।",
+   "vo": "রিয়াকে একপাশে ডেকে পিসি বললেন, 'তোমার শাশুড়ি টাকার ওপর সাপের মতো বসে আছে। ছেলে খেটে মরছে, আর উনি সব ট্রাঙ্কে তালাবন্ধ করে রাখছেন।'",
+   "line": "উনি সব ট্রাঙ্কে তালাবন্ধ রাখছেন!",
+   "a": "kamala",
+   "chars": [
+    "কমলা পিসি",
+    "রিয়া",
+    "মালতী দেবী"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in a corner of the living room in a modest old Bengali home, late afternoon.\nKamala Pishi, a 55-year-old showy Bengali aunt, fair skin, heavy build, dark red lipstick, chin slightly raised, dyed black hair in a big bun with a gold hairpin, large red bindi, wearing a deep magenta silk saree with a wide gold zari border, heavy gold necklace, jhumka earrings, many gold bangles on both wrists, pulls Riya aside and whispers into her ear with a cunning look,\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, listens uneasily, glancing towards the trunk.\nMalati is blurred in the background. (Malati is Malati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist.)\nScheming mood, warm light with shadows, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in a corner of the living room in a modest old Bengali home, late afternoon.\nKamala Pishi, a 55-year-old showy Bengali aunt, fair skin, heavy build, dark red lipstick, chin slightly raised, dyed black hair in a big bun with a gold hairpin, large red bindi, wearing a deep magenta silk saree with a wide gold zari border, heavy gold necklace, jhumka earrings, many gold bangles on both wrists, pulls Riya aside and whispers into her ear with a cunning look, speaking in Bengali: \"উনি সব ট্রাঙ্কে তালাবন্ধ রাখছেন!\",\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, listens uneasily, glancing towards the trunk.\nMalati is blurred in the background. (Malati is Malati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist.)\nClean white Bengali subtitles at the bottom of the screen, scheming mood, warm light with shadows, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "কমলা পিসি"
+  },
+  {
+   "n": 13,
+   "t0": 120,
+   "t1": 130,
+   "bn": "রিয়া একা জানালার পাশে, চিন্তিত মুখ।",
+   "vo": "রিয়ার মনে সন্দেহ জাগল। সত্যিই কি মা টাকা জমিয়ে রেখে সবাইকে কষ্ট দিচ্ছেন? সে ঠিক করল, আজ রাতেই অয়নের সঙ্গে কথা বলবে।",
+   "a": "riya",
+   "chars": [
+    "রিয়া"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in by a window in a modest old Bengali home at dusk.\nRiya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, stands alone by the window, hugging her dupatta, deep in worried thought.\nSlow zoom.\nThoughtful, soft orange dusk light, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in by a window in a modest old Bengali home at dusk.\nRiya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, stands alone by the window, hugging her dupatta, deep in worried thought.\nSlow zoom.\nClean white Bengali subtitles at the bottom of the screen, thoughtful, soft orange dusk light, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "রিয়া"
+  },
+  {
+   "n": 14,
+   "t0": 130,
+   "t1": 140,
+   "bn": "রাতে অয়ন ফেরে মুখ শুকনো করে। খারাপ খবর দেয়।",
+   "vo": "কিন্তু সেই রাতে অয়ন ফিরল চুপচাপ, মুখ শুকনো। অনেকক্ষণ পর বলল, 'অফিসে ছাঁটাই চলছে, রিয়া। আমার মাইনে অর্ধেক হয়ে গেছে। আর ফ্ল্যাটের কিস্তি...'",
+   "line": "আমার মাইনে অর্ধেক হয়ে গেছে।",
+   "a": "ayan",
+   "chars": [
+    "অয়ন",
+    "রিয়া"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the bedroom of a modest old Bengali home at night.\nAyan, a 30-year-old Bengali man, medium-brown skin, neatly trimmed short beard, average build, black rectangular glasses, short neat side-parted hair, wearing a light blue formal office shirt with rolled-up sleeves, dark grey trousers and a black belt, wristwatch, sits on the edge of the bed, loosening his collar, head down, holding an office letter in a sealed envelope,\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, sits beside him and puts a hand on his shoulder.\nHeavy emotional mood, dim yellow lamp light, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the bedroom of a modest old Bengali home at night.\nAyan, a 30-year-old Bengali man, medium-brown skin, neatly trimmed short beard, average build, black rectangular glasses, short neat side-parted hair, wearing a light blue formal office shirt with rolled-up sleeves, dark grey trousers and a black belt, wristwatch, sits on the edge of the bed, loosening his collar, head down, holding an office letter in a sealed envelope, speaking in Bengali: \"আমার মাইনে অর্ধেক হয়ে গেছে।\",\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, sits beside him and puts a hand on his shoulder.\nClean white Bengali subtitles at the bottom of the screen, heavy emotional mood, dim yellow lamp light, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "অয়ন"
+  },
+  {
+   "n": 15,
+   "t0": 140,
+   "t1": 150,
+   "bn": "রিয়া ঘরের কোণে জমে থাকা পার্সেলগুলোর দিকে তাকায়, অপরাধবোধ।",
+   "vo": "রিয়ার বুকের ভেতরটা ধক করে উঠল। ঘরের কোণে জমে থাকা পার্সেলগুলোর দিকে তাকিয়ে প্রথমবার তার মনে হল, প্রতিটা টাকার কত দাম।",
+   "a": "riya",
+   "chars": [
+    "রিয়া"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the bedroom of a modest old Bengali home at night.\nRiya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, looks at a pile of unopened delivery parcels in the corner with guilt and tears in her eyes.\nCamera slowly moves from Riya's face to the pile of parcels.\nEmotional, quiet, dim lamp light, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the bedroom of a modest old Bengali home at night.\nRiya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, looks at a pile of unopened delivery parcels in the corner with guilt and tears in her eyes.\nCamera slowly moves from Riya's face to the pile of parcels.\nClean white Bengali subtitles at the bottom of the screen, emotional, quiet, dim lamp light, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "রিয়া"
+  },
+  {
+   "n": 16,
+   "t0": 150,
+   "t1": 160,
+   "bn": "সকালে রিয়া অর্ডার বাতিল করে, নিজে সাধারণ রান্না করে। মালতী দেবী আড়চোখে দেখেন।",
+   "vo": "পরদিন সকালে রিয়া চুপচাপ সব অর্ডার বাতিল করল। নিজে হাতে পান্তাভাত আর আলুভাজা বানাল। মালতী দেবী আড়চোখে সবটা দেখলেন, কিছু বললেন না।",
+   "a": "riya",
+   "chars": [
+    "রিয়া",
+    "মালতী দেবী"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the kitchen of a modest old Bengali home in the morning.\nRiya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, cooks simple rice and potato fry on a gas stove, her phone showing 'order cancelled',\nwhile Malati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, watches silently from the doorway with a softening expression.\nCalm, hopeful soft morning light, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the kitchen of a modest old Bengali home in the morning.\nRiya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, cooks simple rice and potato fry on a gas stove, her phone showing 'order cancelled',\nwhile Malati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, watches silently from the doorway with a softening expression.\nClean white Bengali subtitles at the bottom of the screen, calm, hopeful soft morning light, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "রিয়া"
+  },
+  {
+   "n": 17,
+   "t0": 160,
+   "t1": 170,
+   "bn": "কমলা পিসি আবার এসে সবার সামনে মালতী দেবীকে ট্রাঙ্ক খুলতে বলেন।",
+   "vo": "খবর পেয়ে আবার এলেন কমলা পিসি। এবার সোজা মালতী দেবীকে বললেন, 'ছেলের এত বড় বিপদ, আর তুমি সোনা আগলে বসে আছ? খোলো ট্রাঙ্ক, সবাই দেখুক!'",
+   "line": "খোলো ট্রাঙ্ক, সবাই দেখুক!",
+   "a": "kamala",
+   "chars": [
+    "কমলা পিসি",
+    "মালতী দেবী",
+    "রিয়া",
+    "অয়ন"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the living room of a modest old Bengali home, the old tin trunk in the centre.\nKamala Pishi, a 55-year-old showy Bengali aunt, fair skin, heavy build, dark red lipstick, chin slightly raised, dyed black hair in a big bun with a gold hairpin, large red bindi, wearing a deep magenta silk saree with a wide gold zari border, heavy gold necklace, jhumka earrings, many gold bangles on both wrists, points accusingly at the locked tin trunk,\nwhile Malati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, stands frozen, gripping the keys at her waist.\nAyan and Riya stand behind, worried. (Riya is Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other.) (Ayan is Ayan, a 30-year-old Bengali man, medium-brown skin, neatly trimmed short beard, average build, black rectangular glasses, short neat side-parted hair, wearing a light blue formal office shirt with rolled-up sleeves, dark grey trousers and a black belt, wristwatch.)\nHigh drama, tense afternoon light, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the living room of a modest old Bengali home, the old tin trunk in the centre.\nKamala Pishi, a 55-year-old showy Bengali aunt, fair skin, heavy build, dark red lipstick, chin slightly raised, dyed black hair in a big bun with a gold hairpin, large red bindi, wearing a deep magenta silk saree with a wide gold zari border, heavy gold necklace, jhumka earrings, many gold bangles on both wrists, points accusingly at the locked tin trunk, speaking in Bengali: \"খোলো ট্রাঙ্ক, সবাই দেখুক!\",\nwhile Malati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, stands frozen, gripping the keys at her waist.\nAyan and Riya stand behind, worried. (Riya is Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other.) (Ayan is Ayan, a 30-year-old Bengali man, medium-brown skin, neatly trimmed short beard, average build, black rectangular glasses, short neat side-parted hair, wearing a light blue formal office shirt with rolled-up sleeves, dark grey trousers and a black belt, wristwatch.)\nClean white Bengali subtitles at the bottom of the screen, high drama, tense afternoon light, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "কমলা পিসি"
+  },
+  {
+   "n": 18,
+   "t0": 170,
+   "t1": 180,
+   "bn": "সবাই চুপ। রিয়া এগিয়ে এসে শাশুড়ির পাশে দাঁড়ায়।",
+   "vo": "ঘরে সবাই চুপ। মালতী দেবীর হাত কাঁপছে। ঠিক তখন রিয়া এগিয়ে এসে শান্ত গলায় বলল, 'পিসি, এটা মায়ের জিনিস। মা যা ঠিক মনে করবেন, তাই হবে।'",
+   "line": "মা যা ঠিক মনে করবেন, তাই হবে।",
+   "a": "riya",
+   "chars": [
+    "রিয়া",
+    "কমলা পিসি",
+    "মালতী দেবী"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the living room of a modest old Bengali home.\nRiya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, steps forward and stands protectively beside Malati, speaking calmly to Kamala,\nwhile Kamala Pishi, a 55-year-old showy Bengali aunt, fair skin, heavy build, dark red lipstick, chin slightly raised, dyed black hair in a big bun with a gold hairpin, large red bindi, wearing a deep magenta silk saree with a wide gold zari border, heavy gold necklace, jhumka earrings, many gold bangles on both wrists, is taken aback, mouth open.\nMalati looks at Riya in surprise. (Malati is Malati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist.)\nDramatic turning point, warm light breaking through, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the living room of a modest old Bengali home.\nRiya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, steps forward and stands protectively beside Malati, speaking calmly to Kamala, speaking in Bengali: \"মা যা ঠিক মনে করবেন, তাই হবে।\",\nwhile Kamala Pishi, a 55-year-old showy Bengali aunt, fair skin, heavy build, dark red lipstick, chin slightly raised, dyed black hair in a big bun with a gold hairpin, large red bindi, wearing a deep magenta silk saree with a wide gold zari border, heavy gold necklace, jhumka earrings, many gold bangles on both wrists, is taken aback, mouth open.\nMalati looks at Riya in surprise. (Malati is Malati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist.)\nClean white Bengali subtitles at the bottom of the screen, dramatic turning point, warm light breaking through, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "রিয়া"
+  },
+  {
+   "n": 19,
+   "t0": 180,
+   "t1": 190,
+   "bn": "মালতী দেবী অবাক হয়ে বউমার দিকে তাকান, তারপর কোমর থেকে চাবি খোলেন।",
+   "vo": "মালতী দেবী অবাক হয়ে বউমার দিকে তাকালেন। এই মেয়েটাকেই তো তিনি এতদিন খরুচে বলে বকেছেন। ধীরে ধীরে কোমর থেকে চাবির গোছা খুলে নিলেন তিনি।",
+   "a": "malati",
+   "chars": [
+    "মালতী দেবী",
+    "রিয়া"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the living room of a modest old Bengali home.\nMalati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, looks at Riya with moist eyes, then slowly unhooks the bunch of keys from her waist,\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, gives her a gentle reassuring nod.\nClose-up on the keys.\nEmotional, soft golden light, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the living room of a modest old Bengali home.\nMalati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, looks at Riya with moist eyes, then slowly unhooks the bunch of keys from her waist,\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, gives her a gentle reassuring nod.\nClose-up on the keys.\nClean white Bengali subtitles at the bottom of the screen, emotional, soft golden light, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "মালতী দেবী"
+  },
+  {
+   "n": 20,
+   "t0": 190,
+   "t1": 200,
+   "bn": "ট্রাঙ্ক খোলা হল। ভেতরে সোনা নেই, আছে পুরোনো খাতা, পাসবই আর নকশিকাঁথা।",
+   "vo": "ট্রাঙ্ক খুলতেই সবাই অবাক। ভেতরে কোনো সোনা নেই। আছে পুরোনো হিসাবের খাতা, একটা ব্যাংকের পাসবই, আর ভাঁজ করে রাখা অনেকগুলো হাতে সেলাই করা নকশিকাঁথা।",
+   "a": "malati",
+   "chars": [
+    "মালতী দেবী",
+    "কমলা পিসি",
+    "রিয়া",
+    "অয়ন"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the living room of a modest old Bengali home, close on the open tin trunk.\nMalati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, lifts the trunk lid,\nwhile Kamala Pishi, a 55-year-old showy Bengali aunt, fair skin, heavy build, dark red lipstick, chin slightly raised, dyed black hair in a big bun with a gold hairpin, large red bindi, wearing a deep magenta silk saree with a wide gold zari border, heavy gold necklace, jhumka earrings, many gold bangles on both wrists, leans in and gasps, disappointed.\nInside the trunk: old ledgers, a bank passbook, and colourful folded hand-stitched nakshi kantha quilts. Ayan and Riya look on, surprised. No gold, no cash. (Riya is Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other.) (Ayan is Ayan, a 30-year-old Bengali man, medium-brown skin, neatly trimmed short beard, average build, black rectangular glasses, short neat side-parted hair, wearing a light blue formal office shirt with rolled-up sleeves, dark grey trousers and a black belt, wristwatch.)\nReveal moment, warm light falling into the trunk, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the living room of a modest old Bengali home, close on the open tin trunk.\nMalati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, lifts the trunk lid,\nwhile Kamala Pishi, a 55-year-old showy Bengali aunt, fair skin, heavy build, dark red lipstick, chin slightly raised, dyed black hair in a big bun with a gold hairpin, large red bindi, wearing a deep magenta silk saree with a wide gold zari border, heavy gold necklace, jhumka earrings, many gold bangles on both wrists, leans in and gasps, disappointed.\nInside the trunk: old ledgers, a bank passbook, and colourful folded hand-stitched nakshi kantha quilts. Ayan and Riya look on, surprised. No gold, no cash. (Riya is Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other.) (Ayan is Ayan, a 30-year-old Bengali man, medium-brown skin, neatly trimmed short beard, average build, black rectangular glasses, short neat side-parted hair, wearing a light blue formal office shirt with rolled-up sleeves, dark grey trousers and a black belt, wristwatch.)\nClean white Bengali subtitles at the bottom of the screen, reveal moment, warm light falling into the trunk, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "মালতী দেবী"
+  },
+  {
+   "n": 21,
+   "t0": 200,
+   "t1": 210,
+   "bn": "ফ্ল্যাশব্যাক (সেপিয়া রং): পাওনাদাররা দরজায়, যুবতী মালতী ছোট্ট অয়নকে আগলে দাঁড়িয়ে।",
+   "vo": "মালতী দেবী নিচু গলায় বললেন, 'অয়নের বাবার ব্যবসা যখন ডুবল, পাওনাদাররা রোজ দরজায় এসে দাঁড়াত। সেই অপমান আমি আজও ভুলিনি।'",
+   "line": "সেই অপমান আজও ভুলিনি।",
+   "a": "ymalati",
+   "chars": [
+    "যুবতী মালতী"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the doorway of the same Bengali home thirty years ago, sepia-toned flashback.\na younger Malati Devi in her mid-30s, wheat-brown skin, round face, black hair in a low bun, small red bindi, wearing an off-white cotton saree with a thin maroon border, shields a small 5-year-old boy behind her saree at the door.\nTwo stern men in kurta stand at the door holding account ledgers and a sealed paper envelope.\nSad sepia flashback, muted colours, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the doorway of the same Bengali home thirty years ago, sepia-toned flashback.\na younger Malati Devi in her mid-30s, wheat-brown skin, round face, black hair in a low bun, small red bindi, wearing an off-white cotton saree with a thin maroon border, shields a small 5-year-old boy behind her saree at the door, speaking in Bengali: \"সেই অপমান আজও ভুলিনি।\".\nTwo stern men in kurta stand at the door holding account ledgers and a sealed paper envelope.\nClean white Bengali subtitles at the bottom of the screen, sad sepia flashback, muted colours, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "যুবতী মালতী"
+  },
+  {
+   "n": 22,
+   "t0": 210,
+   "t1": 220,
+   "bn": "ফ্ল্যাশব্যাক: হারিকেনের আলোয় রাত জেগে কাঁথা সেলাই, পাশে ঘুমন্ত ছোট্ট অয়ন।",
+   "vo": "'রাত জেগে কাঁথা সেলাই করে বিক্রি করেছি। এক এক টাকা জমিয়ে সব ঋণ শোধ করেছি। তাই আজও একটা পয়সা নষ্ট হতে দেখলে বুকটা কেঁপে ওঠে।'",
+   "a": "ymalati",
+   "chars": [
+    "যুবতী মালতী"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in a small room thirty years ago lit by a hurricane lantern, sepia-toned flashback.\na younger Malati Devi in her mid-30s, wheat-brown skin, round face, black hair in a low bun, small red bindi, wearing an off-white cotton saree with a thin maroon border, sits on the floor stitching a colourful nakshi kantha quilt late at night, tired but determined.\nA small boy sleeps on a mat beside her; a passbook and a small tin box rest nearby.\nTender, sad, warm lantern glow, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in a small room thirty years ago lit by a hurricane lantern, sepia-toned flashback.\na younger Malati Devi in her mid-30s, wheat-brown skin, round face, black hair in a low bun, small red bindi, wearing an off-white cotton saree with a thin maroon border, sits on the floor stitching a colourful nakshi kantha quilt late at night, tired but determined.\nA small boy sleeps on a mat beside her; a passbook and a small tin box rest nearby.\nClean white Bengali subtitles at the bottom of the screen, tender, sad, warm lantern glow, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "যুবতী মালতী"
+  },
+  {
+   "n": 23,
+   "t0": 220,
+   "t1": 230,
+   "bn": "বর্তমানে ফিরে: মালতী দেবী অয়নের হাতে পাসবই তুলে দেন।",
+   "vo": "পাসবইটা অয়নের হাতে দিয়ে বললেন, 'এটা তোর নামে খোলা। এত বছরের জমানো টাকা। জানতাম, একদিন বিপদ আসবেই। কিস্তির চিন্তা আর করিস না।'",
+   "line": "কিস্তির চিন্তা আর করিস না।",
+   "a": "malati",
+   "chars": [
+    "মালতী দেবী",
+    "অয়ন"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the living room of a modest old Bengali home, back to the present.\nMalati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, places a bank passbook in her son's hands,\nwhile Ayan, a 30-year-old Bengali man, medium-brown skin, neatly trimmed short beard, average build, black rectangular glasses, short neat side-parted hair, wearing a light blue formal office shirt with rolled-up sleeves, dark grey trousers and a black belt, wristwatch, holds the passbook with trembling hands, tears in his eyes.\nEmotional, warm golden light, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the living room of a modest old Bengali home, back to the present.\nMalati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, places a bank passbook in her son's hands, speaking in Bengali: \"কিস্তির চিন্তা আর করিস না।\",\nwhile Ayan, a 30-year-old Bengali man, medium-brown skin, neatly trimmed short beard, average build, black rectangular glasses, short neat side-parted hair, wearing a light blue formal office shirt with rolled-up sleeves, dark grey trousers and a black belt, wristwatch, holds the passbook with trembling hands, tears in his eyes.\nClean white Bengali subtitles at the bottom of the screen, emotional, warm golden light, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "মালতী দেবী"
+  },
+  {
+   "n": 24,
+   "t0": 230,
+   "t1": 240,
+   "bn": "অয়ন মাকে জড়িয়ে ধরে। কমলা পিসি লজ্জায় চুপচাপ বেরিয়ে যান।",
+   "vo": "অয়নের চোখে জল। সে মাকে জড়িয়ে ধরল। আর কমলা পিসি? লজ্জায় মুখ নামিয়ে মিষ্টির বাক্সটা টেবিলে রেখে চুপচাপ বেরিয়ে গেলেন।",
+   "a": "ayan",
+   "chars": [
+    "অয়ন",
+    "কমলা পিসি",
+    "মালতী দেবী"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the living room of a modest old Bengali home.\nAyan, a 30-year-old Bengali man, medium-brown skin, neatly trimmed short beard, average build, black rectangular glasses, short neat side-parted hair, wearing a light blue formal office shirt with rolled-up sleeves, dark grey trousers and a black belt, wristwatch, hugs his mother tightly,\nwhile Kamala Pishi, a 55-year-old showy Bengali aunt, fair skin, heavy build, dark red lipstick, chin slightly raised, dyed black hair in a big bun with a gold hairpin, large red bindi, wearing a deep magenta silk saree with a wide gold zari border, heavy gold necklace, jhumka earrings, many gold bangles on both wrists, quietly puts the sweet box on the table and slips out of the door, embarrassed.\nMalati pats her son's back. (Malati is Malati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist.)\nHeartfelt, warm light, a touch of comedy, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the living room of a modest old Bengali home.\nAyan, a 30-year-old Bengali man, medium-brown skin, neatly trimmed short beard, average build, black rectangular glasses, short neat side-parted hair, wearing a light blue formal office shirt with rolled-up sleeves, dark grey trousers and a black belt, wristwatch, hugs his mother tightly,\nwhile Kamala Pishi, a 55-year-old showy Bengali aunt, fair skin, heavy build, dark red lipstick, chin slightly raised, dyed black hair in a big bun with a gold hairpin, large red bindi, wearing a deep magenta silk saree with a wide gold zari border, heavy gold necklace, jhumka earrings, many gold bangles on both wrists, quietly puts the sweet box on the table and slips out of the door, embarrassed.\nMalati pats her son's back. (Malati is Malati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist.)\nClean white Bengali subtitles at the bottom of the screen, heartfelt, warm light, a touch of comedy, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "অয়ন"
+  },
+  {
+   "n": 25,
+   "t0": 240,
+   "t1": 250,
+   "bn": "রিয়া শাশুড়ির পা ছুঁয়ে ক্ষমা চায়, মালতী দেবী তাকে বুকে টেনে নেন।",
+   "vo": "রিয়া শাশুড়ির পা ছুঁয়ে বলল, 'মা, আমি আপনাকে ভুল বুঝেছিলাম।' মালতী দেবী তাকে বুকে টেনে নিয়ে বললেন, 'আমিও তো তোকে বুঝিনি রে।'",
+   "line": "আমিও তো তোকে বুঝিনি রে।",
+   "a": "malati",
+   "chars": [
+    "মালতী দেবী",
+    "রিয়া"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the living room of a modest old Bengali home.\nMalati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, lifts Riya up and embraces her with tears of affection,\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, bends to touch her mother-in-law's feet, then hugs her.\nDeeply emotional, soft glowing light, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the living room of a modest old Bengali home.\nMalati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, lifts Riya up and embraces her with tears of affection, speaking in Bengali: \"আমিও তো তোকে বুঝিনি রে।\",\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, bends to touch her mother-in-law's feet, then hugs her.\nClean white Bengali subtitles at the bottom of the screen, deeply emotional, soft glowing light, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "মালতী দেবী"
+  },
+  {
+   "n": 26,
+   "t0": 250,
+   "t1": 260,
+   "bn": "রিয়া কাঁথা হাতে নিয়ে উত্তেজিত, মোবাইলে ছবি তুলে ব্যবসার আইডিয়া দেয়।",
+   "vo": "হঠাৎ রিয়ার চোখ পড়ল নকশিকাঁথাগুলোর ওপর। উত্তেজিত হয়ে বলল, 'মা, এ তো শিল্প! অনলাইনে এর অনেক দাম। চলুন, দুজনে মিলে ব্যবসা শুরু করি!'",
+   "line": "চলুন, দুজনে মিলে ব্যবসা শুরু করি!",
+   "a": "riya",
+   "chars": [
+    "রিয়া",
+    "মালতী দেবী"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the living room of a modest old Bengali home.\nRiya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, holds up a colourful nakshi kantha quilt and photographs it with her smartphone, excited,\nwhile Malati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, smiles shyly, surprised and pleased.\nUplifting, bright, hopeful light, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the living room of a modest old Bengali home.\nRiya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, holds up a colourful nakshi kantha quilt and photographs it with her smartphone, excited, speaking in Bengali: \"চলুন, দুজনে মিলে ব্যবসা শুরু করি!\",\nwhile Malati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, smiles shyly, surprised and pleased.\nClean white Bengali subtitles at the bottom of the screen, uplifting, bright, hopeful light, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "রিয়া"
+  },
+  {
+   "n": 27,
+   "t0": 260,
+   "t1": 270,
+   "bn": "মন্তাজ: মালতী দেবী সেলাই শেখান, রিয়া ছবি তোলে, পার্সেল প্যাক করে।",
+   "vo": "শুরু হল নতুন অধ্যায়। মালতী দেবী সেলাই শেখান, রিয়া ছবি তুলে অনলাইনে দেয়। এবার আর পার্সেল আসে না, পার্সেল যায় দেশের নানা প্রান্তে।",
+   "a": "malati",
+   "chars": [
+    "মালতী দেবী",
+    "রিয়া"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the living room of a modest old Bengali home turned into a small workshop, daytime.\nMalati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, teaches embroidery stitches on a kantha quilt,\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, packs folded quilts into brown parcels labelled for shipping.\nA ring light and a phone on a tripod in the corner. Upbeat montage.\nCheerful montage, bright warm daylight, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the living room of a modest old Bengali home turned into a small workshop, daytime.\nMalati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, teaches embroidery stitches on a kantha quilt,\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, packs folded quilts into brown parcels labelled for shipping.\nA ring light and a phone on a tripod in the corner. Upbeat montage.\nClean white Bengali subtitles at the bottom of the screen, cheerful montage, bright warm daylight, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "মালতী দেবী"
+  },
+  {
+   "n": 28,
+   "t0": 270,
+   "t1": 280,
+   "bn": "জানালা থেকে মিনু বৌদি নিজেই কাঁথার অর্ডার দেন।",
+   "vo": "জানালা থেকে উঁকি দিয়ে মিনু বৌদি এবার নিজেই বললেন, 'আমার মেয়ের বিয়ের জন্য দুটো কাঁথা রেখো কিন্তু! আর পাড়ায় সবাইকে আমিই বলে দেব।'",
+   "line": "দুটো কাঁথা রেখো কিন্তু!",
+   "a": "minu",
+   "chars": [
+    "মিনু বৌদি",
+    "রিয়া"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the gap between two neighbouring Bengali houses, window and balcony, afternoon.\nMinu Boudi, a 40-year-old nosy Bengali neighbour, dusky skin, round chubby face, lips red from chewing paan, single braid over her shoulder, small nose stud, medium red bindi, shankha-pola bangles, wearing a green and yellow printed cotton saree with the pallu tucked at the waist, waves excitedly from her window, ordering,\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, laughs and gives a thumbs-up from the balcony, holding a quilt.\nSunny comic relief, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the gap between two neighbouring Bengali houses, window and balcony, afternoon.\nMinu Boudi, a 40-year-old nosy Bengali neighbour, dusky skin, round chubby face, lips red from chewing paan, single braid over her shoulder, small nose stud, medium red bindi, shankha-pola bangles, wearing a green and yellow printed cotton saree with the pallu tucked at the waist, waves excitedly from her window, ordering, speaking in Bengali: \"দুটো কাঁথা রেখো কিন্তু!\",\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, laughs and gives a thumbs-up from the balcony, holding a quilt.\nClean white Bengali subtitles at the bottom of the screen, sunny comic relief, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "মিনু বৌদি"
+  },
+  {
+   "n": 29,
+   "t0": 280,
+   "t1": 290,
+   "bn": "তিন মাস পর: পাসবইয়ে নতুন জমা। অয়ন মজা করে, সবাই হাসে।",
+   "vo": "তিন মাস পরে প্রথম বড় অর্ডারের টাকা জমা পড়ল পাসবইয়ে। অয়ন হেসে বলল, 'এ বাড়িতে এখন বস দুজন। আমি শুধু ডেলিভারি বয়!'",
+   "line": "আমি শুধু ডেলিভারি বয়!",
+   "a": "ayan",
+   "chars": [
+    "অয়ন",
+    "মালতী দেবী",
+    "রিয়া"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the living room of a modest old Bengali home, three months later, evening.\nAyan, a 30-year-old Bengali man, medium-brown skin, neatly trimmed short beard, average build, black rectangular glasses, short neat side-parted hair, wearing a light blue formal office shirt with rolled-up sleeves, dark grey trousers and a black belt, wristwatch, carries a stack of parcels and jokes with a big grin,\nwhile Malati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, laughs heartily alongside Riya, who holds an updated bank passbook.\n(Riya is Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other.)\nJoyful, warm evening light, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the living room of a modest old Bengali home, three months later, evening.\nAyan, a 30-year-old Bengali man, medium-brown skin, neatly trimmed short beard, average build, black rectangular glasses, short neat side-parted hair, wearing a light blue formal office shirt with rolled-up sleeves, dark grey trousers and a black belt, wristwatch, carries a stack of parcels and jokes with a big grin, speaking in Bengali: \"আমি শুধু ডেলিভারি বয়!\",\nwhile Malati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, laughs heartily alongside Riya, who holds an updated bank passbook.\n(Riya is Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other.)\nClean white Bengali subtitles at the bottom of the screen, joyful, warm evening light, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "অয়ন"
+  },
+  {
+   "n": 30,
+   "t0": 290,
+   "t1": 300,
+   "bn": "সন্ধ্যায় বারান্দায় চা। মালতী দেবী রিয়ার হাতে সংসারের চাবি তুলে দেন।",
+   "vo": "সন্ধ্যায় বারান্দায় চা খেতে খেতে মালতী দেবী চাবির গোছাটা রিয়ার হাতে দিলেন। 'এবার থেকে সংসারের চাবি তোর কাছে।' কড়া মানুষের ভেতরেই লুকিয়ে থাকে সবচেয়ে নরম মন।",
+   "line": "সংসারের চাবি এবার তোর কাছে।",
+   "a": "malati",
+   "chars": [
+    "মালতী দেবী",
+    "রিয়া"
+   ],
+   "image": "2D semi-realistic Indian cartoon animation still frame, cinematic 16:9 composition, in the balcony of a modest old Bengali home at sunset.\nMalati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, places the bunch of keys in Riya's palm with a loving smile,\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, holds the keys and rests her head on Malati's shoulder.\nTwo cups of tea on the rail. Slow pull-back to a wide shot.\nPeaceful, emotional golden sunset light, detailed background, consistent character design, no text.",
+   "video": "2D semi-realistic Indian cartoon animation scene in the balcony of a modest old Bengali home at sunset.\nMalati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist, places the bunch of keys in Riya's palm with a loving smile, speaking in Bengali: \"সংসারের চাবি এবার তোর কাছে।\",\nwhile Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, holds the keys and rests her head on Malati's shoulder.\nTwo cups of tea on the rail. Slow pull-back to a wide shot.\nClean white Bengali subtitles at the bottom of the screen, peaceful, emotional golden sunset light, crisp animation style, 10-second shot, 16:9.",
+   "speaker": "মালতী দেবী"
+  }
+ ],
+ "srt": "1\n00:00:00,000 --> 00:00:05,000\nরাত তখন একটা। গোটা বাড়ি ঘুমিয়ে।\n\n2\n00:00:05,000 --> 00:00:10,000\nহঠাৎ রিয়া দেখল, শাশুড়ি মালতী দেবী চুপিচুপি\nঠাকুরঘরের পাশের পুরোনো ট্রাঙ্কটা খুলছেন।\n\n3\n00:00:10,000 --> 00:00:15,000\nমেঝের কাঠ ক্যাঁচ করে উঠতেই মালতী দেবী\nট্রাঙ্ক বন্ধ করে ঘুরে দাঁড়ালেন।\n\n4\n00:00:15,000 --> 00:00:20,000\nরাগে গলা কাঁপছে। 'ওই বাক্সে\nকোনোদিন হাত দেবে না, বুঝেছ?'\n\n5\n00:00:20,000 --> 00:00:25,000\nরিয়া সারারাত ঘুমোতে পারল না।\nকী আছে ওই ট্রাঙ্কে? সোনা?\n\n6\n00:00:25,000 --> 00:00:30,000\nপুরোনো চিঠি? নাকি এমন কোনো গোপন\nকথা, যা এ বাড়ির কেউ জানে না?\n\n7\n00:00:30,000 --> 00:00:35,000\nপরদিন সকাল। মালতী দেবী রান্নাঘরে বসে আলুর\nখোসাও জমিয়ে রাখছেন, কিছুই যেন নষ্ট না হয়।\n\n8\n00:00:35,000 --> 00:00:40,000\nআর তখনই দরজায় এল রিয়ার\nআরও একটা অনলাইন পার্সেল।\n\n9\n00:00:40,000 --> 00:00:45,000\nমালতী দেবী ভুরু কুঁচকে বললেন, 'আবার\nপার্সেল? টাকা কি গাছে ধরে, বউমা?'\n\n10\n00:00:45,000 --> 00:00:50,000\nরিয়া হেসে বলল, 'মা, সেলে\nছিল, একদম অর্ধেক দাম!'\n\n11\n00:00:50,000 --> 00:00:55,000\nঅফিসের ব্যাগ কাঁধে অয়ন খেতে\nবসল। একদিকে মা, অন্যদিকে বউ।\n\n12\n00:00:55,000 --> 00:01:00,000\nবেচারা মাথা চুলকে বলল, 'তোমরা দুজনেই\nঠিক। এবার একটু শান্তিতে খেতে দাও।'\n\n13\n00:01:00,000 --> 00:01:05,000\nঅয়ন বেরোতেই মালতী দেবী\nঘোষণা করলেন নতুন নিয়ম।\n\n14\n00:01:05,000 --> 00:01:10,000\nদুপুরে পাখা চলবে একটা, রাত দশটার পর আলো\nবন্ধ, আর বাজারের সব হিসাব থাকবে তাঁর খাতায়।\n\n15\n00:01:10,000 --> 00:01:15,000\nরিয়া বারান্দায় গিয়ে বান্ধবীকে ফোন করল, 'জানিস,\nআমার শাশুড়ি চায়ের চিনিও চামচ মেপে দেন!'\n\n16\n00:01:15,000 --> 00:01:20,000\nবলতে বলতে নিজেই হেসে ফেলল সে।\n\n17\n00:01:20,000 --> 00:01:25,000\nপাশের বাড়ির জানালা থেকে\nতখন উঁকি দিচ্ছেন মিনু বৌদি।\n\n18\n00:01:25,000 --> 00:01:30,000\nপান চিবোতে চিবোতে ফিসফিস করে বললেন, 'শুনলাম কাল\nরাতে খুব চেঁচামেচি? ট্রাঙ্কের ব্যাপার নাকি?'\n\n19\n00:01:30,000 --> 00:01:35,000\nরিয়া অবাক। মিনু বৌদি গলা আরও নামিয়ে বললেন, 'সবাই\nবলে, ওই ট্রাঙ্কে তোমার শ্বশুরমশাইয়ের লুকোনো সোনা আছে।\n\n20\n00:01:35,000 --> 00:01:40,000\nশাশুড়ি কাউকে ভাগ দেবেন না।'\n\n21\n00:01:40,000 --> 00:01:45,000\nসেদিন বিকেলেই হাজির কমলা পিসি। গা-ভর্তি\nসোনার গয়না, হাতে মিষ্টির বাক্স।\n\n22\n00:01:45,000 --> 00:01:50,000\nঢুকেই চারদিকে চোখ বুলিয়ে বললেন, 'এ কী\nহাল বাড়ির! পুরোনো পর্দা, ভাঙা সোফা!'\n\n23\n00:01:50,000 --> 00:01:55,000\nরিয়াকে একপাশে ডেকে পিসি বললেন, 'তোমার\nশাশুড়ি টাকার ওপর সাপের মতো বসে আছে।\n\n24\n00:01:55,000 --> 00:02:00,000\nছেলে খেটে মরছে, আর উনি সব\nট্রাঙ্কে তালাবন্ধ করে রাখছেন।'\n\n25\n00:02:00,000 --> 00:02:05,000\nরিয়ার মনে সন্দেহ জাগল। সত্যিই কি মা\nটাকা জমিয়ে রেখে সবাইকে কষ্ট দিচ্ছেন?\n\n26\n00:02:05,000 --> 00:02:10,000\nসে ঠিক করল, আজ রাতেই\nঅয়নের সঙ্গে কথা বলবে।\n\n27\n00:02:10,000 --> 00:02:15,000\nকিন্তু সেই রাতে অয়ন ফিরল চুপচাপ, মুখ শুকনো।\nঅনেকক্ষণ পর বলল, 'অফিসে ছাঁটাই চলছে, রিয়া।\n\n28\n00:02:15,000 --> 00:02:20,000\nআমার মাইনে অর্ধেক হয়ে গেছে।\nআর ফ্ল্যাটের কিস্তি...'\n\n29\n00:02:20,000 --> 00:02:25,000\nরিয়ার বুকের ভেতরটা ধক করে উঠল।\n\n30\n00:02:25,000 --> 00:02:30,000\nঘরের কোণে জমে থাকা পার্সেলগুলোর দিকে তাকিয়ে\nপ্রথমবার তার মনে হল, প্রতিটা টাকার কত দাম।\n\n31\n00:02:30,000 --> 00:02:35,000\nপরদিন সকালে রিয়া চুপচাপ\nসব অর্ডার বাতিল করল।\n\n32\n00:02:35,000 --> 00:02:40,000\nনিজে হাতে পান্তাভাত আর আলুভাজা বানাল। মালতী\nদেবী আড়চোখে সবটা দেখলেন, কিছু বললেন না।\n\n33\n00:02:40,000 --> 00:02:45,000\nখবর পেয়ে আবার এলেন কমলা পিসি।\n\n34\n00:02:45,000 --> 00:02:50,000\nএবার সোজা মালতী দেবীকে বললেন, 'ছেলের এত বড় বিপদ, আর\nতুমি সোনা আগলে বসে আছ? খোলো ট্রাঙ্ক, সবাই দেখুক!'\n\n35\n00:02:50,000 --> 00:02:55,000\nঘরে সবাই চুপ। মালতী দেবীর হাত কাঁপছে।\n\n36\n00:02:55,000 --> 00:03:00,000\nঠিক তখন রিয়া এগিয়ে এসে শান্ত গলায় বলল, 'পিসি,\nএটা মায়ের জিনিস। মা যা ঠিক মনে করবেন, তাই হবে।'\n\n37\n00:03:00,000 --> 00:03:05,000\nমালতী দেবী অবাক হয়ে বউমার দিকে তাকালেন। এই\nমেয়েটাকেই তো তিনি এতদিন খরুচে বলে বকেছেন।\n\n38\n00:03:05,000 --> 00:03:10,000\nধীরে ধীরে কোমর থেকে চাবির\nগোছা খুলে নিলেন তিনি।\n\n39\n00:03:10,000 --> 00:03:15,000\nট্রাঙ্ক খুলতেই সবাই অবাক।\nভেতরে কোনো সোনা নেই।\n\n40\n00:03:15,000 --> 00:03:20,000\nআছে পুরোনো হিসাবের খাতা, একটা ব্যাংকের পাসবই, আর\nভাঁজ করে রাখা অনেকগুলো হাতে সেলাই করা নকশিকাঁথা।\n\n41\n00:03:20,000 --> 00:03:25,000\nমালতী দেবী নিচু গলায় বললেন, 'অয়নের বাবার ব্যবসা\nযখন ডুবল, পাওনাদাররা রোজ দরজায় এসে দাঁড়াত।\n\n42\n00:03:25,000 --> 00:03:30,000\nসেই অপমান আমি আজও ভুলিনি।'\n\n43\n00:03:30,000 --> 00:03:35,000\n'রাত জেগে কাঁথা সেলাই করে বিক্রি করেছি।\nএক এক টাকা জমিয়ে সব ঋণ শোধ করেছি।\n\n44\n00:03:35,000 --> 00:03:40,000\nতাই আজও একটা পয়সা নষ্ট হতে\nদেখলে বুকটা কেঁপে ওঠে।'\n\n45\n00:03:40,000 --> 00:03:45,000\nপাসবইটা অয়নের হাতে দিয়ে\nবললেন, 'এটা তোর নামে খোলা।\n\n46\n00:03:45,000 --> 00:03:50,000\nএত বছরের জমানো টাকা। জানতাম, একদিন বিপদ\nআসবেই। কিস্তির চিন্তা আর করিস না।'\n\n47\n00:03:50,000 --> 00:03:55,000\nঅয়নের চোখে জল। সে মাকে\nজড়িয়ে ধরল। আর কমলা পিসি?\n\n48\n00:03:55,000 --> 00:04:00,000\nলজ্জায় মুখ নামিয়ে মিষ্টির বাক্সটা\nটেবিলে রেখে চুপচাপ বেরিয়ে গেলেন।\n\n49\n00:04:00,000 --> 00:04:05,000\nরিয়া শাশুড়ির পা ছুঁয়ে বলল,\n'মা, আমি আপনাকে ভুল বুঝেছিলাম।'\n\n50\n00:04:05,000 --> 00:04:10,000\nমালতী দেবী তাকে বুকে টেনে নিয়ে\nবললেন, 'আমিও তো তোকে বুঝিনি রে।'\n\n51\n00:04:10,000 --> 00:04:15,000\nহঠাৎ রিয়ার চোখ পড়ল নকশিকাঁথাগুলোর ওপর।\nউত্তেজিত হয়ে বলল, 'মা, এ তো শিল্প!\n\n52\n00:04:15,000 --> 00:04:20,000\nঅনলাইনে এর অনেক দাম। চলুন,\nদুজনে মিলে ব্যবসা শুরু করি!'\n\n53\n00:04:20,000 --> 00:04:25,000\nশুরু হল নতুন অধ্যায়। মালতী দেবী সেলাই\nশেখান, রিয়া ছবি তুলে অনলাইনে দেয়।\n\n54\n00:04:25,000 --> 00:04:30,000\nএবার আর পার্সেল আসে না, পার্সেল\nযায় দেশের নানা প্রান্তে।\n\n55\n00:04:30,000 --> 00:04:35,000\nজানালা থেকে উঁকি দিয়ে মিনু বৌদি এবার নিজেই বললেন,\n'আমার মেয়ের বিয়ের জন্য দুটো কাঁথা রেখো কিন্তু!\n\n56\n00:04:35,000 --> 00:04:40,000\nআর পাড়ায় সবাইকে আমিই বলে দেব।'\n\n57\n00:04:40,000 --> 00:04:45,000\nতিন মাস পরে প্রথম বড় অর্ডারের\nটাকা জমা পড়ল পাসবইয়ে।\n\n58\n00:04:45,000 --> 00:04:50,000\nঅয়ন হেসে বলল, 'এ বাড়িতে এখন বস\nদুজন। আমি শুধু ডেলিভারি বয়!'\n\n59\n00:04:50,000 --> 00:04:55,000\nসন্ধ্যায় বারান্দায় চা খেতে খেতে মালতী\nদেবী চাবির গোছাটা রিয়ার হাতে দিলেন।\n\n60\n00:04:55,000 --> 00:05:00,000\n'এবার থেকে সংসারের চাবি তোর কাছে।' কড়া\nমানুষের ভেতরেই লুকিয়ে থাকে সবচেয়ে নরম মন।\n",
+ "story": [
+  "রাত তখন একটা। গোটা বাড়ি ঘুমিয়ে। হঠাৎ রিয়া দেখল, শাশুড়ি মালতী দেবী চুপিচুপি ঠাকুরঘরের পাশের পুরোনো ট্রাঙ্কটা খুলছেন। মেঝের কাঠ ক্যাঁচ করে উঠতেই মালতী দেবী ট্রাঙ্ক বন্ধ করে ঘুরে দাঁড়ালেন। রাগে গলা কাঁপছে। 'ওই বাক্সে কোনোদিন হাত দেবে না, বুঝেছ?' রিয়া সারারাত ঘুমোতে পারল না। কী আছে ওই ট্রাঙ্কে? সোনা? পুরোনো চিঠি? নাকি এমন কোনো গোপন কথা, যা এ বাড়ির কেউ জানে না?",
+  "পরদিন সকাল। মালতী দেবী রান্নাঘরে বসে আলুর খোসাও জমিয়ে রাখছেন, কিছুই যেন নষ্ট না হয়। আর তখনই দরজায় এল রিয়ার আরও একটা অনলাইন পার্সেল। মালতী দেবী ভুরু কুঁচকে বললেন, 'আবার পার্সেল? টাকা কি গাছে ধরে, বউমা?' রিয়া হেসে বলল, 'মা, সেলে ছিল, একদম অর্ধেক দাম!' অফিসের ব্যাগ কাঁধে অয়ন খেতে বসল। একদিকে মা, অন্যদিকে বউ। বেচারা মাথা চুলকে বলল, 'তোমরা দুজনেই ঠিক। এবার একটু শান্তিতে খেতে দাও।'",
+  "অয়ন বেরোতেই মালতী দেবী ঘোষণা করলেন নতুন নিয়ম। দুপুরে পাখা চলবে একটা, রাত দশটার পর আলো বন্ধ, আর বাজারের সব হিসাব থাকবে তাঁর খাতায়। রিয়া বারান্দায় গিয়ে বান্ধবীকে ফোন করল, 'জানিস, আমার শাশুড়ি চায়ের চিনিও চামচ মেপে দেন!' বলতে বলতে নিজেই হেসে ফেলল সে। পাশের বাড়ির জানালা থেকে তখন উঁকি দিচ্ছেন মিনু বৌদি। পান চিবোতে চিবোতে ফিসফিস করে বললেন, 'শুনলাম কাল রাতে খুব চেঁচামেচি? ট্রাঙ্কের ব্যাপার নাকি?'",
+  "রিয়া অবাক। মিনু বৌদি গলা আরও নামিয়ে বললেন, 'সবাই বলে, ওই ট্রাঙ্কে তোমার শ্বশুরমশাইয়ের লুকোনো সোনা আছে। শাশুড়ি কাউকে ভাগ দেবেন না।' সেদিন বিকেলেই হাজির কমলা পিসি। গা-ভর্তি সোনার গয়না, হাতে মিষ্টির বাক্স। ঢুকেই চারদিকে চোখ বুলিয়ে বললেন, 'এ কী হাল বাড়ির! পুরোনো পর্দা, ভাঙা সোফা!' রিয়াকে একপাশে ডেকে পিসি বললেন, 'তোমার শাশুড়ি টাকার ওপর সাপের মতো বসে আছে। ছেলে খেটে মরছে, আর উনি সব ট্রাঙ্কে তালাবন্ধ করে রাখছেন।'",
+  "রিয়ার মনে সন্দেহ জাগল। সত্যিই কি মা টাকা জমিয়ে রেখে সবাইকে কষ্ট দিচ্ছেন? সে ঠিক করল, আজ রাতেই অয়নের সঙ্গে কথা বলবে। কিন্তু সেই রাতে অয়ন ফিরল চুপচাপ, মুখ শুকনো। অনেকক্ষণ পর বলল, 'অফিসে ছাঁটাই চলছে, রিয়া। আমার মাইনে অর্ধেক হয়ে গেছে। আর ফ্ল্যাটের কিস্তি...' রিয়ার বুকের ভেতরটা ধক করে উঠল। ঘরের কোণে জমে থাকা পার্সেলগুলোর দিকে তাকিয়ে প্রথমবার তার মনে হল, প্রতিটা টাকার কত দাম।",
+  "পরদিন সকালে রিয়া চুপচাপ সব অর্ডার বাতিল করল। নিজে হাতে পান্তাভাত আর আলুভাজা বানাল। মালতী দেবী আড়চোখে সবটা দেখলেন, কিছু বললেন না। খবর পেয়ে আবার এলেন কমলা পিসি। এবার সোজা মালতী দেবীকে বললেন, 'ছেলের এত বড় বিপদ, আর তুমি সোনা আগলে বসে আছ? খোলো ট্রাঙ্ক, সবাই দেখুক!' ঘরে সবাই চুপ। মালতী দেবীর হাত কাঁপছে। ঠিক তখন রিয়া এগিয়ে এসে শান্ত গলায় বলল, 'পিসি, এটা মায়ের জিনিস। মা যা ঠিক মনে করবেন, তাই হবে।'",
+  "মালতী দেবী অবাক হয়ে বউমার দিকে তাকালেন। এই মেয়েটাকেই তো তিনি এতদিন খরুচে বলে বকেছেন। ধীরে ধীরে কোমর থেকে চাবির গোছা খুলে নিলেন তিনি। ট্রাঙ্ক খুলতেই সবাই অবাক। ভেতরে কোনো সোনা নেই। আছে পুরোনো হিসাবের খাতা, একটা ব্যাংকের পাসবই, আর ভাঁজ করে রাখা অনেকগুলো হাতে সেলাই করা নকশিকাঁথা। মালতী দেবী নিচু গলায় বললেন, 'অয়নের বাবার ব্যবসা যখন ডুবল, পাওনাদাররা রোজ দরজায় এসে দাঁড়াত। সেই অপমান আমি আজও ভুলিনি।'",
+  "'রাত জেগে কাঁথা সেলাই করে বিক্রি করেছি। এক এক টাকা জমিয়ে সব ঋণ শোধ করেছি। তাই আজও একটা পয়সা নষ্ট হতে দেখলে বুকটা কেঁপে ওঠে।' পাসবইটা অয়নের হাতে দিয়ে বললেন, 'এটা তোর নামে খোলা। এত বছরের জমানো টাকা। জানতাম, একদিন বিপদ আসবেই। কিস্তির চিন্তা আর করিস না।' অয়নের চোখে জল। সে মাকে জড়িয়ে ধরল। আর কমলা পিসি? লজ্জায় মুখ নামিয়ে মিষ্টির বাক্সটা টেবিলে রেখে চুপচাপ বেরিয়ে গেলেন।",
+  "রিয়া শাশুড়ির পা ছুঁয়ে বলল, 'মা, আমি আপনাকে ভুল বুঝেছিলাম।' মালতী দেবী তাকে বুকে টেনে নিয়ে বললেন, 'আমিও তো তোকে বুঝিনি রে।' হঠাৎ রিয়ার চোখ পড়ল নকশিকাঁথাগুলোর ওপর। উত্তেজিত হয়ে বলল, 'মা, এ তো শিল্প! অনলাইনে এর অনেক দাম। চলুন, দুজনে মিলে ব্যবসা শুরু করি!' শুরু হল নতুন অধ্যায়। মালতী দেবী সেলাই শেখান, রিয়া ছবি তুলে অনলাইনে দেয়। এবার আর পার্সেল আসে না, পার্সেল যায় দেশের নানা প্রান্তে।",
+  "জানালা থেকে উঁকি দিয়ে মিনু বৌদি এবার নিজেই বললেন, 'আমার মেয়ের বিয়ের জন্য দুটো কাঁথা রেখো কিন্তু! আর পাড়ায় সবাইকে আমিই বলে দেব।' তিন মাস পরে প্রথম বড় অর্ডারের টাকা জমা পড়ল পাসবইয়ে। অয়ন হেসে বলল, 'এ বাড়িতে এখন বস দুজন। আমি শুধু ডেলিভারি বয়!' সন্ধ্যায় বারান্দায় চা খেতে খেতে মালতী দেবী চাবির গোছাটা রিয়ার হাতে দিলেন। 'এবার থেকে সংসারের চাবি তোর কাছে।' কড়া মানুষের ভেতরেই লুকিয়ে থাকে সবচেয়ে নরম মন।"
+ ]
+}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bn=x=>String(x).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const mmss=s=>bn(Math.floor(s/60)+':'+String(s%60).padStart(2,'0'));
+const ACTS=[[1,3,'হুক','রাতের ট্রাঙ্ক','#1f3b5c'],[4,10,'সংঘাত ও হাসি','পার্সেল, নিয়ম, গুজব','#d99a1e'],[11,17,'উসকানি ও বিপদ','পিসি, ছাঁটাই, সন্দেহ','#8e3424'],[18,25,'সত্য প্রকাশ','ট্রাঙ্ক খোলা, অতীত','#c8102e'],[26,30,'নতুন শুরু','কাঁথার ব্যবসা, চাবি','#2f6f62']];
+const actOf=n=>ACTS.find(a=>n>=a[0]&&n<=a[1]);
+document.getElementById('figs').innerHTML=[[bn(D.scenes.length),'১০ সেকেন্ডের সিন'],[mmss(D.total),'মোট সময়'],[bn(D.words),'শব্দের ভয়েসওভার'],[bn(D.srt.trim().split(/\n\n/).length),'সাবটাইটেল লাইন']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+document.getElementById('acts').innerHTML=D.scenes.map(s=>`<a href="#s${s.n}" style="--c:${actOf(s.n)[4]}" title="সিন ${bn(s.n)}: ${esc(s.bn)}">${bn(s.n)}</a>`).join('');
+document.getElementById('actnames').innerHTML=ACTS.map(a=>`<div style="--c:${a[4]};grid-column:${a[0]} / ${a[1]+1}"><b>${a[2]}</b>${a[3]}</div>`).join('');
+document.getElementById('storytext').innerHTML=D.story.map(p=>`<p>${esc(p)}</p>`).join('');
+document.getElementById('srttext').textContent=D.srt;
+document.getElementById('list').innerHTML=D.scenes.map(s=>`<article class="sc" id="s${s.n}" style="--c:${actOf(s.n)[4]}">
+<div class="time">সিন ${bn(s.n)}<span>${mmss(s.t0)}–${mmss(s.t1)}</span><i></i></div>
+<div><p class="vis">${esc(s.bn)}</p><p class="who">চরিত্র: ${s.chars.map(esc).join(', ')}</p>
+<p class="vo">${esc(s.vo)}</p>
+${s.line?`<p class="line"><b>অন-স্ক্রিন সংলাপ</b> (${esc(s.speaker)}): “${esc(s.line)}”</p>`:''}
+<details><summary>ছবি ও ভিডিও প্রম্পট</summary>
+<div class="ph">ছবির প্রম্পট <button data-copy="i${s.n}">কপি</button></div><pre id="i${s.n}">${esc(s.image)}</pre>
+<div class="ph">ভিডিও প্রম্পট (১০ সেকেন্ড) <button data-copy="v${s.n}">কপি</button></div><pre id="v${s.n}">${esc(s.video)}</pre>
+</details></div></article>`).join('');
+
+function copy(b,text,el){
+  const lab=b.textContent;
+  const done=()=>{b.textContent='কপি হয়েছে';setTimeout(()=>b.textContent=lab,1600)};
+  const sel=()=>{if(!el)return;const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='সিলেক্ট হয়েছে, Ctrl+C চাপুন'};
+  try{navigator.clipboard.writeText(text).then(done,sel)}catch(e){sel()}
+}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.copy){const el=document.getElementById(b.dataset.copy);copy(b,el.innerText,el)}
+  else if(b.dataset.all){const k=b.dataset.all;copy(b,D.scenes.map(s=>`সিন ${s.n} (${mmss(s.t0)}–${mmss(s.t1)})\n${s[k]}`).join('\n\n'),null)}
+});
+}
+</script>
+</body>
+</html>

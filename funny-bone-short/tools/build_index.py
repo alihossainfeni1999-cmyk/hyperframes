@@ -20,9 +20,9 @@ CAPTIONS = [
  (25.00, 26.80, "low", "and the side of your *ring finger*,", "*অনামিকার* পাশেও,"),
  (26.90, 28.40, "low", "even though neither finger", "যদিও কোনো আঙুলে"),
  (28.40, 29.90, "low", "hit anything.", "কিছুই লাগেনি।"),
- (30.20, 31.80, "top", "That's the weird part:", "এটাই মজার ব্যাপার:"),
- (31.80, 33.90, "top", "your *elbow* takes the hit,", "আঘাত লাগে *কনুইয়ে*,"),
- (33.90, 36.60, "top", "but your *fingers* feel it.", "কিন্তু টের পায় *আঙুল*।"),
+ (30.20, 31.80, "split", "That's the weird part:", "এটাই মজার ব্যাপার:"),
+ (31.80, 33.90, "split", "your *elbow* takes the hit,", "আঘাত লাগে *কনুইয়ে*,"),
+ (33.90, 36.60, "split", "but your *fingers* feel it.", "কিন্তু টের পায় *আঙুল*।"),
 ]
 
 def fmt(t):

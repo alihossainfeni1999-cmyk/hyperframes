@@ -5,8 +5,8 @@
   "scripts": {
     "dev": "npx --yes hyperframes@0.9.56 preview",
     "check": "npx --yes hyperframes@0.9.56 check",
-    "render:en": "npx --yes hyperframes@0.9.56 render --fps 30 --quality delivery --variables '{\"lang\":\"en\"}' -o renders/funny-bone-en.mp4",
-    "render:bn": "npx --yes hyperframes@0.9.56 render --fps 30 --quality delivery --variables '{\"lang\":\"bn\"}' -o renders/funny-bone-bn.mp4",
+    "render:en": "npx --yes hyperframes@0.9.56 render --fps 30 --quality delivery --variables '{\"lang\":\"en\",\"narrationSrc\":\"assets/audio/vo-en.mp3\"}' -o renders/funny-bone-en.mp4",
+    "render:bn": "npx --yes hyperframes@0.9.56 render --fps 30 --quality delivery --variables '{\"lang\":\"bn\",\"narrationSrc\":\"assets/audio/vo-bn.mp3\"}' -o renders/funny-bone-bn.mp4",
     "render": "npm run render:en && npm run render:bn"
   }
 }

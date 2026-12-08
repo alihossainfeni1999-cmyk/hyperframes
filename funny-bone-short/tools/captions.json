@@ -1,0 +1,228 @@
+{
+ "en": [
+  {
+   "start": 0.03,
+   "end": 0.83,
+   "text": "Hit your *elbow*",
+   "pos": "top"
+  },
+  {
+   "start": 0.83,
+   "end": 2.99,
+   "text": "and felt a *zap* in your *pinky*?",
+   "pos": "top"
+  },
+  {
+   "start": 2.99,
+   "end": 4.61,
+   "text": "That wasn't the *bone*.",
+   "pos": "top"
+  },
+  {
+   "start": 4.61,
+   "end": 5.85,
+   "text": "Right behind the *bony bump*",
+   "pos": "top"
+  },
+  {
+   "start": 5.85,
+   "end": 7.44,
+   "text": "on the inside of your elbow,",
+   "pos": "top"
+  },
+  {
+   "start": 7.44,
+   "end": 9.0,
+   "text": "a *nerve* runs close to the skin.",
+   "pos": "top"
+  },
+  {
+   "start": 10.36,
+   "end": 12.52,
+   "text": "It's called the *ulnar nerve*.",
+   "pos": "right"
+  },
+  {
+   "start": 15.33,
+   "end": 16.61,
+   "text": "When you *bump* that spot,",
+   "pos": "top"
+  },
+  {
+   "start": 16.61,
+   "end": 17.81,
+   "text": "the nerve gets *squeezed*",
+   "pos": "top"
+  },
+  {
+   "start": 17.81,
+   "end": 19.55,
+   "text": "for a split second.",
+   "pos": "top"
+  },
+  {
+   "start": 21.23,
+   "end": 22.2,
+   "text": "Your *brain* can feel that",
+   "pos": "top"
+  },
+  {
+   "start": 22.2,
+   "end": 23.56,
+   "text": "as a *zap* in your *pinky*",
+   "pos": "low"
+  },
+  {
+   "start": 23.56,
+   "end": 25.04,
+   "text": "and the side of your *ring finger*,",
+   "pos": "low"
+  },
+  {
+   "start": 25.04,
+   "end": 26.24,
+   "text": "even though neither finger",
+   "pos": "low"
+  },
+  {
+   "start": 26.24,
+   "end": 27.58,
+   "text": "hit anything.",
+   "pos": "low"
+  },
+  {
+   "start": 30.42,
+   "end": 31.7,
+   "text": "That's the weird part:",
+   "pos": "split"
+  },
+  {
+   "start": 31.7,
+   "end": 33.19,
+   "text": "your *elbow* takes the hit,",
+   "pos": "split"
+  },
+  {
+   "start": 33.19,
+   "end": 35.19,
+   "text": "but your *fingers* feel it.",
+   "pos": "split"
+  }
+ ],
+ "bn": [
+  {
+   "start": 0.0,
+   "end": 1.02,
+   "text": "কনুইয়ে লেগে",
+   "pos": "top"
+  },
+  {
+   "start": 1.02,
+   "end": 3.32,
+   "text": "কড়ে আঙুলে *ঝিনঝিন* টের পেয়েছেন?",
+   "pos": "top"
+  },
+  {
+   "start": 3.32,
+   "end": 4.77,
+   "text": "ওটা *হাড়* নয়।",
+   "pos": "top"
+  },
+  {
+   "start": 4.77,
+   "end": 6.16,
+   "text": "কনুইয়ের ভেতরের দিকের",
+   "pos": "top"
+  },
+  {
+   "start": 6.16,
+   "end": 8.16,
+   "text": "*উঁচু হাড়টার* ঠিক পেছনে,",
+   "pos": "top"
+  },
+  {
+   "start": 8.16,
+   "end": 9.0,
+   "text": "একটি *নার্ভ* চামড়ার",
+   "pos": "top"
+  },
+  {
+   "start": 9.68,
+   "end": 11.58,
+   "text": "খুব কাছ দিয়ে গেছে।",
+   "pos": "right"
+  },
+  {
+   "start": 11.66,
+   "end": 13.97,
+   "text": "এর নাম *আলনার নার্ভ*।",
+   "pos": "right"
+  },
+  {
+   "start": 14.08,
+   "end": 15.84,
+   "text": "ওই জায়গায় *আঘাত* লাগলে,",
+   "pos": "right"
+  },
+  {
+   "start": 15.84,
+   "end": 17.4,
+   "text": "নার্ভটি এক মুহূর্তের জন্য",
+   "pos": "top"
+  },
+  {
+   "start": 17.4,
+   "end": 18.77,
+   "text": "*চাপা* পড়ে।",
+   "pos": "top"
+  },
+  {
+   "start": 20.9,
+   "end": 22.34,
+   "text": "আপনার *মস্তিষ্ক* তখন",
+   "pos": "top"
+  },
+  {
+   "start": 22.34,
+   "end": 23.62,
+   "text": "*কড়ে আঙুলে* আর",
+   "pos": "low"
+  },
+  {
+   "start": 23.62,
+   "end": 25.94,
+   "text": "*অনামিকার* পাশে ঝিনঝিন টের পায়,",
+   "pos": "low"
+  },
+  {
+   "start": 25.94,
+   "end": 27.26,
+   "text": "যদিও কোনো আঙুলেই",
+   "pos": "low"
+  },
+  {
+   "start": 27.26,
+   "end": 28.67,
+   "text": "কিছু লাগেনি।",
+   "pos": "low"
+  },
+  {
+   "start": 29.96,
+   "end": 31.56,
+   "text": "এটাই মজার ব্যাপার:",
+   "pos": "split"
+  },
+  {
+   "start": 31.56,
+   "end": 33.05,
+   "text": "আঘাত লাগে *কনুইয়ে*,",
+   "pos": "split"
+  },
+  {
+   "start": 33.05,
+   "end": 35.49,
+   "text": "কিন্তু টের পায় *আঙুল*।",
+   "pos": "split"
+  }
+ ]
+}

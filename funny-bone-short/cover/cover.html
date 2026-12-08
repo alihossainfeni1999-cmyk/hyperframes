@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<!-- Cover for the Short. Open cover.html#en or cover.html#bn; render with tools/render_cover.cjs -->
+<style>
+  @font-face { font-family: "Hind Siliguri"; font-weight: 700; src: url("../assets/fonts/HindSiliguri-700-bengali.woff2") format("woff2"); }
+  @font-face { font-family: "InterX"; font-weight: 900; src: url("../assets/fonts/Inter-700.woff2") format("woff2"); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b1630; }
+  #bg { position: absolute; inset: 0; background: url("cover-base.png") center / cover no-repeat; transform: scale(1.18); transform-origin: 38% 62%; }
+  #shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,22,48,0.92) 0%, rgba(11,22,48,0.55) 30%, rgba(11,22,48,0) 48%); }
+  #title { position: absolute; left: 60px; right: 60px; top: 300px; text-align: center; font-family: "Inter", "InterX", sans-serif; font-weight: 900;
+           font-size: 230px; line-height: 0.92; letter-spacing: -0.02em; color: #fff; -webkit-text-stroke: 14px #050b1a; paint-order: stroke fill;
+           text-shadow: 0 10px 40px rgba(0,0,0,0.7); }
+  #title em { font-style: normal; color: #f7c548; display: block; }
+  body.bn #title { font-family: "Hind Siliguri", sans-serif; font-weight: 700; font-size: 200px; line-height: 1.12; letter-spacing: 0; }
+</style>
+</head>
+<body>
+  <div id="bg"></div><div id="shade"></div>
+  <div id="title"></div>
+  <script>
+    const lang = location.hash === "#bn" ? "bn" : "en";
+    document.body.className = lang;
+    document.getElementById("title").innerHTML = lang === "bn" ? "কনুইয়ে<em>ঝটকা</em>" : "ELBOW<em>ZAP</em>";
+  </script>
+</body>
+</html>

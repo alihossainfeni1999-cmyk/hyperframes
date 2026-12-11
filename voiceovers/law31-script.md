@@ -1,7 +1,7 @@
 # Law 31: Control the Options (Get Others to Play with the Cards You Deal)
 
 চ্যানেল: কৌশলের গল্প (YouTube Shorts)
-ভয়েস: এখনো তৈরি হয়নি
+ভয়েস: Wasif/Sabbir (ElevenLabs, eleven_v4), টেক ১ ব্যবহার করা হয়েছে (৯৩.৯ সেকেন্ড)
 
 ```
 [curious] যে কাপটা কেউ কেনে না, সেটাই ক্যাফের বিক্রি দ্বিগুণ করে দিল।

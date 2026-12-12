@@ -75,6 +75,9 @@ function character(c) {
   o += `<ellipse cx="${hx - f * headR * 0.92}" cy="${hy + 6 * s}" rx="${9 * s}" ry="${15 * s}" fill="${c.skin}" stroke="${OUT}" stroke-width="5"/>`;
   // hair cap
   o += `<path d="M${hx - headR - 1},${hy + 2} A${headR + 1},${headR + 1} 0 0 1 ${hx + headR + 1},${hy + 2} Q${hx + f * headR * 0.1},${hy - headR * 0.52} ${hx - f * headR * 0.55},${hy - headR * 0.2} Z" fill="${c.hair}" stroke="${OUT}" stroke-width="5" stroke-linejoin="round"/>`;
+  // accessories
+  if (c.cap) o += `<path d="M${hx - headR * 0.82},${hy - headR * 0.35} Q${hx},${hy - headR * 1.32} ${hx + headR * 0.82},${hy - headR * 0.35} Z" fill="${c.cap}" stroke="${OUT}" stroke-width="5"/>` + `<path d="M${hx - headR * 0.8},${hy - headR * 0.5} L${hx + headR * 0.8},${hy - headR * 0.5}" stroke="${OUT}" stroke-width="3" opacity=".5"/>`;
+  if (c.beard) o += `<path d="M${hx - headR * 0.82},${hy + headR * 0.2} Q${hx - headR * 0.7},${hy + headR * 1.18} ${hx},${hy + headR * 1.28} Q${hx + headR * 0.7},${hy + headR * 1.18} ${hx + headR * 0.82},${hy + headR * 0.2} Q${hx + headR * 0.5},${hy + headR * 0.72} ${hx},${hy + headR * 0.66} Q${hx - headR * 0.5},${hy + headR * 0.72} ${hx - headR * 0.82},${hy + headR * 0.2} Z" fill="${c.beard}" stroke="${OUT}" stroke-width="5" stroke-linejoin="round"/>`;
   // eyes
   const ex = [hx - headR * 0.36 + f * headR * 0.12, hx + headR * 0.36 + f * headR * 0.12];
   const ey = hy + headR * 0.1;
@@ -86,6 +89,8 @@ function character(c) {
     o += `<ellipse cx="${exx}" cy="${ey}" rx="${er}" ry="${er * (1 - bl * .92)}" fill="#fff" stroke="${OUT}" stroke-width="4"/>`;
     if (bl < .7) o += `<circle cx="${px}" cy="${py}" r="${er * 0.5}" fill="#1a0f0a"/><circle cx="${px + er * .16}" cy="${py - er * .18}" r="${er * .14}" fill="#fff"/>`;
   }
+  if (c.glasses) o += `<circle cx="${ex[0]}" cy="${ey}" r="${er * 1.7}" fill="none" stroke="${OUT}" stroke-width="5"/><circle cx="${ex[1]}" cy="${ey}" r="${er * 1.7}" fill="none" stroke="${OUT}" stroke-width="5"/><line x1="${ex[0] + er * 1.7}" y1="${ey}" x2="${ex[1] - er * 1.7}" y2="${ey}" stroke="${OUT}" stroke-width="5"/>`;
+  if (c.mustache) o += `<path d="M${hx + f * headR * 0.12 - headR * 0.34},${hy + headR * 0.47} Q${hx + f * headR * 0.12},${hy + headR * 0.36} ${hx + f * headR * 0.12 + headR * 0.34},${hy + headR * 0.47} Q${hx + f * headR * 0.12},${hy + headR * 0.55} ${hx + f * headR * 0.12 - headR * 0.34},${hy + headR * 0.47} Z" fill="${c.mustache}" stroke="${OUT}" stroke-width="3"/>`;
   // brows
   const br = c.brow || 0; // -1 sad, +1 raised
   for (let i = 0; i < 2; i++) {

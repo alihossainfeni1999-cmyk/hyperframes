@@ -144,6 +144,6 @@ function char2(c) {
   if (V === 'T') { o += arm([-tw - 2 + tx, shY + 10], H ? H[0] : [-tw - 6 + tx, hY]) + arm([tw - 2 + tx, shY + 10], H ? H[1] : [tw + 4 + tx, hY]); }
   if (V === 'S') { o += arm([0, shY + 10], H ? H[0] : [8, hY]); }
   // --- head ---
-  o += `<g transform="translate(${hx},${headCY})">${head2(c)}</g>`;
+  o += `<g transform="translate(${hx},${headCY}) scale(0.88)">${head2(c)}</g>`;
   return o;
 }

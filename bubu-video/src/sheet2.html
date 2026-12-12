@@ -39,7 +39,7 @@ function exprBox(bx,title,k){
  o+=`<rect x="${bx}" y="${by}" width="840" height="330" rx="26" fill="#fde7e1" stroke="#2a1810" stroke-width="4"/><text x="${bx+420}" y="${by+46}" font-size="32" font-weight="700" text-anchor="middle" fill="#2a1810">${title}</text>`;
  const ex=[['স্বাভাবিক',{smile:.3}],['হাসি',{smile:1,brow:1}],['রাগ/কষ্ট',{smile:-1,sad:1,brow:-1}],['অবাক',{smile:0,open:.8,brow:2}]];
  ex.forEach((e,i)=>{ const c=Object.assign({view:'F',eye:[0,0]},k,e[1]); const cx=bx+105+i*210;
-   o+=`<g transform="translate(${cx},${by+150}) scale(.8)">${head2(c)}</g><text x="${cx}" y="${by+312}" font-size="26" text-anchor="middle" fill="#2a1810">${e[0]}</text>`; });
+   o+=`<g transform="translate(${cx},${by+150}) scale(.72)">${head2(c)}</g><text x="${cx}" y="${by+312}" font-size="26" text-anchor="middle" fill="#2a1810">${e[0]}</text>`; });
 }
 exprBox(80,'বুবু (বড়) – অভিব্যক্তি',cast[1].c);
 exprBox(940,'ভাই (বড়) – অভিব্যক্তি',cast[3].c);

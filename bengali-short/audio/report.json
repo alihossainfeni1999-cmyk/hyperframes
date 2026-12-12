@@ -1,0 +1,13 @@
+{
+ "timeline": {
+  "narrator": 0.15,
+  "rafiq_lie": 7.65,
+  "msg_play": 17.35,
+  "mother_lie": 26.0,
+  "mother_play": 38.0,
+  "rafiq_whisper": 43.2
+ },
+ "peak": 0.89,
+ "clipped_samples": 0,
+ "duration": 50.0
+}

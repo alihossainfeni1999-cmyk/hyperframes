@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:HS;src:url(../assets/fonts/HindSiliguri-Regular.ttf);font-weight:400}
+@font-face{font-family:HS;src:url(../assets/fonts/HindSiliguri-Bold.ttf);font-weight:700}
+body{margin:0;background:#fdf3e3;font-family:HS,sans-serif}
+</style></head><body><svg id="s" xmlns="http://www.w3.org/2000/svg" width="2400" height="2800" viewBox="0 0 2400 2800"></svg>
+<script src="engine2.js"></script><script>
+const SKIN='#f6d2ad', SKIN2='#efc89b', SKIN3='#e8bd90';
+const T='stroke="#2a1810"';
+const cast=[
+ {n:'বুবু (কিশোরী, স্কুলে)',c:{skin:SKIN,hair:'braid',hairCol:'#3a2218',top:'#f6f6f4',bottom:'#2b4a8a',bottomType:'long',elbow:0,s:.9}},
+ {n:'বুবু (বড়)',c:{skin:SKIN,hair:'braid',hairCol:'#2b1811',top:'#2f8c7a',bottom:'#2f4f9a',bottomType:'long',hem:'#f0e4c8',s:1}},
+ {n:'ভাই (ছোট)',c:{skin:SKIN,hair:'short',hairCol:'#2b1811',top:'#e5492e',bottom:'#37302f',bottomType:'shorts',s:.66,hs:1}},
+ {n:'ভাই (বড়)',c:{skin:SKIN,hair:'short',hairCol:'#2b1811',top:'#5b76ca',bottom:'#2d2d38',bottomType:'trousers',collar:true,s:1}},
+ {n:'আব্বা',c:{skin:SKIN,hair:'short',hairCol:'#bdb8b0',cap:'#f4efe4',beard:'#e9e6df',wrinkles:true,top:'#e9e4d8',bottom:'#e9e4d8',bottomType:'long',sit:true,s:.96}},
+ {n:'আম্মা',c:{skin:SKIN,hair:'scarf',hairCol:'#d8d2cc',wrinkles:true,top:'#f2e7e0',bottom:'#f2e7e0',bottomType:'long',hem:'#4e9a6a',sash:true,s:.96}},
+ {n:'ম্যানেজার',c:{skin:SKIN2,hair:'short',hairCol:'#2b1811',glasses:true,mustache:'#2b1811',top:'#5b76ca',bottom:'#3a3a44',bottomType:'trousers',collar:true,s:1}},
+ {n:'শ্বশুর সাহেব',c:{skin:SKIN2,hair:'short',hairCol:'#a8a39c',glasses:true,mustache:'#a8a39c',top:'#efe3c6',bottom:'#f4f0e6',bottomType:'long',collar:true,s:1}},
+ {n:'ছোট খালু',c:{skin:SKIN2,hair:'curly',hairCol:'#1f130d',beard:'#1f130d',top:'#f4f0e6',bottom:'#3a5fb0',bottomType:'long',check:true,s:1}}
+];
+let o=`<rect width="2400" height="2800" fill="#fdf3e3"/>`;
+o+=`<rect x="520" y="26" width="1360" height="104" rx="52" fill="#fbe6bf" stroke="#2a1810" stroke-width="5"/><text x="1200" y="98" font-size="58" font-weight="700" text-anchor="middle" fill="#2a1810">বুবুর বেতনের খাম – ক্যারেক্টার শিট</text>`;
+o+=`<text x="1200" y="172" font-size="30" text-anchor="middle" fill="#6a4a38">সহজ ২ডি, বারবার ব্যবহারের চরিত্র (আপনার শিটের ধাঁচে)</text>`;
+const CW=740,CH=520,GX=(2400-3*CW-2*30)/2,GY=200;
+cast.forEach((k,i)=>{
+ const col=i%3,row=Math.floor(i/3),x=GX+col*(CW+30),y=GY+row*(CH+26);
+ o+=`<rect x="${x}" y="${y}" width="${CW}" height="${CH}" rx="26" fill="#fff8ec" stroke="#2a1810" stroke-width="4"/>`;
+ o+=`<rect x="${x+190}" y="${y+14}" width="${CW-380}" height="56" rx="28" fill="#fbe6bf"/><text x="${x+CW/2}" y="${y+54}" font-size="34" font-weight="700" text-anchor="middle" fill="#2a1810">${k.n}</text>`;
+ ['F','T','S'].forEach((v,j)=>{
+   const c=Object.assign({view:v,eye:[v==='S'?1:0,0]},k.c);
+   const s=c.s*0.74; const cx=x+130+j*240, fy=y+CH-96;
+   o+=`<g transform="translate(${cx},${fy}) scale(${s})">${char2(c)}</g>`;
+   o+=`<rect x="${cx-62}" y="${y+CH-72}" width="124" height="46" rx="23" fill="#f3dcb8"/><text x="${cx}" y="${y+CH-40}" font-size="27" font-weight="700" text-anchor="middle" fill="#2a1810">${['সামনে','৩/৪ দিক','পাশে'][j]}</text>`;
+ });
+ if(k.c.sit){ for(let j=0;j<3;j++){const cx=x+130+j*240, fy=y+CH-96; o+=`<g transform="translate(${cx},${fy})"><rect x="-70" y="${-95*0.74*k.c.s-6}" width="140" height="14" fill="#7b4a2a" stroke="#2a1810" stroke-width="4"/><rect x="-58" y="${-95*0.74*k.c.s+8}" width="12" height="${95*0.74*k.c.s-6}" fill="#6a3f23" stroke="#2a1810" stroke-width="3"/><rect x="46" y="${-95*0.74*k.c.s+8}" width="12" height="${95*0.74*k.c.s-6}" fill="#6a3f23" stroke="#2a1810" stroke-width="3"/></g>`;}}
+});
+// bottom row
+const by=GY+3*(CH+26)+6;
+function exprBox(bx,title,k){
+ o+=`<rect x="${bx}" y="${by}" width="840" height="330" rx="26" fill="#fde7e1" stroke="#2a1810" stroke-width="4"/><text x="${bx+420}" y="${by+46}" font-size="32" font-weight="700" text-anchor="middle" fill="#2a1810">${title}</text>`;
+ const ex=[['স্বাভাবিক',{smile:.3}],['হাসি',{smile:1,brow:1}],['রাগ/কষ্ট',{smile:-1,sad:1,brow:-1}],['অবাক',{smile:0,open:.8,brow:2}]];
+ ex.forEach((e,i)=>{ const c=Object.assign({view:'F',eye:[0,0]},k,e[1]); const cx=bx+105+i*210;
+   o+=`<g transform="translate(${cx},${by+150}) scale(.8)">${head2(c)}</g><text x="${cx}" y="${by+312}" font-size="26" text-anchor="middle" fill="#2a1810">${e[0]}</text>`; });
+}
+exprBox(80,'বুবু (বড়) – অভিব্যক্তি',cast[1].c);
+exprBox(940,'ভাই (বড়) – অভিব্যক্তি',cast[3].c);
+// palette
+const px=1800;
+o+=`<rect x="${px}" y="${by}" width="520" height="330" rx="26" fill="#fff8ec" stroke="#2a1810" stroke-width="4"/><text x="${px+260}" y="${by+46}" font-size="32" font-weight="700" text-anchor="middle" fill="#2a1810">রঙের তালিকা</text>`;
+const pal=[['#fdf3e3','ত্বক (হালকা)'],[SKIN2,'ত্বক (মাঝারি)'],[SKIN3,'ত্বক (গাঢ়)'],['#2b1811','চুল/দাড়ি'],['#e5492e','লাল জামা'],['#5b76ca','নীল জামা'],['#f2e7e0','সাদা কাপড়'],['#2f8c7a','সবুজ-নীল'],['#c9663a','ইট']];
+pal.forEach((p,i)=>{const cx=px+55+(i%5)*98,cy=by+100+Math.floor(i/5)*100; o+=`<rect x="${cx-32}" y="${cy-30}" width="64" height="52" rx="12" fill="${p[0]}" stroke="#2a1810" stroke-width="3.5"/><text x="${cx}" y="${cy+44}" font-size="17" text-anchor="middle" fill="#2a1810">${p[1]}</text>`;});
+// sample environment strip
+const ey=by+360;
+o+=`<rect x="80" y="${ey}" width="2240" height="${2800-ey-30}" rx="26" fill="#fff8ec" stroke="#2a1810" stroke-width="4"/><text x="1200" y="${ey+44}" font-size="32" font-weight="700" text-anchor="middle" fill="#2a1810">দৃশ্যের নমুনা (গাজীপুরের টিনের ঘর) ও দরকারি জিনিস</text>`;
+const ex0=120, eh=2800-ey-130, ew=900;
+o+=`<g transform="translate(${ex0},${ey+66})"><rect width="${ew}" height="${eh}" fill="#7a6757" stroke="#2a1810" stroke-width="4"/>`;
+for(let i=0;i<18;i++) o+=`<rect x="${i*50}" y="0" width="25" height="${eh-60}" fill="${i%2?'#85705f':'#6f5b4b'}"/>`;
+o+=`<rect y="${eh-60}" width="${ew}" height="60" fill="#4a3a2f"/><rect x="640" y="40" width="150" height="150" fill="#1f2c3d" stroke="#2a1810" stroke-width="6"/><line x1="715" y1="40" x2="715" y2="190" stroke="#2a1810" stroke-width="5"/><line x1="640" y1="115" x2="790" y2="115" stroke="#2a1810" stroke-width="5"/>`;
+o+=`<ellipse cx="300" cy="90" rx="150" ry="110" fill="#ffd37a" opacity=".35"/><rect x="270" y="80" width="60" height="70" rx="14" fill="#ffe7a6" stroke="#2a1810" stroke-width="4"/><rect x="200" y="150" width="200" height="14" fill="#6a3f23" stroke="#2a1810" stroke-width="4"/>`;
+o+=`<rect x="60" y="${eh-190}" width="190" height="14" fill="#7b4a2a" stroke="#2a1810" stroke-width="4"/><rect x="72" y="${eh-176}" width="12" height="116" fill="#6a3f23"/><rect x="226" y="${eh-176}" width="12" height="116" fill="#6a3f23"/></g>`;
+// props
+const py=ey+66, ST='stroke="#2a1810" stroke-width="4.5" stroke-linejoin="round"';
+const P=[
+ ['স্কুলব্যাগ',x=>`<g transform="translate(${x},${py+20})"><rect x="-50" y="22" width="100" height="86" rx="14" fill="#2b4a8a" ${ST}/><rect x="-36" y="58" width="72" height="36" rx="8" fill="#223a6c" ${ST}/><path d="M-26,22 Q0,-22 26,22" fill="none" ${ST}/></g>`],
+ ['"আমি শিক্ষক হমু" খাতা',x=>`<g transform="translate(${x},${py+20})"><rect x="-46" y="8" width="92" height="108" rx="6" fill="#b3402f" ${ST}/><rect x="-39" y="20" width="78" height="40" fill="#fbf8ef" ${ST}/><text x="0" y="46" font-size="11" text-anchor="middle" fill="#2a1810">আমি শিক্ষক হমু</text></g>`],
+ ['সাদা খাম',x=>`<g transform="translate(${x},${py+50})"><rect x="-58" y="0" width="116" height="76" rx="4" fill="#fbf8ef" ${ST}/><path d="M-58,0 L0,40 L58,0" fill="#efe9d8" ${ST}/></g>`],
+ ['টাকার নোট',x=>`<g transform="translate(${x},${py+66})"><rect x="-50" y="-8" width="96" height="44" rx="4" fill="#c8b6d6" ${ST} transform="rotate(5)"/><rect x="-56" y="-14" width="96" height="44" rx="4" fill="#9ec2a2" ${ST}/><circle cx="-8" cy="8" r="11" fill="none" ${ST}/></g>`],
+ ['বিয়ার কার্ড',x=>`<g transform="translate(${x},${py+20})"><rect x="-54" y="6" width="108" height="116" rx="6" fill="#a8342f" ${ST}/><rect x="-45" y="15" width="90" height="98" rx="4" fill="none" stroke="#e6c15a" stroke-width="3.5"/><text x="0" y="62" font-size="21" font-weight="700" text-anchor="middle" fill="#f4dd8a">শুভ বিবাহ</text><circle cx="0" cy="88" r="8" fill="#e6c15a"/></g>`],
+ ['ঘড়ি',x=>`<g transform="translate(${x},${py+60})"><rect x="-13" y="-40" width="26" height="28" fill="#6a3f23" ${ST}/><rect x="-13" y="44" width="26" height="28" fill="#6a3f23" ${ST}/><circle cx="0" cy="16" r="38" fill="#f3efe2" ${ST}/><line x1="0" y1="16" x2="0" y2="-6" stroke="#2a1810" stroke-width="4.5"/><line x1="0" y1="16" x2="15" y2="24" stroke="#2a1810" stroke-width="4.5"/></g>`],
+ ['মিষ্টির প্যাকেট',x=>`<g transform="translate(${x},${py+54})"><rect x="-56" y="0" width="112" height="80" rx="8" fill="#e7c98e" ${ST}/><path d="M-56,28 H56" stroke="#2a1810" stroke-width="4.5"/><path d="M0,0 V80" stroke="#b3402f" stroke-width="8"/></g>`]
+];
+P.forEach((p,i)=>{const x=1120+(i%3)*400+10; const y0=(i<3?0:1); const xx=1130+(i%3)*400; o+=`<g transform="translate(0,${y0*0})"></g>`;});
+P.forEach((p,i)=>{const col=i%4,row=Math.floor(i/4);const x=1170+col*290; const off=row*190; o+=`<g transform="translate(0,${off-10})">${p[1](x)}<text x="${x}" y="${py+170}" font-size="25" text-anchor="middle" fill="#2a1810">${p[0]}</text></g>`;});
+document.getElementById('s').innerHTML=o;
+</script></body></html>

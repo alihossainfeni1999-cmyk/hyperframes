@@ -83,7 +83,7 @@ def boot(x, y, tilt=0):
 def mitt(x, y):
     return f'<circle cx="{x}" cy="{y}" r="11" fill="url(#gMetal)" {SK}/><path d="M{x-4},{y-8} q8,2 8,10" fill="none" stroke="{INK}" stroke-width="3"/>'
 
-def tuk_walk(i, expr='smile'):
+def tuk_walk(i, expr='smile', **kw):
     ph = 2 * math.pi * i / N
     bob = -7 * abs(math.sin(ph))
     wob = 4 * math.sin(ph)                       # waddle
@@ -97,7 +97,7 @@ def tuk_walk(i, expr='smile'):
     s += tuk_torso()
     swb = math.sin(ph)
     s += tube([(186, 208), (196 + 6 * swb, 244), (192 + 20 * swb, 280)], 9, '#7C929B') + mitt(192 + 20 * swb, 284)
-    s += f'</g><g transform="translate(0,{bob * 1.4}) rotate({-wob * 0.8} 150 160)">{tuk_head(expr, True)}</g>'
+    s += f'</g><g transform="translate(0,{bob * 1.4}) rotate({-wob * 0.8} 150 160)">{tuk_head(expr, True, **kw)}</g>'
     return s
 
 def tuk_sit(expr='smile'):

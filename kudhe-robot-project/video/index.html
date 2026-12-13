@@ -237,8 +237,8 @@ function scene(i,t,u,Dd){PX=-(u-.5)*80;TIME=t;SL=i===2?.6:.28;WK=i===2?2.6:1;let
   else{fg+=actor('ds_crying',640,935,DS)}
   cam.z=1+.04*u}
  if(i===6){bg=bgDoor(t);const gy=950;const sp=150,tArr=.62*Dd;
-  if(u<.28){fg+=actor('ds_worried',640,gy,DS)}
-  else{fg+=actor('df_'+(u<.5?'surprised':(Math.floor(t*4)%2?'smile':'talking')),640,gy,DS);
+  if(u<.28){fg+=actor('ds_worried',450,gy,DS)}
+  else{fg+=actor('df_'+(u<.5?'surprised':(Math.floor(t*4)%2?'smile':'talking')),450,gy,DS);
    const x=1010+sp*(tArr-t);
    if(u>=.3&&t<tArr){fg+=actor('twn'+wf(t),x,gy+5,TS,{flip:1})}
    else if(t>=tArr){fg+=actor('tfn_'+(Math.floor(t*3)%2?'talking':'smile'),1010,gy+5,TS);

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Kudhe Robot o Budo Dadu</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}svg{display:block;width:1280px;height:720px}</style></head>
+<body>
+<svg id="st" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<defs>
+/*DEFS*/
+<radialGradient id="gRed" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD0C8"/><stop offset="1" stop-color="#FF3B2E"/></radialGradient>
+<radialGradient id="gHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE3A0" stop-opacity=".9"/><stop offset="1" stop-color="#FFE3A0" stop-opacity="0"/></radialGradient>
+<radialGradient id="gMoon" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#FFF6D6" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6D6" stop-opacity="0"/></radialGradient>
+<linearGradient id="skyDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F93BC"/><stop offset=".6" stop-color="#F4B98B"/><stop offset="1" stop-color="#FBE2B8"/></linearGradient>
+<linearGradient id="skyRain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55646F"/><stop offset="1" stop-color="#A3AEB5"/></linearGradient>
+<linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FB9EE"/><stop offset="1" stop-color="#DDF1FB"/></linearGradient>
+<linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090F2E"/><stop offset="1" stop-color="#2A3A75"/></linearGradient>
+<linearGradient id="skySunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F3B7C"/><stop offset=".45" stop-color="#C4588A"/><stop offset=".8" stop-color="#F59A5B"/><stop offset="1" stop-color="#FFD38A"/></linearGradient>
+<linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE6FF" stop-opacity=".0"/><stop offset=".3" stop-color="#BFE6FF" stop-opacity=".55"/><stop offset="1" stop-color="#E8F7FF" stop-opacity=".25"/></linearGradient>
+/*SYMBOLS*/
+</defs>
+<g id="world"></g><g id="ui"></g>
+</svg>
+<script>
+const TL=/*TL*/;
+const INK='#2B231D', ST=`stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
+const FPS=24, world=document.getElementById('world'), ui=document.getElementById('ui');
+const R=(x,y,w,h,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`;
+const E=(cx,cy,rx,ry,f,e='')=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${f}" ${e}/>`;
+const P=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`;
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const mod=(a,n)=>((a%n)+n)%n;
+const ease=x=>x*x*(3-2*x);
+
+function rain(t,n,a){let s='';for(let i=0;i<n;i++){const v=1500+rnd(i+3)*600;const x=mod(rnd(i)*2300-0.27*v*t,2300)-200,y=mod(rnd(i+50)*1280+v*t,1280)-100;s+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x-16).toFixed(1)}" y2="${(y+58).toFixed(1)}" stroke="#DCEBFA" stroke-width="2.4" opacity="${a}"/>`}return s}
+function palm(x,by,s,t,sw=1){const tx=x+34*s+Math.sin(t*1.1+x)*4*sw,ty=by-300*s;let o=`<path d="M${x},${by} Q${x+10*s},${by-150*s} ${tx},${ty}" fill="none" stroke="#7A5230" stroke-width="${22*s}" stroke-linecap="round"/>`;for(const a of[-170,-135,-100,-62,-25,12,160]){const w=Math.sin(t*1.4+a)*3*sw;o+=P('M0,0 Q70,-60 160,14 Q70,-22 0,0Z','#4F8A3E',`stroke="${INK}" stroke-width="3" transform="translate(${tx},${ty}) scale(${s}) rotate(${a+w})"`)}return o}
+function hut(cx,by,s,lit=0){let o='';const wl=cx-210*s,wt=by-230*s;
+ o+=P(`M${cx-262*s},${wt+6*s} L${cx-190*s},${by-345*s} L${cx+190*s},${by-345*s} L${cx+262*s},${wt+6*s}Z`,'#76878F',ST);
+ o+=`<path d="M${cx-228*s},${wt-24*s} H${cx+228*s} M${cx-208*s},${wt-62*s} H${cx+208*s} M${cx-198*s},${wt-96*s} H${cx+198*s}" stroke="#5D6D76" stroke-width="4"/>`;
+ o+=R(wl,wt,420*s,230*s,'#C9A074',ST);
+ o+=`<path d="M${wl+30*s},${by-190*s} q40,-14 80,0 M${wl+250*s},${by-50*s} q50,-14 100,0 M${wl+300*s},${by-210*s} q30,-10 60,0" stroke="#B48A5E" stroke-width="5" fill="none"/>`;
+ const lc=lit>0?'#FFD98A':'#3A2A20', dx=cx+60*s;
+ o+=R(dx,by-160*s,92*s,160*s,lit>0?'#FBD27A':'#3A2A20',ST);
+ o+=R(cx-160*s,by-180*s,92*s,80*s,lit>0?'#FFD98A':'#44525F',ST)+`<path d="M${cx-114*s},${by-180*s} v${80*s} M${cx-160*s},${by-140*s} h${92*s}" stroke="${INK}" stroke-width="4"/>`;
+ if(lit>0)o+=E(cx,by-120*s,300*s,200*s,'url(#gHalo)',`opacity="${lit}"`);
+ o+=R(cx-250*s,by-16*s,500*s,16*s,'#8C6B49',ST)+R(cx-246*s,by-176*s,14*s,160*s,'#7A5230',ST)+R(cx+232*s,by-176*s,14*s,160*s,'#7A5230',ST);
+ return o}
+function hills(c1,c2,y=720){return P(`M0,${y} Q300,${y-120} 620,${y-20} T1250,${y-40} T1920,${y-10} L1920,1080 L0,1080Z`,c1)+P(`M0,${y+60} Q400,${y-40} 800,${y+40} T1500,${y+20} T1920,${y+50} L1920,1080 L0,1080Z`,c2)}
+function ground(y,c,c2){return R(0,y,1920,1080-y,c)+R(0,y,1920,10,c2,'opacity=".6"')+Array.from({length:14},(_,i)=>P(`M${rnd(i)*1900},${y+30+rnd(i+7)*140} l8,-22 l8,22 l8,-24 l8,24`,'none',`stroke="${c2}" stroke-width="4" stroke-linecap="round"`)).join('')}
+function shadow(x,y,s){return E(x,y,100*s,13*s,'#000','opacity=".2"')}
+const FOOT={ds:500,ts:470,df:496,dw:496,tf:400,tw:400};
+function actor(id,cx,gy,s,o={}){const f=FOOT[id.replace(/[_0-9n]+.*$/,'').replace(/r$/,'')]||FOOT[id.slice(0,2)];
+ const fl=o.flip?-1:1,rot=o.rot?` rotate(${o.rot})`:'';
+ return shadow(cx,gy,s)+`<use href="#${id}" transform="translate(${cx.toFixed(1)},${gy}) scale(${fl*s},${s})${rot} translate(-150,-${f})"/>`}
+const wf=t=>Math.floor(t*10)%8;
+const DS=1.15,TS=0.95;
+
+/* ---------------- backgrounds ---------------- */
+function bgDawn(t){let o=R(0,0,1920,1080,'url(#skyDawn)');o+=E(560,700,150,150,'#FFE9B0','opacity=".9"')+E(560,700,260,260,'#FFE9B0','opacity=".25"');
+ o+=hills('#8FA5B5','#6D8F6A',700);o+=palm(160,900,1.1,t)+palm(380,880,.8,t)+palm(1700,900,1.2,t)+palm(1850,880,.9,t);
+ o+=ground(880,'#86AE5B','#5F8F46');o+=hut(1250,900,1,.8);
+ for(let k=0;k<3;k++)o+=E(mod(300+k*700+t*22,2400)-240,760+k*45,360,38,'#FFF4E0',`opacity="${.28-.05*k}"`);
+ for(let k=0;k<3;k++){const x=mod(200+k*300+t*40,2200)-100,y=200+k*50+Math.sin(t*3+k)*8;o+=`<path d="M${x},${y} q15,-14 30,0 q15,-14 30,0" fill="none" stroke="${INK}" stroke-width="3.5"/>`}
+ return o}
+function bgRain(t){let o=R(0,0,1920,1080,'url(#skyRain)');o+=hills('#5E7A6E','#4F6F55',650);
+ o+=ground(660,'#7AA85A','#5F8F46');for(let k=0;k<8;k++)o+=R(0,690+k*48,1920,12,'#5A8844','opacity=".5"');
+ o+=hut(280,690,.45,.9);o+=E(1250,925,230,40,'#6E4F35')+E(1250,918,200,30,'#80603F');
+ for(const [x,y] of [[700,960],[1500,990],[420,940]]){o+=E(x,y,110,18,'#9DB4C2','opacity=".7"');for(let k=0;k<2;k++){const r=mod(t*40+k*30+x,60);o+=`<ellipse cx="${x}" cy="${y}" rx="${r+20}" ry="${(r+20)*.17}" fill="none" stroke="#fff" opacity="${(1-r/60)*.7}" stroke-width="2"/>`}}
+ return o}
+function bgInterior(t){let o=R(0,0,1920,830,'#D9B98D');for(let x=0;x<1920;x+=120)o+=`<line x1="${x}" y1="0" x2="${x}" y2="830" stroke="#C4A074" stroke-width="3"/>`;
+ o+=R(0,830,1920,250,'#8A6A47')+R(0,830,1920,12,'#6E5236');for(let k=0;k<5;k++)o+=`<line x1="0" y1="${870+k*50}" x2="1920" y2="${870+k*50}" stroke="#7A5C3C" stroke-width="3"/>`;
+ // window with rain
+ o+=R(120,190,270,310,'#5E7284',ST)+`<g>${rain(t,18,.6).replace(/x1="([\d.-]+)"/g,(m,v)=>`x1="${120+mod(parseFloat(v),260)}"`).replace(/x2="([\d.-]+)"/g,(m,v)=>`x2="${120+mod(parseFloat(v)+16,260)-16}"`).replace(/y1="([\d.-]+)"/g,(m,v)=>`y1="${190+mod(parseFloat(v),250)}"`).replace(/y2="([\d.-]+)"/g,(m,v)=>`y2="${190+mod(parseFloat(v)-58,250)+58}"`)}</g>`+`<path d="M255,190 V500 M120,345 H390" stroke="${INK}" stroke-width="7"/>`+R(104,184,302,14,'#7A5230',ST)+R(104,496,302,16,'#7A5230',ST);
+ // clock + pendulum
+ const ang=16*Math.sin(t*Math.PI*2/1.0);o+=R(900,150,120,190,'#8A5E37',ST)+E(960,215,52,52,'#FFF7E2',ST);
+ o+=`<path d="M960,215 V180 M960,215 L${960+28*Math.sin(t*.4)},${215-14}" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`+`<g transform="rotate(${ang} 960 270)"><line x1="960" y1="270" x2="960" y2="318" stroke="${INK}" stroke-width="4"/>${E(960,324,13,13,'#D9A441',ST)}</g>`;
+ // lantern
+ const fl=.35+.08*Math.sin(t*9)+.05*Math.sin(t*5.3);o+=E(1420,420,420,380,'url(#gHalo)',`opacity="${fl+.35}"`)+`<line x1="1420" y1="0" x2="1420" y2="330" stroke="${INK}" stroke-width="4"/>`+R(1396,330,48,70,'#E8B94A',ST)+R(1405,345,30,42,'#FFF1B3');
+ // table
+ o+=R(1480,720,440,26,'#9B6B3E',ST)+R(1500,746,26,110,'#7A5230',ST)+R(1880,746,26,110,'#7A5230',ST)+E(1600,708,32,14,'#EDE3D0',ST)+R(1580,690,40,22,'#EDE3D0',ST);
+ o+=R(0,700,150,26,'#7A5230',ST)+R(0,726,150,110,'#B9906A',ST);
+ return o}
+function bgDay(t,warm){let o=R(0,0,1920,1080,'url(#skyDay)');o+=E(300,200,90,90,'#FFF1B0')+E(300,200,150,150,'#FFF1B0','opacity=".3"');
+ for(let k=0;k<3;k++){const x=mod(300+k*700+t*18,2300)-200,y=150+k*70;o+=E(x,y,120,34,'#fff','opacity=".9"')+E(x+70,y-18,80,32,'#fff','opacity=".9"')}
+ o+=hills('#8FC17A','#6FAE5C',700);o+=palm(120,900,1,t)+palm(1850,880,1.1,t);o+=ground(870,'#C9AB7A','#A98B5C');
+ o+=hut(1500,890,.95,0);o+=R(600,850,10,70,'#8C6B49',ST)+R(720,850,10,70,'#8C6B49',ST);
+ if(warm>0)o+=R(0,0,1920,1080,'#FF9A4D',`opacity="${warm*.35}"`)
+ return o}
+function bgNight(t){let o=R(0,0,1920,1080,'url(#skyNight)');for(let i=0;i<70;i++)o+=E(rnd(i)*1920,rnd(i+9)*560,2.4,2.4,'#fff',`opacity="${.4+.5*Math.abs(Math.sin(t*1.3+i))}"`);
+ o+=E(300,220,200,200,'url(#gMoon)')+E(300,220,64,64,'#FFF6D6');o+=hills('#18214A','#101A3C',720);o+=palm(160,900,1.1,t,.5)+palm(1780,900,1.2,t,.5);
+ o+=ground(880,'#1F2D4A','#3A4B6E');o+=hut(1500,900,1,1);return o}
+function bgDoor(t){let o=R(0,0,1920,1080,'#10183A');for(let i=0;i<40;i++)o+=E(rnd(i)*1920,rnd(i+9)*400,2,2,'#fff',`opacity="${.2+.3*Math.abs(Math.sin(t+i))}"`);
+ o+=hills('#18214A','#101A3C',760);o+=palm(120,940,1.2,t,1)+palm(1800,940,1.2,t,1);o+=ground(900,'#1E2A47','#344869');
+ o+=hut(1060,960,1.55,1);for(const [x,y] of [[500,1000],[1500,1020]]){o+=E(x,y,130,16,'#506C8D','opacity=".7"')}return o}
+function bgSunset(t,u){let o=R(0,0,1920,1080,'url(#skySunset)');const ra=clamp((u-.15)/.3);const cols=['#E8433F','#F28B3C','#F7D447','#58B35A','#3E8FDE','#4A55B8','#8A52B5'];
+ cols.forEach((c,k)=>{const r=860-k*26;o+=`<path d="M${960-r},1000 A${r},${r} 0 0 1 ${960+r},1000" fill="none" stroke="${c}" stroke-width="26" opacity="${ra*.55}"/>`});
+ o+=E(1500,860,150,150,'#FFD38A','opacity=".5"');o+=hills('#5A4A7A','#4B3F68',740);o+=palm(160,920,1.1,t,.6)+palm(1750,920,1.2,t,.6);o+=ground(880,'#7A8446','#5C6633');o+=hut(1500,900,.95,.9);return o}
+
+/* ---------------- scenes ---------------- */
+function scene(i,t,u,Dd){let bg='',fg='',cam={z:1,x:960,y:540};
+ if(i===1){bg=bgDawn(t);cam.z=1+.08*u;cam.x=1150;cam.y=620;
+  fg+=actor(u<.62?'ds_smile':'ds_worried',900,935,DS);
+  const a=clamp((t-.9)/.7)*clamp((5.2-t)/.7);if(a>0)fg+=`<text x="960" y="300" text-anchor="middle" font-family="FreeSans,'Noto Sans Bengali',sans-serif" font-weight="700" font-size="118" fill="#FFF8E7" stroke="${INK}" stroke-width="10" paint-order="stroke" opacity="${a}">ক্ষুদে রোবট ও বুড়ো দাদু</text>`}
+ if(i===2){bg=bgRain(t);const sp=150,stopX=860,t1=.42*Dd,t2=.72*Dd;const gy=945;
+  if(t<t1){const x=stopX-sp*(t1-t);fg+=tukMud(t,u);fg+=actor('dw'+wf(t),x,gy,DS);fg+=umbrella(x,gy,DS,x-150*DS+224*DS)}
+  else if(t<t2){fg+=tukMud(t,u);const ex=u<.55?'surprised':'worried';fg+=actor('df_'+ex,stopX,gy,DS);fg+=umbrella(stopX,gy,DS,stopX-150*DS+212*DS)}
+  else{const x=stopX+sp*(t-t2);fg+=actor('dw'+wf(t),x,gy,DS);fg+=umbrella(x,gy,DS,x-150*DS+224*DS);fg+=`<use href="#ts_worried" transform="translate(${x+70},${gy-250}) scale(.42) translate(-150,-470)"/>`}
+  fg+=E(1250,945,230,36,'#6E4F35','opacity="0"');fg+=rain(t,160,.55);cam.z=1.02;}
+ if(i===3){bg=bgInterior(t);const ex=u<.3?'worried':u<.5?'surprised':'smile';
+  const dd=u<.5?'smile':(Math.floor(t*4)%2?'talking':'smile');
+  fg+=actor('df_'+dd,660,935,DS)+actor('ts_'+ex,1180,935,TS*1.05);
+  if(u>.3&&u<.55){for(let k=0;k<6;k++){const a=t*3+k,r=140+30*Math.sin(a);fg+=`<text x="${1180+Math.cos(k*1.05+t)*r}" y="${640+Math.sin(k*1.05+t)*r*.8}" font-size="40" fill="#FFE27A" stroke="${INK}" stroke-width="2" paint-order="stroke" opacity=".9">✦</text>`}}
+  cam.z=1+.05*u;cam.x=900;cam.y=600;}
+ if(i===4){const warm=clamp((u-.68)/.2);bg=bgDay(t,warm);const sp=150;const t1=.33*Dd;const gy=935;
+  if(t<t1){const x=900-sp*(t1-t);fg+=actor('dw'+wf(t),x,gy,DS);fg+=actor('tw'+wf(t+.1),x-290,gy+5,TS)}
+  else if(u<.68){fg+=actor('df_smile',900,gy,DS);const ex=u<.45?'surprised':'smile';fg+=actor('tf_'+ex,610,gy+5,TS);
+   const kx=1180+220*Math.sin(t*.7),ky=230+60*Math.sin(t*1.1);fg+=`<line x1="640" y1="${gy-330}" x2="${kx}" y2="${ky}" stroke="${INK}" stroke-width="3"/><g transform="translate(${kx},${ky}) rotate(${12*Math.sin(t*1.3)})">${P('M0,-60 L44,0 L0,70 L-44,0Z','#E8433F',ST)}<path d="M0,-60 V70 M-44,0 H44" stroke="${INK}" stroke-width="3"/><path d="M0,70 q-20,30 0,56 q20,26 0,56" fill="none" stroke="#F7D447" stroke-width="7"/></g>`}
+  else{fg+=actor('ds_smile',760,935,DS)+actor((Math.floor(t*3)%2)?'ts_talking':'ts_smile',1120,935,TS*1.05)}}
+ if(i===5){bg=bgNight(t);const gy=935;const ba=clamp((u-.12)/.2)*(u<.62?1:clamp((.8-u)/.18));
+  if(ba>0){const w=.8+.2*Math.sin(t*5);fg+=`<polygon points="880,0 1000,0 1180,${gy} 780,${gy}" fill="url(#gBeam)" opacity="${ba*w}"/>`}
+  const tw=u<.5?'worried':'crying';
+  if(u<.62){fg+=actor('df_'+(u<.5?'worried':'crying'),640,gy,DS)+actor('tfr_'+tw,1010,gy+5,TS)}
+  else if(u<.88){const x=1010+120*(u-.62)*Dd;fg+=actor('df_crying',640,gy,DS)+actor('tw'+wf(t),x,gy+5,TS)}
+  else{fg+=actor('ds_crying',640,935,DS)}
+  cam.z=1+.04*u}
+ if(i===6){bg=bgDoor(t);const gy=950;const sp=150,tArr=.62*Dd;
+  if(u<.28){fg+=actor('ds_worried',640,gy,DS)}
+  else{fg+=actor('df_'+(u<.5?'surprised':(Math.floor(t*4)%2?'smile':'talking')),640,gy,DS);
+   const x=1010+sp*(tArr-t);
+   if(u>=.3&&t<tArr){fg+=actor('twn'+wf(t),x,gy+5,TS,{flip:1})}
+   else if(t>=tArr){fg+=actor('tfn_'+(Math.floor(t*3)%2?'talking':'smile'),1010,gy+5,TS);
+    fg+=`<g transform="translate(1088,${gy-145})">${E(0,0,26,26,'#FFF7E2',ST)}<path d="M0,0 V-14 M0,0 L10,6" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/></g>`}}
+  if(u>.26&&u<.36){const r=mod((u-.26)*10*60,60)+20;fg+=`<ellipse cx="1115" cy="800" rx="${r*2}" ry="${r*2}" fill="none" stroke="#FFF" stroke-width="4" opacity="${1-r/80}"/>`}
+  fg+=rain(t,150,.5);cam.z=1+.03*u;cam.x=1000;cam.y=620}
+ if(i===7){bg=bgSunset(t,u);const gy=935;fg+=actor('ds_smile',800,gy,DS)+actor((Math.floor(t*3)%2&&u<.7)?'ts_talking':'ts_smile',1130,gy,TS*1.05);cam.z=1.1-.1*u;cam.x=1250;cam.y=620}
+ return {bg,fg,cam}}
+function tukMud(t,u){return `<g transform="translate(1250,935) rotate(-70) scale(.95) translate(-150,-400)"><use href="#tf_${u<.5?'crying':'worried'}"/></g>`+E(1250,948,230,28,'#6E4F35')}
+function umbrella(x,gy,s,hx){const top=gy-496*s+30*s-90;return `<path d="M${hx-150},${top+70} Q${hx},${top-90} ${hx+150},${top+70} Q${hx+75},${top+48} ${hx},${top+70} Q${hx-75},${top+48} ${hx-150},${top+70}Z" fill="#B9473D" ${ST}/><line x1="${hx}" y1="${top+66}" x2="${hx}" y2="${gy-496*s+322*s}" stroke="${INK}" stroke-width="5"/>`}
+
+window.renderFrame=function(n){const t=n/FPS;let si=0;TL.scenes.forEach((s,k)=>{if(t>=s.start)si=k});const sc=TL.scenes[si],lt=t-sc.start,u=clamp(lt/sc.dur);
+ const r=scene(sc.i,lt,u,sc.dur);const c=r.cam;c.x=clamp(c.x,960/c.z,1920-960/c.z);c.y=clamp(c.y,540/c.z,1080-540/c.z);
+ world.innerHTML=`<g transform="translate(960,540) scale(${c.z}) translate(${-c.x},${-c.y})">${r.bg}${r.fg}</g>`;
+ let fade=0;if(lt<.5)fade=1-lt/.5;const endF=sc.i===7?1.6:.5;if(lt>sc.dur-endF)fade=Math.max(fade,(lt-(sc.dur-endF))/endF);
+ let ui_='';const cap=TL.caps.find(c=>t>=c.t0&&t<c.t1);
+ if(cap){const L=cap.text.split('\n'),h=70*L.length+18;ui_+=`<rect x="160" y="${1030-h}" width="1600" height="${h}" rx="22" fill="#000" opacity=".5"/>`+L.map((l,k)=>`<text x="960" y="${1030-h+62+k*70}" text-anchor="middle" font-family="FreeSans,'Noto Sans Bengali',sans-serif" font-weight="700" font-size="54" fill="#fff">${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</text>`).join('')}
+ ui_+=`<rect width="1920" height="1080" fill="#000" opacity="${fade}"/>`;
+ if(sc.i===7&&lt>sc.dur-2.2){ui_+=`<text x="960" y="560" text-anchor="middle" font-family="FreeSans,'Noto Sans Bengali',sans-serif" font-weight="700" font-size="120" fill="#FFF8E7" opacity="${clamp((lt-(sc.dur-2.2))/.8)*(1-clamp((lt-(sc.dur-.5))/.5))}">সমাপ্ত</text>`}
+ ui.innerHTML=ui_;};
+window.TOTAL_FRAMES=Math.ceil(TL.total*FPS);
+</script></body></html>

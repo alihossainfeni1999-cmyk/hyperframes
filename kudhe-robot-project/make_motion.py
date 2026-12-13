@@ -1,7 +1,7 @@
 """Walk cycles (8 frames) + improved sitting poses for Rahim Dadu and Tuktuk.
 Run after make_characters.py:  python3 make_motion.py && node render_characters.mjs && python3 make_gifs.sh"""
 import math, os
-from make_characters import (INK, SK, DEFS, tube, line, hand, sandal, dadu_head, tuk_head, svg)
+from make_characters import (INK, SK, DEFS, tube, line, hand, sandal, sleeve, dadu_head, tuk_head, svg)
 
 HERE = os.path.dirname(__file__)
 WALK = os.path.join(HERE, 'characters', 'walk')
@@ -18,10 +18,10 @@ def leg(hx, hy, ph, amp, lift, ground, bend):
 # ------------------------------------------------------------------ Dadu
 def dadu_torso(hem=440):
     return (f'<path d="M100,336 L200,336 L208,{hem+12} Q150,{hem+24} 92,{hem+12} Z" fill="url(#pCheck)" {SK}/>'
-            f'<path d="M104,206 Q150,190 196,206 L204,356 Q150,370 96,356 Z" fill="url(#gKurta)" {SK}/>'
-            + line([(150, 196), (150, 300)], 3, '#BCAE8B') + ''.join(f'<circle cx="150" cy="{y}" r="2.6" fill="{INK}"/>' for y in (222, 250, 278))
+            f'<path d="M104,206 Q150,190 196,206 L212,388 Q150,404 88,388 Z" fill="url(#gKurta)" {SK}/>'
+            + line([(150, 196), (150, 330)], 3, '#BCAE8B') + ''.join(f'<circle cx="150" cy="{y}" r="2.6" fill="{INK}"/>' for y in (222, 250, 278, 306, 334)) + line([(100, 380), (150, 392), (200, 380)], 3, '#C9B98E')
             + f'<path d="M100,206 Q150,184 200,206 L206,250 Q150,236 94,250 Z" fill="url(#gShawl)" {SK}/>'
-            f'<path d="M94,250 Q84,300 92,352 L116,352 Q112,300 124,246 Z" fill="url(#gShawl)" {SK}/>'
+            f'<path d="M94,250 Q84,300 92,352 L116,352 Q112,300 124,246 Z" fill="url(#gShawl)" {SK}/><path d="M206,250 Q216,298 208,344 L186,344 Q190,298 176,246 Z" fill="url(#gShawl)" {SK}/>'
             + line([(96, 352), (96, 364), (104, 352), (104, 364), (112, 352), (112, 364)], 2.5, '#E7E2D5'))
 
 def dadu_walk(i, expr='smile'):
@@ -36,10 +36,10 @@ def dadu_walk(i, expr='smile'):
     # arms
     swa = -math.sin(ph)
     hxl, hyl = 102 + 22 * swa, 326 - 5 * abs(swa)
-    s += tube([(108, 226), (98 + 11 * swa, 282), (hxl, hyl)], 11, 'url(#gSkin)') + hand(hxl, hyl + 3)
+    s += sleeve([(108, 226), (98 + 11 * swa, 282), (hxl, hyl)]) + hand(hxl, hyl + 3)
     swc = math.sin(ph)
     hxr, hyr = 224 + 12 * swc, 320
-    s += tube([(192, 226), (208 + 6 * swc, 282), (hxr, hyr)], 11, 'url(#gSkin)')
+    s += sleeve([(192, 226), (208 + 6 * swc, 282), (hxr, hyr)])
     tipx, tipy = hxr + 22 + 10 * swc, 490 - 16 * max(0, math.cos(ph))
     s += line([(hxr, hyr - 4), (tipx, tipy)], 8, INK) + line([(hxr, hyr - 4), (tipx, tipy)], 4.5, '#9B6B3E')
     s += hand(hxr, hyr + 2)
@@ -56,14 +56,14 @@ def dadu_sit(expr='smile'):
     # leaning torso
     s += '<g transform="rotate(7 150 400)">'
     s += f'<path d="M100,336 L204,336 L214,408 Q150,420 92,408 Z" fill="url(#pCheck)" {SK}/>'
-    s += f'<path d="M104,206 Q150,190 196,206 L204,372 Q150,386 96,372 Z" fill="url(#gKurta)" {SK}/>'
-    s += line([(150, 196), (150, 300)], 3, '#BCAE8B') + ''.join(f'<circle cx="150" cy="{y}" r="2.6" fill="{INK}"/>' for y in (222, 250, 278))
+    s += f'<path d="M104,206 Q150,190 196,206 L212,400 Q150,414 88,400 Z" fill="url(#gKurta)" {SK}/>'
+    s += line([(150, 196), (150, 330)], 3, '#BCAE8B') + ''.join(f'<circle cx="150" cy="{y}" r="2.6" fill="{INK}"/>' for y in (222, 250, 278, 306, 334)) + line([(100, 380), (150, 392), (200, 380)], 3, '#C9B98E')
     s += f'<path d="M100,206 Q150,184 200,206 L206,250 Q150,236 94,250 Z" fill="url(#gShawl)" {SK}/>'
-    s += f'<path d="M94,250 Q84,300 92,352 L116,352 Q112,300 124,246 Z" fill="url(#gShawl)" {SK}/>'
+    s += f'<path d="M94,250 Q84,300 92,352 L116,352 Q112,300 124,246 Z" fill="url(#gShawl)" {SK}/><path d="M206,250 Q216,298 208,344 L186,344 Q190,298 176,246 Z" fill="url(#gShawl)" {SK}/>'
     s += '</g>'
     # cane planted in front, both hands resting on the crook
     s += f'<path d="M248,500 L248,336 Q248,312 268,316" fill="none" stroke="{INK}" stroke-width="13" stroke-linecap="round"/><path d="M248,500 L248,336 Q248,312 268,316" fill="none" stroke="#9B6B3E" stroke-width="7" stroke-linecap="round"/>'
-    s += tube([(126, 232), (150, 304), (236, 338)], 11, 'url(#gSkin)') + tube([(194, 232), (214, 300), (250, 332)], 11, 'url(#gSkin)')
+    s += sleeve([(126, 232), (150, 304), (236, 338)]) + sleeve([(194, 232), (214, 300), (250, 332)])
     s += hand(238, 340) + hand(250, 334)
     s += f'<g transform="translate(8,0) rotate(5 150 175)">{dadu_head(expr, True)}</g>'
     return s

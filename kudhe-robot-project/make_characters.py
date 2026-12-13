@@ -25,6 +25,12 @@ def line(pts, w=6, col=INK):
     d = 'M' + ' L'.join(f'{x},{y}' for x, y in pts)
     return f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
 
+SLEEVE = '#EBDDBB'
+def sleeve(pts):
+    (x0, y0), (x1, y1) = pts[-2], pts[-1]
+    cx, cy = x0 + (x1 - x0) * .72, y0 + (y1 - y0) * .72
+    return tube(pts, 15, SLEEVE) + tube([(cx, cy), (x1, y1)], 17, '#D9C79A')
+
 def hand(x, y, r=9, fill='url(#gSkin)'):
     return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}" {SK}/>'
 
@@ -93,29 +99,30 @@ def dadu_body(pose):
         s += tube([(146, 396), (236, 396)], 22, 'url(#pCheck)') + tube([(236, 404), (238, 484)], 12, 'url(#gSkin)')
         s += sandal(242, 492)
         s += f'<path d="M104,206 Q150,190 196,206 L206,400 L94,400 Z" fill="url(#pCheck)" {SK}/>'
-        s += f'<path d="M106,204 Q150,188 194,204 L202,350 L98,350 Z" fill="{kurta}" {SK}/>'
+        s += f'<path d="M106,204 Q150,188 194,204 L210,384 L90,384 Z" fill="{kurta}" {SK}/>'
         s += f'<path d="M106,204 Q92,260 100,340 L120,340 Q112,270 126,204 Z" fill="{shawl}" {SK}/><path d="M194,204 Q210,260 202,342 L180,342 Q190,270 176,204 Z" fill="{shawl}" {SK}/>'
-        s += tube([(110, 222), (98, 292), (160, 372)], 11, 'url(#gSkin)') + hand(162, 374)
-        s += tube([(190, 222), (206, 292), (200, 370)], 11, 'url(#gSkin)') + hand(200, 374)
+        s += sleeve([(110, 222), (98, 292), (160, 372)]) + hand(162, 374)
+        s += sleeve([(190, 222), (206, 292), (200, 370)]) + hand(200, 374)
         return s
     gx = 12 if pose == 'walk' else 0
     legs = {'front': [(136, 128, 486), (164, 172, 486)], 'tq': [(138, 134, 486), (162, 168, 486)], 'walk': [(138, 106, 484), (164, 208, 478)]}[pose]
     for hx, fx, fy in legs:
         s += tube([(hx, 446), (fx, fy - 6)], 12, 'url(#gSkin)') + sandal(fx + (6 if pose == 'walk' else 0), fy)
     s += f'<path d="M100,336 L200,336 L208,456 Q150,468 92,456 Z" fill="url(#pCheck)" {SK}/>'
-    s += f'<path d="M104,206 Q150,190 196,206 L204,356 Q150,370 96,356 Z" fill="{kurta}" {SK}/>'
-    s += line([(150, 196), (150, 300)], 3, '#BCAE8B') + ''.join(f'<circle cx="150" cy="{y}" r="2.6" fill="{INK}"/>' for y in (222, 250, 278))
+    s += f'<path d="M104,206 Q150,190 196,206 L212,388 Q150,404 88,388 Z" fill="{kurta}" {SK}/>'
+    s += line([(150, 196), (150, 330)], 3, '#BCAE8B') + ''.join(f'<circle cx="150" cy="{y}" r="2.6" fill="{INK}"/>' for y in (222, 250, 278, 306, 334))
+    s += line([(100, 380), (150, 392), (200, 380)], 3, '#C9B98E')
     # shawl draped over shoulders, hanging on both sides
     s += f'<path d="M100,206 Q150,184 200,206 L206,250 Q150,236 94,250 Z" fill="{shawl}" {SK}/>'
     s += f'<path d="M94,250 Q84,300 92,352 L116,352 Q112,300 124,246 Z" fill="{shawl}" {SK}/>'
     s += line([(96, 352), (96, 364), (104, 352), (104, 364), (112, 352), (112, 364)], 2.5, '#E7E2D5')
     if pose == 'walk':
-        s += tube([(106, 224), (100, 282), (104, 326)], 11, 'url(#gSkin)') + hand(104, 330)
-        s += tube([(194, 224), (214, 280), (236, 318)], 11, 'url(#gSkin)')
+        s += sleeve([(106, 224), (100, 282), (104, 326)]) + hand(104, 330)
+        s += sleeve([(194, 224), (214, 280), (236, 318)])
         s += line([(240, 296), (268, 484)], 8, '#7A5230') + hand(238, 318)
     else:
-        s += tube([(106, 224), (96, 288), (100, 332)], 11, 'url(#gSkin)') + hand(100, 336)
-        s += tube([(194, 224), (208, 284), (212, 322)], 11, 'url(#gSkin)')
+        s += sleeve([(106, 224), (96, 288), (100, 332)]) + hand(100, 336)
+        s += sleeve([(194, 224), (208, 284), (212, 322)])
         s += f'<path d="M216,488 L216,296 Q216,274 236,278" fill="none" stroke="{INK}" stroke-width="13" stroke-linecap="round"/><path d="M216,488 L216,296 Q216,274 236,278" fill="none" stroke="#9B6B3E" stroke-width="7" stroke-linecap="round"/>'
         s += hand(212, 326)
     return s

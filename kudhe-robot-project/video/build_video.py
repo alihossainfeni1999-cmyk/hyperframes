@@ -8,6 +8,12 @@ from make_motion import dadu_walk, tuk_walk, dadu_sit, tuk_sit
 
 VOICE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '..', 'voiceovers', 'kudhe-robot')
 PAD_IN, PAD_OUT = 0.7, 0.9
+import glob
+def find_audio(d, i):
+    c = [p for p in glob.glob(os.path.join(d, f'scene{i}.*')) if p.rsplit('.', 1)[-1].lower() in ('mp3', 'wav', 'm4a', 'ogg', 'aac', 'flac')]
+    return sorted(c)[0]
+SCRIPT = os.path.join(HERE, '..', '..', 'scripts', 'kudhe-robot-o-budo-dadu.md')
+BLOCKS = re.findall(r'\*\*নারেশন:\*\*\n(.*?)(?=\n\n##|\n\n---)', open(SCRIPT, encoding='utf8').read(), re.S)
 RED = 'url(#gRed)'
 
 def red(s): return s.replace('r="11" fill="url(#gGlow)"', f'r="11" fill="{RED}"', 1)
@@ -25,20 +31,27 @@ for e in ('smile', 'talking', 'worried', 'crying', 'surprised'):
 # ---------- timeline + captions ----------
 tl, t0, caps = [], 0.0, []
 for i in range(1, 8):
-    mp3 = os.path.join(VOICE, f'scene{i}.mp3')
+    mp3 = find_audio(VOICE, i)
     dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp3]))
     D = dur + PAD_IN + PAD_OUT
     tl.append({'i': i, 'start': t0, 'dur': D, 'voice_at': t0 + PAD_IN, 'voice_dur': dur})
-    al = json.load(open(os.path.join(VOICE, f'scene{i}.align.json')))
-    ch, st, en = al['characters'], al['character_start_times_seconds'], al['character_end_times_seconds']
-    words, cur, cs = [], '', None
-    for c, a, b in zip(ch, st, en):
-        if c.isspace():
-            if cur: words.append((cur, cs, pb)); cur = ''
-        else:
-            if not cur: cs = a
-            cur += c; pb = b
-    if cur: words.append((cur, cs, pb))
+    ap = os.path.join(VOICE, f'scene{i}.align.json')
+    if os.path.exists(ap):
+        al = json.load(open(ap))
+        ch, st, en = al['characters'], al['character_start_times_seconds'], al['character_end_times_seconds']
+        words, cur, cs = [], '', None
+        for c, a, b in zip(ch, st, en):
+            if c.isspace():
+                if cur: words.append((cur, cs, pb)); cur = ''
+            else:
+                if not cur: cs = a
+                cur += c; pb = b
+        if cur: words.append((cur, cs, pb))
+    else:  # no alignment (e.g. your own recording): spread the script's words over the audio by length
+        ws = BLOCKS[i - 1].split(); wts = [len(w) + (4 if re.search(r'[।?!,]$', w) else 0) + 1 for w in ws]
+        tot, acc, words = sum(wts), 0, []
+        for w, wt in zip(ws, wts):
+            words.append((w, dur * acc / tot, dur * (acc + wt - 1) / tot)); acc += wt
     seg, segs = [], []
     for w in words:
         seg.append(w)

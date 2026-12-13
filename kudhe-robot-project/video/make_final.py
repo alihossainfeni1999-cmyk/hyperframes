@@ -5,8 +5,11 @@ frames, voice, out = sys.argv[1:4]
 tl = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'timeline.json')))
 T = tl['total']; sc = tl['scenes']
 ins, fl, lab = [], [], []
+import glob
+def find_audio(d, i):
+    return sorted(p for p in glob.glob(os.path.join(d, f'scene{i}.*')) if p.rsplit('.', 1)[-1].lower() in ('mp3', 'wav', 'm4a', 'ogg', 'aac', 'flac'))[0]
 for s in sc:
-    ins += ['-i', os.path.join(voice, f"scene{s['i']}.mp3")]
+    ins += ['-i', find_audio(voice, s['i'])]
 for k, s in enumerate(sc):
     fl.append(f"[{k}:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay={int(s['voice_at']*1000)}|{int(s['voice_at']*1000)},volume=1.6[v{k}]")
     lab.append(f'[v{k}]')

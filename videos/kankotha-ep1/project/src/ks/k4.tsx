@@ -5,9 +5,12 @@ import { BuildSet } from '../Sets3';
 import { Hurricane } from '../Props';
 import { KText, SFX } from '../Inserts';
 import { lin } from '../scenes/c';
-import { JS, JW, LK, AM, HL, QQ, ss, se, sb, pick, Split, Acts, talkingNow } from './k';
+import { JS, JW, LK, AM, HL, QQ, ss, se, sb, pick, Split, Acts, talkingNow, CU, withCU } from './k';
 
-export const S4: SceneFn = (t, f, L) => {
+export const S4: SceneFn = (t, f, L) => withCU(t, [
+  // close-up: Lucky's bare ear, no earring
+  [ss(L, 1, 4) - 0.1, se(L, 1, 4) + 1.0, () => { const c = CU({ c: 'lucky', f, t, expr: 'tired', look: -1, x: 900, bg: ['#5a4a3a', '#1a120c'] }); return { ...c, fx: <g><g><ellipse cx={736} cy={478} rx={17} ry={24} fill="#eac9a3" stroke="#2a1b12" strokeWidth={4} /><circle cx={737} cy={490} r={3.5} fill="#7a4a35" /></g><circle cx={736} cy={480} r={70} fill="none" stroke="#e74c3c" strokeWidth={7} opacity={0.55 + 0.35 * Math.sin(f / 3)} /><KText t={t} at={ss(L, 1, 4)} text="কান খালি" x={1450} y={300} size={64} bg="#fff3c4" color="#c0392b" /></g> }; }],
+], () => {
   const q0 = QQ(L, 0), q1 = QQ(L, 1);
   const anchors = { jasim: { x: 480, y: 470 }, lucky: { x: 1440, y: 560 }, amma: { x: 1440, y: 470 } };
   const tk = (who: string, says = q1) => talkingNow(says, who, t) && Math.floor(t * 8) % 2 === 0;
@@ -54,4 +57,4 @@ export const S4: SceneFn = (t, f, L) => {
       };
     }],
   ]);
-};
+});

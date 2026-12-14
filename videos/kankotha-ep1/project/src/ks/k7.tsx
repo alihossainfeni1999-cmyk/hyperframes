@@ -6,7 +6,7 @@ import { Hurricane, SewTable, Khata } from '../Props';
 import { KText, SFX } from '../Inserts';
 import { clamp } from '../lib';
 import { lin } from '../scenes/c';
-import { JS, LK, JM, AM, RH, X, QQ, ss, se, sb, pick, Scissors, Acts } from './k';
+import { JS, LK, JM, AM, RH, X, QQ, ss, se, sb, pick, Scissors, Acts, CU, withCU } from './k';
 
 /* the five machines; run = machines running */
 export const Machines: React.FC<{ f: number; run: boolean }> = ({ f, run }) => (
@@ -22,7 +22,7 @@ export const SewCast = (t: number, o: { luckyExpr?: any; jamExpr?: any; jamLook?
 
 export const S7: SceneFn = (t, f, L) => {
   const q1 = QQ(L, 1);
-  return pick(t, [
+  return withCU(t, [[ss(L, 3, 2) + 0.2, ss(L, 3, 2) + 2.2, () => CU({ c: 'lucky', f, t, expr: 'shock', look: -1, bg: ['#6a6a5a', '#1c1f24'] })]], () => pick(t, [
     // 7.0 outside Rahima khala's shed; khatkhat; eye to the crack
     [0, () => {
       const w = walk(t, ss(L, 0, 0), ss(L, 0, 3), 1700, 1000);
@@ -80,8 +80,8 @@ export const S7: SceneFn = (t, f, L) => {
         set: <Void />,
         vignette: 0.85,
         fx: <g>
-          {Array.from({ length: 14 }).map((_, i) => t > ss(L, 3, 6) + i * 0.18 && <Receipt key={i} x={560 + (i % 5) * 200} y={320 + Math.floor(i / 5) * 200} rot={(i % 3 - 1) * 6} n={i + 1} amt={['১৮,০০০', '২০,০০০', '১৬,০০০'][i % 3]} s={0.85} />)}
-          <KText t={t} at={ss(L, 3, 6) + 2.4} text="১৪ মাসের রশিদ" x={960} y={960} size={64} bg="#fffaf0" color="#1b120c" />
+          {Array.from({ length: 14 }).map((_, i) => t > ss(L, 3, 6) + i * 0.18 && <Receipt key={i} x={280 + (i % 5) * 340} y={340 + Math.floor(i / 5) * 225} rot={(i % 3 - 1) * 3} n={i + 1} amt={['১৪,০০০', '১৩,০০০', '১৫,০০০', '১৪,০০০', '১২,০০০', '১৬,০০০', '১৪,০০০', '১৩,০০০', '১৫,০০০', '১৪,০০০', '১৩,০০০', '১৪,০০০', '১৬,০০০', '১২,০০০'][i]} s={1.12} />)}
+          <KText t={t} at={ss(L, 3, 6) + 0.2} text="১৪ মাস" x={960} y={140} size={80} bg="#fffaf0" color="#c0392b" />
         </g>,
       };
       const cast = SewCast(t, { luckyStand: give || t > ss(L, 3, 5), luckyExpr: 'shock', luckyLook: -1, jamLook: -1, jamExpr: 'shock' });
@@ -106,5 +106,5 @@ export const S7: SceneFn = (t, f, L) => {
         </g>,
       };
     }],
-  ]);
+  ]));
 };

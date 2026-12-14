@@ -109,7 +109,7 @@ export const CH: Record<string, CharDef> = {
   oK6: { name: 'K6', kind: 'man', skin: SK_D, hair: '#1a120c', top: '#f6f4ee', bottom: '#f6f4ee', outfit: 'panjabi', hairStyle: 'flat', beard: 'short', beardC: '#2a1b12', jaw: 0.85, glasses: true },
 };
 
-export type Expr = 'neutral' | 'smile' | 'happy' | 'sad' | 'cry' | 'shock' | 'angry' | 'worry' | 'tired' | 'sleep' | 'awkward';
+export type Expr = 'neutral' | 'smile' | 'happy' | 'sad' | 'cry' | 'shock' | 'angry' | 'worry' | 'tired' | 'sleep' | 'awkward' | 'fear' | 'teary';
 export type Arm = 'open' | 'explain' | 'lap' | 'reach' | 'down' | 'phone' | 'point' | 'chest' | 'up' | 'hold' | 'hug' | 'scratch' | 'give' | 'stick' | 'eat' | 'cover' | 'head' | 'pray' | 'fist';
 export type Item = 'pillow' | 'bag' | 'plate' | 'bowl' | 'sweet' | 'kantha' | 'money' | 'cup' | 'phone' | 'key' | 'suitcase' | 'giftbag' | 'env' | 'sweetbox' | 'notebook' | 'watchbox' | 'card' | 'pen' | 'none';
 export type View = 'front' | 'tq' | 'side';
@@ -248,7 +248,7 @@ export const Puppet: React.FC<PuppetProps> = (p) => {
   if (expr === 'sleep') eyeState = 'closed';
   else if (expr === 'happy') eyeState = 'happy';
   else if (expr === 'cry') eyeState = 'squeeze';
-  else if (expr === 'shock') eyeState = 'round';
+  else if (expr === 'shock' || expr === 'fear') eyeState = 'round';
   else if (expr === 'sad' || expr === 'tired' || expr === 'awkward') eyeState = 'half';
   if (bl < 4 && (eyeState === 'open' || eyeState === 'round')) eyeState = 'closed';
   if (ck > 0.25) eyeState = 'squeeze';
@@ -494,11 +494,12 @@ export const Puppet: React.FC<PuppetProps> = (p) => {
     if (s === 'closed') return <path key={i} d={`M${x - rx} ${ey + 2} Q${x} ${ey + 9} ${x + rx} ${ey + 2}`} stroke={OUT} strokeWidth={3} fill="none" strokeLinecap="round" />;
     if (s === 'happy') return <path key={i} d={`M${x - rx} ${ey + 4} Q${x} ${ey - 9} ${x + rx} ${ey + 4}`} stroke={OUT} strokeWidth={3.2} fill="none" strokeLinecap="round" />;
     if (s === 'squeeze') return <path key={i} d={`M${x - rx} ${ey + 4} L${x} ${ey - 3} L${x + rx} ${ey + 4}`} stroke={OUT} strokeWidth={3} fill="none" strokeLinecap="round" strokeLinejoin="round" />;
-    const r = s === 'round' ? 1.12 : 1;
+    const r = s === 'round' ? (expr === 'fear' ? 1.45 : 1.12) : 1;
     return (
       <g key={i}>
         <ellipse cx={x} cy={ey} rx={rx * r} ry={ry * r} fill="#fff" stroke={OUT} strokeWidth={2.4} />
-        <circle cx={x + px * 3.5 * sc} cy={ey + py * 3 + (s === 'half' ? 3 : 1)} r={s === 'round' ? 4.6 : 6} fill="#17100b" />
+        <circle cx={x + px * 3.5 * sc} cy={ey + py * 3 + (s === 'half' ? 3 : 1)} r={s === 'round' ? (expr === 'fear' ? 3.8 : 4.6) : 6} fill="#17100b" />
+        {expr === 'teary' && <g><circle cx={x + px * 3.5 * sc - 2.5} cy={ey + py * 3 + 3} r={1.3} fill="#fff" /><path d={`M${x - rx * 0.85} ${ey + ry * 0.55} Q${x} ${ey + ry + 2} ${x + rx * 0.85} ${ey + ry * 0.55}`} stroke="#7fc8f8" strokeWidth={3} fill="none" opacity={0.9} /></g>}
         <circle cx={x + px * 3.5 * sc + 2} cy={ey + py * 3 - 1.5} r={1.6} fill="#fff" />
         {s === 'half' && <path d={`M${x - rx - 1} ${ey - ry - 2} H${x + rx + 1} V${ey - 2} Q${x} ${ey + 1} ${x - rx - 1} ${ey - 2} Z`} fill={skin} />}
         {s === 'half' && <path d={`M${x - rx} ${ey - 2} Q${x} ${ey + 1} ${x + rx} ${ey - 2}`} stroke={OUT} strokeWidth={2.6} fill="none" />}
@@ -507,8 +508,8 @@ export const Puppet: React.FC<PuppetProps> = (p) => {
     );
   };
 
-  const browAng = expr === 'angry' ? 1 : expr === 'sad' || expr === 'cry' || expr === 'worry' || expr === 'tired' ? -1 : 0;
-  const byy = ey - 26 + (expr === 'shock' ? -6 : 0);
+  const browAng = expr === 'angry' ? 1 : expr === 'sad' || expr === 'cry' || expr === 'worry' || expr === 'tired' || expr === 'fear' || expr === 'teary' ? -1 : 0;
+  const byy = ey - 26 + (expr === 'shock' ? -6 : expr === 'fear' ? -17 : 0);
   const browCol = d.old ? '#9b9b9b' : d.hair === '#bbb' ? '#888' : '#2a1b12';
   const brows = (
     <g stroke={browCol} strokeWidth={woman ? 3.2 : 5.5} strokeLinecap="round">
@@ -525,6 +526,8 @@ export const Puppet: React.FC<PuppetProps> = (p) => {
   let mouth: React.ReactNode;
   if (ck > 0.25) mouth = <ellipse cx={mx} cy={my + 2} rx={9} ry={4 + ck * 6} fill="#7b2a1e" stroke={OUT} strokeWidth={2.2} />;
   else if (p.talking && talkOpen) mouth = <ellipse cx={mx} cy={my} rx={expr === 'angry' ? 9 : 8} ry={expr === 'shock' ? 9 : 6} fill="#7b2a1e" stroke={OUT} strokeWidth={2.2} />;
+  else if (expr === 'fear') mouth = <ellipse cx={mx} cy={my + 5} rx={11} ry={11} fill="#7b2a1e" stroke={OUT} strokeWidth={2.2} />;
+  else if (expr === 'teary') mouth = <g><path d={`M${mx - 12} ${my + 5} Q${mx - 6} ${my + 1} ${mx} ${my + 1} Q${mx + 6} ${my + 1} ${mx + 12} ${my + 5}`} stroke={OUT} strokeWidth={3.4} fill="none" strokeLinecap="round" /><path d={`M${mx - 6} ${my + 12} Q${mx} ${my + 14} ${mx + 6} ${my + 12}`} stroke={OUT} strokeWidth={1.8} fill="none" opacity={0.5} strokeLinecap="round" /></g>;
   else if (expr === 'shock') mouth = <ellipse cx={mx} cy={my + 2} rx={6} ry={8} fill="#7b2a1e" stroke={OUT} strokeWidth={2.2} />;
   else if (expr === 'happy') mouth = <path d={`M${mx - 14} ${my - 3} Q${mx} ${my - 1} ${mx + 14} ${my - 3} Q${mx + 10} ${my + 14} ${mx} ${my + 14} Q${mx - 10} ${my + 14} ${mx - 14} ${my - 3} Z`} fill="#8a2f22" stroke={OUT} strokeWidth={2.4} strokeLinejoin="round" />;
   else if (expr === 'smile') mouth = <path d={`M${mx - 12} ${my - 2} Q${mx} ${my + 9} ${mx + 12} ${my - 2}`} stroke={OUT} strokeWidth={2.8} fill="none" strokeLinecap="round" />;
@@ -594,7 +597,7 @@ export const Puppet: React.FC<PuppetProps> = (p) => {
     const back = view === 'side' ? `L${-HW - 3} ${cy + 24} ` : '';
     const fr = view === 'side' ? `L${HW - 10} ${top + 30} Q${HW - 30} ${top + 44} ${20} ${top + 42} Q${-30} ${top + 50} ${-26} ${cy + 10} Q${-HW + 6} ${cy + 30} ${-HW - 3} ${cy + 24} Z`
       : `L${HW - 6} ${cy - 6} Q${HW - 10} ${top + 42} ${HW - 34} ${top + 44} ${part ? `Q${dx + 30} ${top + 46} ${dx - 18} ${top + 30} Q${dx - 30} ${top + 46} ${-HW + 30} ${top + 46}` : `Q${0} ${top + 38} ${-HW + 30} ${top + 46}`} Q${-HW + 8} ${top + 46} ${-HW + 6} ${cy - 6} Z`;
-    return <path d={`M${-HW - 3} ${cy - 6} ${back}Q${-HW - 6} ${top - 12} ${-20} ${top - 12} Q${HW + 6} ${top - 12} ${HW + 3} ${cy - 6} ${fr}`} fill={h} stroke={OUT} strokeWidth={2.6} strokeLinejoin="round" />;
+    return <path d={`M${-HW - 3} ${cy - 6} ${back}C${-HW - 6} ${top + 4} ${-HW + 2} ${top - 14} ${-20} ${top - 13} C${HW - 2} ${top - 14} ${HW + 6} ${top + 4} ${HW + 3} ${cy - 6} ${fr}`} fill={h} stroke={OUT} strokeWidth={2.6} strokeLinejoin="round" />;
   };
 
   const hoodCol = darken(d.top, 0.955), hoodDk = darken(d.top, 0.86);

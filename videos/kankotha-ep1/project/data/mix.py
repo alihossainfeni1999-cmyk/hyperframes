@@ -92,6 +92,7 @@ out += bed * gain[:, None]
 amb = {k: load(os.path.join(MX, f'a_{k}.mp3')) for k in ['crick', 'night', 'sew', 'city', 'shop', 'fan']}
 AMB = [
     ('crick', 0.0, T, -37),                       # constant light bed
+    ('sew', 36.6, 42.0, -32),                     # faint khatkhat behind the door insert
     ('crick', 11.0, 21.4, -30), ('night', 11.0, 21.4, -33),
     ('city', 21.4, 30.2, -36), ('night', 32.6, 56.6, -33), ('crick', 42.0, 56.6, -30),
     ('crick', 73.6, 99.3, -30), ('night', 73.6, 99.3, -34),

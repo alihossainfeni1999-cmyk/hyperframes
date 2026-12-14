@@ -419,7 +419,7 @@ export const Hurricane: React.FC<{ x: number; y: number; s?: number; f?: number;
   const fl = 1 + Math.sin(f * 0.9) * 0.04 + Math.sin(f * 2.3) * 0.03;
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      {!off && <ellipse cx={0} cy={-60} rx={260 * fl} ry={220 * fl} fill="#ffcf6a" opacity={0.16} />}
+      {!off && <><defs><radialGradient id="hglow"><stop offset="0" stopColor="#ffcf6a" stopOpacity={0.42} /><stop offset="1" stopColor="#ffcf6a" stopOpacity={0} /></radialGradient></defs><ellipse cx={0} cy={-60} rx={300 * fl} ry={260 * fl} fill="url(#hglow)" /></>}
       <rect x={-34} y={-10} width={68} height={16} rx={4} fill="#7a5a2a" stroke={OUT} strokeWidth={3} />
       <path d="M-28 -10 Q-40 -60 -20 -96 H20 Q40 -60 28 -10 Z" fill="#fff3c4" opacity={0.85} stroke={OUT} strokeWidth={3} />
       {!off && <path d={`M0 -24 Q-10 -44 0 ${-64 * fl} Q10 -44 0 -24 Z`} fill="#f39c12" />}

@@ -191,12 +191,12 @@ export const Shot: React.FC<{ x: number; y: number; label: string; children?: Re
 /* receipt (রশিদ) */
 export const Receipt: React.FC<{ x: number; y: number; rot?: number; n: number; amt: string; s?: number }> = ({ x, y, rot = 0, n, amt, s = 1 }) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
-    <rect x={-120} y={-80} width={240} height={160} fill="#fdf8e8" stroke={OUT} strokeWidth={3.5} />
-    <text x={0} y={-44} textAnchor="middle" fontFamily={BN} fontWeight={800} fontSize={26} fill="#7a1f1f">হালিম মহাজন — রশিদ</text>
-    <text x={-100} y={2} fontFamily={BN} fontWeight={700} fontSize={24} fill="#333">কিস্তি নং {n}</text>
-    <text x={-100} y={42} fontFamily={BN} fontWeight={800} fontSize={28} fill="#1b5e20">৳ {amt}</text>
-    <circle cx={80} cy={30} r={28} fill="none" stroke="#2e5aa8" strokeWidth={4} opacity={0.7} />
-    <text x={80} y={38} textAnchor="middle" fontFamily={BN} fontSize={20} fill="#2e5aa8" opacity={0.8}>পরিশোধ</text>
+    <rect x={-135} y={-80} width={270} height={160} fill="#fdf8e8" stroke={OUT} strokeWidth={3.5} />
+    <text x={0} y={-44} textAnchor="middle" fontFamily={BN} fontWeight={800} fontSize={22} fill="#7a1f1f">হালিম মহাজন — রশিদ</text>
+    <text x={-115} y={2} fontFamily={BN} fontWeight={700} fontSize={24} fill="#333">কিস্তি নং {String(n).replace(/\d/g, (c) => '০১২৩৪৫৬৭৮৯'[+c])}</text>
+    <text x={-115} y={42} fontFamily={BN} fontWeight={800} fontSize={28} fill="#1b5e20">৳ {amt}</text>
+    <circle cx={88} cy={28} r={30} fill="none" stroke="#2e5aa8" strokeWidth={4} opacity={0.7} />
+    <text x={88} y={33} textAnchor="middle" fontFamily={BN} fontSize={13.5} fill="#2e5aa8" opacity={0.8}>পরিশোধ</text>
   </g>
 );
 

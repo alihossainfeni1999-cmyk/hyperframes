@@ -7,9 +7,11 @@ import { Hurricane, WallClock } from '../Props';
 import { KText, SFX } from '../Inserts';
 import { clamp, lerp } from '../lib';
 import { lin, cold } from '../scenes/c';
-import { JS, JW, LC, AM, SUP, QQ, ss, se, sb, pick } from './k';
+import { JS, JW, LC, AM, SUP, QQ, ss, se, sb, pick, CU, withCU } from './k';
 
-export const S6: SceneFn = (t, f, L) => {
+export const S6: SceneFn = (t, f, L) => withCU(t, [
+  [ss(L, 0, 9) + 0.3, se(L, 0, 10) + 0.6, () => { const c = CU({ c: 'jsm', f, t, expr: 'teary', look: 0.4, lookY: 0.2, bg: ['#2b3a5a', '#0a0f1e'] }); return { ...c, fx: <g><KText t={t} at={ss(L, 0, 9) + 1.6} until={se(L, 0, 9)} text="আম্মা, আমি আইছি।" x={1500} y={300} size={54} bg="#fffaf0" color="#1b120c" /><KText t={t} at={ss(L, 0, 10)} text="দেই নাই।" x={1500} y={300} size={58} bg="#fffaf0" color="#1b120c" /></g> }; }],
+], () => {
   const q0 = QQ(L, 0), q2 = QQ(L, 2);
   const yard = (extra?: React.ReactNode) => <g><YardNight f={f} /><MangoTree x={1560} y={760} s={0.9} f={f} />{extra}<VerandaNight f={f} /></g>;
   return pick(t, [
@@ -103,4 +105,4 @@ export const S6: SceneFn = (t, f, L) => {
       };
     }],
   ]);
-};
+});

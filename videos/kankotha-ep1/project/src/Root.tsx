@@ -9,6 +9,7 @@ import { Poses } from './Poses';
 import { SetsQA } from './SetsQA';
 import TL from './timeline.json';
 import { TeaserBg } from './TeaserBg';
+import { ShortOverlay } from './ShortOverlay';
 
 const fonts = [
   ['noto-sans-bengali-bengali-400-normal.woff2', '400'],
@@ -26,6 +27,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Poses" component={Poses} durationInFrames={20} fps={FPS} width={1920} height={1080} />
     <Composition id="SetsQA" component={SetsQA} durationInFrames={20} fps={FPS} width={1920} height={1080} />
     <Composition id="Options" component={Options} durationInFrames={60} fps={FPS} width={1920} height={1080} />
+    <Composition id="ShortOverlay" component={ShortOverlay} durationInFrames={20} fps={FPS} width={1080} height={1920} />
     <Composition id="TeaserBg" component={TeaserBg} durationInFrames={20} fps={FPS} width={1080} height={1920} />
   </>
 );

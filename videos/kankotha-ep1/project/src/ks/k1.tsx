@@ -8,9 +8,14 @@ import { KText, SFX, Phone, CallScreen } from '../Inserts';
 import { Actor } from '../Puppet';
 import { clamp, lerp } from '../lib';
 import { lin, cold } from '../scenes/c';
-import { JS, JW, LC, JM, AM, X, QQ, ss, se, sb, pick, SilDefs } from './k';
+import { JS, JW, LC, JM, AM, X, QQ, ss, se, sb, pick, SilDefs, CU, withCU } from './k';
 
-export const S1: SceneFn = (t, f, L) => pick(t, [
+export const S1: SceneFn = (t, f, L) => withCU(t, [
+  // eye at the crack: a line of yellow light across his face
+  [ss(L, 1, 2) + 6.6, sb(L, 2, 0), () => { const c = CU({ c: 'jsm', f, t, expr: 'shock', look: -1, bg: ['#2a2f38', '#0b0d10'] }); return { ...c, fx: <rect x={0} y={0} width={1920} height={1080} fill="none" />, front: <g><rect x={850} y={0} width={60} height={1080} fill="#ffd97a" opacity={0.5} /><rect x={790} y={0} width={180} height={1080} fill="#ffd97a" opacity={0.12} /></g> }; }],
+  // he turns and sees the lantern: scared face
+  [ss(L, 2, 3), ss(L, 2, 3) + 1.9, () => CU({ c: 'jsm', f, t, expr: 'fear', look: -1, bg: ['#2b3a5a', '#0a0f1e'], glow: true, flip: true })],
+], () => pick(t, [
   // 1.0 tubewell gossip: Jamila whispers to the women
   [0, () => ({
     set: <TinHouseSet f={f} hens />,
@@ -67,6 +72,27 @@ export const S1: SceneFn = (t, f, L) => pick(t, [
       actors: [JS(w.x, { flip: true, walking: w.walking, expr: t > ss(L, 1, 2) + 4 ? 'shock' : 'worry', look: -1 })],
     };
   }],
+  // 1.5b insert: the dark tin door, a line of yellow light through the crack (inside never shown)
+  [ss(L, 1, 2) + 4.0, () => {
+    const a = ss(L, 1, 2) + 4.0;
+    const op = 0.75 + 0.25 * Math.sin(f / 3);
+    return {
+      set: <g>
+        <rect x={0} y={0} width={1920} height={1080} fill="#14171c" />
+        <g stroke="#232830" strokeWidth={10}>{Array.from({ length: 40 }).map((_, i) => <path key={i} d={`M${i * 50} 0 V1080`} />)}</g>
+        <rect x={560} y={0} width={380} height={1080} fill="#2b313a" stroke="#0b0d10" strokeWidth={8} />
+        <rect x={980} y={0} width={380} height={1080} fill="#2b313a" stroke="#0b0d10" strokeWidth={8} />
+        <g stroke="#363d48" strokeWidth={8}>{Array.from({ length: 7 }).map((_, i) => <path key={i} d={`M${590 + i * 52} 0 V1080 M${1010 + i * 52} 0 V1080`} />)}</g>
+        <rect x={940} y={0} width={40} height={1080} fill="#ffd97a" opacity={op} />
+        <rect x={900} y={0} width={120} height={1080} fill="#ffd97a" opacity={0.18 * op} />
+        <circle cx={1300} cy={520} r={16} fill="#8a7a50" stroke="#0b0d10" strokeWidth={4} />
+      </g>,
+      fx: <g>
+        <SFX t={t} at={a + 0.3} dur={4} text="খটখট…" x={1480} y={300} size={52} />
+        <KText t={t} at={a + 1.2} text="মরার দিন পর্যন্ত ভুলমু না" x={960} y={960} size={52} bg="#fffaf0" color="#1b120c" />
+      </g>,
+    };
+  }],
   // 1.6 narrator on screen, field at night
   [sb(L, 2, 0), () => ({
     set: <FieldNight f={f} />,
@@ -78,8 +104,8 @@ export const S1: SceneFn = (t, f, L) => pick(t, [
     const a = ss(L, 2, 1);
     const lx = mv(t, a, se(L, 2, 3), 1450, 1800), jx = mv(t, a, se(L, 2, 2), 900, 1150);
     const turn = t > ss(L, 2, 3) - 0.1;
-    const gx = mv(t, a + 1.5, se(L, 2, 3), -150, 380);
-    const glow = clamp(lin(t, a + 1.2, a + 2.6));
+    const gx = mv(t, a + 1.0, se(L, 2, 3), 170, 420);
+    const glow = clamp(lin(t, a + 0.6, a + 1.8));
     return {
       set: <g><FieldNight f={f} /><SilDefs /></g>,
       actors: [
@@ -87,11 +113,13 @@ export const S1: SceneFn = (t, f, L) => pick(t, [
         JS(jx, { walking: !turn && t < se(L, 2, 2), flip: turn, expr: turn ? 'shock' : 'worry', look: turn ? 1 : 0, y: 905 }),
       ],
       front: <g opacity={glow}>
+        <defs><radialGradient id="lglow"><stop offset="0" stopColor="#ffcf6a" stopOpacity={0.5} /><stop offset="1" stopColor="#ffcf6a" stopOpacity={0} /></radialGradient></defs><ellipse cx={gx + 62} cy={760} rx={380} ry={300} fill="url(#lglow)" />
+        <ellipse cx={gx + 62} cy={905} rx={220} ry={34} fill="#ffcf6a" opacity={0.35} />
         <g filter="url(#sil)"><Actor c="amma" x={gx} y={905} frame={f} walking={t < se(L, 2, 3)} armR="hold" /></g>
-        <Hurricane x={gx + 62} y={790 + Math.sin(f / 5) * 6} f={f} s={0.7} />
+        <Hurricane x={gx + 62} y={790 + Math.sin(f / 5) * 6} f={f} s={0.9} />
       </g>,
       fx: turn ? <SFX t={t} at={ss(L, 2, 3)} dur={2.3} text="!" x={jx} y={400} size={90} rot={0} /> : null,
       over: turn ? cold(0.22 * lin(t, ss(L, 2, 3), ss(L, 2, 3) + 0.6)) : null,
     };
   }],
-]);
+]));

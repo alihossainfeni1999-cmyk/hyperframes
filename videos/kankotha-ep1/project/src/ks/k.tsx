@@ -144,3 +144,29 @@ export const Hand: React.FC<{ x: number; y: number; s?: number; skin?: string; m
     {label && <text x={0} y={290} transform={flip ? 'scale(-1 1)' : undefined} textAnchor="middle" fontFamily={BN} fontWeight={800} fontSize={44} fill="#fff3c4" stroke={OUT} strokeWidth={8} paintOrder="stroke">{label}</text>}
   </g>
 );
+
+/** face close-up: a hard cut to one big face (no camera move). bg = colour of the place behind */
+export const CU = (o: { c: string; f: number; t: number; expr?: any; talking?: boolean; look?: number; lookY?: number; armR?: any; x?: number; bg?: [string, string]; earring?: boolean; tears?: boolean; glow?: boolean; flip?: boolean; lamp?: boolean }): Shot => {
+  const s = 3.6, x = o.x ?? 960;
+  const top = headTopY(o.c, s);
+  const y = 170 - top;
+  return {
+    set: <g>
+      <defs><radialGradient id="cubg" cx="50%" cy="45%" r="70%"><stop offset="0" stopColor={(o.bg ?? ['#4a4038', '#15100c'])[0]} /><stop offset="1" stopColor={(o.bg ?? ['#4a4038', '#15100c'])[1]} /></radialGradient></defs>
+      <rect x={0} y={0} width={1920} height={1080} fill="url(#cubg)" />
+      {o.glow && <g><defs><radialGradient id="cuglow" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#ffcf6a" stopOpacity={0.45} /><stop offset="1" stopColor="#ffcf6a" stopOpacity={0} /></radialGradient></defs><rect x={0} y={0} width={1920} height={1080} fill="url(#cuglow)" transform={`translate(${o.flip ? -700 : 700} 300)`} /></g>}
+    </g>,
+    actors: [{ c: o.c, x, y, s, frame: o.f, flip: o.flip, expr: o.expr, talking: o.talking, look: o.look, lookY: o.lookY, armR: o.armR, earring: o.earring, id: 'cu' } as ActorSpec],
+    fx: o.tears ? <g>{[0, 1].map((k) => { const ph = ((o.t * 0.6 + k * 0.5) % 1); return <path key={k} transform={`translate(${x + (k ? 80 : -80)} ${170 + 300 + ph * 160}) scale(3)`} d="M0 -10 Q7 2 0 8 Q-7 2 0 -10 Z" fill="#7fc8f8" stroke="#2b6a9a" strokeWidth={1.2} opacity={1 - ph} />; })}</g> : undefined,
+    front: o.lamp ? <Hurricane x={x + 330} y={1000} s={1.8} f={o.f} /> : undefined,
+    noBubble: true,
+  };
+};
+import { headTop } from '../Puppet';
+import { Hurricane } from '../Props';
+const headTopY = (c: string, s: number) => headTop({ c, x: 0, y: 0, s, frame: 0 } as ActorSpec).y;
+/** if t falls in a close-up window, return that shot; else the base shot */
+export const withCU = (t: number, list: [number, number, () => Shot][], base: () => Shot): Shot => {
+  for (const [a, b, g] of list) if (t >= a && t < b) return g();
+  return base();
+};

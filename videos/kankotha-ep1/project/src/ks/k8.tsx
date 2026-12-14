@@ -6,7 +6,7 @@ import { Hurricane, FaceDisc } from '../Props';
 import { KText } from '../Inserts';
 import { clamp } from '../lib';
 import { lin } from '../scenes/c';
-import { JS, LK, JM, AM, X, QQ, ss, se, sb, pick, Board, Hand, Card, Acts } from './k';
+import { JS, LK, JM, AM, X, QQ, ss, se, sb, pick, Board, Hand, Card, Acts, CU, withCU, talkingNow } from './k';
 import { Machines } from './k7';
 
 export const S8: SceneFn = (t, f, L) => {
@@ -27,7 +27,15 @@ export const S8: SceneFn = (t, f, L) => {
     front: <Hurricane x={o.lantUp ? 498 : 530} y={o.lantUp ? 790 : 900} f={f} s={0.7} />,
     says: qa,
   });
-  return pick(t, [
+  const cuSay = (who: string, c: ReturnType<typeof CU>, side: 'right' | 'left' = 'right') => ({ ...c, actors: c.actors!.map((a) => ({ ...a, id: who })), says: qa, anchors: { [who]: { x: side === 'right' ? 1260 : 660, y: 360, side } }, noBubble: false });
+  return withCU(t, [
+    // Lucky looks into his eyes for the first time
+    [ss(L, 1, 2), ss(L, 1, 3) + 2.6, () => cuSay('lucky', CU({ c: 'lucky', f, t, expr: 'sad', look: -1, x: 760, bg: ['#6a6a5a', '#1c1f24'], talking: talkingNow(qa, 'lucky', t) && Math.floor(t * 8) % 2 === 0 }))],
+    // amma with the lantern: "I never let her go alone"
+    [ss(L, 3, 1) - 0.1, se(L, 3, 2), () => cuSay('amma', CU({ c: 'amma', f, t, expr: 'sad', x: 760, bg: ['#7a5a30', '#1c140c'], glow: true, lamp: true, armR: 'hold', talking: talkingNow(qa, 'amma', t) && Math.floor(t * 8) % 2 === 0 }))],
+    // Jamila wipes her glasses, wet eyes, confesses
+    [ss(L, 4, 1), se(L, 4, 2) + 0.3, () => cuSay('jamila', CU({ c: t < se(L, 4, 1) ? 'jamila' : 'jamilaG', f, t, expr: 'cry', armR: t < se(L, 4, 1) ? 'cover' : undefined, x: 760, bg: ['#6a6a5a', '#1c1f24'], tears: t > se(L, 4, 1), talking: talkingNow(qa, 'jamila', t) && Math.floor(t * 8) % 2 === 0 }))],
+  ], () => pick(t, [
     // 8.0 Lucky explains with numbers
     [0, () => ({
       ...room({}),
@@ -73,5 +81,5 @@ export const S8: SceneFn = (t, f, L) => {
         over: <Card t={t} at={ss(L, 4, 9) + 0.6} top={110} size={46} lines={['সেও আমার মতোই —', 'এক প্রবাসীর পথ চাইয়া বইসা আছে']} />,
       };
     }],
-  ]);
+  ]));
 };

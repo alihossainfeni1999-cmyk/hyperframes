@@ -66,9 +66,36 @@ Shorts to publish alongside: keep the "Why does..." format. Drop explainer-style
 
 Eligibility note: check YouTube's current Partner Program thresholds in YouTube Studio. They have lower early-access tiers and a Shorts-views route, and they change.
 
-## 6. Next steps
+## 6. Competitor check (added 2026-12-14, vidIQ)
 
-1. Standardize Short titles and hashtags (1 to 2 max).
-2. Cut Shorts under 25 seconds, or extend them.
-3. Make the first long video of the series this week.
-4. Pull the 6 long videos and 3 to 5 competitor channels (e.g. via vidIQ similar channels) to confirm the content gap before locking the series.
+Peers returned by vidIQ similar-channels: Flinchology, THE MINDFULBODY, 10,000x You, Zowie Films, BioVanta, OddverseOfficial, Science Atlas, MindZap, Oddlium Smith, Visual Science Facts, Flesh & Facts, AnatomyVerse. All are Shorts-only, 40 to 176 subscribers, and started publishing around the same time. This is a crowded micro-niche of near-identical "human body 3D Shorts" channels, based in PK, NG, DE, US and IN. Factomind's 80 subs and about 740 avg views put it mid-pack.
+
+Two closest-to-breaking-out peers, from their popular Shorts lists:
+
+| Channel | Subs / lifetime views / avg | What works for them |
+|---|---|---|
+| AnatomyVerse | 115 / 156k / about 2.6k | 11 to 21 second Shorts. Top: "What Is The Purpose Of Your Uvula?" 33k, "Why Do Your Ears Pop?" 22k, "How stitches work" 18k, "What really happens inside your body when you swallow?" 15.7k. Body-part purpose and "how [medical thing] works". |
+| OddverseOfficial | 176 / 83k / about 1.7k | Posts daily at the same time, about 25s. Top: "What If Your Bones Were Metal? You'd Run Out of Blood" 11k, creatine 7k, Wolverine 4.3k, "What If Humans Had 4 Arms?" 3.9k, Naruto run 3.3k. Hypothetical "What if" plus pop-culture hooks. |
+
+What this changes:
+- **Saturated topics, drop them:** goosebumps, brain freeze, hiccups, knuckle cracking, sleep-brain. Every peer has made them and they land at 30 to 400 views everywhere, Factomind included. "Why Do You Get Goosebumps?" got 98 views here.
+- **Overperformers to copy:** "What is the purpose of [body part]?" (uvula, appendix, eyelashes), "how [medical procedure] works" (stitches, bone graft), and "What if [body hypothetical / pop-culture]". Oddverse's best result is a "what if" that shocks, not an explainer.
+- **Shortness is not a clear win:** AnatomyVerse's best Shorts are 11 seconds, but its median is about 1.4k like Factomind's. I earlier suggested cutting Shorts under 25 seconds. That is not supported by this data. Test 12 to 20 second Shorts for two weeks and compare, do not assume.
+- **Open gap: nobody has long-form or a named series.** Every peer is Shorts-only with zero or near-zero comments. Factomind's one long-form is "Why Your Body Is The Most Complex Machine On Earth" at 19:51 with 96 views: generic title and too long for a 80-sub channel. A 6 to 8 minute, specific-question long-form ("Why Do Your Ears Pop?", full story) is the entry point nobody else is taking.
+- **Packaging:** Oddverse stacks 3 to 5 hashtags and posts daily at a fixed time. AnatomyVerse mostly skips hashtags. Neither is clearly better. Keep Factomind to 1 to 2 hashtags and pick one fixed posting time.
+
+Revised 30-day swaps (replace in section 4):
+- Wk 1 Mon long: **"What Is The Purpose Of Your Uvula? (and 6 Other Body Parts)"** instead of the generic 7-weird-things video.
+- Wk 2 Mon long: **"What If Your Bones Were Metal?"** instead of the tickle video (tickle stays as a Short).
+- Wk 3 Mon long: **"Why Do Your Ears Pop? The Full Story"** instead of the yawn video.
+- Wk 4 Mon long: keep "7 Illusions" as the breakout swing.
+- Shorts mix: 50% "purpose of [body part]", 30% "What if [hypothetical]", 20% "Your Body Just Did That" reflex questions.
+
+Note: peer numbers are single snapshots of the "popular" list, so single viral Shorts (33k) are outliers, not a baseline.
+
+## 7. Next steps
+
+1. Standardize Short titles and hashtags (1 to 2 max) and pick one fixed daily posting time.
+2. Test 12 to 20 second Shorts against 35 to 45 second ones for two weeks.
+3. Make the first long video of the series this week using the swapped titles above.
+4. Re-pull peer data in 4 weeks to see whether "purpose of" and "what if" still outperform.

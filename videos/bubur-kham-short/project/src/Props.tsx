@@ -353,7 +353,7 @@ export const OfficeSet: React.FC<{ f: number }> = ({ f }) => (
 );
 
 /** wedding venue gate (outside), lights and flowers */
-export const GateSet: React.FC<{ f: number; inside?: boolean }> = ({ f }) => (
+export const GateSet: React.FC<{ f: number; inside?: boolean; signs?: boolean }> = ({ f, signs = true }) => (
   <g>
     <Sky f={f} />
     <Ground c="#cdb894" grass="#8fbf75" />
@@ -361,7 +361,7 @@ export const GateSet: React.FC<{ f: number; inside?: boolean }> = ({ f }) => (
     <Palm x={1800} y={730} s={1.1} f={f} />
     {/* building behind */}
     <rect x={560} y={330} width={1100} height={420} fill="#f3e3cf" stroke={OUT} strokeWidth={4} />
-    <text x={1110} y={400} textAnchor="middle" fontFamily={BN} fontWeight={800} fontSize={44} fill="#8a1c2c">স্বপ্নপুরী কমিউনিটি সেন্টার</text>
+    {signs && <text x={1110} y={400} textAnchor="middle" fontFamily={BN} fontWeight={800} fontSize={44} fill="#8a1c2c">স্বপ্নপুরী কমিউনিটি সেন্টার</text>}
     {Array.from({ length: 6 }).map((_, i) => <rect key={i} x={620 + i * 170} y={450} width={110} height={150} fill="#f6d78a" stroke={OUT} strokeWidth={3} opacity={0.9} />)}
     {/* gate arch */}
     <g transform="translate(700 0)">
@@ -373,8 +373,8 @@ export const GateSet: React.FC<{ f: number; inside?: boolean }> = ({ f }) => (
         return <circle key={i} cx={-Math.cos(a) * 205} cy={455 - Math.sin(a) * 160} r={14} fill={(i + Math.floor(f / 6)) % 2 ? '#fff6d0' : '#e74c3c'} stroke={OUT} strokeWidth={2} />;
       })}
       {[-175, 175].map((gx) => Array.from({ length: 9 }).map((_, k) => <circle key={`${gx}${k}`} cx={gx} cy={470 + k * 46} r={12} fill={(k + Math.floor(f / 5)) % 2 ? '#fdcb6e' : '#fff'} stroke={OUT} strokeWidth={2} />))}
-      <rect x={-130} y={360} width={260} height={56} rx={10} fill="#8a1c2c" stroke={OUT} strokeWidth={3} />
-      <text x={0} y={399} textAnchor="middle" fontFamily={BN} fontWeight={800} fontSize={34} fill="#f6d365">শুভ বিবাহ</text>
+      {signs && <g><rect x={-130} y={360} width={260} height={56} rx={10} fill="#8a1c2c" stroke={OUT} strokeWidth={3} />
+      <text x={0} y={399} textAnchor="middle" fontFamily={BN} fontWeight={800} fontSize={34} fill="#f6d365">শুভ বিবাহ</text></g>}
     </g>
     {/* red carpet */}
     <path d="M600 900 L560 1080 H840 L800 900 Z" fill="#b03a48" />

@@ -17,6 +17,8 @@ Scene timings (s):
 9. 41.2–44.4 groom close-up, "আইজ কইলাম।"
 10. 44.4–46.1 the pandal is silent
 11. 46.1–50.75 father-in-law gives his chair: "আপা, বসেন।"
-12. 50.75–58.6 tin trunk of white envelopes; big "পুরা গল্প চ্যানেলে" from 56.05
+12. 50.75–58.6 tin trunk opens, full of white envelopes; bubble "খালি খামটা ফেরত নিতো কেন?" above the pile; big "পুরা গল্প চ্যানেলে" (y≈61%) from 56.05
+
+No small CTA badge (Shorts UI covers the bottom ~20%). Gate sign shown as a centred "শুভ বিবাহ" pill.
 
 Source: Remotion project in `project/` (composition `Short`, cover composition `Cover`); `src/short/Short.tsx` holds the scenes and their 9:16 crops.

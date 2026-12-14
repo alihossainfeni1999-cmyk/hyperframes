@@ -25,7 +25,7 @@ const AB = (x: number, o: any = {}) => A('abbaR', x, { id: 'abba', ...o });
 
 /** a 9:16 window onto the 1920x1080 world: centre x, top y, height h */
 type Crop = { x: number; y: number; h: number };
-type VS = { shot: Shot; crop: Crop; bubble?: { text: string; s: number; e: number; y?: number }; text?: { text: string; s: number; e?: number; y?: number; size?: number }[]; grade?: string };
+type VS = { shot: Shot; crop: Crop; bubble?: { text: string; s: number; e: number; y?: number }; text?: { text: string; s: number; e?: number; y?: number; size?: number }[]; grade?: string; sign?: boolean };
 
 /* audience silhouettes in front of the stage */
 const Crowd: React.FC<{ from?: number; to?: number }> = ({ from = 0, to = 14 }) => (
@@ -48,8 +48,11 @@ const Mic: React.FC<{ x: number; y: number }> = ({ x, y }) => (
   <g transform={`translate(${x} 0)`}><path d={`M0 900 V${y + 40} L-34 ${y + 6}`} stroke="#333" strokeWidth={7} fill="none" strokeLinecap="round" /><path d="M-30 905 H30" stroke="#333" strokeWidth={8} strokeLinecap="round" /><g transform={`translate(-40 ${y}) rotate(-35)`}><rect x={-7} y={-4} width={14} height={34} rx={5} fill="#222" /><ellipse cx={0} cy={-8} rx={13} ry={15} fill="#666" stroke="#111" strokeWidth={3} /></g></g>
 );
 /* stack of white envelopes inside the trunk */
-const EnvStack: React.FC<{ p: number }> = ({ p }) => (
-  <g>{Array.from({ length: 9 }).map((_, i) => <WEnv key={i} x={960 + ((i * 37) % 60) - 30} y={720 - i * 16 * p} s={0.62} rot={((i * 53) % 9) - 4} />)}</g>
+const EnvPile: React.FC<{ p: number }> = ({ p }) => (
+  <g opacity={clamp(p * 4)} transform={`translate(0 ${(1 - p) * 140})`}>{Array.from({ length: 18 }).map((_, i) => {
+    const row = Math.floor(i / 5), col = i % 5;
+    return <WEnv key={i} x={960 + (col - 2) * 78 + ((i * 29) % 30) - 15 + (row % 2) * 30 - 15} y={770 - row * 46 - ((i * 17) % 22)} s={0.5} rot={((i * 47) % 25) - 12} />;
+  })}</g>
 );
 
 const scene = (t: number, f: number): VS => {
@@ -73,7 +76,7 @@ const scene = (t: number, f: number): VS => {
     const look = t > 11.7 ? -0.9 : t > 9.5 ? 0.3 : -0.6;
     return {
       shot: {
-        set: <GateSet f={f} />,
+        set: <GateSet f={f} signs={false} />,
         actors: [
           X('guestM', g2.x, { walking: g2.walking, flip: true, s: 0.95, op: clamp(lin(g2.x, 720, 880)) }),
           X('shashuri', g1.x, { walking: g1.walking, flip: true, s: 0.95, op: clamp(lin(g1.x, 720, 880)) }),
@@ -84,6 +87,7 @@ const scene = (t: number, f: number): VS => {
       },
       crop: { x: 900, y: 200, h: 880 },
       text: [{ text: 'বিয়ার দিন', s: 6.2, e: 8.5, y: 175, size: 60 }],
+      sign: true,
     };
   }
   // 3. 13.6–18.0: father-in-law's frown (close-up)
@@ -195,15 +199,21 @@ const scene = (t: number, f: number): VS => {
       bubble: { text: 'আপা, বসেন।', s: 48.9, e: 50.75, y: 330 },
     };
   }
-  // 12. 50.75–end: the old tin trunk opens: a pile of white envelopes
+  // 12. 50.75–end: the old tin trunk opens: full of white envelopes
   const op = mv(t, 51.0, 52.4, 0, 1);
+  const rise = clamp(lin(t, 51.4, 53.0));
   return {
-    shot: { set: <Spot glow="#6b4a32" />, front: <g><EnvStack p={clamp(lin(t, 51.6, 53.4))} /><Trunk x={960} y={980} s={1.5} open={op} inside={false} /></g>, vignette: 0.5, noBubble: true },
+    shot: { set: <Spot glow="#6b4a32" />, front: <g><EnvPile p={rise} /><Trunk x={960} y={1000} s={1.5} open={op} inside={false} /></g>, vignette: 0.5, noBubble: true },
     crop: { x: 960, y: 0, h: 1080 },
-    text: [{ text: 'খালি খামটা ফেরত নিতো কেন?', s: 52.6, e: 55.9, y: 330, size: 58 }],
+    bubble: { text: 'খালি খামটা ফেরত নিতো কেন?', s: 53.0, e: 56.0, y: 860 },
   };
 };
 
+const Sign: React.FC<{ top: number }> = ({ top }) => (
+  <div style={{ position: 'absolute', top, width: 1080, textAlign: 'center' }}>
+    <div style={{ display: 'inline-block', background: '#8a1c2c', border: `5px solid ${OUT}`, borderRadius: 18, padding: '4px 40px 12px', fontFamily: BN, fontWeight: 800, fontSize: 62, color: '#f6d365' }}>শুভ বিবাহ</div>
+  </div>
+);
 const VBubble: React.FC<{ text: string; t: number; s: number; y: number }> = ({ text, t, s, y }) => {
   const p = popIn(t, s - 0.1, 0.3);
   return (
@@ -236,16 +246,14 @@ export const Short: React.FC = () => {
         <Stage shot={{ ...v.shot, noBubble: true }} t={t} f={f} lines={[]} />
       </div>
       {v.grade && <AbsoluteFill style={{ background: v.grade }} />}
+      {v.sign && <Sign top={300} />}
       {v.text?.map((x, i) => (t >= x.s && t <= (x.e ?? 1e9)) && <VText key={i} text={x.text} t={t} s={x.s} y={x.y ?? 330} size={x.size ?? 64} />)}
       {v.bubble && t >= v.bubble.s - 0.1 && t <= v.bubble.e && <VBubble text={v.bubble.text} t={t} s={v.bubble.s} y={v.bubble.y ?? 330} />}
       {/* small title on top */}
       <div style={{ position: 'absolute', top: 60, width: 1080, textAlign: 'center', fontFamily: BN }}>
         <div style={{ display: 'inline-block', background: 'rgba(13,11,16,0.72)', borderRadius: 24, padding: '4px 30px 10px', fontWeight: 800, fontSize: 52, color: '#fff3c4' }}>বুবুর বেতনের খাম</div>
       </div>
-      {/* small CTA badge, low; replaced by the big CTA at the end */}
-      {!cta && <div style={{ position: 'absolute', top: 1610, width: 1080, textAlign: 'center', fontFamily: BN }}>
-        <div style={{ display: 'inline-block', background: '#d63031', border: '4px solid #2b1d14', borderRadius: 26, padding: '6px 32px 10px', fontWeight: 800, fontSize: 42, color: '#fff' }}>পুরা গল্প চ্যানেলে</div>
-      </div>}
+      
       {cta && <div style={{ position: 'absolute', top: 1180, width: 1080, textAlign: 'center', fontFamily: BN, opacity: clamp((t - 56.05) / 0.3), transform: `scale(${0.8 + 0.2 * popIn(t, 56.05, 0.4)})` }}>
         <div style={{ display: 'inline-block', background: '#d63031', border: '6px solid #2b1d14', borderRadius: 34, padding: '12px 50px 20px', fontWeight: 800, fontSize: 76, color: '#fff', boxShadow: '0 8px 0 rgba(0,0,0,0.35)' }}>পুরা গল্প চ্যানেলে</div>
       </div>}
@@ -256,7 +264,7 @@ export const Short: React.FC = () => {
 /* 9:16 cover: bubu with a brown envelope, the wedding gate behind */
 export const Cover: React.FC = () => {
   const f = 30;
-  const shot: Shot = { set: <GateSet f={f} />, actors: [BT(900, { flip: true, armR: 'give', expr: 'tearsmile', look: -0.4 })], front: <g><IdCard x={900} /><g transform="translate(790 676) rotate(-10)"><rect x={-58} y={-36} width={116} height={72} rx={6} fill="#a8743f" stroke={OUT} strokeWidth={5} /><path d="M-55 -33 L0 6 L55 -33" fill="none" stroke="#6e4a26" strokeWidth={4} /></g></g>, noBubble: true };
+  const shot: Shot = { set: <GateSet f={f} signs={false} />, actors: [BT(900, { flip: true, armR: 'give', expr: 'tearsmile', look: -0.4 })], front: <g><IdCard x={900} /><g transform="translate(790 676) rotate(-10)"><rect x={-58} y={-36} width={116} height={72} rx={6} fill="#FFFFFF" stroke="#000" strokeWidth={5} /><path d="M-55 -33 L0 6 L55 -33" fill="none" stroke="#000" strokeWidth={4} /></g></g>, noBubble: true };
   const k = 1920 / 760, w = 1080 / k, x0 = 880 - w / 2;
   const stroke = { WebkitTextStroke: '10px #000', paintOrder: 'stroke fill' } as any;
   return (

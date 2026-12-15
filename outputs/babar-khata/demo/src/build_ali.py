@@ -76,10 +76,12 @@ def prefix(key, s):
 
 # ---- timeline
 scene_of = [s for s, _ in SEGS]; scene_of[6] = "night2"
-t = 1.0; segs = []
+W = json.load(open("words_v4.json"))
+GAP = [0.9, 0.8, 0.8, 0.8, 0.9, 1.1, 1.4]  # pause after each line (longer before emotional beats)
+t = 1.2; segs = []
 for i, (_, text) in enumerate(SEGS):
-    d = dur(i); segs.append(dict(i=i, scene=scene_of[i], start=round(t, 3), end=round(t + d, 3), text=text)); t += d + 0.9
-TOTAL = 60.0
+    d = dur(i); segs.append(dict(i=i, scene=scene_of[i], start=round(t, 3), end=round(t + d, 3), text=text)); t += d + (GAP[i] if i < len(GAP) else 0)
+TOTAL = round(segs[-1]["end"] + 2.6, 2)
 # scene blocks (merge consecutive same scene)
 blocks = []
 for s in segs:
@@ -91,21 +93,26 @@ for k in range(len(blocks)):
 # subtitles: split by sentence punctuation, timed by char share
 subs = []
 import re
+def chunks(text):
+    out = []
+    for sent in [p.strip() for p in re.split(r"(?<=[।!?])\s+", text) if p.strip()]:
+        if len(sent) > 38 and "," in sent[:-1]:
+            ws = sent.split(); acc = 0; best = None
+            for j, w in enumerate(ws[:-1]):
+                acc += len(w) + 1
+                if w.endswith(",") and (best is None or abs(acc - len(sent)/2) < abs(best[1] - len(sent)/2)): best = (j, acc)
+            if best: out += [" ".join(ws[:best[0]+1]), " ".join(ws[best[0]+1:])]; continue
+        out.append(sent)
+    return out
 for s in segs:
     if s["scene"] == "title": continue
-    parts = [p.strip() for p in re.split(r"(?<=[।!?,])\s+", s["text"]) if p.strip()]
-    # merge short parts
-    m = []
-    for p in parts:
-        if m and len(m[-1]) + len(p) < 34: m[-1] += " " + p
-        else: m.append(p)
-    tot = sum(len(p) for p in m); tt = s["start"]
-    for p in m:
-        d = (s["end"] - s["start"]) * len(p) / tot; subs.append(dict(a=round(tt, 2), b=round(tt + d, 2), t=p)); tt += d
-def qtime(i, quote):
-    s = segs[i]; k = s["text"].find(quote); return round(s["start"] + (s["end"] - s["start"]) * k / len(s["text"]), 2)
-cues = dict(tea=qtime(3, "জলিল, পড়ায়"), dinner=qtime(5, "আব্বা, একটু"), note=segs[6]["start"] + 1.2,
-            book=segs[1]["start"] + 1.5)
+    w = W[s["i"]]; k = 0; parts = chunks(s["text"])
+    for n, p in enumerate(parts):
+        nw = len(p.split()); a = s["start"] + w[k][0] - 0.05; b = s["start"] + w[k+nw-1][1] + 0.25
+        if n + 1 < len(parts): b = min(b, s["start"] + w[k+nw][0] - 0.05)
+        subs.append(dict(a=round(a, 2), b=round(b, 2), t=p)); k += nw
+def wt(i, j): return round(segs[i]["start"] + W[i][j][0], 2)
+cues = dict(tea=wt(3, 13), dinner=wt(5, 14), note=wt(6, 0) + 0.3, book=wt(1, 7))
 TL = dict(total=TOTAL, blocks=blocks, subs=subs, cues=cues, segs=segs)
 json.dump(TL, open("timeline.json", "w"), ensure_ascii=False, indent=1)
 

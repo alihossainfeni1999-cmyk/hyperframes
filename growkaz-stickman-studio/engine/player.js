@@ -16,6 +16,12 @@ async function loadFonts() {
     ['Nunito', '800', 'nunito/files/nunito-latin-800-normal.woff2'], ['Nunito', '900', 'nunito/files/nunito-latin-900-normal.woff2'],
     ['Playfair Display', '900', 'playfair-display/files/playfair-display-latin-900-italic.woff2', 'italic']];
   for (const [fam, w, file, style] of F) { try { const ff = new FontFace(fam, `url(/node_modules/@fontsource/${file})`, { weight: w, style: style || 'normal' }); await ff.load(); document.fonts.add(ff); } catch (e) { console.log('font missing', fam, w); } }
+  // Bengali script: Noto Sans Bengali registered under every family name, limited to the Bengali range,
+  // so any text() call (titles, captions, UI) renders Bangla glyphs without changing fonts.
+  const BN = 'U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0-1CF9, U+200C-200D, U+20B9, U+25CC, U+A8F1';
+  for (const fam of ['Fredoka', 'Nunito', 'Playfair Display']) for (const w of ['600', '700', '800', '900']) {
+    try { const ff = new FontFace(fam, `url(/node_modules/@fontsource/noto-sans-bengali/files/noto-sans-bengali-bengali-${w}-normal.woff2)`, { weight: w, style: fam === 'Playfair Display' ? 'italic' : 'normal', unicodeRange: BN }); await ff.load(); document.fonts.add(ff); } catch (e) { console.log('font missing bengali', fam, w); }
+  }
 }
 async function boot() {
   const cfg = await (await fetch(`${PROJ}/config.json`)).json();

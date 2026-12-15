@@ -78,5 +78,17 @@ export const STYLES = {
       golden: { sky: ['#4a7a70', '#e0a050', '#f6dca8'], rim: '#f6c87a' },
     },
   },
+  midnight: {
+    name: 'Midnight Mystery', desc: 'Web-series night look: cold navy shadows, blue-white rims, amber sodium street lamps, eerie blue supernatural light.',
+    ink: '#05070d', inkFar: '#1e2438', feature: '#f2f6ff', rimWidth: 4.5,
+    ui: { ...UI, card: 'rgba(10,16,34,.94)', cardLine: 'rgba(140,180,255,.3)', text: '#c4d4ff', sub: '#7a8ab0', accent: '#ff4d5e', gold: '#ffc15a', cream: '#eef2ff', blueprint: '#7fb2ff', bpBg: '#060b1a', good: '#5fd3ff' },
+    grade: { contrast: 1.1, sat: 1.02, lift: [0.0, 0.01, 0.04], gamma: [0.98, 1.0, 1.04], gain: [1.04, 1.0, 1.02], vignette: 0.62, grain: 0.05, bloom: 0.8 },
+    moods: {
+      night: { sky: ['#03050d', '#0a1330', '#1a2754'], ambient: '#141a33', key: '#b8ccff', rim: '#9fc4ff', wall: '#151a2e', floor: '#0e1221', dark: '#070a14', practical: '#ffb04a', fog: '#2a3a66' },
+      storm: { sky: ['#0c0e18', '#1e2238', '#33385a'], rim: '#d6dcff', practical: '#ffcf8a' },
+      dusk: { sky: ['#1c1a3e', '#5a3a6a', '#c86a5a', '#f2b27a'], key: '#ffbe7a', rim: '#ffb27a', wall: '#3a2a3e', floor: '#2a1e2e', dark: '#150f1c', practical: '#ffc87a', fog: '#8a5a7a' },
+      interiorCool: { rim: '#8fb8ff', practical: '#7fd4ff' },
+    },
+  },
 };
 export const STYLE_IDS = Object.keys(STYLES);

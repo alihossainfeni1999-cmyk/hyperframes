@@ -52,7 +52,7 @@ def sentences_from_words(words, max_gap=0.8):
     for i, w in enumerate(words):
         cur.append(w)
         nxt = words[i + 1] if i + 1 < len(words) else None
-        end_punct = re.search(r"[.?!…]['\"”’)]*$", w["word"].strip())
+        end_punct = re.search(r"[.?!…।]['\"”’)]*$", w["word"].strip())
         gap = (nxt["start"] - w["end"]) if nxt else 9
         if end_punct or gap > max_gap or not nxt:
             out.append({"i": len(out), "start": round(cur[0]["start"], 3), "end": round(cur[-1]["end"], 3),

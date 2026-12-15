@@ -287,6 +287,17 @@ def buzz(dur=1.5, seed=35, **_):
     return normalize(np.stack([x * l, x * r], 1).astype(np.float32), -6)
 
 
+@sfx("huge old clock-tower bell toll (deep, long, reverberant)", 6.0)
+def bell(dur=6.0, seed=36, pitch=1.0, **_):
+    n = secs(dur); t = t_axis(n); f = 98 * pitch
+    # inharmonic church-bell partials: hum, prime, tierce, quint, nominal + beating pairs
+    parts = [(0.5, 0.7, 5.0), (1.0, 1.0, 3.6), (1.19, 0.55, 2.6), (1.5, 0.4, 2.0), (2.0, 0.6, 1.6), (2.52, 0.3, 1.0), (3.0, 0.22, 0.7), (4.07, 0.15, 0.45)]
+    x = sum(sine(f * r, n) * a * np.exp(-t / d) * (1 + 0.15 * np.sin(2 * np.pi * (1.3 + i * 0.4) * t)) for i, (r, a, d) in enumerate(parts))
+    x[: secs(0.01)] += noise(secs(0.01), seed) * 0.6
+    x = x + _thump(n, 120, 50, 0.4, 0.2, seed) * 0.5
+    return normalize(reverb(stereo(x), 3.2, 0.45, seed), -2)
+
+
 def make(name, **kw):
     if name not in LIB: raise KeyError(f"unknown sfx '{name}'. Available: {', '.join(LIB)}")
     k = {"dur": LIB[name]["dur"], **{a: b for a, b in kw.items() if b is not None}}

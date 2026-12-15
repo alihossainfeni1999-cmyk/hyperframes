@@ -1,2 +1,4 @@
 node_modules
 projects/*/build
+projects/*/render.log
+projects/*/transcribe.log

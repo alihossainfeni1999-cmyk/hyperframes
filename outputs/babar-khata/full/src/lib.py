@@ -237,7 +237,7 @@ def bus():
                  "".join(LN(f"M {wx} 550 L {wx+40*math.cos(a):.0f} {550+40*math.sin(a):.0f}", "#5A5A5A", 2) for a in (0, 1.57, 3.14, 4.71)) + '</g>')
     s.append('</g>'); return "".join(s)
 def van():
-    s = ['<g id="van">', R(330, 470, 600, 22, "#8A5E37", 3, 3), R(930, 400, 14, 110, "#5A5A5A", 0, 2.5), R(900, 392, 70, 16, "#2A2824", 4, 2)]
+    s = ['<g id="van">', R(330, 470, 600, 22, "#8A5E37", 3, 3), R(934, 404, 6, 104, "#4A4A4A", 0, 1.5), R(900, 392, 70, 16, "#2A2824", 4, 2)]
     for wx, rr in ((420, 50), (860, 50), (1010, 44)):
         s.append(f'<g class="wheel" data-cx="{wx}" data-cy="{540 if wx < 1000 else 546}">' + E(wx, 540 if wx < 1000 else 546, rr, rr, "none", 4.5) +
                  "".join(LN(f"M {wx} {540 if wx < 1000 else 546} L {wx+rr*math.cos(a):.0f} {(540 if wx < 1000 else 546)+rr*math.sin(a):.0f}", "#6A6A6A", 2) for a in [k*0.785 for k in range(8)]) + '</g>')

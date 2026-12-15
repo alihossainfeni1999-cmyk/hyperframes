@@ -128,7 +128,7 @@ FAN = ('<g id="cfan">' + E(640, 30, 16, 12, "#6E7680", 2) + "".join(f'<path tran
 SWITCH = R(300, 330, 60, 80, "#F1EEE8", 4, 2.5) + R(312, 344, 14, 22, "#3A2E26", 2, 1.5) + R(334, 344, 14, 22, "#3A2E26", 2, 1.5)
 SC["fanroom"] = (DIN_BG + FAN + SWITCH +
     actor("fanroom", "h", H_old, 880, 670, 1.5, face=dict(brows="flat", mouth="flat", eyes="lid", look=-3), flip=True) +
-    actor("fanroom", "j", J, 380, 670, 1.45, face=dict(eyes="lazy", mouth="smirk", look=3), talk="open", extra={"roll": dict(face=dict(eyes="closed", mouth="smirk"))}))
+    actor("fanroom", "j", J, 380, 670, 1.45, face=dict(eyes="lazy", mouth="smirk", look=3), talk="open", extra={"roll": dict(face=dict(eyes="closed", mouth="smirk"), talk="open")}))
 SC["fanroom_abba"] = (DIN_BG + FAN + SWITCH +
     actor("fanroom_abba", "h", H_old, 430, 670, 1.5, face=dict(brows="sad", mouth="frown", eyes="sad", look=-3), flip=True, body=dict(arm_l=(-60, -250))))
 SC["dinner_shanto"] = (DIN_BG +
@@ -184,17 +184,82 @@ SC["sickbed_k"] = (bg_room(True) + pillow(False) + SUNBEAM +
           body=dict(arm_r=(70, -150)), extra={"cry": dict(face=dict(mouth="cry", tears=2))}) +
     E(633, 433, 9, 9, D.SK["hashem"], 2))
 VAN_FRONT = LN("M 944 404 L 972 372", "#5A5A5A", 5) + LN("M 962 368 L 990 376", "#2A2824", 6)
-SC["van"] = (bg_road("dusk") + van() +
-    actor("van", "pu", puller, 936, 506, 1.1, face=dict(eyes="lid", look=-3), flip=True, body=dict(arm_l=(-52, -98), arm_r=(-44, -94)), blink=False) + VAN_FRONT +
+PEDAL_BACK = ('<g id="pedalB" data-cx="940" data-cy="510" data-hx="932" data-hy="398">'
+    '<path id="legB" d="" fill="none" stroke="#3A2E26" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>'
+    '<ellipse id="footB" rx="7" ry="3.6" fill="#2A221D" stroke="#3A2E26" stroke-width="1.6" opacity="0.75"/></g>')
+PEDAL_FRONT = ('<g id="pedalF">' + E(940, 510, 9, 9, "#6A6A6A", 2) +
+    '<path id="crank" d="" stroke="#4A4A4A" stroke-width="4" stroke-linecap="round"/>'
+    '<path id="legA" d="" fill="none" stroke="#3A2E26" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>'
+    '<ellipse id="footA" rx="7" ry="3.6" fill="#2A221D" stroke="#3A2E26" stroke-width="1.6"/></g>')
+SC["van"] = (bg_road("dusk") + van() + PEDAL_BACK +
+    actor("van", "pu", puller, 936, 506, 1.1, face=dict(eyes="lid", look=-3), flip=True, body=dict(nolegs=True, arm_l=(-52, -98), arm_r=(-44, -94)), blink=False) + VAN_FRONT + PEDAL_FRONT +
     actor("van", "k", K, 400, 472, 1.1, face=dict(CRY, mouth="frown", tears=2, look=3), body=dict(leg=24, arm_l=(-30, -50), arm_r=(60, -40))) +
     actor("van", "h", H_old, 700, 462, 1.05, face=dict(eyes="closed", brows="sad", mouth="flat"), body=LYING, rot=-86, blink=False) +
     blanket(540, 418, 712, 470))
-JAN = bg_yard("grey") + R(520, 470, 240, 30, "#8A5E37", 3, 3) + P("M 530 470 Q 540 430 640 428 Q 740 430 750 470 Z", "#F7F5F0", 3)
-for row, (y, sc) in enumerate(((640, 0.85), (705, 0.95))):
-    for i in range(9):
-        x = 60 + i*140 + (row % 2)*60
-        if 470 < x < 810: continue
-        JAN += back_man(x, y, sc)
+# ---- janaza: a crowd of distinct mourners, each with their own face
+import random as _rnd
+SKINS = ["#D6A881", "#C99A72", "#B98A62", "#E0BD98", "#A87B55", "#D9B28C", "#8E6444", "#C4916A"]
+SHIRTS = ["#F1EEE8", "#ECE5D5", "#E6E0D2", "#C9D6DE", "#BFC4B8", "#D8CBB0", "#9AA6B2", "#F4F0E6", "#B7A58A", "#7E8F9C"]
+def mourner(rnd, age, look):
+    r = rnd.uniform(38, 46); sk = rnd.choice(SKINS)
+    hc = {"old": "#E4E0D8", "mid": rnd.choice(["#2A221D", "#4A4440", "#77716A"]), "young": "#2A221D"}[age]
+    hat = age == "old" or rnd.random() < 0.55
+    front = D.side_white(r) if (age == "old" and rnd.random() < 0.6) else D.hair(r, hc, style=rnd.choice(["plain", "side", "slick", "spiky"] if age == "young" else ["plain", "side"]))
+    if hat: front += D.tupi(r, rnd.choice(["#F2EEE6", "#E9E2CF", "#F7F5F0", "#DCD6C8"]))
+    f = dict(r=r, skin=sk, front=front, brows="sad", brow_col=("#E4E0D8" if age == "old" else "#2A221D"),
+             eyes=rnd.choice(["sad", "sad", "lid", "closed"]), mouth=rnd.choice(["frown", "flat", "frown"]), look=look)
+    if age == "old": f.update(beard=rnd.choice(["#F1EEE8", "#E4E0D8", "#CFC9BF"]), beard_len=rnd.uniform(0.6, 1.2), mustache=rnd.random() < 0.7, must_col="#F1EEE8", wrinkles=rnd.choice([2, 3]))
+    elif age == "mid":
+        k = rnd.random()
+        if k < 0.45: f.update(beard=rnd.choice(["#2A221D", "#4A4440"]), beard_len=rnd.uniform(0.3, 0.8), mustache=True)
+        elif k < 0.75: f.update(mustache=True, must_t=rnd.uniform(0.8, 1.4))
+        else: f.update(stubble=True)
+        f["wrinkles"] = rnd.choice([0, 1])
+    else:
+        if rnd.random() < 0.4: f["stubble"] = True
+    if rnd.random() < 0.15: f["glasses"] = True
+    if rnd.random() < 0.18 and f["eyes"] != "closed": f["tears"] = rnd.choice([1, 2])
+    shirt = rnd.choice(SHIRTS)
+    pose = rnd.random()
+    arms = (dict(arm_l=(-12, -128), arm_r=(12, -128)) if pose < 0.4 else
+            dict(arm_l=(-6, -98), arm_r=(6, -98)) if pose < 0.6 else {})
+    lower = rnd.choice(["lungi", "lungi", "pants"])
+    H = rnd.uniform(300, 345) if age != "young" else rnd.uniform(310, 340)
+    c = dict(H=H, r=r, skin=sk, leg=H*0.3, torso=H*0.26, tw=19 + rnd.uniform(-1, 3), bw=20 + rnd.uniform(-1, 3), shirt=shirt, sleeve=shirt,
+             lower=lower, lower_fill=rnd.choice(["url(#lunH)", "url(#lunJ)"]) if lower == "lungi" else rnd.choice(["#4A4A52", "#5E5648", "#3E4A5A"]),
+             hem=-30, feet="#2A221D", belly=rnd.choice([0, 0, 0, 6, 10]) if age != "young" else 0, face=f, arm_l=(-30, -96), arm_r=(30, -96))
+    c.update(arms)
+    def mk(face, **b):
+        cc = dict(c, **b); cc["face"] = dict(c["face"], **{k: v for k, v in face.items()})
+        return D.person(cc)
+    return mk
+def mourn_kid(rnd, look, shirt):
+    hs = rnd.choice(["side", "slick", "plain"])
+    def mk(face, **b):
+        return kid(dict(dict(brows="sad", eyes="sad", mouth="frown", look=look, skin=rnd_k), **face), shirt=shirt, hairst=hs, **b)
+    rnd_k = rnd.choice(SKINS[:6])
+    return mk
+JAN = bg_yard("grey")
+rnd = _rnd.Random(77)
+# back row, standing behind the khatia (lower legs hidden by it)
+ages_back = ["old", "mid", "young", "mid", "old", "mid"]
+for i, x in enumerate((360, 440, 520, 760, 840, 920)):
+    JAN += actor("janaza", f"b{i}", mourner(rnd, ages_back[i], 3 if x < 640 else -3), x + rnd.uniform(-10, 10), 560 + rnd.uniform(-6, 6), 0.78)
+JAN += actor("janaza", "kk", K, 640, 556, 0.85, face=dict(CRY, eyes="closed", tears=2), body=dict(arm_l=(-12, -112), arm_r=(12, -112)), blink=False)
+# the khatia with the shrouded body
+JAN += (R(470, 560, 340, 30, "#8A5E37", 3, 3) + R(486, 590, 12, 46, "#6E4D31", 0, 2) + R(782, 590, 12, 46, "#6E4D31", 0, 2) +
+        P("M 482 560 Q 494 506 640 502 Q 786 506 798 560 Z", "#F7F5F0", 3) + LN("M 530 532 Q 640 520 750 532", "#DCD6C8", 2) +
+        P("M 470 548 L 810 548 L 810 562 L 470 562 Z", "#3F7D55", 2.2))
+# side groups, two rows each
+ages = ["old", "mid", "young", "mid", "old", "young", "mid", "old"]
+for side, xs in ((-1, (70, 190, 310)), (1, (970, 1090, 1210))):
+    for j, x in enumerate(xs):
+        JAN += actor("janaza", f"s{side+1}{j}", mourner(rnd, ages[(j + side + 3) % 8], 3*-side), x + rnd.uniform(-12, 12), 610 + rnd.uniform(-8, 8), 0.85)
+JAN += actor("janaza", "c0", mourn_kid(rnd, 3, "#A9C3DC"), 420, 650, 0.95)
+JAN += actor("janaza", "c1", mourn_kid(rnd, -3, "#E3B23C"), 870, 652, 0.95)
+for side, xs in ((-1, (20, 150, 280)), (1, (1000, 1130, 1260))):
+    for j, x in enumerate(xs):
+        JAN += actor("janaza", f"f{side+1}{j}", mourner(rnd, ages[(j*3 + side + 5) % 8], 3*-side), x + rnd.uniform(-10, 10), 712 + rnd.uniform(-6, 6), 1.0)
 SC["janaza"] = JAN + birds(3)
 SC["night_empty"] = bg_yard("night") + stars(14, 36) + chair(640, 470) + chair_front(640, 470) + stick_prop(720, 640, 80) + flies(14)
 SC["shanto_night"] = (bg_room(False) + pillow(False) + MOON +
@@ -231,5 +296,5 @@ SC["shop"] = (bg_shop() +
 SC["fan_eid"] = (DIN_BG + FAN +
     actor("fan_eid", "k", K, 470, 670, 1.5, face=dict(brows="flat", mouth="flat", eyes="lid", look=3), extra={"smile": dict(face=dict(mouth="smile", eyes="lid", look=3))}) +
     actor("fan_eid", "s", Sh, 880, 670, 1.5, face=dict(eyes="open", mouth="flat", look=-3), flip=True, talk="grin",
-          extra={"smile": dict(face=dict(mouth="grin", eyes="closed", look=-3))}))
+          extra={"smile": dict(face=dict(mouth="grin", eyes="closed", look=-3), talk="open")}))
 SC["title"] = bg_title() + embers(40)

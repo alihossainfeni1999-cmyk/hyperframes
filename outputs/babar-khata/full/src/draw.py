@@ -137,9 +137,10 @@ def person(c):
     tw, bw = c.get("tw", r*0.48), c.get("bw", r*0.5); lx = c.get("leg_x", r*0.22)
     s = [c.get("back", "")]
     # legs + feet
-    s.append(stick(-lx, hip, -lx, -4) + stick(lx, hip, lx, -4))
-    fc = c.get("feet", "#2A221D")
-    s.append(E(-lx-4, -3, 7, 3.6, fc, 1.6) + E(lx+4, -3, 7, 3.6, fc, 1.6))
+    if not c.get("nolegs"):
+        s.append(stick(-lx, hip, -lx, -4) + stick(lx, hip, lx, -4))
+        fc = c.get("feet", "#2A221D")
+        s.append(E(-lx-4, -3, 7, 3.6, fc, 1.6) + E(lx+4, -3, 7, 3.6, fc, 1.6))
     low = c.get("lower")
     if low == "lungi":
         hem = c.get("hem", -leg*0.2); fl = c.get("flare", 3)

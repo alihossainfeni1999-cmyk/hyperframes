@@ -1,7 +1,7 @@
 # Law 45: Preach the Need for Change, but Never Reform Too Much at Once
 
 চ্যানেল: কৌশলের গল্প (YouTube Shorts)
-ভয়েস: এখনো তৈরি হয়নি (ElevenLabs-এ ক্রেডিট শেষ)
+ভয়েস: voiceovers/law45-full-take1.mp3 (ElevenLabs, Sabbir/Wasif, eleven_v4, ১০৫ সেকেন্ড) — ভিডিও: growkaz-stickman-studio/projects/law45-change/out/Law45_Short.mp4
 
 ```
 [curious] বাবার চল্লিশ বছরের বিরিয়ানির দোকান। ছেলে মাত্র এক মাসে সেটা প্রায় শেষ করে দিল।

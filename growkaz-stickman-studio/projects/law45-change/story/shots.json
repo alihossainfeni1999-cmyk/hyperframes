@@ -1,0 +1,690 @@
+{
+ "title": "Law 45 Never Reform Too Much At Once",
+ "duration": 106.7,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0.0,
+   "scene": "Hook: the lane, the modern sign, shutter half down; '৪০ বছর' vs '১ মাস'",
+   "bars": "scope",
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "stinger",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -27
+   },
+   "end": 5.833,
+   "line": "বাবার চল্লিশ বছরের বিরিয়ানির দোকান। ছেলে মাত্র এক মাসে সেটা প্রায় শেষ করে দিল।"
+  },
+  {
+   "id": "s02",
+   "start": 5.833,
+   "scene": "Establishing: Old Dhaka lane, rickshaw, wires, Rahmat Mia waves at his shop",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "shimmer",
+     "gain": -16
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -27
+   },
+   "end": 9.667,
+   "line": "পুরান ঢাকার এক গলিতে রহমত মিয়ার ছোট্ট বিরিয়ানির দোকান।"
+  },
+  {
+   "id": "s03",
+   "start": 9.667,
+   "scene": "Inside: wooden benches, copper handi, Rahmat serving",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.9,
+     "name": "pop",
+     "gain": -14
+    },
+    {
+     "at": 1.9,
+     "name": "pop",
+     "gain": -14
+    },
+    {
+     "at": 2.9,
+     "name": "pop",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "murmur",
+    "gain": -27
+   },
+   "end": 14.14,
+   "line": "চল্লিশ বছর ধরে একই কাঠের বেঞ্চ, একই তামার হাঁড়ি, একই স্বাদ।"
+  },
+  {
+   "id": "s04",
+   "start": 14.14,
+   "scene": "Lunch queue in the lane",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "amb": {
+    "name": "city",
+    "gain": -27
+   },
+   "end": 15.745,
+   "line": "দুপুর হলেই লাইন।"
+  },
+  {
+   "id": "s05",
+   "start": 15.745,
+   "scene": "Insert: the shop keys pass from the father's white sleeve to Rafi's blue sleeve",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 1.5,
+     "name": "ding",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -27
+   },
+   "end": 18.18,
+   "line": "বাবা অবসরে গেলেন। দোকানের দায়িত্ব নিল"
+  },
+  {
+   "id": "s06",
+   "start": 18.18,
+   "scene": "Big face Rafi, confident; name and 'studied abroad' badge",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "pop",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -27
+   },
+   "end": 20.715,
+   "line": "ছেলে রাফি, বিদেশে পড়াশোনা করা ছেলে।"
+  },
+  {
+   "id": "s07",
+   "start": 20.715,
+   "scene": "Whirlwind: the shop flips from old to modern in a flash",
+   "bars": null,
+   "in": {
+    "type": "whip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "whoosh",
+     "gain": -8
+    },
+    {
+     "at": 1.0,
+     "name": "flash",
+     "gain": -10
+    }
+   ],
+   "end": 23.253,
+   "line": "প্রথম সপ্তাহেই সে সব বদলে ফেলল।"
+  },
+  {
+   "id": "s08",
+   "start": 23.253,
+   "scene": "Insert: wooden bench slides out, shiny chairs slide in",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "swish",
+     "gain": -10
+    }
+   ],
+   "end": 25.195,
+   "line": "কাঠের বেঞ্চ সরিয়ে চকচকে চেয়ার।"
+  },
+  {
+   "id": "s09",
+   "start": 25.195,
+   "scene": "Insert: copper handi out, steel machine in",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "swish",
+     "gain": -10
+    }
+   ],
+   "end": 26.747,
+   "line": "হাঁড়ির জায়গায় নতুন মেশিন।"
+  },
+  {
+   "id": "s10",
+   "start": 26.747,
+   "scene": "Insert: biryani plate out, pasta and burger in",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "swish",
+     "gain": -10
+    }
+   ],
+   "end": 28.9,
+   "line": "মেনুতে পাস্তা আর বার্গার।"
+  },
+  {
+   "id": "s11",
+   "start": 28.9,
+   "scene": "Price tag doubles ৳১৫০ to ৳৩০০",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "impact",
+     "gain": -8
+    }
+   ],
+   "end": 30.66,
+   "line": "দামও বাড়ল দ্বিগুণ।"
+  },
+  {
+   "id": "s12",
+   "start": 30.66,
+   "scene": "Lane: the old customers walk away from the neon sign",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "sfx": [],
+   "amb": {
+    "name": "wind",
+    "gain": -27
+   },
+   "end": 33.407,
+   "line": "এক মাসের মধ্যে পুরোনো খদ্দেররা হারিয়ে গেল।"
+  },
+  {
+   "id": "s13",
+   "start": 33.407,
+   "scene": "The old cook walks out of the modern shop",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.8,
+     "name": "footstep",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -27
+   },
+   "end": 35.457,
+   "line": "পুরোনো বাবুর্চি চাকরি ছেড়ে দিল।"
+  },
+  {
+   "id": "s14",
+   "start": 35.457,
+   "scene": "The empty modern shop, Rafi alone",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "amb": {
+    "name": "hum",
+    "gain": -27
+   },
+   "end": 37.72,
+   "line": "দোকান প্রায় খালি।"
+  },
+  {
+   "id": "s15",
+   "start": 37.72,
+   "scene": "Evening at home: Rafi comes to his father",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "footstep",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -27
+   },
+   "end": 39.455,
+   "line": "রাফি গেল বাবার কাছে।"
+  },
+  {
+   "id": "s16",
+   "start": 39.455,
+   "scene": "Big face of the father saying the line",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -27
+   },
+   "end": 45.41,
+   "line": "বাবা হেসে বললেন, \"মানুষ নতুন জিনিস ভালোবাসে, কিন্তু একসাথে সব হারাতে ভয় পায়।\""
+  },
+  {
+   "id": "s17",
+   "start": 45.41,
+   "scene": "Bench and cook come back into the shop",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "pop",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "murmur",
+    "gain": -27
+   },
+   "end": 48.67,
+   "line": "রাফি পুরোনো বেঞ্চ ফিরিয়ে আনল, পুরোনো বাবুর্চিকেও।"
+  },
+  {
+   "id": "s18",
+   "start": 48.67,
+   "scene": "Calendar: one month, one change",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "tick",
+     "gain": -12
+    }
+   ],
+   "end": 51.616,
+   "line": "তারপর প্রতি মাসে বদলাল মাত্র একটা জিনিস।"
+  },
+  {
+   "id": "s19",
+   "start": 51.616,
+   "scene": "Insert: a clean new hand-wash basin sparkles",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "shimmer",
+     "gain": -12
+    }
+   ],
+   "end": 53.67,
+   "line": "প্রথমে হাত ধোয়ার পরিষ্কার জায়গা।"
+  },
+  {
+   "id": "s20",
+   "start": 53.67,
+   "scene": "Insert: online order on a phone",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "phonebuzz",
+     "gain": -12
+    }
+   ],
+   "end": 55.125,
+   "line": "তারপর অনলাইন অর্ডার।"
+  },
+  {
+   "id": "s21",
+   "start": 55.125,
+   "scene": "Insert: a small firni bowl joins the menu",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "pop",
+     "gain": -12
+    }
+   ],
+   "end": 57.335,
+   "line": "তারপর ছোট্ট একটা নতুন আইটেম।"
+  },
+  {
+   "id": "s22",
+   "start": 57.335,
+   "scene": "One year later: a long queue in the lane",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "cheer",
+     "gain": -18
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -27
+   },
+   "end": 60.175,
+   "line": "এক বছর পর দোকানে আগের চেয়েও লম্বা লাইন।"
+  },
+  {
+   "id": "s23",
+   "start": 60.175,
+   "scene": "Before/after split: the shop looks the same, the small changes glow",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "end": 63.97,
+   "line": "অথচ কেউ টেরই পেল না, দোকানটা আসলে কতখানি বদলে গেছে।"
+  },
+  {
+   "id": "s24",
+   "start": 63.97,
+   "scene": "Blueprint: a sudden cliff of change vs a gentle staircase",
+   "bars": null,
+   "in": {
+    "type": "zoom",
+    "dur": 0.4
+   },
+   "sfx": [],
+   "end": 67.075,
+   "line": "মানুষ পরিবর্তন চায়, কিন্তু ধাক্কা চায় না।"
+  },
+  {
+   "id": "s25",
+   "start": 67.075,
+   "scene": "A man clutches the bench as it is pulled away",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "end": 71.16,
+   "line": "একসাথে সব বদলালে মনে হয়, যা চিনত তা কেড়ে নেওয়া হচ্ছে।"
+  },
+  {
+   "id": "s26",
+   "start": 71.16,
+   "scene": "A man walks up a gentle staircase easily",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "end": 73.75,
+   "line": "ধীরে বদলালে নতুনটাও পরিচিত লাগে।"
+  },
+  {
+   "id": "s27",
+   "start": 73.75,
+   "scene": "Insert: the book under a lamp, ROBERT GREENE",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "shimmer",
+     "gain": -14
+    }
+   ],
+   "end": 77.49,
+   "line": "Robert Greene তাঁর The 48 Laws of Power বইয়ে এটাকেই বলেছেন,"
+  },
+  {
+   "id": "s28",
+   "start": 77.49,
+   "scene": "Title card: LAW 45 / PREACH THE NEED FOR CHANGE / NEVER REFORM TOO MUCH AT ONCE",
+   "bars": "scope",
+   "in": {
+    "type": "flash",
+    "dur": 0.25
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "stinger",
+     "gain": -6
+    }
+   ],
+   "end": 82.95,
+   "line": "Law 45: Preach the Need for Change, but Never Reform Too Much at Once.",
+   "captions": false
+  },
+  {
+   "id": "s29",
+   "start": 82.95,
+   "scene": "Bengali line: পরিবর্তন আনুন, কিন্তু একসাথে সব নয়",
+   "bars": null,
+   "in": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "sfx": [],
+   "end": 85.913,
+   "line": "পরিবর্তন আনুন, কিন্তু একসাথে সব নয়।",
+   "captions": false
+  },
+  {
+   "id": "s30",
+   "start": 85.913,
+   "scene": "Three icons: new job, new home, new role",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "pop",
+     "gain": -14
+    },
+    {
+     "at": 0.9,
+     "name": "pop",
+     "gain": -14
+    },
+    {
+     "at": 1.7,
+     "name": "pop",
+     "gain": -14
+    }
+   ],
+   "end": 89.94,
+   "line": "নতুন চাকরি, নতুন সংসার, নতুন দায়িত্ব, যেখানেই হোক,"
+  },
+  {
+   "id": "s31",
+   "start": 89.94,
+   "scene": "Rafi listens to the cook, then one step at a time",
+   "bars": null,
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "amb": {
+    "name": "murmur",
+    "gain": -27
+   },
+   "end": 93.075,
+   "line": "আগে মানুষকে বুঝুন। তারপর এক এক করে বদলান।"
+  },
+  {
+   "id": "s32",
+   "start": 93.075,
+   "scene": "A tree pulled up by all its roots wilts; a rooted tree stands",
+   "bars": "scope",
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 1.6,
+     "name": "impact",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -27
+   },
+   "end": 96.41,
+   "line": "একসাথে সব শিকড় উপড়ে ফেললে, গাছ আর বাঁচে না।"
+  },
+  {
+   "id": "s33",
+   "start": 96.41,
+   "scene": "End screen: question, comment, channel name, subscribe",
+   "bars": null,
+   "in": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 4.09,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 7.72,
+     "name": "pop",
+     "gain": -12
+    }
+   ],
+   "end": 106.7,
+   "line": "আপনার জীবনে কি কখনো হঠাৎ বড় পরিবর্তন উল্টো ফল দিয়েছে? কমেন্টে লিখুন। আর এমন আরও গল্প পেতে কৌশলের গল্প চ্যানেলটা সাবস্ক্রাইব করে রাখুন।",
+   "captions": false
+  }
+ ],
+ "music": [
+  {
+   "start": 0,
+   "end": 5.833,
+   "mood": "tension",
+   "intensity": 0.45
+  },
+  {
+   "start": 5.833,
+   "end": 20.715,
+   "mood": "playful",
+   "intensity": 0.35
+  },
+  {
+   "start": 20.715,
+   "end": 30.66,
+   "mood": "action",
+   "intensity": 0.45
+  },
+  {
+   "start": 30.66,
+   "end": 45.41,
+   "mood": "sad",
+   "intensity": 0.3
+  },
+  {
+   "start": 45.41,
+   "end": 63.97,
+   "mood": "hopeful",
+   "intensity": 0.4
+  },
+  {
+   "start": 63.97,
+   "end": 73.75,
+   "mood": "wonder",
+   "intensity": 0.35
+  },
+  {
+   "start": 73.75,
+   "end": 106.7,
+   "mood": "calm",
+   "intensity": 0.35
+  }
+ ],
+ "sfx": []
+}

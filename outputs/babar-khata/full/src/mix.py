@@ -95,6 +95,7 @@ spots = [("cough", at("3.8", "হাঁপাইতেছে"), -10), ("cough", 
          ("whoosh", TL['title_mid']['a'] - 0.2, -12)]
 for c in TL['cards']: spots.append(("whoosh", c['a'] + 0.2, -14))
 fx = np.zeros((N, 2), np.float32)
+spots = [x for x in spots if x[0] != "page"]
 for n, t, g in spots:
     x = sfx(n)
     if n == "cough" and g < -15:   # muffled through the gamcha

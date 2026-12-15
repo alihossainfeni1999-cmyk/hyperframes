@@ -183,8 +183,9 @@ SC["sickbed_k"] = (bg_room(True) + pillow(False) + SUNBEAM +
     actor("sickbed_k", "k", K, 520, 650, 1.45, face=dict(eyes="sad", brows="sad", mouth="frown", tears=1, look=3), talk="cry",
           body=dict(arm_r=(70, -150)), extra={"cry": dict(face=dict(mouth="cry", tears=2))}) +
     E(633, 433, 9, 9, D.SK["hashem"], 2))
+VAN_FRONT = LN("M 944 404 L 972 372", "#5A5A5A", 5) + LN("M 962 368 L 990 376", "#2A2824", 6)
 SC["van"] = (bg_road("dusk") + van() +
-    actor("van", "pu", puller, 990, 470, 1.1, face=dict(eyes="lid"), flip=True, body=dict(arm_l=(-40, -150), arm_r=(40, -150)), blink=False) +
+    actor("van", "pu", puller, 936, 506, 1.1, face=dict(eyes="lid", look=-3), flip=True, body=dict(arm_l=(-52, -98), arm_r=(-44, -94)), blink=False) + VAN_FRONT +
     actor("van", "k", K, 400, 472, 1.1, face=dict(CRY, mouth="frown", tears=2, look=3), body=dict(leg=24, arm_l=(-30, -50), arm_r=(60, -40))) +
     actor("van", "h", H_old, 700, 462, 1.05, face=dict(eyes="closed", brows="sad", mouth="flat"), body=LYING, rot=-86, blink=False) +
     blanket(540, 418, 712, 470))

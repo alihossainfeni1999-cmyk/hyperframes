@@ -97,6 +97,7 @@ function render(t){
         if(fxn==='sob') dy+=Math.abs(Math.sin(t*8))*3;
         else if(fxn==='shake') dx+=Math.sin(t*47)*1.4;
         else if(fxn==='laugh') dy-=Math.abs(Math.sin(t*7))*3;
+        else if(fxn==='pedal'){dy+=Math.abs(Math.sin(t*5.5))*2.2; dx+=Math.sin(t*5.5)*1.2;}
         else if(fxn==='breath') dy=Math.sin(t*3.4)*2.6;
         else if(fxn==='cough'){const k=t%1.7; if(k<0.4){dy+=Math.sin(k/0.4*Math.PI)*5; dx+=Math.sin(k*55)*1.6;}}
         else if(fxn.startsWith('walk:')){const D=+fxn.slice(5); const p=clamp((t-va)/(vb-va)); dx+=D*p; dy-=Math.abs(Math.sin(t*6))*2.5;}

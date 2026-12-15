@@ -1,0 +1,172 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&family=Galada&family=Tiro+Bangla&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1280px;height:720px;overflow:hidden;background:#000;font-family:'Hind Siliguri',sans-serif}
+.sc{position:absolute;left:0;top:0}
+#sub{position:absolute;left:60px;right:60px;bottom:30px;text-align:center;font-weight:700;font-size:40px;line-height:1.25;color:#fff;
+ text-shadow:0 0 3px #000,0 0 3px #000,2px 2px 0 #000,-2px 2px 0 #000,2px -2px 0 #000,-2px -2px 0 #000;opacity:0}
+#page{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;opacity:0;pointer-events:none}
+.pg{position:absolute;top:118px;width:400px;font-family:'Galada',cursive;font-size:31px;line-height:38px;color:#2D3A6B;white-space:pre-wrap}
+#pgL{left:222px} #pgR{left:702px}
+.pg .hd{display:block;font-size:34px;line-height:38px;margin-bottom:0}
+.pg.big .hd{font-size:96px;line-height:120px;text-align:center;margin-top:150px}
+.pg.shaky{font-size:36px;line-height:76px}
+.pg.shaky span{display:inline-block}
+.pg.blur{filter:blur(5px)}
+.pg span.w{opacity:0}
+#card{position:absolute;left:46px;top:40px;padding:14px 26px 16px 22px;background:rgba(24,18,14,.82);border-left:6px solid #D8B24E;color:#F3EAD3;opacity:0}
+#card .n{font-size:20px;color:#D8B24E;font-weight:600;letter-spacing:.05em}
+#card .t{font-family:'Tiro Bangla',serif;font-size:46px;line-height:1.1}
+.ttl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;opacity:0;color:#F3EAD3;text-align:center}
+.ttl h1{margin:0;font-family:'Tiro Bangla',serif;font-weight:400;font-size:120px;line-height:1}
+.ttl p{margin:0;font-size:30px;font-weight:600;color:#D8B24E}
+.ttl .s{font-size:34px;color:#F3EAD3;max-width:900px;line-height:1.4}
+#title{background:#1E1A17}
+.bk{width:150px;height:100px;background:#8A5E37;border:4px solid #3A2E26;position:relative;transform:rotate(-6deg)}
+.bk:after{content:"";position:absolute;inset:8px;background:repeating-linear-gradient(#F3EAD3 0 14px,#9A8C74 14px 16px);border:2px solid #3A2E26}
+#phone{position:absolute;right:120px;top:120px;width:250px;padding:18px;background:#1E1F22;border:4px solid #3A2E26;border-radius:22px;color:#fff;opacity:0;box-shadow:8px 8px 0 rgba(0,0,0,.3)}
+#phone .scr{background:#F3F6FA;color:#2A2824;border-radius:10px;padding:16px;text-align:center;font-weight:700;font-size:24px;line-height:1.4}
+#phone .ok{display:inline-block;width:46px;height:46px;border-radius:50%;background:#3E9A5A;color:#fff;font-size:30px;line-height:46px;margin-bottom:6px}
+</style></head><body>
+<div id="stage"><!--LAYERS-->
+<div id="page"><div class="pg" id="pgL"></div><div class="pg" id="pgR"></div></div>
+<div id="phone"><div class="scr"><div class="ok">✓</div><div>৳ ৮,০০০</div><div style="font-size:19px;font-weight:600">টাকা পাঠানো হয়েছে</div></div></div>
+<div id="card"><div class="n"></div><div class="t"></div></div>
+<div class="ttl" id="title"><div class="bk"></div><h1>বাবার খাতা</h1><p>একটি পরিবারের গল্প</p></div>
+<div class="ttl" id="endc"><div class="bk"></div><h1>বাবার খাতা</h1><div class="s">আপনার বাবার জন্য একটা লাইন কমেন্টে লিখে যান।</div><p>Bangla Clip</p></div>
+<div id="sub"></div></div>
+<script>
+const TL=/*TL*/;
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2, mix=(a,b,u)=>a+(b-a)*u;
+const SVG={}, SCN={}; document.querySelectorAll('.sc').forEach(e=>{const k=e.id.slice(2);SVG[k]=e;
+  SCN[k]={dust:[...e.querySelectorAll('.dust')],fly:[...e.querySelectorAll('.fly')],ember:[...e.querySelectorAll('.ember')],star:[...e.querySelectorAll('.star')],
+  flick:[...e.querySelectorAll('.flick')],steam:[...e.querySelectorAll('.steam')],bird:[...e.querySelectorAll('.bird')],leaf:[...e.querySelectorAll('.leaf')],
+  bulb:[...e.querySelectorAll('.bulb')],wheel:[...e.querySelectorAll('.wheel')],bub:[...e.querySelectorAll('.bub')],
+  actors:Object.keys(TL.actors).filter(a=>TL.actors[a].scene===k)};});
+const BYSC={}; TL.shots.forEach((s,i)=>{s.i=i;(BYSC[s.scene]=BYSC[s.scene]||[]).push(s);});
+function shotFor(sc,t){const L=BYSC[sc]||[];let best=null,bd=1e9;for(const s of L){const d=t<s.a?s.a-t:(t>s.b?t-s.b:0);if(d<bd){bd=d;best=s;}}return best;}
+function envAt(ch,t){const c=TL.ch[ch];const i=Math.floor((t-c.start)*24);const e=TL.env[ch];return (i>=0&&i<e.length)?e[i]:0;}
+function camAt(s,t){const p=ease(clamp((t-s.a)/(s.b-s.a)));return [s.cam[0],s.cam[1],mix(s.cam[2],s.cam[3],p)];}
+function camFor(s,t){let c=camAt(s,t);const p=TL.shots[s.i-1];
+  if(p&&p.scene===s.scene&&Math.abs(p.b-s.a)<0.01){const u=ease(clamp((t-s.a)/0.7));const q=camAt(p,p.b);c=[mix(q[0],c[0],u),mix(q[1],c[1],u),mix(q[2],c[2],u)];}
+  return c;}
+let pageKey=-1;
+function buildPage(p){
+  for(const side of ['L','R']){const el=$('pg'+side);const txt=p[side]||'';const hd=p[side+'head']||'';
+    el.className='pg'+(p.style==='big'&&side==='L'?' big':'')+(p.style==='shaky'&&side==='R'?' shaky':'')+(p.blur?' blur':'');
+    el.style.color=(p.style==='ink2'&&side==='R')?TL.ink2:TL.ink;
+    let h=hd?`<span class="hd">${hd}${p.style==='big'?'':','}</span>`:'';
+    let n=0,k=0; const ws=txt.split(' ');
+    for(const w of ws){const r=p.style==='shaky'&&side==='R'?((k*37)%7-3)*1.3:0;
+      h+=`<span class="w" data-c="${n+w.length}" style="${r?`transform:rotate(${r}deg) translateY(${((k*13)%5)-2}px)`:''}">${w}</span> `;n+=w.length+1;k++;}
+    el.innerHTML=h;}
+}
+function render(t){
+  // ---- scenes / crossfade
+  const F=0.4; const vis={};
+  for(const b of TL.blocks){ if(t<b.a-F||t>b.b+F) continue;
+    let o=Math.min(clamp((t-(b.a-F))/(2*F)),clamp(((b.b+F)-t)/(2*F))); if(b.a<=0.01) o=Math.min(clamp(t/0.6),1);
+    vis[b.scene]=Math.max(vis[b.scene]||0,o);}
+  for(const k in SVG){const e=SVG[k]; if(vis[k]>0){e.style.display='block';e.style.opacity=vis[k];} else e.style.display='none';}
+  $('endc').style.opacity=vis.title||0;
+  if(vis.title) SVG.title&&(SVG.title.style.opacity=vis.title);
+  const tm=TL.title_mid; $('title').style.opacity=Math.min(clamp((t-tm.a)/0.5),clamp((tm.b-t)/0.5));
+  let ki=0;
+  for(const sc in vis){ const s=shotFor(sc,t); const E=SCN[sc]; if(!E) continue;
+    if(s){const c=camFor(s,t); $('cam_'+sc).setAttribute('transform',`translate(${c[0]} ${c[1]}) scale(${c[2]}) translate(${-c[0]} ${-c[1]})`);
+      if(sc==='book'){const pg=$('page');pg.style.transform=`translate(${c[0]*(1-c[2])}px,${c[1]*(1-c[2])}px) scale(${c[2]})`;}}
+    // ---- actors
+    for(const key of E.actors){ ki++; const A=TL.actors[key]; const has=n=>A.vars.includes(n);
+      let base='v0';
+      if(s&&s.pose[key]){const [n,tt]=s.pose[key]; if(tt===null||t>=tt) base=n;}
+      if(s&&s.post&&t>=s.post[0]&&s.post[1][key]) base=s.post[1][key];
+      let v=base; const sp=s?s.speak.find(x=>x.who===key&&t>=x.a&&t<=x.b):null;
+      const fx=s&&s.fx[key]?s.fx[key]:null; const fxn=fx?fx[0]:''; const fxOn=fx?(fx[1]===null||(t>=fx[1]&&t<fx[1]+1.6)):false;
+      if(sp){ const e=envAt(sp.ch,t);
+        if(sp.kind==='shout'){ v=e>0.3?'vs':'vs2'; }
+        else { const tv=base==='v0'?'vt':(has(base+'t')?base+'t':null); if(tv&&e>(sp.kind==='soft'?0.42:0.3)) v=tv; } }
+      else if(fxOn&&fxn==='laugh'){ if(Math.floor(t*5+ki)%3===0) v=base==='v0'?'vt':v; }
+      if(s&&s.speak.some(x=>x.who===key&&x.kind==='shout'&&t>x.b)) v=(v==='vb'?v:'vr');
+      const per=3.1+(ki%4)*0.7, ph=(t+ki*1.37)%per; const bv=base==='v0'?'vb':base+'b';
+      if(v===base&&ph<0.13&&has(bv)) v=bv;
+      for(const n of A.vars){const el=$(key+'_'+n); if(el) el.style.opacity=(n===v)?1:0;}
+      let dx=0, dy=Math.sin(t*2.2+ki*1.7)*1.6;
+      if(fxOn){ const va=s.va, vb=s.vb;
+        if(fxn==='sob') dy+=Math.abs(Math.sin(t*8))*3;
+        else if(fxn==='shake') dx+=Math.sin(t*47)*1.4;
+        else if(fxn==='laugh') dy-=Math.abs(Math.sin(t*7))*3;
+        else if(fxn==='breath') dy=Math.sin(t*3.4)*2.6;
+        else if(fxn==='cough'){const k=t%1.7; if(k<0.4){dy+=Math.sin(k/0.4*Math.PI)*5; dx+=Math.sin(k*55)*1.6;}}
+        else if(fxn.startsWith('walk:')){const D=+fxn.slice(5); const p=clamp((t-va)/(vb-va)); dx+=D*p; dy-=Math.abs(Math.sin(t*6))*2.5;}
+        else if(fxn.startsWith('x:')) dx+=+fxn.slice(2);
+        else if(fxn==='rise') dy+=22*(1-ease(clamp((t-va)/1.4)));}
+      $(key).setAttribute('transform',`translate(${dx.toFixed(2)} ${dy.toFixed(2)})`);
+    }
+    const st=s?s.state:{};
+    // ---- pendulum
+    const pd=$(sc+'_pend'); if(pd){ let amp=(t<TL.pend_stop||t>TL.pend_start)?14:0;
+      if(st.pend){const [m,tt]=st.pend; amp=m==='on'?14:m==='off'?0:m==='stop'?(t<tt?14:14*Math.exp(-(t-tt)/0.7)):(t<tt?0:14*(1-Math.exp(-(t-tt)/0.8)));}
+      const big=sc.startsWith('clock'); pd.setAttribute('transform',`rotate(${(Math.sin(t*Math.PI)*amp).toFixed(2)} ${big?640:380} ${big?290:205})`);}
+    // ---- fan
+    const fn=$(sc+'_cfan'); if(fn){ const w=900; let ang=w*t; const office=sc.startsWith('office');
+      if(st.fan){const [m,tt]=st.fan; if(m==='off') ang=0; if(m==='stop'&&t>tt) ang=w*tt+w*1.2*(1-Math.exp(-(t-tt)/1.2));}
+      else if(!office) ang=0;
+      fn.setAttribute('transform',`rotate(${(ang%360).toFixed(1)} ${office?720:640} ${office?40:30})`);}
+    // ---- props
+    const pc=$(sc+'_pencil'); if(pc){const w=st.write; pc.setAttribute('transform',`translate(${625+(w?((t*14)%36)+Math.sin(t*11)*3:10)} ${418+(w?Math.cos(t*13)*3:0)})`);}
+    const tr=$(sc+'_tear'); if(tr){const k=(t%2.6)/2.6; tr.setAttribute('transform',`translate(509 ${318+k*55})`); tr.setAttribute('opacity',st.tear?(k<0.75?1:(1-k)/0.25).toFixed(2):0);}
+    const sw=$(sc+'_sweat'); if(sw){const k=(t%2.2)/2.2; sw.setAttribute('transform',`translate(${566-k*10} ${300+k*80})`); sw.setAttribute('opacity',(k<0.8?1:(1-k)/0.2).toFixed(2));}
+    const sr=$(sc+'_sunrays'); if(sr) sr.setAttribute('transform',`rotate(${t*8} 1050 140)`);
+    const bk=$(sc+'_book'); if(bk&&st.book){const k=clamp((t-st.book)/1.2); bk.setAttribute('transform',`translate(${-40*ease(k)} ${-10*ease(k)})`);}
+    const to=$(sc+'_torch'); if(to){to.setAttribute('cx',(480+Math.sin(t*1.3)*130).toFixed(1));to.setAttribute('cy',(420+Math.cos(t*0.9)*50).toFixed(1));}
+    const roll=st.roll||0;
+    if(roll){const v=roll*200; const tr2=$(sc+'_trees'); if(tr2) tr2.setAttribute('transform',`translate(${-((t*v*0.5)%160)} 0)`);
+      const ln=$(sc+'_lanes'); if(ln) ln.setAttribute('transform',`translate(${-((t*v)%160)} 0)`);
+      E.wheel.forEach(w=>w.setAttribute('transform',`rotate(${(t*v*1.3)%360} ${w.dataset.cx} ${w.dataset.cy})`));
+      const bs=$(sc+'_bus')||$(sc+'_van'); if(bs) bs.setAttribute('transform',`translate(0 ${(Math.abs(Math.sin(t*9))*2).toFixed(2)})`);}
+    // ---- ambient
+    E.dust.forEach(c=>{const x=+c.dataset.x,y=+c.dataset.y,p=+c.dataset.p,sp=+c.dataset.s;
+      c.setAttribute('cx',(x+Math.sin(t*0.4*sp+p)*25).toFixed(1));c.setAttribute('cy',(y-((t*10*sp+p*40)%120)).toFixed(1));c.setAttribute('opacity',(0.25+0.3*Math.abs(Math.sin(t*0.7+p))).toFixed(2));});
+    E.fly.forEach(c=>{const x=+c.dataset.x,y=+c.dataset.y,p=+c.dataset.p,sp=+c.dataset.s;
+      c.setAttribute('cx',(x+Math.sin(t*0.6*sp+p)*40).toFixed(1));c.setAttribute('cy',(y+Math.cos(t*0.9*sp+p)*20-60).toFixed(1));c.setAttribute('opacity',Math.max(0,Math.sin(t*2*sp+p)).toFixed(2));});
+    E.ember.forEach(c=>{const x=+c.dataset.x,y=+c.dataset.y,p=+c.dataset.p,sp=+c.dataset.s;
+      c.setAttribute('cx',(x+Math.sin(t*0.8+p)*15).toFixed(1));c.setAttribute('cy',(((y-t*25*sp)%760)+760)%760);c.setAttribute('opacity',(0.2+0.5*Math.abs(Math.sin(t+p))).toFixed(2));});
+    E.leaf.forEach(c=>{const x=+c.dataset.x,p=+c.dataset.p,sp=+c.dataset.s;const k=((t*0.06*sp+p/6.28)%1);
+      c.setAttribute('transform',`translate(${(x-k*500+Math.sin(t*1.5+p)*30).toFixed(1)} ${(120+k*560).toFixed(1)}) rotate(${(t*80*sp+p*50)%360})`);c.setAttribute('opacity',(k<0.9?1:(1-k)*10).toFixed(2));});
+    E.star.forEach(c=>c.setAttribute('opacity',(0.45+0.55*Math.abs(Math.sin(t*1.3+ +c.dataset.p))).toFixed(2)));
+    E.bulb.forEach(c=>c.setAttribute('opacity',(0.55+0.45*Math.abs(Math.sin(t*2+ +c.dataset.p))).toFixed(2)));
+    E.flick.forEach(c=>c.setAttribute('opacity',(0.025+0.02*Math.sin(t*17)+0.015*Math.sin(t*29+1)).toFixed(3)));
+    E.steam.forEach(c=>{const i=+c.dataset.i,x0=+c.dataset.x,y0=+c.dataset.y;const k=((t*0.6+i/3)%1);
+      c.setAttribute('transform',`translate(${x0+i*14+Math.sin(t*2+i)*4} ${y0-k*45}) scale(${0.6+k*0.5})`);c.setAttribute('opacity',(0.55*Math.sin(k*Math.PI)).toFixed(2));});
+    E.bird.forEach(c=>{const i=+c.dataset.i;const k=((t*0.09+i*0.21)%1);
+      c.setAttribute('transform',`translate(${-60+k*1400} ${90+i*28+Math.sin(t*1.5+i)*8}) scale(1.7 ${(1.7*(0.4+0.6*Math.abs(Math.sin(t*9+i)))).toFixed(2)})`);});
+    // ---- bubbles
+    E.bub.forEach(e=>{let on=false,k=0; if(s&&s.bubble&&s.bubble[0]===e.id){k=t-s.bubble[1];on=k>0&&k<s.bubble[2];}
+      e.style.opacity=on?Math.min(clamp(k/0.15),clamp((s.bubble[2]-k)/0.25)):0; const z=on?(k<0.25?0.6+0.4*Math.sin(k/0.25*Math.PI/2):1):1;
+      e.querySelector('.bubi').setAttribute('transform',`scale(${z.toFixed(3)})`);});
+    // ---- phone
+    if(sc==='office_desk'&&st.phone){const [a,b]=st.phone; $('phone').style.opacity=Math.min(clamp((t-a)/0.3),clamp((b+0.3-t)/0.3));}
+  }
+  if(!vis.office_desk) $('phone').style.opacity=0;
+  // ---- notebook page
+  const bs=vis.book?shotFor('book',t):null;
+  if(bs&&bs.page){ if(pageKey!==bs.i){buildPage(bs.page);pageKey=bs.i;}
+    const pv=TL.shots[bs.i-1]; const same=pv&&pv.scene==='book'&&pv.page&&pv.page.L===bs.page.L&&pv.page.R===bs.page.R&&pv.page.Lhead===bs.page.Lhead;
+    $('page').style.opacity=vis.book*(same||!pv||pv.scene!=='book'?1:clamp((t-bs.a)/0.35));
+    for(const side of ['L','R']){ const el=$('pg'+side); const r=bs.page.rev.find(x=>x[4]===side); let n=1e9;
+      if(r){const [a,b,p0,p1]=r; n=p0+(p1-p0)*clamp((t-a)/Math.max(0.3,b-a-0.15));}
+      el.querySelectorAll('span.w').forEach(w=>w.style.opacity=(+w.dataset.c<=n+0.5)?1:0);}
+  } else $('page').style.opacity=0;
+  // ---- chapter card
+  const cd=TL.cards.find(c=>t>=c.a&&t<c.b); const ce=$('card');
+  if(cd){ce.querySelector('.n').textContent='অধ্যায় '+cd.n; ce.querySelector('.t').textContent=cd.t;
+    const o=Math.min(clamp((t-cd.a)/0.45),clamp((cd.b-t)/0.45)); ce.style.opacity=o; ce.style.transform=`translateX(${(-30*(1-o)).toFixed(1)}px)`;}
+  else ce.style.opacity=0;
+  // ---- subtitles
+  const su=TL.subs.find(x=>t>=x.a&&t<x.b); const sub=$('sub');
+  if(su){sub.textContent=su.t;sub.style.opacity=1}else sub.style.opacity=0;
+}
+window.render=render; render(0);
+</script></body></html>

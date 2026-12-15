@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Dead Pope on Trial</title>
+<meta name="claude:search" content="A 60-second vertical hand-inked cartoon about the 897 Cadaver Synod, when Pope Stephen VI put a dead pope on trial. Press Play for a 3-second countdown, then it plays once with captions and a soft drum on every cut. Old rubber-hose cartoon look drawn entirely with code. Also known as the dead pope trial short.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bevan&amp;family=Inter:wght@700;900&amp;display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0d0b09;overflow:hidden}
+#stage{position:absolute;width:1080px;height:1920px;transform-origin:0 0;background:#EFE2BF;overflow:hidden}
+#scene{display:block;width:1080px;height:1920px}
+#grain{position:absolute;inset:0;pointer-events:none}
+#play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:360px;height:360px;border-radius:50%;border:14px solid #1B1512;background:#F4C543;color:#1B1512;font:900 76px Bevan,serif;box-shadow:14px 16px 0 #1B1512;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+#play:focus-visible{outline:10px solid #4FC3B5;outline-offset:12px}
+#count{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font:900 520px Bevan,serif;color:#F4C543;-webkit-text-stroke:26px #1B1512;paint-order:stroke fill;background:rgba(27,21,18,.35)}
+</style>
+</head>
+<body>
+<div id="stage">
+<svg id="scene" viewBox="0 0 540 960" role="img" aria-label="The Dead Pope on Trial, an animated cartoon"></svg>
+<svg id="grain" viewBox="0 0 1080 1920" width="1080" height="1920" aria-hidden="true"><defs><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .07  0 0 0 0 .05  1.6 0 0 0 -.55"/></filter><radialGradient id="v" cx="50%" cy="50%" r="75%"><stop offset="60%" stop-color="#1B1512" stop-opacity="0"/><stop offset="100%" stop-color="#1B1512" stop-opacity=".45"/></radialGradient></defs><rect width="1080" height="1920" filter="url(#g)" opacity=".28"/><rect width="1080" height="1920" fill="url(#v)"/></svg>
+<button id="play" type="button" aria-label="Play">PLAY</button>
+<div id="count" aria-live="polite"></div>
+</div>
+<script>
+const __lm={exports:{}};(function(module){
+const C={ink:'#1B1512',paper:'#EFE2BF',skin:'#EBC09A',sage:'#9FB39B',red:'#A62F29',blue:'#2F3B57',brown:'#6B4A2F',gold:'#D9A83A',cap:'#F4C543',teal:'#4FC3B5'};
+const S=(d,f,sw=7)=>`<path d="${d}" fill="${C.ink}" stroke="${C.ink}" stroke-width="${sw+1}" stroke-linejoin="round" transform="translate(3.5,4.5)"/><path d="${d}" fill="${f}" stroke="${C.ink}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const P=pts=>'M'+pts.map(p=>p.join(',')).join(' L')+' Z';
+const Ln=(d,w=6,c=C.ink,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const Hose=(d,w,col)=>Ln(d,w+9,C.ink)+Ln(d,w,col);
+const Circ=(x,y,r,f,sw=6)=>S(`M${x-r},${y} a${r},${r} 0 1,0 ${2*r},0 a${r},${r} 0 1,0 ${-2*r},0Z`,f,sw);
+const Ell=(x,y,rx,ry,f,sw=6)=>S(`M${x-rx},${y} a${rx},${ry} 0 1,0 ${2*rx},0 a${rx},${ry} 0 1,0 ${-2*rx},0Z`,f,sw);
+const Dot=(x,y,r,f,o=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" opacity="${o}"/>`;
+const Eye=(x,y,r,px=0,py=0,pr=null)=>Circ(x,y,r,C.paper,5)+Dot(x+px,y+py,pr||r*.42,C.ink);
+const Shadow=(x0,x1,len)=>`<path d="M${x0},0 L${x1},0 L${x1+len},${len*.16} L${x0+len*.75},${len*.16}Z" fill="${C.ink}" opacity=".22"/>`;
+const Drop=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})">${S('M0,-18 C12,-2 12,8 0,9 C-12,8 -12,-2 0,-18Z',C.teal,4)}</g>`;
+// mitre with base centre at (0,0), height ~ -180, width 130
+const Mitre=(band=C.red,s=1)=>`<g transform="scale(${s})">${S(P([[-66,0],[-54,-110],[0,-182],[54,-110],[66,0]]),C.gold)}${S(P([[-66,0],[66,0],[64,-24],[-64,-24]]),band,5)}${Ln('M0,-160 L0,-52',9,band)}${Ln('M-24,-112 L24,-112',9,band)}${S(P([[-66,-2],[-92,6],[-80,40],[-62,18]]),C.gold,5)}${S(P([[66,-2],[92,6],[80,40],[62,18]]),C.gold,5)}</g>`;
+const MitreSide=(band=C.red)=>`${S(P([[-52,0],[-30,-112],[20,-180],[44,0]]),C.gold)}${S(P([[-52,0],[44,0],[42,-24],[-50,-24]]),band,5)}${Ln('M12,-150 L8,-58',9,band)}${S(P([[-52,-2],[-84,18],[-74,50],[-48,24]]),C.gold,5)}`;
+const Hand=(x,y,r=17,f=C.skin)=>Circ(x,y,r,f,5)+Ln(`M${x-r*.2},${y-r*.1} l${r*.5},${r*.5}`,3);
+const Fly=(x,y)=>`<g transform="translate(${x},${y})">${Ln('M-40,26 C-60,-20 -10,-30 -6,-6',3,C.ink,'stroke-dasharray="5 6"')}<ellipse cx="-4" cy="-10" rx="9" ry="5" fill="${C.paper}" stroke="${C.ink}" stroke-width="2.5" transform="rotate(-30 -4 -10)"/><ellipse cx="6" cy="-10" rx="9" ry="5" fill="${C.paper}" stroke="${C.ink}" stroke-width="2.5" transform="rotate(20 6 -10)"/>${Dot(0,0,7,C.ink)}</g>`;
+const Stink=(x,y)=>[0,1,2].map(i=>Ln(`M${x+i*18},${y} q-9,-14 0,-26 q9,-14 0,-26`,4,C.teal)).join('');
+
+// ---------- STEPHEN (squat, furious) ----------
+const stephenFront=(o={})=>Shadow(-80,80,230)+Ell(-40,-10,36,16,C.brown)+Ell(40,-10,36,16,C.brown)
++S(P([[-96,-30],[-70,-176],[70,-176],[96,-30],[66,-42],[33,-28],[0,-42],[-33,-28],[-66,-42]]),C.red)
++S(P([[-15,-172],[15,-172],[19,-42],[-19,-42]]),C.gold,5)+Ln('M0,-160 L0,-60 M-9,-120 L9,-120',5,C.red)
++Hose(`M-66,-162 Q-132,-166 ${-130+(o.sx||0)},${-246+(o.sy||0)}`,22,C.red)+Hose(`M66,-162 Q132,-166 ${130-(o.sx||0)},${-246+(o.sy||0)}`,22,C.red)+Hand(-130+(o.sx||0),-262+(o.sy||0),21)+Hand(130-(o.sx||0),-262+(o.sy||0),21)
++S(P([[-64,-180],[0,-134],[64,-180],[42,-190],[-42,-190]]),C.gold)
++S(P([[-64,-292],[64,-292],[72,-246],[44,-196],[0,-172],[-44,-196],[-72,-246]]),C.skin)
++`<g transform="translate(0,-288)">${Mitre(C.red,1)}</g>`
++Eye(-28,-250,15,4+(o.px||0),-3+(o.py||0))+Eye(28,-250,15,-4+(o.px||0),-3+(o.py||0))
++S(P([[-64,-288],[-10,-266],[-12,-254],[-66,-274]]),C.ink,3)+S(P([[64,-288],[10,-266],[12,-254],[66,-274]]),C.ink,3)
++S(P([[-8,-250],[18,-226],[2,-210],[-20,-222]]),C.skin,6)+Dot(4,-218,10,C.red,.5)
++S(P([[-32,-204],[32,-204],[24,-186],[0,-180],[-24,-186]]),C.ink,5)+`<path d="M-26,-203 L26,-203 L24,-196 L-24,-196Z" fill="${C.paper}"/>`+Dot(0,-186,8,C.red)
++Ln('M-100,-300 l-24,-14 M-104,-270 l-28,0 M100,-300 l24,-14 M104,-270 l28,0',6);
+const stephenSide=()=>Shadow(-60,70,230)+Ell(14,-10,42,16,C.brown)
++S(P([[-62,-30],[-50,-176],[52,-176],[68,-30],[42,-42],[10,-28],[-22,-42]]),C.red)+S(P([[-60,-44],[64,-44],[66,-30],[-62,-30]]),C.gold,4)
++Hose('M18,-158 Q70,-172 112,-204',22,C.red)+Hand(126,-208,20)+S(P([[134,-216],[170,-224],[168,-210],[134,-202]]),C.skin,5)
++S(P([[-50,-290],[30,-292],[58,-270],[62,-246],[94,-232],[62,-218],[58,-200],[30,-176],[-22,-176],[-54,-210]]),C.skin)
++Ell(-22,-240,12,18,C.skin,5)
++`<g transform="translate(-4,-288)">${MitreSide(C.red)}</g>`
++Eye(30,-250,14,5,-2)+S(P([[8,-280],[52,-266],[50,-254],[6,-268]]),C.ink,3)+Dot(86,-230,9,C.red,.5)
++S(P([[26,-204],[58,-202],[54,-186],[32,-184]]),C.ink,5)+Dot(42,-190,6,C.red)
++Ln('M-70,-300 l-22,-12 M-76,-266 l-26,2',6);
+
+// ---------- FORMOSUS (the corpse) ----------
+const formosusFront=(o={})=>Shadow(-60,60,240)+Ell(-30,-8,28,13,C.brown)+Ell(30,-8,28,13,C.brown)
++S(P([[-72,-24],[-46,-250],[46,-250],[72,-24],[48,-36],[24,-22],[0,-36],[-24,-22],[-48,-36]]),C.blue)
++S(P([[-13,-246],[13,-246],[16,-38],[-16,-38]]),C.gold,5)+S(P([[-70,-30],[70,-30],[72,-24],[-72,-24]]),C.gold,4)
++Hose('M-46,-238 Q-82,-170 -66,-112',18,C.blue)+Hand(-66,-98,14,C.sage)
++`<g transform="rotate(${o.wave||0} 46 -238)">`+Hose('M46,-238 Q98,-224 100,-296',18,C.blue)+Circ(100,-312,17,C.sage,5)+[-11,0,11].map(i=>Hose(`M${100+i},-324 L${100+i*1.5},-350`,8,C.sage)).join('')+'</g>'
++S(P([[-46,-252],[0,-218],[46,-252],[30,-262],[-30,-262]]),C.gold,5)
++`<path d="M-36,-304 L36,-304 L28,-276 L0,-266 L-28,-276Z" fill="${C.ink}"/>`+`<g transform="translate(0,${o.jaw||0})">`+S(P([[-34,-292],[34,-292],[26,-262],[0,-254],[-26,-262]]),C.sage,6)+`<rect x="-14" y="-290" width="8" height="12" fill="${C.paper}" stroke="${C.ink}" stroke-width="2"/><rect x="6" y="-290" width="8" height="12" fill="${C.paper}" stroke="${C.ink}" stroke-width="2"/></g>`
++S(P([[-30,-262],[30,-262],[44,-226],[26,-182],[12,-212],[0,-156],[-12,-210],[-28,-184],[-44,-226]]),C.paper,6)
++S(P([[-52,-366],[52,-366],[58,-326],[38,-298],[-38,-298],[-58,-326]]),C.sage)
++Ln('M-44,-320 Q-32,-306 -24,-300 M44,-320 Q32,-306 24,-300',5)
++Dot(-24,-338,18,C.ink)+Dot(24,-338,18,C.ink)+Dot(-20,-335,4.5,C.paper)+Dot(28,-335,4.5,C.paper)
++S(P([[0,-324],[9,-306],[-9,-306]]),C.ink,3)
++`<g transform="translate(0,-360) rotate(26)">${Mitre(C.blue,.74)}</g>`
++Fly(96+(o.fx||0),-392+(o.fy||0))+Stink(-130,-250);
+const formosusSide=()=>Shadow(-50,60,240)+Ell(10,-8,34,13,C.brown)
++S(P([[-50,-24],[-34,-250],[34,-250],[56,-24],[34,-36],[10,-22],[-16,-36]]),C.blue)+S(P([[-50,-30],[56,-30],[56,-24],[-50,-24]]),C.gold,4)
++Hose('M0,-238 Q38,-170 28,-112',18,C.blue)+Hand(28,-98,14,C.sage)
++S(P([[-20,-254],[34,-252],[38,-262],[-26,-268]]),C.gold,5)
++`<path d="M-22,-300 L40,-304 L50,-272 L6,-260Z" fill="${C.ink}"/>`+S(P([[-20,-292],[40,-296],[48,-268],[10,-254],[-14,-262]]),C.sage,6)
++S(P([[-10,-264],[34,-268],[30,-214],[10,-170],[0,-212],[-14,-190]]),C.paper,6)
++S(P([[-40,-366],[30,-368],[54,-340],[50,-318],[58,-304],[30,-298],[-34,-300],[-48,-334]]),C.sage)
++Dot(22,-340,17,C.ink)+Dot(27,-337,4.5,C.paper)+S(P([[52,-322],[64,-306],[48,-306]]),C.ink,3)
++Ln('M-6,-322 Q6,-310 12,-300',5)
++`<g transform="translate(-4,-362) rotate(22) scale(.85)">${MitreSide(C.blue)}</g>`
++Fly(80,-392)+Stink(-110,-250);
+
+// ---------- DEACON (terrified, tall and thin) ----------
+const deaconFront=(o={})=>Shadow(-40,40,220)+Ell(-24,-8,24,11,C.brown)+Ell(24,-8,24,11,C.brown)
++S(P([[-54,-24],[-34,-228],[34,-228],[54,-24],[34,-34],[16,-22],[0,-34],[-16,-22],[-34,-34]]),C.brown)
++Ln('M-38,-132 Q0,-118 38,-132',10,C.gold)+Ln('M12,-124 Q24,-84 10,-60',8,C.gold)
++Hose('M-34,-216 Q-62,-160 -8,-150',16,C.brown)+Hose('M34,-216 Q62,-160 8,-150',16,C.brown)+Hand(-6,-150,14)+Hand(8,-148,14)
++Ell(-60,-290,15,24,C.skin,5)+Ell(60,-290,15,24,C.skin,5)
++S(P([[-48,-330],[48,-330],[54,-290],[34,-244],[0,-232],[-34,-244],[-54,-290]]),C.skin)
++S(P([[-52,-298],[-48,-322],[-40,-312],[40,-312],[48,-322],[52,-298],[42,-302],[-42,-302]]),C.brown,5)
++Eye(-22,-284,17,1,3,4.5)+Eye(22,-284,17,-1,3,4.5)
++Ln('M-44,-312 L-10,-324 M44,-312 L10,-324',7)
++S('M-8,-270 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0Z',C.skin,5)+Dot(0,-264,6,C.red,.5)
++Ln('M-18,-248 Q-9,-256 0,-248 Q9,-240 18,-248',6)
++Drop(-70,-330+(o.dd||0),1.2)+Drop(72,-312+(o.dd||0),1)+Drop(-50,-236+(o.dd||0),.8)+Ln('M-62,-70 l-10,12 M62,-70 l10,12 M-66,-48 l-12,4 M66,-48 l12,4',5);
+const deaconSide=()=>Shadow(-30,40,220)+Ell(8,-8,28,11,C.brown)
++S(P([[-38,-24],[-26,-228],[28,-228],[42,-24],[26,-34],[8,-22],[-10,-34]]),C.brown)
++Ln('M-28,-132 Q4,-120 32,-130',10,C.gold)+Ln('M14,-124 Q24,-84 12,-60',8,C.gold)
++Hose('M0,-214 Q30,-160 36,-152',16,C.brown)+Hand(40,-150,14)
++Ell(-12,-290,15,24,C.skin,5)
++S(P([[-40,-330],[28,-330],[50,-300],[50,-282],[62,-268],[44,-258],[40,-244],[10,-232],[-30,-240],[-46,-290]]),C.skin)
++S(P([[-44,-300],[-40,-322],[-30,-316],[-24,-296]]),C.brown,5)
++Eye(22,-292,17,3,3,4.5)+Ln('M4,-318 L36,-322',7)+Dot(58,-268,6,C.red,.5)
++Ln('M24,-250 Q32,-258 40,-250 Q46,-244 52,-252',6)+Drop(-40,-320,1.2)+Drop(56,-232,.9);
+
+// ---------- GUARD (broad, bored, dangerous) ----------
+const guardFront=()=>Shadow(-80,90,230)+S(P([[-66,-4],[-66,-46],[-14,-46],[-10,-4]]),C.brown)+S(P([[66,-4],[66,-46],[14,-46],[10,-4]]),C.brown)
++Ln('M108,-8 L108,-400',9,C.brown)+S(P([[108,-448],[94,-398],[122,-398]]),C.paper,5)+S(P([[112,-392],[150,-378],[112,-366]]),C.red,4)
++S(P([[-72,-48],[-82,-232],[82,-232],[72,-48],[40,-60],[0,-48],[-40,-60]]),C.blue)
++S(P([[-78,-132],[78,-132],[76,-110],[-76,-110]]),C.brown,5)+S(P([[-12,-134],[12,-134],[12,-108],[-12,-108]]),C.gold,4)
++Hose('M-78,-214 Q-122,-170 -98,-120',26,C.blue)+Hand(-98,-106,21)
++Hose('M78,-214 Q122,-170 108,-130',26,C.blue)+Hand(108,-118,21)+Circ(-82,-232,24,C.gold,6)+Circ(82,-232,24,C.gold,6)
++S(P([[-52,-300],[52,-300],[56,-250],[44,-216],[-44,-216],[-56,-250]]),C.skin)
++S(P([[-62,-290],[-56,-346],[0,-368],[56,-346],[62,-290]]),C.gold)+S(P([[0,-366],[22,-402],[62,-394],[30,-360]]),C.red,5)
++S(P([[-9,-298],[9,-298],[9,-246],[-9,-246]]),C.gold,5)
++Eye(-28,-268,10,2,1,4)+Eye(28,-268,10,-2,1,4)+Ln('M-48,-284 L-14,-278 M48,-284 L14,-278',9)
++Ln('M-22,-230 L22,-230',7)+Dot(-30,-240,2,C.ink)+Dot(-22,-244,2,C.ink)+Dot(30,-240,2,C.ink)+Dot(22,-244,2,C.ink);
+const guardSide=()=>Shadow(-70,90,230)+S(P([[-40,-4],[-40,-46],[40,-46],[62,-4]]),C.brown)
++Ln('M96,-8 L96,-400',9,C.brown)+S(P([[96,-448],[82,-398],[110,-398]]),C.paper,5)
++S(P([[-52,-48],[-60,-232],[58,-232],[56,-48],[28,-60],[0,-48],[-26,-60]]),C.blue)
++S(P([[-58,-132],[56,-132],[56,-110],[-56,-110]]),C.brown,5)
++Hose('M10,-212 Q70,-190 94,-130',26,C.blue)+Hand(96,-118,21)+Circ(0,-232,24,C.gold,6)
++S(P([[-50,-300],[34,-300],[56,-268],[60,-246],[40,-216],[-38,-216],[-52,-250]]),C.skin)
++S(P([[-60,-290],[-52,-346],[0,-368],[52,-346],[58,-290]]),C.gold)+S(P([[-52,-366],[-92,-380],[-70,-342]]),C.red,5)+S(P([[44,-298],[56,-298],[56,-248],[44,-248]]),C.gold,5)
++Eye(22,-268,10,3,1,4)+Ln('M4,-286 L38,-280',9)+Ln('M20,-230 L50,-232',7)+Ell(-34,-262,10,16,C.skin,5);
+
+// ---------- MONK (gentle, rescues the body) ----------
+const monkFront=()=>Shadow(-70,70,200)+Ell(-34,-8,26,11,C.brown)+Ell(34,-8,26,11,C.brown)
++S('M-86,-22 Q-104,-150 -52,-200 L52,-200 Q104,-150 86,-22 Q42,-36 0,-26 Q-42,-36 -86,-22Z',C.brown)
++Ln('M-84,-104 Q0,-84 84,-104',11,C.gold)+Ln('M12,-92 Q30,-56 14,-40',8,C.gold)+Circ(6,-93,9,C.gold,4)
++Ln('M-46,-118 L130,-330',8,C.brown)+Ln('M130,-330 L134,-230',3)+`<g transform="translate(134,-226) rotate(180) scale(.34)">${Mitre(C.blue,1)}</g>`
++Hose('M-52,-186 Q-82,-140 -40,-120',20,C.brown)+Hand(-38,-118,15)+Hose('M52,-186 Q64,-140 22,-118',20,C.brown)+Hand(20,-116,15)
++S('M-66,-200 Q-82,-292 0,-314 Q82,-292 66,-200 Q0,-216 -66,-200Z',C.brown)
++Ell(0,-246,40,44,C.skin,6)
++Ln('M-26,-254 Q-18,-264 -10,-254 M10,-254 Q18,-264 26,-254',5)+Ln('M-20,-250 m-15,0 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0 M20,-250 m-15,0 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0 M-6,-252 L6,-252',3.5)
++Circ(0,-238,9,C.skin,5)+Dot(0,-236,6,C.red,.5)+Dot(-28,-230,8,C.red,.35)+Dot(28,-230,8,C.red,.35)+Ln('M-18,-220 Q0,-204 18,-220',6);
+const monkSide=()=>Shadow(-60,70,200)+Ell(8,-8,32,11,C.brown)
++S('M-70,-22 Q-92,-150 -40,-200 L40,-200 Q96,-150 82,-22 Q40,-36 0,-26 Q-36,-34 -70,-22Z',C.brown)
++Ln('M-70,-104 Q0,-84 78,-104',11,C.gold)+Ln('M-20,-96 Q-8,-56 -24,-40',8,C.gold)
++Ln('M20,-118 L150,-330',8,C.brown)+Ln('M150,-330 L154,-230',3)+`<g transform="translate(154,-226) rotate(180) scale(.34)">${Mitre(C.blue,1)}</g>`
++Hose('M0,-186 Q40,-140 24,-120',20,C.brown)+Hand(24,-118,15)
++S('M-56,-206 Q-72,-292 -4,-314 Q56,-300 52,-250 L50,-206 Q0,-218 -56,-206Z',C.brown)
++S(P([[8,-282],[42,-262],[44,-244],[56,-236],[44,-228],[40,-208],[8,-206],[-12,-240]]),C.skin,6)
++Ln('M14,-260 Q22,-268 30,-260',5)+`<circle cx="26" cy="-252" r="13" fill="none" stroke="${C.ink}" stroke-width="3.5"/>`+Dot(50,-236,6,C.red,.5)+Ln('M26,-222 Q40,-210 46,-224',5);
+
+module.exports={C,S,P,Ln,Hose,Circ,Ell,Dot,Eye,Drop,Hand,Fly,Mitre,cast:[
+ {n:'Pope Stephen VI',t:'The hot-headed prosecutor. Squat, furious, tall gold mitre. Wants revenge.',f:stephenFront,s:stephenSide},
+ {n:'Formosus (the corpse)',t:'The defendant. Sage-green, hollow eyes, drooping mitre, jaw hanging open. Always has a fly.',f:formosusFront,s:formosusSide},
+ {n:'The Deacon',t:'Ordered to speak for the dead man. Thin, huge ears, sweating through every scene.',f:deaconFront,s:deaconSide},
+ {n:'The Guard',t:'Square jaw, gold helmet, red plume. Strips the robes and does the chopping.',f:guardFront,s:guardSide},
+ {n:'The Monk',t:'Round, gentle, spectacles. Fishes the body out of the river.',f:monkFront,s:monkSide}]};
+
+})(__lm);const LIB=__lm.exports;
+const __bm={exports:{}};(function(module,require){
+const {C,S,P,Ln,Dot}=require('./lib.js');
+const R=(x,y,w,h,f,sw=6)=>S(P([[x,y],[x+w,y],[x+w,y+h],[x,y+h]]),f,sw);
+// 540x960 panels
+const hall=()=>{let s='';
+ s+=`<rect width="540" height="960" fill="${C.blue}"/>`;
+ // back wall arches
+ s+=R(0,0,540,650,'#3A4767',0);
+ for(const x of [30,190,350]) s+=S(`M${x},560 L${x},330 Q${x+70},220 ${x+140},330 L${x+140},560Z`,C.blue,6);
+ // light beams
+ for(const x of [60,220,380]) s+=`<path d="M${x},340 L${x+80},340 L${x+260},940 L${x+120},940Z" fill="${C.gold}" opacity=".28"/>`;
+ // floor
+ s+=S(P([[0,640],[540,640],[540,960],[0,960]]),C.brown,6);
+ for(let i=0;i<7;i++){const x=i*90-20; s+=Ln(`M${270+(x-270)*.35},640 L${x*1.9-250},960`,4,C.paper);}
+ for(const y of [690,760,850]) s+=Ln(`M0,${y} L540,${y}`,4,C.paper);
+ // columns
+ for(const x of [0,150,300,450]) s+=S(P([[x+4,170],[x+48,170],[x+44,640],[x+8,640]]),C.paper,6)+Ln(`M${x+20},190 L${x+20},620 M${x+34},190 L${x+34},620`,3,C.brown)+S(P([[x-6,150],[x+58,150],[x+58,176],[x-6,176]]),C.gold,5)+S(P([[x-6,640],[x+58,640],[x+62,664],[x-10,664]]),C.gold,5);
+ // banners
+ for(const x of [100,386]) s+=S(P([[x,176],[x+52,176],[x+52,330],[x+26,300],[x,330]]),C.red,6)+Ln(`M${x+26},196 L${x+26},262 M${x+10},222 L${x+42},222`,6,C.gold);
+ // dais + throne
+ s+=S(P([[140,700],[400,700],[430,760],[110,760]]),C.gold,6)+S(P([[110,760],[430,760],[460,820],[80,820]]),C.brown,6);
+ s+=S(P([[200,420],[340,420],[350,700],[190,700]]),C.gold,7)+S(P([[212,580],[328,580],[336,660],[204,660]]),C.red,6)+S(P([[190,600],[350,600],[356,700],[184,700]]),C.gold,6)
+   +Ln('M270,440 L270,520 M244,478 L296,478',8,C.red);
+ // torches
+ for(const x of [60,470]) s+=Ln(`M${x},520 L${x},610`,10,C.brown)+S(`M${x},470 C${x+30},500 ${x+22},530 ${x},532 C${x-22},530 ${x-30},500 ${x},470Z`,C.gold,5)+S(`M${x},492 C${x+12},508 ${x+8},522 ${x},524 C${x-8},522 ${x-12},508 ${x},492Z`,C.red,3);
+ return s;};
+const night=()=>{let s=`<rect width="540" height="960" fill="${C.blue}"/>`;
+ for(const [x,y] of [[60,80],[150,150],[420,70],[490,170],[320,40],[90,260],[470,300],[240,110]]) s+=Dot(x,y,4,C.gold);
+ s+=`<circle cx="360" cy="230" r="112" fill="${C.gold}" opacity=".22"/>`+S('M250,230 a110,110 0 1,0 220,0 a110,110 0 1,0 -220,0Z',C.paper,7)+Dot(320,200,16,C.gold,.35)+Dot(395,270,22,C.gold,.35)+Dot(410,185,9,C.gold,.35);
+ // skyline
+ s+=S(P([[0,560],[0,450],[50,450],[50,400],[90,400],[90,450],[130,450]]),'#233049',6)
+  +S('M120,560 L120,430 Q190,330 260,430 L260,560Z','#233049',6)+Ln('M190,336 L190,300 M178,312 L202,312',6)
+  +S(P([[260,560],[260,420],[300,420],[300,370],[320,350],[340,370],[340,420],[380,420],[380,560]]),'#233049',6)
+  +S(P([[380,560],[380,470],[440,470],[440,430],[480,430],[480,470],[540,470],[540,560]]),'#233049',6);
+ for(const [x,y] of [[200,470],[285,470],[420,520],[70,500]]) s+=S(P([[x,y],[x+16,y],[x+16,y+28],[x,y+28]]),C.gold,3);
+ // ground
+ s+=S(P([[0,560],[540,540],[540,960],[0,960]]),C.brown,7);
+ // grave
+ s+=S(P([[150,760],[390,760],[430,860],[110,860]]),C.ink,6)+S(P([[400,730],[540,740],[540,800],[420,800]]),C.brown,6)+S(P([[0,820],[100,780],[130,860],[0,900]]),C.brown,6);
+ s+=Ln('M450,640 L500,760',10,C.brown)+S(P([[480,740],[520,730],[536,780],[500,790]]),C.paper,5);
+ // tombstones + long shadows
+ for(const [x,y,h] of [[40,640,110],[180,610,130],[330,625,120]]){
+   s+=`<path d="M${x},${y+h} L${x+60},${y+h} L${x+190},${y+h+36} L${x+130},${y+h+36}Z" fill="${C.ink}" opacity=".28"/>`+S(`M${x},${y+h} L${x},${y+24} Q${x+30},${y-12} ${x+60},${y+24} L${x+60},${y+h}Z`,C.paper,6)+Ln(`M${x+30},${y+30} L${x+30},${y+70} M${x+16},${y+46} L${x+44},${y+46}`,6,C.brown);}
+ // bare tree
+ s+=Ln('M470,640 L470,470 M470,520 L420,470 M470,500 L520,440 M420,470 L400,430 M520,440 L538,420',14,C.ink);
+ return s;};
+const river=()=>{let s=`<rect width="540" height="960" fill="${C.gold}"/>`+`<circle cx="270" cy="330" r="130" fill="${C.paper}" opacity=".5"/>`+Dot(270,330,86,C.paper);
+ s+=S(P([[0,520],[0,430],[60,430],[60,380],[110,380],[110,430],[190,430],[190,400],[250,400],[250,430],[330,430],[330,390],[380,390],[380,430],[460,430],[460,460],[540,460],[540,520]]),C.brown,6);
+ // water
+ s+=R(0,520,540,300,C.teal,6);
+ for(const [x,y] of [[40,570],[260,600],[110,660],[350,690],[30,760],[280,780],[420,610]]) s+=Ln(`M${x},${y} q20,-18 40,0 q20,18 40,0`,5);
+ // bridge
+ s+=S(P([[0,500],[540,500],[540,560],[0,560]]),C.paper,7);
+ for(const x of [10,190,370]) s+=S(`M${x},560 Q${x+80},470 ${x+160},560Z`,C.brown,6);
+ // bank + reeds
+ s+=S(P([[0,820],[540,790],[540,960],[0,960]]),C.brown,7);
+ for(const x of [30,70,110,430,470,505]) s+=Ln(`M${x},840 Q${x-14},760 ${x+8},700`,7,C.ink)+S(P([[x+4,700],[x+18,700],[x+16,742],[x+6,742]]),C.brown,4);
+ s+=`<path d="M0,500 L540,500 L540,540 L0,540Z" fill="${C.paper}" opacity=".35"/>`;
+ // long shadow of reeds on the bank
+ return s;};
+module.exports={hall,night,river};
+
+})(__bm,()=>LIB);const BG=__bm.exports;
+const {C,S,P,Ln,Hose,Circ,Ell,Dot,Eye,Drop,Hand,Fly,cast}=LIB;
+const [STE,FOR,DEA,GUA,MON]=cast;
+const R=(x,y,w,h,f,sw=6)=>S(P([[x,y],[x+w,y],[x+w,y+h],[x,y+h]]),f,sw);
+const pl=(fn,x,y,s=1,flip=false,rot=0)=>`<g transform="translate(${x},${y}) rotate(${rot}) scale(${flip?-s:s},${s})">${typeof fn==='function'?fn():fn}</g>`;
+const T=(t,x,y,size,fill,stroke,sw=10,fam='Bevan')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="${fam},serif" font-weight="900" font-size="${size}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" paint-order="stroke" stroke-linejoin="round">${t}</text>`;
+const burst=(x,y,r1,r2,n,f)=>{const pts=[];for(let i=0;i<n*2;i++){const a=i*Math.PI/n,r=i%2?r1:r2;pts.push([+(x+Math.cos(a)*r).toFixed(1),+(y+Math.sin(a)*r).toFixed(1)]);}return S(P(pts),f,6);};
+const bubble=(x,y,w,h,txt)=>S(`M${x},${y} h${w} v${h} h${-w*.55} l-30,34 l6,-34 h${-w*.45}Z`,C.paper,6)+T(txt,x+w/2,y+h*.72,56,C.ink,C.paper,0,'Inter');
+const crowdFig=(x,y,s,col,pitch,tf)=>`<g transform="translate(${x},${y}) scale(${s})">${S(P([[-20,0],[-14,-64],[14,-64],[20,0]]),col,6)}${Circ(0,-84,17,C.skin,5)}${S(P([[-20,-90],[0,-108],[20,-90],[10,-84],[-10,-84]]),C.brown,4)}${Ln('M-4,-80 L-4,-76 M6,-80 L6,-76',4)}${pitch?Ln('M30,0 L30,-130 M18,-130 L18,-110 M30,-136 L30,-110 M42,-130 L42,-110',5,C.ink):Ln('M28,-30 L28,-120',6,C.brown)+S(`M28,-124 C${42+tf},${-142} ${38+tf},${-156-tf} 28,${-166-tf} C18,${-156} 14,-142 28,-124Z`,C.gold,4)+Dot(28,-142,6,C.red)}</g>`;
+const CROWD=[[70,930,1.15,C.blue,0],[190,900,1.0,C.red,1],[310,935,1.2,C.brown,0],[430,905,1.0,C.blue,1],[500,945,1.2,C.red,0],[130,860,.85,C.brown,1],[250,850,.8,C.blue,0],[380,855,.85,C.red,1],[60,830,.8,C.red,0],[470,835,.8,C.brown,0]];
+const flower=(x,y,c)=>[0,1,2,3,4].map(i=>Dot(x+Math.cos(i*1.26)*10,y+Math.sin(i*1.26)*10,7,c)).join('')+Dot(x,y,6,C.gold);
+const dim=o=>`<rect x="-60" y="-60" width="660" height="1080" fill="${C.ink}" opacity="${o}"/>`;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+const back=x=>{x=clamp(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const sn=Math.sin, cs=Math.cos;
+const scaleAt=(x,y,s,inner)=>`<g transform="translate(${x},${y}) scale(${s}) translate(${-x},${-y})">${inner}</g>`;
+const BGS={hall:BG.hall(),night:BG.night(),river:BG.river(),card:`<rect x="-60" y="-60" width="660" height="1080" fill="${C.paper}"/>`};
+const water=(u,y,h)=>`<rect x="-20" y="${y}" width="580" height="${h}" fill="${C.teal}" stroke="${C.ink}" stroke-width="6"/>`+[0,1,2].map(i=>Ln(`M${30+i*170+((u*40)%60)},${y+40+i*22} q20,-18 40,0 q20,18 40,0`,5)).join('');
+const bars=(oy)=>`<g transform="translate(0,${oy})">`+[0,1,2,3,4,5].map(i=>S(P([[40+i*88,-10],[62+i*88,-10],[62+i*88,970],[40+i*88,970]]),C.brown,6)).join('')+R(20,150,500,30,C.brown,6)+R(20,760,500,30,C.brown,6)+'</g>';
+const MONTHS=['APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC','JAN'];
+const hopS=(u,a=5,f=12)=>-Math.abs(sn(u*f))*a;
+
+const SHOTS=[
+/*1*/{d:3.5,cap:'A ROTTING CORPSE',bg:'hall',cam:{z:[1,1.12]},draw:(u)=>pl(()=>FOR.f({jaw:7+6*sn(u*5),wave:4*sn(u*6),fx:30*cs(u*7),fy:20*sn(u*7)}),270,1230+3*sn(u*4),2.6)},
+/*2*/{d:2.0,cap:'ROME, 897',bg:'night',cam:{z:[1,1.03]},draw:(u)=>Dot(360,230,124+7*sn(u*5),C.gold,.2)+scaleAt(270,150,back(u/.35),burst(270,150,120,170,14,C.gold)+T('ROME',270,170,80,C.paper,C.ink,12)+T('JANUARY 897',270,235,36,C.paper,C.ink,9,'Inter'))},
+/*3*/{d:3.0,cap:'STEPHEN THE SIXTH',bg:'hall',cam:{z:[1,1.1]},draw:(u)=>pl(()=>FOR.f({jaw:6,fx:12*cs(u*6),fy:8*sn(u*6)}),410,770,.78)+pl(()=>STE.f({sx:6*sn(u*15),sy:-7*Math.abs(sn(u*15))}),190,960+hopS(u,4,15),1.45)+[0,1,2].map(i=>Drop([96,300,70][i]+(i-1)*8*sn(u*9),[520,560,480][i]+((u*170+i*60)%110),[1.3,1,.9][i])).join('')},
+/*4*/{d:2.5,cap:'WANTS REVENGE',bg:'hall',cam:{z:[1,1.06]},draw:(u)=>dim(.35)+pl(()=>STE.f({px:[4,-7,7,-5,2][Math.floor(u*5)%5],py:[-2,2,0,3,-3][Math.floor(u*5)%5]}),270+2*sn(u*30),1670,5)},
+/*5*/{d:3.0,cap:'DIED MONTHS AGO',bg:'night',cam:{pan:1},draw:(u,p)=>S('M110,900 L110,430 Q270,270 430,430 L430,900Z',C.paper,8)+Ln('M270,470 L270,560 M226,500 L314,500',14,C.brown)+T('FORMOSUS',270,620,48,C.ink,C.paper,0)+T('† APRIL 896',270,670,30,C.brown,C.paper,0,'Inter')+S(P([[330,70],[510,70],[510,270],[330,270]]),C.paper,7)+S(P([[330,70],[510,70],[510,120],[330,120]]),C.red,6)+T(MONTHS[Math.min(9,Math.floor(p*10.5))],420,222,70,C.ink,C.paper,0)+`<g transform="translate(420,122) scale(1,${cs(u*16)})">${R(-86,-26,172,26,C.paper,4)}</g>`},
+/*6*/{d:2.5,cap:'SO HE DIGS',bg:'night',cam:{z:[1,1.05]},draw:(u,p)=>{const hy=60*(1-ease(p*1.4));const clumps=[0,1,2,3].map(i=>{const ph=((u*1.7)+i*.25)%1;return Dot(200+ph*170+i*8,700-230*4*ph*(1-ph),13,C.brown)}).join('');return `<g transform="translate(0,${hy})">`+Hand(300,760,30,C.sage)+[-14,0,14].map(i=>Hose(`M${300+i},740 L${300+i*1.6},690`,12,C.sage)).join('')+'</g>'+pl(STE.s,150,920,1.1,false,5*sn(u*9))+`<g transform="rotate(${-18*sn(u*9)} 120 800)">${Ln('M60,720 L190,640',10,C.brown)+S(P([[190,620],[236,640],[212,690],[176,664]]),C.paper,5)}</g>`+clumps}},
+/*7*/{d:3.5,cap:'PUT ON TRIAL',bg:'hall',cam:{z:[1,1.1]},draw:(u,p)=>{const f=ease(u/1.2);const fy=u<1.3?lerp(380,700,ease(u/1.3)):700+(u<1.6?-14*sn((u-1.3)*10):0);return pl(()=>FOR.f({jaw:u>1.3?10:3,wave:u>1.3?-12:0}),270,fy,.62)+pl(GUA.f,lerp(-70,100,f),900+hopS(u,3,10),.72)+pl(GUA.f,lerp(610,440,f),900+hopS(u+.3,3,10),.72,true)+pl(()=>STE.f({sx:4*sn(u*10)}),270,960,.6)}},
+/*8*/{d:4.0,cap:'THE CHARGES',bg:'hall',cam:{pan:1},draw:(u,p)=>{const e=ease((u-.3)/.6);return pl(STE.s,130+9*sn(u*8),930,1.3)+`<g transform="rotate(-5 380 450)"><g transform="translate(0,200) scale(1,${Math.max(.001,e)}) translate(0,-200)">${R(250,200,240,360,C.paper,7)}${R(236,190,268,28,C.gold,6)}${R(236,546,268,28,C.gold,6)}${T('PERJURY',370,300,40,C.ink,C.paper,0)}${Ln('M290,340 L450,340',5,C.brown)}${T('ILLEGAL',370,420,40,C.ink,C.paper,0)}${T('POPE',370,466,40,C.ink,C.paper,0)}${u>1.4?Ln('M290,330 l24,26 l44,-60',10,C.red):''}</g></g>`}},
+/*9*/{d:3.5,cap:'SPEAK FOR HIM',bg:'hall',cam:{z:[1,1.1]},draw:(u)=>pl(()=>DEA.f({dd:(u*120)%50}),270+3*sn(u*31),1010,1.9,false,1.6*sn(u*25))},
+/*10*/{d:2.0,cap:'SAYS NOTHING',bg:'hall',cam:{z:[1,1.03]},draw:(u,p)=>{const r=26*(1-ease(p*1.5));return pl(()=>FOR.f({jaw:8*(.5+.5*sn(u*4)),fx:r*cs(u*8)+(1-r/26)*(-36),fy:r*sn(u*8)+(1-r/26)*(-8)}),230,1110,2.2)+bubble(300,150,200,120,'.'.repeat(Math.min(3,1+Math.floor(u*2.4))))}},
+/*11*/{d:2.0,cap:'GUILTY!',bg:'hall',cam:{z:[1,1.22],quick:1,shake:[0,.5,9]},draw:(u)=>dim(.25)+pl(()=>STE.f({sx:7*sn(u*22),sy:-8*Math.abs(sn(u*22))}),270,1150,2.5)+scaleAt(270,150,lerp(2.6,1,ease(u/.14)),burst(270,150,110,170,12,C.red)+T('GUILTY!',270,180,72,C.cap,C.ink,12))},
+/*12*/{d:2.0,cap:'STRIPPED OF ROBES',bg:'hall',cam:{z:[1,1.04]},draw:(u,p)=>{const e=ease(p*1.4);return pl(()=>FOR.f({jaw:8,wave:6*sn(u*14)}),380+3*sn(u*30),930,1.1)+pl(GUA.f,lerp(150,95,e),930,1.2)+`<g transform="translate(${-150*e},${-90*e}) rotate(${-35*e} 150 480)">`+S(P([[60,440],[210,380],[250,520],[120,590],[40,560]]),C.blue,7)+Ln('M70,450 L230,390 M50,520 L160,470',6,C.gold)+'</g>'+Ln(`M${280-p*20},480 l-40,-4 M${290-p*20},540 l-50,0`,6)}},
+/*13*/{d:2.0,cap:'THREE FINGERS GONE',bg:'hall',cam:{z:[1,1.1],quick:1},draw:(u)=>{const q=clamp((u-.15)/1.5);const fin=[0,1,2].map(i=>`<g transform="translate(${270+(i-1)*150*q},${470-260*q+330*q*q}) rotate(${(i-1)*200*q})">${Hose('M0,0 L0,-90',24,C.sage)}</g>`).join('');return dim(.3)+`<g transform="translate(${3*sn(u*40)},0)">`+Circ(270,640,110,C.sage,8)+Hose('M170,610 L140,560',20,C.sage)+Hose('M370,610 L400,560',20,C.sage)+'</g>'+fin+(u<.45?burst(260,470,30+u*140,52+u*190,8,C.gold):'')}},
+/*14*/{d:3.0,cap:'INTO THE TIBER',bg:'river',cam:{pan:1},draw:(u,p)=>{const t=clamp(p/.62);const x=(1-t)*(1-t)*140+2*(1-t)*t*260+t*t*380,y=(1-t)*(1-t)*700+2*(1-t)*t*300+t*t*560+(p>.62?lerp(0,150,ease((p-.62)/.3)):0);const sp=clamp((p-.62)/.38);return pl(GUA.f,100,860+hopS(u,3,12),.75,true)+(p<.9?pl(()=>FOR.f({}),x,y,.45,false,20+150*t):'')+(sp>0?burst(430,740,20+sp*40,40+sp*80,10,C.paper)+Ln(`M${380},${760} l-30,${-60*sp} M480,760 l30,${-60*sp}`,8,C.teal):'')}},
+/*15*/{d:2.5,cap:'ROME REVOLTS',bg:'night',cam:{z:[1,1.12]},draw:(u)=>dim(.2)+CROWD.map((a,i)=>crowdFig(a[0],a[1]+hopS(u+i*.37,7,8),a[2],a[3],a[4],4*sn(u*14+i))).join('')},
+/*16*/{d:2.0,cap:'THROWN IN PRISON',bg:'hall',cam:{z:[1,1.03]},draw:(u,p)=>dim(.55)+pl(GUA.s,lerp(-60,110,ease(u/.6)),960,1.05)+pl(()=>STE.f({sx:5*sn(u*18)}),lerp(640,330,ease(u/.6)),940,1.0)+bars(-980*(1-back((u-.9)/.35)))},
+/*17*/{d:3.0,cap:'STRANGLED IN PRISON',bg:'hall',cam:{z:[1,1.1]},draw:(u,p)=>{const q=clamp(u/2);const h=130*(1-ease(p*1.4));return dim(.65)+pl(()=>STE.f({px:5*sn(u*22),py:2*cs(u*19)}),270,1560,4.6)+`<g transform="translate(${110+q*60},${140+520*q*q}) rotate(${-40-160*q})">${S(P([[-40,0],[-30,-70],[0,-110],[30,-70],[40,0]]),C.gold,6)}</g>`+`<path d="M${-h},500 Q${90-h},540 ${110-h},700 L${-h},720Z M${540+h},500 Q${450+h},540 ${430+h},700 L${540+h},720Z" fill="${C.ink}" opacity=".9"/>`}},
+/*18*/{d:3.0,cap:'MONKS PULL HIM OUT',bg:'river',cam:{pan:1},draw:(u,p)=>pl(()=>FOR.f({wave:5*sn(u*6)}),390,lerp(820,700,ease(p)),.62)+water(u,740,130)+pl(MON.s,130,930+hopS(u,4,8),1.25,false,-3*sn(u*8))+Ln(`M${282+3*sn(u*12)},590 L395,${lerp(640,520,ease(p))}`,3)},
+/*19*/{d:2.0,cap:'TRIAL ANNULLED',bg:'hall',cam:{z:[1,1.16],quick:1,shake:[.5,1.1,7]},draw:(u)=>{const s=u<.3?0:lerp(3,1,ease((u-.3)/.2));return dim(.35)+R(60,180,420,560,C.paper,8)+[260,320,380,440].map(y=>Ln(`M110,${y} L430,${y}`,6,C.brown)).join('')+(s>0?`<g transform="translate(270,480) rotate(-14) scale(${s}) translate(-270,-480)"><rect x="90" y="400" width="360" height="150" fill="none" stroke="${C.red}" stroke-width="14"/>${T('VOID',270,520,120,C.red,C.red,0)}</g>`:'')+(u>.5&&u<.85?Ln('M40,150 l60,40 M500,150 l-60,40 M30,520 l70,-10 M510,520 l-70,-10 M60,780 l60,-40 M480,780 l-60,-40',10,C.gold):'')}},
+/*20*/{d:2.5,cap:'BURIED WITH HONORS',bg:'river',cam:{z:[1,1.08]},draw:(u)=>S(P([[60,640],[480,640],[500,780],[40,780]]),C.brown,8)+S(P([[60,640],[480,640],[470,670],[70,670]]),C.gold,5)+pl(FOR.f,270,760,.5,false,-90)+[[120,610],[200,600],[300,605],[380,612],[440,620]].map((p,i)=>flower(p[0],lerp(-60,p[1],ease((u-i*.16)/.7)),C.red)).join('')+pl(MON.f,80,940,.75)+pl(()=>DEA.f({dd:(u*60)%30}),460,940,.8)},
+/*21*/{d:2.5,cap:'THE DEAD MAN',bg:'hall',cam:{z:[1,1.1]},draw:(u)=>pl(()=>FOR.f({jaw:6+6*sn(u*6),wave:10*sn(u*6),fx:14*cs(u*7),fy:8*sn(u*7)}),270,1120,2.2)+(u>.5?scaleAt(400,720,back((u-.5)/.3),burst(400,720,40,64,14,C.red)+Circ(400,720,36,C.gold,6)+Ln('M390,740 L370,830 M410,740 L430,830',14,C.red)):'')},
+/*22*/{d:4.0,cap:'',bg:'card',cam:{z:[1,1.02]},draw:(u)=>Ln('M30,30 L510,30 L510,930 L30,930Z',10)+Ln('M48,48 L492,48 L492,912 L48,912Z',3,C.brown)+scaleAt(270,220,back(u/.4),T('THE DEAD',270,220,70,C.ink,C.paper,0))+scaleAt(270,310,back((u-.25)/.4),T('MAN WINS.',270,310,60,C.red,C.paper,0))+pl(()=>FOR.f({jaw:5+4*sn(u*4),wave:6*sn(u*5),fx:60*cs(u*3),fy:30*sn(u*5)}),270,820,1.0)+T('CADAVER SYNOD · ROME · 897',270,900,26,C.brown,C.paper,0,'Inter')}
+];
+let acc=0;SHOTS.forEach(s=>{s.t0=acc;acc+=s.d;});
+const TOTAL=acc;
+
+// ------------- stage + renderer
+const stageSvg=document.getElementById('scene');
+let noWob=false,lastCost=[];
+const FILTERS=[4,9,15].map((sd,k)=>`<filter id="wob${k}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="turbulence" baseFrequency=".022" numOctaves="2" seed="${sd}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>`).join('');
+function render(t){
+  const t0=performance.now();
+  t=clamp(t,0,TOTAL-0.001);
+  const q=Math.floor(t*12+1e-6)/12;
+  let i=SHOTS.findIndex(s=>q>=s.t0&&q<s.t0+s.d);if(i<0)i=SHOTS.length-1;
+  const s=SHOTS[i],u=q-s.t0,p=clamp(u/s.d),k=Math.floor(q*12)%3;
+  let z=1,tx=0,ty=0;
+  if(s.cam.z){z=s.cam.quick?lerp(s.cam.z[0],s.cam.z[1],ease(u/.5)):lerp(s.cam.z[0],s.cam.z[1],p);}
+  if(s.cam.pan){tx=(p-.5)*60;}
+  if(s.cam.shake){const[a,b,amp]=s.cam.shake;if(u>=a&&u<=b){const f=1-(u-a)/(b-a);tx+=amp*f*sn(u*95);ty+=amp*f*cs(u*80);}}
+  const body=s.draw(u,p);
+  const pop=back(u/.18);
+  const size=Math.min(50,Math.floor(500/(Math.max(1,s.cap.length)*.64)));
+  const cap=s.cap?`<g transform="translate(270,780) scale(${pop})"><text x="0" y="0" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="${size}" fill="${C.cap}" stroke="${C.ink}" stroke-width="12" paint-order="stroke" stroke-linejoin="round">${s.cap}</text></g>`:'';
+  const flick=(.02+.05*((Math.sin(q*91.7)+1)/2)).toFixed(3);
+  stageSvg.innerHTML=`<defs>${FILTERS}</defs><g ${noWob?'':`filter="url(#wob${k})"`} transform="translate(${270+tx},${480+ty}) scale(${z}) translate(-270,-480)">${BGS[s.bg]}${body}</g>${cap}<rect x="0" y="0" width="540" height="960" fill="#fff" opacity="${flick}"/>`;
+  lastCost.push(performance.now()-t0);
+  if(lastCost.length===24){const avg=lastCost.reduce((a,b)=>a+b,0)/24;if(avg>70)noWob=true;}
+  return i;
+}
+window.__render=render;window.__total=TOTAL;window.__shots=SHOTS.map(s=>[s.t0,s.d,s.cap]);
+
+// ------------- fit to screen
+const stage=document.getElementById('stage');
+function fit(){const sc=Math.min(innerWidth/1080,innerHeight/1920);stage.style.transform=`scale(${sc})`;stage.style.left=((innerWidth-1080*sc)/2)+'px';stage.style.top=((innerHeight-1920*sc)/2)+'px';}
+addEventListener('resize',fit);fit();
+render(0);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>render(0));
+
+// ------------- sound (code only): a soft drum on every cut
+function drum(ctx,at){
+  const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';
+  o.frequency.setValueAtTime(140,at);o.frequency.exponentialRampToValueAtTime(46,at+.15);
+  g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.5,at+.01);g.gain.exponentialRampToValueAtTime(.0001,at+.34);
+  o.connect(g);g.connect(ctx.destination);o.start(at);o.stop(at+.38);
+  const len=Math.floor(ctx.sampleRate*.05),nb=ctx.createBuffer(1,len,ctx.sampleRate),d=nb.getChannelData(0);
+  for(let j=0;j<len;j++)d[j]=(Math.random()*2-1)*(1-j/len);
+  const ns=ctx.createBufferSource();ns.buffer=nb;const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=900;
+  const ng=ctx.createGain();ng.gain.value=.1;ns.connect(f);f.connect(ng);ng.connect(ctx.destination);ns.start(at);
+}
+
+// ------------- play once
+const btn=document.getElementById('play'),count=document.getElementById('count');
+let started=false;
+btn.addEventListener('click',()=>{
+  if(started)return;started=true;
+  btn.style.display='none';
+  let ctx=null,base=0;
+  try{ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();base=ctx.currentTime+3;SHOTS.forEach(s=>drum(ctx,base+s.t0));}catch(e){ctx=null;}
+  const go=performance.now()+3000;count.style.display='flex';
+  (function loop(){
+    const now=performance.now();
+    if(now<go){const n=Math.ceil((go-now)/1000);count.textContent=n;requestAnimationFrame(loop);return;}
+    count.style.display='none';
+    const t=(now-go)/1000;
+    if(t>=TOTAL){render(TOTAL);return;}
+    render(t);requestAnimationFrame(loop);
+  })();
+});
+
+</script>
+</body>
+</html>

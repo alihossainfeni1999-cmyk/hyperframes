@@ -54,22 +54,49 @@ def scene_bg(fn):
 # ---- scene definitions: each -> svg body (camera group content)
 H = D
 SC = {}
-SC["pillow"] = bg_pillow()
-SC["field"] = bg_field() + fig("f_young", D.hashem_young(), 640, 640, 1.55)
-SC["tea"] = (scene_bg(D.scene_tea) + fig("t_h", D.hashem(dict(brows="sad", mouth="frown", eyes="sad")), 300, 680, 1.55) +
-             fig("t_j", D.jalil(dict(eyes="lazy", mouth="smile")), 690, 610, 1.45) + fig("t_r", D.roni(dict(eyes="lazy")), 1010, 610, 1.3) +
+ACTORS = {}   # key -> dict(scene, head=(x,y))
+def actor(scene, key, make, opts, x, y, sc, flip=False, talk="open", extra=None):
+    """Variants: base / talk (mouth open) / blink (eyes closed) [+ extra named variants]."""
+    vs = {"v0": opts, "vt": dict(opts, mouth=talk), "vb": dict(opts, eyes="closed")}
+    for k, o in (extra or {}).items(): vs[k] = dict(opts, **o)
+    out = ""
+    for k, o in vs.items():
+        inner = make(o); hy = D.LAST_HY
+        out += f'<g id="{key}_{k}" class="var"{"" if k == "v0" else " style=\"opacity:0\""}>{fig(key + "_" + k + "f", inner, x, y, sc, flip)}</g>'
+    ACTORS[key] = dict(scene=scene, head=(x, round(y + hy*sc, 1)), vars=list(vs))
+    return f'<g id="{key}" class="actor">{out}</g>'
+
+def dust(n, x0, x1, y0, y1, col="#F3EAD3", rmax=2.6, cls="dust"):
+    import random; rnd = random.Random(n*7 + int(x0))
+    return "".join(f'<circle class="{cls}" data-x="{rnd.uniform(x0,x1):.0f}" data-y="{rnd.uniform(y0,y1):.0f}" data-p="{rnd.uniform(0,6.28):.2f}" data-s="{rnd.uniform(0.4,1.2):.2f}" r="{rnd.uniform(1.0,rmax):.1f}" fill="{col}" opacity="0"/>' for _ in range(n))
+
+SC["pillow"] = (bg_pillow() + '<polygon points="900,90 1060,90 1180,520 640,520" fill="#B9C6E3" opacity="0.10"/>' + dust(28, 640, 1180, 100, 520))
+SC["field"] = (bg_field() + actor("field", "f_y", lambda o: D.hashem_young(o), {}, 640, 640, 1.55) +
+               '<g id="sweat"><path d="M 0 0 q 5 9 0 13 q -5 -4 0 -13 Z" fill="#9CCBE8" stroke="#5A8DB3" stroke-width="1.2"/></g>' +
+               "".join(f'<path class="bird" data-i="{i}" d="M -12 0 Q -6 -7 0 0 Q 6 -7 12 0" fill="none" stroke="#3A2E26" stroke-width="2.5" stroke-linecap="round"/>' for i in range(4)))
+SC["tea"] = (scene_bg(D.scene_tea) + "".join(f'<path class="steam" data-i="{i}" d="M 0 0 q -8 -14 0 -28 q 8 -14 0 -28" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0"/>' for i in range(3)) +
+             actor("tea", "t_h", D.hashem, dict(brows="sad", mouth="frown", eyes="sad"), 300, 680, 1.55) +
+             actor("tea", "t_j", D.jalil, dict(eyes="lazy", mouth="smile"), 690, 610, 1.45, talk="grin") +
+             actor("tea", "t_r", D.roni, dict(eyes="lazy", mouth="smirk"), 1010, 610, 1.3, talk="grin") +
              bubble("b_tea", 470, 70, "জলিল, পড়ায় মন দে বাপ।", 380))
 night_bg = scene_bg(D.scene_night)
-SC["night"] = (night_bg + fig("n_k", D.kamal(dict(eyes="lid", mouth="flat", brows="flat")), 430, 610, 1.5) +
-               fig("n_h", D.hashem(dict(eyes="sad", brows="sad", mouth="flat", look=-3)), 830, 610, 1.5, flip=True))
+stars = "".join(f'<circle class="star" data-p="{i*1.3:.1f}" cx="{x}" cy="{y}" r="2.2" fill="#EDE6C8"/>' for i, (x, y) in enumerate(((60,40),(260,120),(520,90),(620,30),(780,140),(980,40),(1220,150),(350,30))))
+flick = '<rect class="flick" width="1280" height="720" fill="#F6C86A" opacity="0"/>'
+SC["night"] = (night_bg + stars + flick + actor("night", "n_k", D.kamal, dict(eyes="lid", mouth="flat", brows="flat"), 430, 610, 1.5) +
+               actor("night", "n_h", D.hashem, dict(eyes="sad", brows="sad", mouth="flat", look=-3), 830, 610, 1.5, flip=True) +
+               dust(14, 0, 1280, 560, 700, "#F2E36B", 3.2, "fly"))
 SC["dinner"] = (scene_bg(D.scene_dinner) +
-                f'<g id="d_k0">{fig("d_ka", D.kamal(dict(brows="flat", mouth="flat")), 470, 670, 1.5)}</g>' +
-                f'<g id="d_k1" style="opacity:0">{fig("d_kb", D.kamal(dict(brows="angry", mouth="shout")), 470, 670, 1.5)}</g>' +
-                fig("d_h", D.hashem(dict(brows="sad", mouth="flat", eyes="sad", look=-3)), 880, 670, 1.5, flip=True) +
+                actor("dinner", "d_k", D.kamal, dict(brows="flat", mouth="flat"), 470, 670, 1.5,
+                      extra={"vs": dict(brows="angry", mouth="shout"), "vs2": dict(brows="angry", mouth="open"), "vr": dict(brows="sad", eyes="sad", mouth="frown", look=-3)}) +
+                actor("dinner", "d_h", D.hashem, dict(brows="sad", mouth="flat", eyes="sad", look=-3), 880, 670, 1.5, flip=True,
+                      extra={"vh": dict(brows="sad", mouth="frown", eyes="closed", look=-3)}) +
                 bubble("b_din", 470, 40, "আব্বা, একটু চুপ থাকেন না!", 420))
-SC["night2"] = (night_bg + fig("w_h", D.hashem(dict(eyes="lid", brows="sad", mouth="frown", look=3, tears=1)), 535, 600, 1.5) +
-                '<g transform="translate(610 400) rotate(-8) scale(1.2)"><rect x="0" y="0" width="54" height="40" fill="#8A5E37" stroke="#3A2E26" stroke-width="2.2"/><rect x="5" y="4" width="44" height="32" fill="#F3EAD3" stroke="#3A2E26" stroke-width="1.2"/></g>')
-SC["title"] = bg_title()
+SC["night2"] = (night_bg + stars + flick + actor("night2", "w_h", D.hashem, dict(eyes="lid", brows="sad", mouth="frown", look=3, tears=1), 535, 600, 1.5) +
+                '<g transform="translate(610 400) rotate(-8) scale(1.2)"><rect x="0" y="0" width="54" height="40" fill="#8A5E37" stroke="#3A2E26" stroke-width="2.2"/><rect x="5" y="4" width="44" height="32" fill="#F3EAD3" stroke="#3A2E26" stroke-width="1.2"/></g>' +
+                '<g id="tear"><path d="M 0 0 q 4 7 0 10 q -4 -3 0 -10 Z" fill="#9CCBE8" stroke="#5A8DB3" stroke-width="1"/></g>' +
+                '<g id="pencil"><path d="M 0 0 L 26 -26 L 31 -21 L 5 5 Z" fill="#E8B04A" stroke="#3A2E26" stroke-width="2"/><path d="M 0 0 L 5 5 L -3 3 Z" fill="#3A2E26"/></g>' +
+                dust(10, 0, 1280, 560, 700, "#F2E36B", 3.2, "fly"))
+SC["title"] = bg_title() + dust(40, 0, 1280, 0, 720, "#D8B24E", 2.4, "ember")
 
 def prefix(key, s):
     return s.replace('id="', f'id="{key}_').replace("url(#", f"url(#{key}_").replace('href="#', f'href="#{key}_')
@@ -113,7 +140,21 @@ for s in segs:
         subs.append(dict(a=round(a, 2), b=round(b, 2), t=p)); k += nw
 def wt(i, j): return round(segs[i]["start"] + W[i][j][0], 2)
 cues = dict(tea=wt(3, 13), dinner=wt(5, 14), note=wt(6, 0) + 0.3, book=wt(1, 7))
-TL = dict(total=TOTAL, blocks=blocks, subs=subs, cues=cues, segs=segs)
+import numpy as np
+env = []
+for sg in segs:
+    x = np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f"vo_ali/{sg['i']:02d}.mp3","-ac","1","-ar","24000","-f","f32le","-"],capture_output=True).stdout, np.float32)
+    fr = 1000; n = len(x)//fr; r = np.sqrt((x[:n*fr].reshape(n,fr)**2).mean(1)); r = r/(np.percentile(r,95)+1e-9)
+    env.append([round(float(v),2) for v in np.clip(r,0,1.5)])
+S = lambda i: segs[i]
+speak = [dict(a=S(3)["start"]+W[3][13][0], b=S(3)["end"], who="tea_t_h", seg=3),
+         dict(a=S(3)["start"]+0.0, b=S(3)["start"]+W[3][12][1], who="tea_t_j", seg=3, laugh=1),
+         dict(a=S(4)["start"], b=S(4)["end"], who="night_n_k", seg=4),
+         dict(a=S(5)["start"], b=S(5)["start"]+W[5][13][1], who="dinner_d_k", seg=5),
+         dict(a=S(6)["start"]+W[6][5][0], b=S(6)["end"], who="night2_w_h", seg=6, soft=1)]
+actors = {f"{v['scene']}_{k}": dict(head=v["head"], vars=v["vars"]) for k, v in ACTORS.items()}
+TL = dict(total=TOTAL, blocks=blocks, subs=subs, cues=cues, segs=segs, env=env, speak=speak, actors=actors,
+          shout=dict(a=S(5)["start"]+W[5][14][0], b=S(5)["end"]))
 json.dump(TL, open("timeline.json", "w"), ensure_ascii=False, indent=1)
 
 layers = ""

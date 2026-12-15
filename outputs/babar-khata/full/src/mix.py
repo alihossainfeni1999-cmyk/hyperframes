@@ -55,7 +55,7 @@ music *= duck[:, None]
 vo_end = TL["vo_end"]; k0 = int((vo_end + 0.5)*SR); music[k0:] *= db(3)
 ka, kb = int(TL["title_mid"]["a"]*SR), int(TL["title_mid"]["b"]*SR); music[ka:kb] *= db(3)
 # ---------------- beds per scene block
-BED = {"clock": ("clock", -15), "clock_abba": ("clock", -15), "clock_kamal": ("clock", -15),
+BED = {"clock": ("clock", -22), "clock_abba": ("clock", -22), "clock_kamal": ("clock", -21),
        "floorcry": ("clock", -24), "reading": ("clock", -26), "roni_bed": ("clock", -26), "sickbed": ("clock", -24), "sickbed_k": ("clock", -24),
        "pillow_find": ("clock", -26), "shanto_night": ("night", -22),
        "funeral": ("yard", -21), "eid": ("yard", -19), "cow": ("yard", -20), "jalil_alone": ("yard", -22), "head": ("yard", -22),
@@ -79,20 +79,19 @@ for b in TL['blocks']:
         if b['scene'] in ("clock",) and z < 40: z = min(z, L['1.5']['a'] + 2.2)   # hook: ticking stops with the line
         if a < PS < z: z = PS
         if PS <= a and z <= PE: continue
-    if z - a > 0.8: place(amb, sfx(n), a, db(g), 0.6, 0.6, z - a)
+    if z - a > 0.8: place(amb, sfx(n), a, db(g - 4), 0.6, 0.6, z - a)
 # ---------------- spot effects
 def at(line, sub=None):
     ln = L[line]
     if not sub: return ln['a']
     k = ln['text'].find(sub); assert k >= 0, (line, sub); return ln['a'] + (ln['b'] - ln['a'])*k/len(ln['text'])
 spots = [("cough", at("3.8", "হাঁপাইতেছে"), -10), ("cough", at("5.6"), -9), ("cough", at("5.7") + 0.2, -12), ("cough", at("5.8", "কাশতো"), -17),
-         ("cough", at("1.3") + 0.5, -18),
-         ("stick", at("5.0", "লাঠি"), -9), ("stick", at("5.19", "লাঠি"), -9), ("stick", at("5.1") + 0.4, -13),
+                  ("stick", at("5.0", "লাঠি"), -9), ("stick", at("5.19", "লাঠি"), -9), ("stick", at("5.1") + 0.4, -13),
          ("knock", L["5.22"]['b'] - 0.2, -6), ("boom", L["5.15"]['b'] - 0.05, -8), ("boom", at("6.10"), -10), ("boom", TL['title_mid']['a'] + 0.1, -9),
          ("boom", L["9.1"]['b'] + 0.1, -12),
          ("wind", at("2.6", "চাবি"), -9), ("wind", at("10.7", "চাবি"), -8),
-         ("page", at("8.0"), -6), ("page", at("8.1"), -9), ("page", at("8.2"), -9), ("page", at("8.6", "উল্টাইলো") - 0.2, -6), ("page", at("8.17", "উল্টাইলো") - 0.2, -6),
-         ("page", at("7.12", "শক্ত"), -10), ("page", at("1.0"), -10), ("page", at("2.11"), -10), ("page", at("9.0"), -9),
+         ("page", at("8.0") - 1.0, -10), ("page", at("8.1") - 0.9, -13), ("page", at("8.2") - 0.9, -13), ("page", at("8.6", "উল্টাইলো") - 0.2, -11), ("page", at("8.17", "উল্টাইলো") - 0.2, -11),
+         ("page", at("7.12", "শক্ত"), -14), ("page", at("2.11") - 0.9, -13), ("page", at("9.0") - 0.9, -12),
          ("whoosh", TL['title_mid']['a'] - 0.2, -12)]
 for c in TL['cards']: spots.append(("whoosh", c['a'] + 0.2, -14))
 fx = np.zeros((N, 2), np.float32)
@@ -107,7 +106,8 @@ for s in TL['shots']:
         for r in s['page']['rev']:
             if r[3] > r[2]: place(fx, sfx("pencil"), r[0], db(-19), 0.3, 0.5, r[1] - r[0])
     if s['state'].get('write'): place(fx, sfx("pencil"), s['va'] + 0.3, db(-20), 0.4, 0.6, s['vb'] - s['va'] - 0.3)
-mix = voice + music + amb*np.clip(duck[:, None]*1.3, 0, 1) + fx
+fx *= np.clip(duck[:, None]*1.5, 0.4, 1)
+mix = voice + music + amb*np.clip(duck[:, None], 0, 1) + fx
 mix = mix[:int(T*SR)]
 mix.astype(np.float32).tofile("mix.f32")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "mix.f32",

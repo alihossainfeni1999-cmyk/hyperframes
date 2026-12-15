@@ -1,0 +1,400 @@
+{
+ "title": "বাসি ভাত",
+ "duration": 51.6,
+ "shots": [
+  {
+   "id": "r01",
+   "start": 0,
+   "end": 3.19,
+   "line": "রাতের বেঁচে যাওয়া ভাত সকালে গরম করে খান?",
+   "scene": "",
+   "set": null,
+   "bars": "none",
+   "sfx": [],
+   "notes": "",
+   "in": {
+    "type": "cut"
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "r02",
+   "start": 3.19,
+   "end": 4.23,
+   "line": "সাবধান।",
+   "scene": "",
+   "set": null,
+   "bars": "none",
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "input/sfx/impact.mp3",
+     "gain": -7
+    }
+   ],
+   "notes": "",
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "r03",
+   "start": 4.23,
+   "end": 6.79,
+   "line": "শুধু গরম করলেই ভাত নিরাপদ হয় না।",
+   "scene": "",
+   "set": null,
+   "bars": "none",
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "input/sfx/pop.mp3",
+     "gain": -11
+    }
+   ],
+   "notes": "",
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "r04",
+   "start": 6.79,
+   "end": 10.62,
+   "line": "চালের মধ্যে থাকে \"ব্যাসিলাস সেরিয়াস\" নামের এক ব্যাকটেরিয়ার স্পোর।",
+   "scene": "",
+   "set": null,
+   "bars": "none",
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "input/sfx/pop.mp3",
+     "gain": -13
+    },
+    {
+     "at": 1.0,
+     "name": "input/sfx/shimmer.mp3",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   }
+  },
+  {
+   "id": "r05",
+   "start": 10.62,
+   "end": 14.78,
+   "line": "এই স্পোর এতটাই শক্ত যে রান্নার তাপেও অনেক সময় মরে না।",
+   "scene": "",
+   "set": null,
+   "bars": "none",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "input/sfx/whoosh.mp3",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "r06",
+   "start": 14.78,
+   "end": 20.89,
+   "line": "রান্না করা ভাত যখন ঘণ্টার পর ঘণ্টা ঘরের তাপমাত্রায় পড়ে থাকে, তখন এই স্পোর জেগে ওঠে।",
+   "scene": "",
+   "set": null,
+   "bars": "none",
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "tick",
+     "gain": -14
+    },
+    {
+     "at": 3.4,
+     "name": "input/sfx/riser.mp3",
+     "gain": -11
+    }
+   ],
+   "notes": "",
+   "in": {
+    "type": "cut"
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "r07",
+   "start": 20.89,
+   "end": 22.74,
+   "line": "ব্যাকটেরিয়া দ্রুত বাড়তে থাকে…",
+   "scene": "",
+   "set": null,
+   "bars": "none",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    },
+    {
+     "at": 0.6,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    },
+    {
+     "at": 1.0,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "r08",
+   "start": 22.74,
+   "end": 24.89,
+   "line": "আর তৈরি করে এক ধরনের বিষ।",
+   "scene": "",
+   "set": null,
+   "bars": "none",
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "input/sfx/stinger.mp3",
+     "gain": -9
+    }
+   ],
+   "notes": "",
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "r09",
+   "start": 24.89,
+   "end": 28.7,
+   "line": "আর সবচেয়ে বড় সমস্যা হলো, এই বিষ তাপে নষ্ট হয় না।",
+   "scene": "",
+   "set": null,
+   "bars": "none",
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "input/sfx/impact.mp3",
+     "gain": -9
+    }
+   ],
+   "notes": "",
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "r10",
+   "start": 28.7,
+   "end": 31.58,
+   "line": "তাই পরে যতই গরম করুন, বিষ থেকেই যায়।",
+   "scene": "",
+   "set": null,
+   "bars": "none",
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "input/sfx/stinger.mp3",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "r11",
+   "start": 31.58,
+   "end": 35.94,
+   "line": "এর ফলে কয়েক ঘণ্টার মধ্যে বমি, পেট ব্যথা বা ডায়রিয়া হতে পারে।",
+   "scene": "",
+   "set": null,
+   "bars": "none",
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    },
+    {
+     "at": 1.6,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    },
+    {
+     "at": 2.6,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "in": {
+    "type": "cut"
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "r12",
+   "start": 35.94,
+   "end": 38.68,
+   "line": "তাই রান্নার পর ভাত বেশিক্ষণ বাইরে রাখবেন না।",
+   "scene": "",
+   "set": null,
+   "bars": "none",
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "ding",
+     "gain": -13
+    }
+   ],
+   "notes": "",
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   }
+  },
+  {
+   "id": "r13",
+   "start": 38.68,
+   "end": 40.7,
+   "line": "ঠান্ডা হলে তাড়াতাড়ি ফ্রিজে রাখুন।",
+   "scene": "",
+   "set": null,
+   "bars": "none",
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "ding",
+     "gain": -13
+    },
+    {
+     "at": 0.5,
+     "name": "input/sfx/whoosh.mp3",
+     "gain": -13
+    }
+   ],
+   "notes": "",
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "r14",
+   "start": 40.7,
+   "end": 42.24,
+   "line": "একদিনের মধ্যে খেয়ে ফেলুন।",
+   "scene": "",
+   "set": null,
+   "bars": "none",
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "ding",
+     "gain": -13
+    }
+   ],
+   "notes": "",
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "r15",
+   "start": 42.24,
+   "end": 44.45,
+   "line": "আর একবারের বেশি গরম করবেন না।",
+   "scene": "",
+   "set": null,
+   "bars": "none",
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "ding",
+     "gain": -13
+    }
+   ],
+   "notes": "",
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "r16",
+   "start": 44.45,
+   "end": 46.7,
+   "line": "আপনার বাসায় বাসি ভাত কীভাবে রাখা হয়?",
+   "scene": "",
+   "set": null,
+   "bars": "none",
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "in": {
+    "type": "cut"
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "r17",
+   "start": 46.7,
+   "end": 51.6,
+   "line": "কমেন্টে জানান, আর এমন দরকারি তথ্য পেতে ফলো করুন।",
+   "scene": "",
+   "set": null,
+   "bars": "none",
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "input/sfx/pop.mp3",
+     "gain": -12
+    },
+    {
+     "at": 0.6,
+     "name": "input/sfx/shimmer.mp3",
+     "gain": -10
+    }
+   ],
+   "notes": "",
+   "in": {
+    "type": "cut"
+   },
+   "captions": false
+  }
+ ],
+ "music": []
+}

@@ -1,0 +1,27 @@
+{
+ "title": "Law 31 Thumbnail",
+ "aspect": "9:16",
+ "resolution": "1080p",
+ "fps": 24,
+ "style": "retro",
+ "voiceover": "../law31-options/input/voiceover.mp3",
+ "script": "input/script.txt",
+ "duration": 1.0,
+ "captions": false,
+ "bars": null,
+ "fadeIn": 0,
+ "fadeOut": 0,
+ "music": {
+  "enabled": true,
+  "gainDb": -17
+ },
+ "sfx": {
+  "enabled": true,
+  "gainDb": -6
+ },
+ "loudness": -14,
+ "captionStyle": {
+  "size": 66,
+  "max": 3
+ }
+}

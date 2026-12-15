@@ -1,0 +1,41 @@
+{
+  "name": "fake-memory-remotion",
+  "version": "1.0.0",
+  "description": "My Remotion video",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/cli": "4.0.548",
+    "@remotion/fonts": "4.0.548",
+    "@remotion/media": "4.0.548",
+    "@remotion/three": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.548",
+    "@types/react": "19.3.0",
+    "@types/three": "^0.187.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc",
+    "render:short": "remotion render FakeMemoryShort out/fake_memory_short.mp4 --codec=h264 --crf=18 && ffmpeg -y -loglevel error -i out/fake_memory_short.mp4 -t 30 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 320k -movflags +faststart ../final/fake_memory_short_remotion.mp4"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

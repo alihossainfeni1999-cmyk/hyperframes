@@ -1,0 +1,1603 @@
+{
+ "title": "What If You Had Zero Bacteria Inside You",
+ "duration": 176.753,
+ "shots": [
+  {
+   "id": "s001",
+   "start": 0.0,
+   "set": "void",
+   "scene": "Cold open: YOU (red hoodie) stands in a dark void, slow push-in on his belly where a glowing galaxy of colourful microbes swirls; counter 38,000,000,000,000 ticks up on \"trillion\".",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 1.7,
+     "name": "shimmer",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -28
+   },
+   "notes": "",
+   "end": 4.191,
+   "line": "Right now, about thirty-eight trillion bacteria are living inside you."
+  },
+  {
+   "id": "s002",
+   "start": 4.191,
+   "set": "blueprint",
+   "scene": "Blueprint: two equal bars fill side by side, HUMAN CELLS vs BACTERIA, a gold \"1 : 1\" pops on \"one for every\".",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "blip",
+     "gain": -14
+    }
+   ],
+   "notes": "",
+   "end": 6.949,
+   "line": "That's roughly one for every human cell in your body."
+  },
+  {
+   "id": "s003",
+   "start": 6.949,
+   "set": "void",
+   "scene": "Title card: the microbe galaxy blinks out one by one (\"every single one of them is gone\"); glowing title WHAT IF YOU HAD / ZERO BACTERIA?",
+   "bars": "scope",
+   "in": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "riser",
+     "gain": -10
+    },
+    {
+     "at": 1.6,
+     "name": "impact",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -28
+   },
+   "notes": "",
+   "end": 10.272,
+   "line": "Now imagine... every single one of them is gone."
+  },
+  {
+   "id": "s004",
+   "start": 10.272,
+   "set": "kitchen",
+   "scene": "Kitchen morning, medium: YOU smiles as a red germ icon and a stomach-bug icon pop up beside him and get crossed out.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 1.1,
+     "name": "pop",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 12.294,
+   "line": "No germs. No stomach bugs."
+  },
+  {
+   "id": "s005",
+   "start": 12.294,
+   "set": "kitchen",
+   "scene": "YOU cheers, sparkles around him in the golden window light; on \"right?\" his smile freezes into a smirk, camera pushes in.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "shimmer",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 15.362,
+   "line": "A perfectly clean body. Sounds great, right?"
+  },
+  {
+   "id": "s006",
+   "start": 15.362,
+   "set": "lab3d",
+   "scene": "3D establishing: a cool night lab, DOC (lab coat, glasses) beside a glowing sterile isolator on a bench, slow orbit. Badge 0 BACTERIA on \"zero\".",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [],
+   "amb": {
+    "name": "hum",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 20.479,
+   "line": "But scientists have actually tested this \u2014 on animals raised from birth with zero bacteria."
+  },
+  {
+   "id": "s007",
+   "start": 20.479,
+   "set": "lab",
+   "scene": "Insert: inside the clear isolator a small white-eyed mouse sniffs at the glass, DOC blurred behind; push in.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "blip",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 22.918,
+   "line": "And what happened to them is stranger than you'd think."
+  },
+  {
+   "id": "s008",
+   "start": 22.918,
+   "set": "gut",
+   "scene": "Zoom into the gut: a glowing pink tunnel; colourful microbes drift past like passengers on a ride.",
+   "bars": null,
+   "in": {
+    "type": "zoom",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "whoosh",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 25.321,
+   "line": "Because those bacteria aren't just passengers."
+  },
+  {
+   "id": "s009",
+   "start": 25.321,
+   "set": "gut",
+   "scene": "The microbes put on tiny yellow hard hats and get busy chomping food particles, sparks flying.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "pop",
+     "gain": -14
+    },
+    {
+     "at": 1.4,
+     "name": "pop",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 27.896,
+   "line": "They're doing jobs you never knew needed doing."
+  },
+  {
+   "id": "s010",
+   "start": 27.896,
+   "set": "kitchen",
+   "scene": "Kitchen wide: YOU sits down at the table with a bowl, warm window behind, slow push.",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 29.638,
+   "line": "Let's start with your next meal."
+  },
+  {
+   "id": "s011",
+   "start": 29.638,
+   "set": "kitchen",
+   "scene": "Top-down plate insert: beans, broccoli and a slice of bread pop onto the plate on each word.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 0.7,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 1.4,
+     "name": "pop",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 31.764,
+   "line": "Beans, vegetables, a slice of bread."
+  },
+  {
+   "id": "s012",
+   "start": 31.764,
+   "set": "blueprint",
+   "scene": "Blueprint body: food dots fall into the stomach outline and dissolve. Label STOMACH.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "blip",
+     "gain": -14
+    }
+   ],
+   "notes": "",
+   "end": 33.562,
+   "line": "Your stomach handles the easy parts."
+  },
+  {
+   "id": "s013",
+   "start": 33.562,
+   "set": "blueprint",
+   "scene": "Same diagram: green fibre strands pass through the stomach untouched and slide into the intestine. Label FIBER.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "blip",
+     "gain": -14
+    }
+   ],
+   "notes": "",
+   "end": 34.856,
+   "line": "But much of that fiber?"
+  },
+  {
+   "id": "s014",
+   "start": 34.856,
+   "set": "kitchen",
+   "scene": "Giant face close-up: YOU looks down at his belly, confused.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 36.158,
+   "line": "You can't break it down."
+  },
+  {
+   "id": "s015",
+   "start": 36.158,
+   "set": "gut",
+   "scene": "Gut tunnel: a swarm of microbes rushes onto a long fibre strand and chomps it to pieces.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "swish",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 37.416,
+   "line": "Your bacteria do."
+  },
+  {
+   "id": "s016",
+   "start": 37.416,
+   "set": "blueprint",
+   "scene": "Blueprint: fibre -> microbe -> tiny gold hexagon molecules stream out. Label SHORT-CHAIN FATTY ACIDS.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "blip",
+     "gain": -14
+    },
+    {
+     "at": 2.2,
+     "name": "pop",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "end": 41.218,
+   "line": "They ferment it into tiny molecules called short-chain fatty acids."
+  },
+  {
+   "id": "s017",
+   "start": 41.218,
+   "set": "blueprint",
+   "scene": "Blueprint: a row of colon-wall cells with fuel gauges; BUTYRATE molecules flow in and the cells glow gold. Label COLON CELLS.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.8,
+     "name": "blip",
+     "gain": -14
+    },
+    {
+     "at": 2.6,
+     "name": "ding",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "end": 45.238,
+   "line": "One of them, butyrate, is the main fuel for the cells lining your colon."
+  },
+  {
+   "id": "s018",
+   "start": 45.238,
+   "set": "blueprint",
+   "scene": "Same row: the microbes vanish, the molecule stream stops, gauges drain to empty, cells dim to coral.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "glitch",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "end": 48.099,
+   "line": "Without bacteria... that fuel stops arriving."
+  },
+  {
+   "id": "s019",
+   "start": 48.099,
+   "set": "lab",
+   "scene": "Lab bench: two rats with food bowls; the germ-free rat's bowl grows. Readout +30% FOOD on \"thirty percent\", then SAME WEIGHT.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 2.0,
+     "name": "counter",
+     "gain": -14
+    },
+    {
+     "at": 4.5,
+     "name": "ding",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 53.602,
+   "line": "In fact, germ-free rats needed about thirty percent more food, just to hold the same body weight."
+  },
+  {
+   "id": "s020",
+   "start": 53.602,
+   "set": "kitchen",
+   "scene": "YOU at the table eating, empty bowls stack up beside him, an energy meter at his side drops.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "pop",
+     "gain": -14
+    },
+    {
+     "at": 0.9,
+     "name": "pop",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 55.909,
+   "line": "You'd be eating more... and getting less."
+  },
+  {
+   "id": "s021",
+   "start": 55.909,
+   "set": "kitchen",
+   "scene": "Giant face: YOU, worried, slow push-in, light dims.",
+   "bars": "scope",
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "stinger",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 57.275,
+   "line": "And that's only the beginning."
+  },
+  {
+   "id": "s022",
+   "start": 57.275,
+   "set": "blueprint",
+   "scene": "Blueprint body, badge WEEKS LATER; the gut outline starts to pulse.",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "tick",
+     "gain": -14
+    }
+   ],
+   "notes": "",
+   "end": 59.797,
+   "line": "Within weeks, your gut starts to look different."
+  },
+  {
+   "id": "s023",
+   "start": 59.797,
+   "set": "blueprint",
+   "scene": "Blueprint: two mouse guts side by side, NORMAL vs GERM-FREE. Callout CECUM; the germ-free cecum balloons to several times its size on \"swells\".",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 1.0,
+     "name": "blip",
+     "gain": -14
+    },
+    {
+     "at": 4.0,
+     "name": "riser",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "end": 66.391,
+   "line": "In germ-free mice, a pouch at the start of the large intestine \u2014 the cecum \u2014 swells to several times its normal size."
+  },
+  {
+   "id": "s024",
+   "start": 66.391,
+   "set": "gut",
+   "scene": "Inside the swollen cecum: undigested beans and fibre drift in a huge empty pouch, no microbes anywhere.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [],
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 68.913,
+   "line": "It's packed with food nobody is digesting."
+  },
+  {
+   "id": "s025",
+   "start": 68.913,
+   "set": "lab",
+   "scene": "Lab at night: DOC at a monitor, thinking, cool screen light on his face.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [],
+   "amb": {
+    "name": "hum",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 70.439,
+   "line": "Then there's a quieter problem."
+  },
+  {
+   "id": "s026",
+   "start": 70.439,
+   "set": "gut",
+   "scene": "Gut tunnel: microbes pop out glowing gold \"K\" capsules; label VITAMIN K, then -> CLOTTING on \"clot\".",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.8,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 1.4,
+     "name": "pop",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 73.711,
+   "line": "Some gut bacteria make vitamin K, which your blood needs to clot."
+  },
+  {
+   "id": "s027",
+   "start": 73.711,
+   "set": "lab",
+   "scene": "Lab cage: a rat by a bowl labelled LOW K; a small red droplet appears, the rat looks scared.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 2.8,
+     "name": "stinger",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 77.75,
+   "line": "Germ-free rats on a diet low in vitamin K started to bleed."
+  },
+  {
+   "id": "s028",
+   "start": 77.75,
+   "set": "void",
+   "scene": "Insert: YOU's forearm in moody light; a faded microbe outline dissolves and a purple bruise blooms on \"bruise\".",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 1.6,
+     "name": "hit",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -28
+   },
+   "notes": "",
+   "end": 80.874,
+   "line": "A missing microbe... showing up as a bruise."
+  },
+  {
+   "id": "s029",
+   "start": 80.874,
+   "set": "gut",
+   "scene": "Gut wall: chapter line YOUR IMMUNE SYSTEM over round white immune cells with faces.",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "whoosh",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 82.314,
+   "line": "Next, your immune system."
+  },
+  {
+   "id": "s030",
+   "start": 82.314,
+   "set": "gut",
+   "scene": "Training camp in the gut: immune cells spar with friendly microbes, practicing.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "hit",
+     "gain": -14
+    },
+    {
+     "at": 1.6,
+     "name": "hit",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 85.334,
+   "line": "It turns out it learns by practicing on your bacteria."
+  },
+  {
+   "id": "s031",
+   "start": 85.334,
+   "set": "blueprint",
+   "scene": "Blueprint: immune tissue patch NORMAL (big cluster) vs GERM-FREE (small, sparse), labels.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "blip",
+     "gain": -14
+    }
+   ],
+   "notes": "",
+   "end": 89.794,
+   "line": "In germ-free animals, the immune tissue in the gut stays small and underdeveloped."
+  },
+  {
+   "id": "s032",
+   "start": 89.794,
+   "set": "gut",
+   "scene": "Training camp half empty: only a few defenders stand around.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "pop",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 90.874,
+   "line": "Fewer defenders."
+  },
+  {
+   "id": "s033",
+   "start": 90.874,
+   "set": "gut",
+   "scene": "A handful of Y-shaped antibodies float; readout FEWER with a down arrow.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "pop",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 92.034,
+   "line": "Fewer antibodies."
+  },
+  {
+   "id": "s034",
+   "start": 92.034,
+   "set": "gut",
+   "scene": "Immune cells stand idle next to untouched training dummies, sleepy and confused.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [],
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 94.112,
+   "line": "An army that never got to train."
+  },
+  {
+   "id": "s035",
+   "start": 94.112,
+   "set": "kitchen",
+   "scene": "Giant face: YOU, serious, slow push; ominous low light.",
+   "bars": "scope",
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "heartbeat",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 96.114,
+   "line": "Remember that. It's about to matter."
+  },
+  {
+   "id": "s036",
+   "start": 96.114,
+   "set": "lab",
+   "scene": "Lab at night: the isolator glows in the dark, camera drifts toward it.",
+   "bars": null,
+   "in": {
+    "type": "flash",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "flash",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 97.817,
+   "line": "But first, the strangest part."
+  },
+  {
+   "id": "s037",
+   "start": 97.817,
+   "set": "lab",
+   "scene": "Close on the isolator: a mouse twitches and paces, nervous rings around it.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "buzz",
+     "gain": -16
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 100.358,
+   "line": "Germ-free mice behave differently."
+  },
+  {
+   "id": "s038",
+   "start": 100.358,
+   "set": "blueprint",
+   "scene": "Blueprint: label JAPAN \u00b7 2004; two mice with stress meters, the germ-free needle swings into the red on \"exaggerated stress response\".",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 1.6,
+     "name": "blip",
+     "gain": -14
+    },
+    {
+     "at": 4.2,
+     "name": "riser",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "end": 106.079,
+   "line": "A well-known study from Japan, back in two thousand four, found they had an exaggerated stress response."
+  },
+  {
+   "id": "s039",
+   "start": 106.079,
+   "set": "lab",
+   "scene": "Isolator: one mouse hides in a corner (ANXIETY), others ignore each other (SOCIAL BEHAVIOR) - callouts.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "blip",
+     "gain": -14
+    },
+    {
+     "at": 1.8,
+     "name": "blip",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 109.234,
+   "line": "Other studies found changes in anxiety and social behavior."
+  },
+  {
+   "id": "s040",
+   "start": 109.234,
+   "set": "lab",
+   "scene": "Two scientists (DOC and a colleague) shrug at each other; badge STILL DEBATED.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.8,
+     "name": "pop",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 111.694,
+   "line": "How much of this applies to humans is still debated."
+  },
+  {
+   "id": "s041",
+   "start": 111.694,
+   "set": "blueprint",
+   "scene": "Blueprint body: the gut begins to glow.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "shimmer",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "end": 113.601,
+   "line": "But it hints at something wild."
+  },
+  {
+   "id": "s042",
+   "start": 113.601,
+   "set": "blueprint",
+   "scene": "A glowing nerve line runs from gut to brain, pulses travel up, the brain lights gold on \"mind\".",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "riser",
+     "gain": -14
+    },
+    {
+     "at": 1.9,
+     "name": "ding",
+     "gain": -10
+    }
+   ],
+   "notes": "",
+   "end": 116.366,
+   "line": "Your gut bacteria might be nudging your mind."
+  },
+  {
+   "id": "s043",
+   "start": 116.366,
+   "set": "void",
+   "scene": "Giant face: YOU, scared, red rim light, slow push.",
+   "bars": "scope",
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "stinger",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -28
+   },
+   "notes": "",
+   "end": 117.799,
+   "line": "So... would you die?"
+  },
+  {
+   "id": "s044",
+   "start": 117.799,
+   "set": "void",
+   "scene": "Wide: YOU floating inside a giant clear sterile bubble in a dark void.",
+   "bars": null,
+   "in": {
+    "type": "whip",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "whoosh",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -28
+   },
+   "notes": "",
+   "end": 118.983,
+   "line": "Here's the twist."
+  },
+  {
+   "id": "s045",
+   "start": 118.983,
+   "set": "void",
+   "scene": "Medium in the bubble: YOU relaxes, smiles, sparkles on the bubble surface.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "shimmer",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -28
+   },
+   "notes": "",
+   "end": 121.413,
+   "line": "Inside a perfectly sterile bubble, probably not."
+  },
+  {
+   "id": "s046",
+   "start": 121.413,
+   "set": "lab",
+   "scene": "Isolator: mice play happily, warm light inside.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [],
+   "amb": {
+    "name": "hum",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 123.957,
+   "line": "Germ-free mice can live full lives."
+  },
+  {
+   "id": "s047",
+   "start": 123.957,
+   "set": "blueprint",
+   "scene": "Blueprint lifespan bars NORMAL vs GERM-FREE (a little longer), small label SOME STUDIES.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "blip",
+     "gain": -14
+    }
+   ],
+   "notes": "",
+   "end": 125.981,
+   "line": "Some studies even found they lived longer."
+  },
+  {
+   "id": "s048",
+   "start": 125.981,
+   "set": "street3d",
+   "scene": "3D: YOU steps out of a door onto a city street at dusk, camera orbits low; ominous.",
+   "bars": "scope",
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "stinger",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -22
+   },
+   "notes": "",
+   "end": 128.503,
+   "line": "The danger starts the moment you step outside."
+  },
+  {
+   "id": "s049",
+   "start": 128.503,
+   "set": "gut",
+   "scene": "Gut tunnel packed with friendly microbes in every space; a red germ tries to squeeze in and bounces off.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 2.2,
+     "name": "hit",
+     "gain": -12
+    },
+    {
+     "at": 3.0,
+     "name": "whoosh",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 133.001,
+   "line": "Normally, your bacteria take up the space and food that harmful germs need."
+  },
+  {
+   "id": "s050",
+   "start": 133.001,
+   "set": "gut",
+   "scene": "Microbes form a glowing shield wall; title line COLONIZATION RESISTANCE.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "impact",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 135.365,
+   "line": "Scientists call this colonization resistance."
+  },
+  {
+   "id": "s051",
+   "start": 135.365,
+   "set": "blueprint",
+   "scene": "Blueprint: NORMAL mouse needs a huge pile of germ dots, GERM-FREE needs only a few; label SALMONELLA.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 1.0,
+     "name": "blip",
+     "gain": -14
+    },
+    {
+     "at": 3.6,
+     "name": "pop",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "end": 140.415,
+   "line": "Without it, germ-free mice can be infected by far smaller doses of germs like Salmonella."
+  },
+  {
+   "id": "s052",
+   "start": 140.415,
+   "set": "hospital",
+   "scene": "Hospital ward at night: YOU in a bed, monitor glow, DOC at the bedside; establishing push.",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "tick",
+     "gain": -16
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 143.085,
+   "line": "We see a small version of this in hospitals."
+  },
+  {
+   "id": "s053",
+   "start": 143.085,
+   "set": "gut",
+   "scene": "Gut tunnel: white antibiotic capsules sweep through; microbes pop and vanish.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "whoosh",
+     "gain": -10
+    },
+    {
+     "at": 1.6,
+     "name": "pop",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 145.415,
+   "line": "Strong antibiotics clear out the good bacteria,"
+  },
+  {
+   "id": "s054",
+   "start": 145.415,
+   "set": "gut",
+   "scene": "The empty tunnel: a big red spiky germ (C. DIFF) glides in, smirking, and settles.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "stinger",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 149.341,
+   "line": "and a dangerous bug called C-diff moves into the empty space."
+  },
+  {
+   "id": "s055",
+   "start": 149.341,
+   "set": "hospital",
+   "scene": "Hospital: DOC raises a finger, thinking, then points.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "ding",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 151.061,
+   "line": "One of the most effective treatments?"
+  },
+  {
+   "id": "s056",
+   "start": 151.061,
+   "set": "blueprint",
+   "scene": "Blueprint: DONOR figure -> capsule of colourful microbes -> PATIENT figure; the patient's gut refills with colour.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "whoosh",
+     "gain": -12
+    },
+    {
+     "at": 2.4,
+     "name": "shimmer",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "end": 154.17,
+   "line": "A transplant of healthy bacteria... from a donor's gut."
+  },
+  {
+   "id": "s057",
+   "start": 154.17,
+   "set": "void",
+   "scene": "Wide: YOU in the dark void, a galaxy of microbes forming inside and around him.",
+   "bars": null,
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "shimmer",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -28
+   },
+   "notes": "",
+   "end": 157.962,
+   "line": "A truly bacteria-free human has never existed."
+  },
+  {
+   "id": "s058",
+   "start": 157.962,
+   "set": "hospital",
+   "scene": "A newborn (small figure) in a crib under a warm lamp; tiny microbes drift in and settle into the baby, softly glowing.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "pop",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -24
+   },
+   "notes": "",
+   "end": 161.41,
+   "line": "From the day you're born, microbes move in, and they never leave."
+  },
+  {
+   "id": "s059",
+   "start": 161.41,
+   "set": "gut",
+   "scene": "Friendly microbes with smiling faces wave at camera.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [],
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 163.362,
+   "line": "So maybe they're not invaders at all."
+  },
+  {
+   "id": "s060",
+   "start": 163.362,
+   "set": "blueprint",
+   "scene": "Blueprint body: heart, lungs, stomach outlines; a new glowing cluster in the gut joins them.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "ding",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "end": 164.861,
+   "line": "Maybe they're more like an organ..."
+  },
+  {
+   "id": "s061",
+   "start": 164.861,
+   "set": "gut",
+   "scene": "A cosy microbe apartment block inside the gut: each lit window shows a tiny microbe roommate.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "pop",
+     "gain": -14
+    },
+    {
+     "at": 1.2,
+     "name": "pop",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "hum",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 167.53,
+   "line": "one made of trillions of tiny roommates."
+  },
+  {
+   "id": "s062",
+   "start": 167.53,
+   "set": "kitchen",
+   "scene": "Giant face: YOU thinking, microbes orbiting his head.",
+   "bars": null,
+   "in": {
+    "type": "cut",
+    "dur": 0
+   },
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   },
+   "notes": "",
+   "end": 171.271,
+   "line": "Would you give up your bacteria if it meant never getting a stomach bug again?"
+  },
+  {
+   "id": "s063",
+   "start": 171.271,
+   "set": "end",
+   "scene": "End screen: \"Would you give up your bacteria?\" comment bubble, subscribe pill, YOU and DOC lined up.",
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "pop",
+     "gain": -12
+    }
+   ],
+   "notes": "",
+   "end": 176.753,
+   "line": "Tell me in the comments. And subscribe for more What Ifs about your body."
+  }
+ ],
+ "music": [
+  {
+   "start": 0.0,
+   "end": 15.362,
+   "mood": "mystery",
+   "intensity": 0.35
+  },
+  {
+   "start": 15.362,
+   "end": 57.275,
+   "mood": "wonder",
+   "intensity": 0.4
+  },
+  {
+   "start": 57.275,
+   "end": 96.114,
+   "mood": "mystery",
+   "intensity": 0.45
+  },
+  {
+   "start": 96.114,
+   "end": 117.799,
+   "mood": "tension",
+   "intensity": 0.5
+  },
+  {
+   "start": 117.799,
+   "end": 140.415,
+   "mood": "tension",
+   "intensity": 0.65
+  },
+  {
+   "start": 140.415,
+   "end": 154.17,
+   "mood": "dark",
+   "intensity": 0.45
+  },
+  {
+   "start": 154.17,
+   "end": 176.753,
+   "mood": "hopeful",
+   "intensity": 0.4
+  }
+ ]
+}

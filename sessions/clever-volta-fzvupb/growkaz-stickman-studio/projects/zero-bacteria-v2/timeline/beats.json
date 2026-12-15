@@ -1,0 +1,410 @@
+[
+ {
+  "i": 0,
+  "start": 0.0,
+  "speechStart": 0.0,
+  "speechEnd": 4.12,
+  "text": "Right now, about thirty-eight trillion bacteria are living inside you.",
+  "end": 4.37
+ },
+ {
+  "i": 1,
+  "start": 4.37,
+  "speechStart": 4.52,
+  "speechEnd": 8.32,
+  "text": "That's roughly one for every human cell in your body. Now imagine...",
+  "end": 8.87
+ },
+ {
+  "i": 2,
+  "start": 8.87,
+  "speechStart": 9.02,
+  "speechEnd": 13.3,
+  "text": "every single one of them is gone. No germs. No stomach bugs.",
+  "end": 13.43
+ },
+ {
+  "i": 3,
+  "start": 13.43,
+  "speechStart": 13.58,
+  "speechEnd": 16.5,
+  "text": "A perfectly clean body. Sounds great, right?",
+  "end": 16.99
+ },
+ {
+  "i": 4,
+  "start": 16.99,
+  "speechStart": 17.14,
+  "speechEnd": 21.88,
+  "text": "But scientists have actually tested this — on animals raised from birth with zero bacteria.",
+  "end": 22.39
+ },
+ {
+  "i": 5,
+  "start": 22.39,
+  "speechStart": 22.54,
+  "speechEnd": 24.72,
+  "text": "And what happened to them is stranger than you'd think.",
+  "end": 25.09
+ },
+ {
+  "i": 6,
+  "start": 25.09,
+  "speechStart": 25.24,
+  "speechEnd": 27.28,
+  "text": "Because those bacteria aren't just passengers.",
+  "end": 27.63
+ },
+ {
+  "i": 7,
+  "start": 27.63,
+  "speechStart": 27.78,
+  "speechEnd": 31.74,
+  "text": "They're doing jobs you never knew needed doing. Let's start with your next meal.",
+  "end": 32.45
+ },
+ {
+  "i": 8,
+  "start": 32.45,
+  "speechStart": 32.6,
+  "speechEnd": 34.32,
+  "text": "Beans, vegetables, a slice of bread.",
+  "end": 34.79
+ },
+ {
+  "i": 9,
+  "start": 34.79,
+  "speechStart": 34.94,
+  "speechEnd": 40.6,
+  "text": "Your stomach handles the easy parts. But much of that fiber? You can't break it down. Your bacteria do.",
+  "end": 40.99
+ },
+ {
+  "i": 10,
+  "start": 40.99,
+  "speechStart": 41.14,
+  "speechEnd": 44.66,
+  "text": "They ferment it into tiny molecules called short-chain fatty acids.",
+  "end": 45.07
+ },
+ {
+  "i": 11,
+  "start": 45.07,
+  "speechStart": 45.22,
+  "speechEnd": 50.22,
+  "text": "One of them, butyrate, is the main fuel for the cells lining your colon. Without bacteria...",
+  "end": 50.51
+ },
+ {
+  "i": 12,
+  "start": 50.51,
+  "speechStart": 50.66,
+  "speechEnd": 51.92,
+  "text": "that fuel stops arriving.",
+  "end": 52.45
+ },
+ {
+  "i": 13,
+  "start": 52.45,
+  "speechStart": 52.6,
+  "speechEnd": 59.12,
+  "text": "In fact, germ-free rats needed about thirty percent more food, just to hold the same body weight. You'd be eating more...",
+  "end": 58.97
+ },
+ {
+  "i": 14,
+  "start": 58.97,
+  "speechStart": 59.12,
+  "speechEnd": 61.72,
+  "text": "and getting less. And that's only the beginning.",
+  "end": 62.35
+ },
+ {
+  "i": 15,
+  "start": 62.35,
+  "speechStart": 62.5,
+  "speechEnd": 64.68,
+  "text": "Within weeks, your gut starts to look different.",
+  "end": 65.07
+ },
+ {
+  "i": 16,
+  "start": 65.07,
+  "speechStart": 65.22,
+  "speechEnd": 71.44,
+  "text": "In germ-free mice, a pouch at the start of the large intestine — the cecum — swells to several times its normal size.",
+  "end": 71.71
+ },
+ {
+  "i": 17,
+  "start": 71.71,
+  "speechStart": 71.86,
+  "speechEnd": 74.3,
+  "text": "It's packed with food nobody is digesting.",
+  "end": 74.53
+ },
+ {
+  "i": 18,
+  "start": 74.53,
+  "speechStart": 74.68,
+  "speechEnd": 76.0,
+  "text": "Then there's a quieter problem.",
+  "end": 76.37
+ },
+ {
+  "i": 19,
+  "start": 76.37,
+  "speechStart": 76.52,
+  "speechEnd": 79.82,
+  "text": "Some gut bacteria make vitamin K, which your blood needs to clot.",
+  "end": 79.67
+ },
+ {
+  "i": 20,
+  "start": 79.67,
+  "speechStart": 79.82,
+  "speechEnd": 83.64,
+  "text": "Germ-free rats on a diet low in vitamin K started to bleed.",
+  "end": 83.95
+ },
+ {
+  "i": 21,
+  "start": 83.95,
+  "speechStart": 84.1,
+  "speechEnd": 85.38,
+  "text": "A missing microbe...",
+  "end": 85.23
+ },
+ {
+  "i": 22,
+  "start": 85.23,
+  "speechStart": 85.38,
+  "speechEnd": 88.8,
+  "text": "showing up as a bruise. Next, your immune system.",
+  "end": 89.27
+ },
+ {
+  "i": 23,
+  "start": 89.27,
+  "speechStart": 89.42,
+  "speechEnd": 92.02,
+  "text": "It turns out it learns by practicing on your bacteria.",
+  "end": 92.53
+ },
+ {
+  "i": 24,
+  "start": 92.53,
+  "speechStart": 92.68,
+  "speechEnd": 98.94,
+  "text": "In germ-free animals, the immune tissue in the gut stays small and underdeveloped. Fewer defenders. Fewer antibodies.",
+  "end": 99.23
+ },
+ {
+  "i": 25,
+  "start": 99.23,
+  "speechStart": 99.38,
+  "speechEnd": 103.38,
+  "text": "An army that never got to train. Remember that. It's about to matter.",
+  "end": 103.83
+ },
+ {
+  "i": 26,
+  "start": 103.83,
+  "speechStart": 103.98,
+  "speechEnd": 105.74,
+  "text": "But first, the strangest part.",
+  "end": 105.59
+ },
+ {
+  "i": 27,
+  "start": 105.59,
+  "speechStart": 105.74,
+  "speechEnd": 108.02,
+  "text": "Germ-free mice behave differently.",
+  "end": 108.41
+ },
+ {
+  "i": 28,
+  "start": 108.41,
+  "speechStart": 108.56,
+  "speechEnd": 114.02,
+  "text": "A well-known study from Japan, back in two thousand four, found they had an exaggerated stress response.",
+  "end": 114.51
+ },
+ {
+  "i": 29,
+  "start": 114.51,
+  "speechStart": 114.66,
+  "speechEnd": 117.38,
+  "text": "Other studies found changes in anxiety and social behavior.",
+  "end": 117.89
+ },
+ {
+  "i": 30,
+  "start": 117.89,
+  "speechStart": 118.04,
+  "speechEnd": 120.14,
+  "text": "How much of this applies to humans is still debated.",
+  "end": 120.35
+ },
+ {
+  "i": 31,
+  "start": 120.35,
+  "speechStart": 120.5,
+  "speechEnd": 121.98,
+  "text": "But it hints at something wild.",
+  "end": 122.45
+ },
+ {
+  "i": 32,
+  "start": 122.45,
+  "speechStart": 122.6,
+  "speechEnd": 128.04,
+  "text": "Your gut bacteria might be nudging your mind. So... would you die? Here's the twist.",
+  "end": 128.63
+ },
+ {
+  "i": 33,
+  "start": 128.63,
+  "speechStart": 128.78,
+  "speechEnd": 131.18,
+  "text": "Inside a perfectly sterile bubble, probably not.",
+  "end": 131.03
+ },
+ {
+  "i": 34,
+  "start": 131.03,
+  "speechStart": 131.18,
+  "speechEnd": 133.48,
+  "text": "Germ-free mice can live full lives.",
+  "end": 133.77
+ },
+ {
+  "i": 35,
+  "start": 133.77,
+  "speechStart": 133.92,
+  "speechEnd": 135.58,
+  "text": "Some studies even found they lived longer.",
+  "end": 135.93
+ },
+ {
+  "i": 36,
+  "start": 135.93,
+  "speechStart": 136.08,
+  "speechEnd": 138.26,
+  "text": "The danger starts the moment you step outside.",
+  "end": 138.77
+ },
+ {
+  "i": 37,
+  "start": 138.77,
+  "speechStart": 138.92,
+  "speechEnd": 142.7,
+  "text": "Normally, your bacteria take up the space and food that harmful germs need.",
+  "end": 143.41
+ },
+ {
+  "i": 38,
+  "start": 143.41,
+  "speechStart": 143.56,
+  "speechEnd": 145.44,
+  "text": "Scientists call this colonization resistance.",
+  "end": 145.91
+ },
+ {
+  "i": 39,
+  "start": 145.91,
+  "speechStart": 146.06,
+  "speechEnd": 150.82,
+  "text": "Without it, germ-free mice can be infected by far smaller doses of germs like Salmonella.",
+  "end": 150.93
+ },
+ {
+  "i": 40,
+  "start": 150.93,
+  "speechStart": 151.08,
+  "speechEnd": 153.0,
+  "text": "We see a small version of this in hospitals.",
+  "end": 153.63
+ },
+ {
+  "i": 41,
+  "start": 153.63,
+  "speechStart": 153.78,
+  "speechEnd": 159.64,
+  "text": "Strong antibiotics clear out the good bacteria, and a dangerous bug called C-diff moves into the empty space.",
+  "end": 160.11
+ },
+ {
+  "i": 42,
+  "start": 160.11,
+  "speechStart": 160.26,
+  "speechEnd": 161.52,
+  "text": "One of the most effective treatments?",
+  "end": 161.83
+ },
+ {
+  "i": 43,
+  "start": 161.83,
+  "speechStart": 161.98,
+  "speechEnd": 163.86,
+  "text": "A transplant of healthy bacteria...",
+  "end": 163.71
+ },
+ {
+  "i": 44,
+  "start": 163.71,
+  "speechStart": 163.86,
+  "speechEnd": 165.24,
+  "text": "from a donor's gut.",
+  "end": 165.09
+ },
+ {
+  "i": 45,
+  "start": 165.09,
+  "speechStart": 165.24,
+  "speechEnd": 168.66,
+  "text": "A truly bacteria-free human has never existed.",
+  "end": 169.11
+ },
+ {
+  "i": 46,
+  "start": 169.11,
+  "speechStart": 169.26,
+  "speechEnd": 172.4,
+  "text": "From the day you're born, microbes move in, and they never leave.",
+  "end": 172.85
+ },
+ {
+  "i": 47,
+  "start": 172.85,
+  "speechStart": 173.0,
+  "speechEnd": 176.08,
+  "text": "So maybe they're not invaders at all. Maybe they're more like an organ...",
+  "end": 176.43
+ },
+ {
+  "i": 48,
+  "start": 176.43,
+  "speechStart": 176.58,
+  "speechEnd": 178.76,
+  "text": "one made of trillions of tiny roommates.",
+  "end": 179.15
+ },
+ {
+  "i": 49,
+  "start": 179.15,
+  "speechStart": 179.3,
+  "speechEnd": 183.86,
+  "text": "Would you give up your bacteria if it meant never getting a stomach bug again? Tell me in the comments.",
+  "end": 184.14
+ },
+ {
+  "i": 50,
+  "start": 184.14,
+  "speechStart": 184.29,
+  "speechEnd": 186.7,
+  "text": "And subscribe for more What Ifs about your body.",
+  "end": 188.2
+ }
+]

@@ -1,0 +1,116 @@
+{
+  "kalu": {
+    "name": "কালু মামা",
+    "color": [
+      255,
+      196,
+      61
+    ],
+    "voice_id": "GjvFG8FSgfZ5EixX5GNX",
+    "about": "৩৮, চা দোকানদার — জোরালো, ঢাকাইয়া",
+    "images": {
+      "closed": "characters/kalu/closed.png",
+      "open": "characters/kalu/open.png",
+      "blink": "characters/kalu/blink.png"
+    },
+    "face": [
+      0.566,
+      0.338
+    ]
+  },
+  "mut": {
+    "name": "মোতালেব সাহেব",
+    "color": [
+      120,
+      200,
+      255
+    ],
+    "voice_id": "6fKdJFZHa5oCXNSVGieE",
+    "about": "৬০, অবসরপ্রাপ্ত কেরানি — বয়স্ক, ভারী",
+    "images": {
+      "closed": "characters/mut/closed.png",
+      "open": "characters/mut/open.png",
+      "blink": "characters/mut/blink.png"
+    },
+    "face": [
+      0.567,
+      0.534
+    ]
+  },
+  "bab": {
+    "name": "বাবলু",
+    "color": [
+      255,
+      120,
+      150
+    ],
+    "voice_id": "weckp3he1bDk1N4Oy6I0",
+    "about": "১৯, ফেসবুকপ্রেমী — তরুণ, উত্তেজিত",
+    "images": {
+      "closed": "characters/bab/closed.png",
+      "open": "characters/bab/open.png",
+      "blink": "characters/bab/blink.png"
+    },
+    "face": [
+      0.477,
+      0.424
+    ]
+  },
+  "tan": {
+    "name": "তানভীর",
+    "color": [
+      130,
+      230,
+      160
+    ],
+    "voice_id": "yBrGXLW1RaXDUjUf3kQi",
+    "about": "২৩, ছাত্র — স্বাভাবিক তরুণ",
+    "images": {
+      "closed": "characters/tan/closed.png",
+      "open": "characters/tan/open.png",
+      "blink": "characters/tan/blink.png"
+    },
+    "face": [
+      0.494,
+      0.343
+    ]
+  },
+  "jol": {
+    "name": "জলিল",
+    "color": [
+      230,
+      170,
+      120
+    ],
+    "voice_id": "MNuISDUw2Kqij2hI0QHV",
+    "about": "৪৫, রিকশাচালক — মাঝবয়সী, শান্ত",
+    "images": {
+      "closed": "characters/jol/closed.png",
+      "open": "characters/jol/open.png",
+      "blink": "characters/jol/blink.png"
+    },
+    "face": [
+      0.54,
+      0.445
+    ]
+  },
+  "rah": {
+    "name": "রহিম চাচা",
+    "color": [
+      240,
+      240,
+      240
+    ],
+    "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+    "about": "৬২, গ্রামের মুরুব্বি — ধীর, উষ্ণ (লাইনের শুরুতে [elderly voice] দিন)",
+    "images": {
+      "closed": "characters/rah/closed.png",
+      "open": "characters/rah/open.png",
+      "blink": "characters/rah/blink.png"
+    },
+    "face": [
+      0.541,
+      0.34
+    ]
+  }
+}

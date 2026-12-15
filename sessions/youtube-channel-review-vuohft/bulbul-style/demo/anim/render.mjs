@@ -1,0 +1,42 @@
+// node render.mjs --stills 3,9,12            -> stills/*.png (quick check)
+// node render.mjs --fps 24 --w 1280 --h 720   -> frames/*.jpg (full video)
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('/opt/node-tools/node_modules/playwright');
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const DIR = path.dirname(fileURLToPath(import.meta.url));
+const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) => (v.startsWith('--') ? [...a, [v.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : true]] : a), []));
+const W = +(args.w || 1280), H = +(args.h || 720), FPS = +(args.fps || 24), WORKERS = +(args.workers || 4);
+const url = pathToFileURL(path.join(DIR, 'index.html')).href;
+
+const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+async function open() {
+  const page = await browser.newPage({ viewport: { width: W, height: H } });
+  page.on('pageerror', e => console.error('PAGE ERROR', e.message));
+  await page.goto(url); await page.waitForFunction(() => window.ready === true, null, { timeout: 30000 });
+  return page;
+}
+if (args.stills) {
+  fs.mkdirSync(path.join(DIR, 'stills'), { recursive: true });
+  const page = await open();
+  for (const t of String(args.stills).split(',').map(Number)) {
+    await page.evaluate(t => window.seek(t), t);
+    await page.screenshot({ path: path.join(DIR, 'stills', `t${String(t).padStart(5, '0')}.png`) });
+  }
+} else {
+  const out = path.join(DIR, 'frames'); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
+  const p0 = await open(); const dur = await p0.evaluate(() => window.DURATION); await p0.close();
+  const total = Math.ceil(dur * FPS); let done = 0;
+  await Promise.all(Array.from({ length: WORKERS }, async (_, w) => {
+    const page = await open();
+    for (let f = w; f < total; f += WORKERS) {
+      await page.evaluate(t => window.seek(t), f / FPS);
+      await page.screenshot({ path: path.join(out, `${String(f).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 92 });
+      if (++done % 200 === 0) console.log(`${done}/${total}`);
+    }
+  }));
+  console.log('frames', total);
+}
+await browser.close();

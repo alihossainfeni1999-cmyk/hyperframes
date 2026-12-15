@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Factomind 3D: brain test shot</title>
+    <!-- Three.js r187 is vendored in ../lib/three so renders never depend on the network. -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "../lib/three/three.module.js",
+          "three/addons/": "../lib/three/addons/"
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --ground-inner: #142238;
+        --ground-outer: #04060b;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground-outer);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(ellipse at 50% 46%, var(--ground-inner) 0%, var(--ground-outer) 72%);
+      }
+      #brain {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="brain-test"
+      data-no-timeline
+      data-start="0"
+      data-duration="5"
+      data-fps="30"
+      data-width="1080"
+      data-height="1920"
+    >
+      <canvas id="brain" class="clip" data-start="0" data-duration="5" data-track-index="0" width="1080" height="1920"></canvas>
+    </div>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+      import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+      // ---- Shot parameters -------------------------------------------------------------
+      const W = 1080, H = 1920, DURATION = 5;
+      const CAM_FROM = 0.6, CAM_TO = 0.5;      // metres from the brain centre: slow push-in
+      const PULSE_PERIOD = 1.25;                  // seconds per amber pulse (symbolic, not measured activity)
+      const AMBER = new THREE.Color("#ffb347");
+      const LOOK = { // used only when the GLB carries no PBR texture maps of its own
+        cortex: "#c48a80", prefrontal: "#c48a80", dmn: "#c48a80", deep: "#b06f6a",
+        striatum: "#b06f6a", amygdala: "#b86262", cerebellum: "#b98079",
+      };
+
+      const canvas = document.getElementById("brain");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H, false);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 0.78;
+      renderer.shadowMap.enabled = true;               // soft self-shadowing in the folds
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.setClearColor(0x000000, 0);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(30, W / H, 0.01, 10);
+
+      // Soft studio environment for PBR reflections (kept low so the surface detail reads).
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.environmentIntensity = 0.22;
+
+      // Soft warm key, gentle fill, and a cool rim from behind.
+      const key = new THREE.DirectionalLight("#ffe2c4", 1.25);
+      key.position.set(-0.7, 0.8, 0.45);
+      key.castShadow = true;
+      key.shadow.mapSize.set(2048, 2048);
+      key.shadow.radius = 6;
+      key.shadow.bias = -0.0004;
+      key.shadow.normalBias = 0.002;
+      Object.assign(key.shadow.camera, {left: -0.14, right: 0.14, top: 0.14, bottom: -0.14, near: 0.1, far: 2.5});
+      const fill = new THREE.HemisphereLight("#cfe0ff", "#1a1410", 0.12);
+      const rim = new THREE.DirectionalLight("#7fc8ff", 7.5);
+      rim.position.set(0.9, 0.5, -0.45);
+      const rim2 = new THREE.DirectionalLight("#5aa8ff", 3.2);
+      rim2.position.set(-0.8, -0.2, -0.7);
+      // Amber pulse light (symbolic visual effect) just above-front of the brain.
+      const amberLight = new THREE.PointLight(AMBER, 0, 0.9, 2);
+      amberLight.position.set(0.02, 0.06, 0.14);
+      scene.add(key, fill, rim, rim2, amberLight);
+
+      // Soft amber halo behind the brain (additive sprite).
+      const haloTex = (() => {
+        const c = document.createElement("canvas");
+        c.width = c.height = 256;
+        const g = c.getContext("2d");
+        const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+        gr.addColorStop(0, "rgba(255,179,71,0.9)");
+        gr.addColorStop(0.45, "rgba(255,150,50,0.25)");
+        gr.addColorStop(1, "rgba(255,140,40,0)");
+        g.fillStyle = gr;
+        g.fillRect(0, 0, 256, 256);
+        return new THREE.CanvasTexture(c);
+      })();
+      const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: haloTex, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
+      }));
+      halo.scale.set(0.42, 0.42, 1);
+      halo.position.set(0, 0.005, -0.09);
+      scene.add(halo);
+
+      const brainRoot = new THREE.Group();
+      brainRoot.rotation.set(0.08, -0.62, 0); // fixed 3/4 view; only the camera moves
+      scene.add(brainRoot);
+
+      const pulseMaterials = [];
+      let usedOwnTextures = false;
+
+      // ---- Deterministic draw: everything is a pure function of composition time ----
+      const smooth = (x) => x * x * (3 - 2 * x);
+      function draw(t) {
+        const u = Math.min(1, Math.max(0, t / DURATION));
+        const dist = CAM_FROM + (CAM_TO - CAM_FROM) * smooth(u);
+        camera.position.set(0.012 * (1 - u), 0.018 - 0.008 * u, dist);
+        camera.lookAt(0, 0.004, 0);
+        const p = Math.pow(0.5 - 0.5 * Math.cos((2 * Math.PI * t) / PULSE_PERIOD), 2); // 0..1, soft
+        amberLight.intensity = 0.05 + 0.35 * p; // gentle: never washes out the surface
+        halo.material.opacity = 0.22 + 0.38 * p;
+        for (const m of pulseMaterials) m.emissiveIntensity = 0.005 + 0.035 * p; // subtle: surface stays readable
+        renderer.render(scene, camera);
+      }
+
+      // ---- Setup: one buildReady promise (load, compile, warm-up frame, pixel readback) ----
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      const ready = (async () => {
+        const gltf = await new GLTFLoader().loadAsync("../assets/brain.glb");
+        gltf.scene.traverse((o) => {
+          if (!o.isMesh) return;
+          const m = o.material;
+          const hasMaps = !!(m && (m.map || m.normalMap || m.roughnessMap || m.metalnessMap || m.aoMap));
+          if (hasMaps) {
+            usedOwnTextures = true; // keep the model's own PBR texture set
+            o.castShadow = true;
+            o.receiveShadow = true;
+            m.envMapIntensity = 0.8;
+            m.emissive = m.emissive || new THREE.Color(0, 0, 0);
+            m.emissive.copy(AMBER);
+            m.emissiveIntensity = 0;
+            pulseMaterials.push(m);
+          } else {
+            const group = (o.name.split("__")[0] || o.parent?.name?.split("__")[0] || "cortex");
+            const mat = new THREE.MeshPhysicalMaterial({
+              color: LOOK[group] || LOOK.cortex, roughness: 0.55, metalness: 0,
+              clearcoat: 0.25, clearcoatRoughness: 0.4, sheen: 0.3, sheenColor: new THREE.Color("#ffd6d0"),
+              emissive: AMBER, emissiveIntensity: 0,
+            });
+            o.material = mat;
+            o.castShadow = true;
+            o.receiveShadow = true;
+            pulseMaterials.push(mat);
+          }
+        });
+        // centre the model and scale it to ~17 cm (anatomical size) whatever its source units are
+        const box = new THREE.Box3().setFromObject(gltf.scene);
+        const size = box.getSize(new THREE.Vector3());
+        const s = 0.17 / Math.max(size.x, size.y, size.z);
+        gltf.scene.scale.setScalar(s);
+        gltf.scene.position.copy(box.getCenter(new THREE.Vector3()).multiplyScalar(-s));
+        brainRoot.add(gltf.scene);
+        document.documentElement.dataset.brainTextures = usedOwnTextures ? "model-pbr" : "fallback-material";
+
+        await renderer.compileAsync(scene, camera);
+        draw(0); // throwaway first frame
+        const px = new Uint8Array(4);
+        const gl = renderer.getContext();
+        gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); // forces the GPU to finish setup work
+      })();
+      window.__hf.buildReady["brain"] = ready;
+
+      // Draw only inside hf-seek; queue each seek behind the previous one.
+      let chain = Promise.resolve();
+      window.addEventListener("hf-seek", (e) => {
+        const t = e.detail.time;
+        chain = chain.then(() => ready).then(() => draw(t));
+        e.detail.waitUntil(chain);
+      });
+    </script>
+  </body>
+</html>

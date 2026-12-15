@@ -1,0 +1,66 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:HS;src:url(../assets/fonts/HindSiliguri-Regular.ttf);font-weight:400}
+@font-face{font-family:HS;src:url(../assets/fonts/HindSiliguri-Bold.ttf);font-weight:700}
+body{margin:0;background:#fbf3e4;font-family:HS,sans-serif}
+</style></head><body><svg id="s" xmlns="http://www.w3.org/2000/svg" width="2400" height="2040" viewBox="0 0 2400 2040"></svg>
+<script src="engine.js"></script><script>
+const SK={a:'#d9a273',b:'#e0ab7c',c:'#c98f62'};
+const base={face:1,braid:false,long:false,blink:0,smile:.3,open:0,brow:0,bob:0,headDip:0};
+const cast=[
+ {n:'বুবু (কিশোরী, ১৪–১৫)',e:'Bubu – teen',c:{x:0,s:.84,headK:1.1,skin:SK.a,legs:SK.a,hair:'#1b1210',top:'#d6a73a',bottom:'#2f5d9b',long:true,braid:true}},
+ {n:'বুবু (বড়, ২৮)',e:'Bubu – adult',c:{x:0,s:1,headK:1,skin:SK.a,legs:SK.a,hair:'#1b1210',top:'#3f8f86',bottom:'#2f5d9b',dupatta:'#f1e6cf',long:true,braid:true,smile:.5}},
+ {n:'ভাই (ছোট, ১১)',e:'Brother – child',c:{x:0,s:.6,headK:1.28,skin:SK.b,legs:SK.b,hair:'#1b1210',top:'#d9432f',bottom:'#27457a'}},
+ {n:'ভাই (বড়, ২৬)',e:'Brother – adult',c:{x:0,s:1.02,headK:1,skin:SK.b,legs:SK.b,hair:'#1b1210',top:'#3b63b8',bottom:'#2b2b36',smile:.2}},
+ {n:'আব্বা',e:'Abba',c:{x:0,s:.97,headK:1,skin:SK.c,legs:SK.c,hair:'#8d8a86',top:'#c9d1cc',bottom:'#5b7bb5',long:true,cap:'#f4f0e6',beard:'#cfcac2',smile:.1}},
+ {n:'আম্মা',e:'Amma',c:{x:0,s:.92,headK:1,skin:SK.c,legs:SK.c,hair:'#6f6a66',top:'#8a3b4d',bottom:'#8a3b4d',dupatta:'#d9b6bd',long:true,braid:false,smile:.15}},
+ {n:'ম্যানেজার',e:'Factory manager',c:{x:0,s:1,headK:1,skin:SK.b,legs:SK.b,hair:'#222',top:'#8fb4d9',bottom:'#4a4a52',glasses:true,mustache:'#2a1b14',smile:0}},
+ {n:'শ্বশুর সাহেব',e:'Father-in-law',c:{x:0,s:1,headK:1,skin:SK.b,legs:SK.b,hair:'#9a9792',top:'#e8dcc0',bottom:'#f1ede2',long:true,glasses:true,mustache:'#8d8a86',smile:-.1}}
+];
+const COLS=4,CW=560,CH=560,X0=80,Y0=170;
+let o=`<rect width="2400" height="2040" fill="#fbf3e4"/>`;
+o+=`<rect x="520" y="34" width="1360" height="100" rx="50" fill="#f6dfae" stroke="#2b1a12" stroke-width="5"/><text x="1200" y="102" font-size="56" font-weight="700" text-anchor="middle" fill="#2b1a12">বুবুর বেতনের খাম – চরিত্র শিট</text>`;
+cast.forEach((k,i)=>{
+ const col=i%COLS,row=Math.floor(i/COLS);const x=X0+col*(CW+20)+ (2400-2*X0-COLS*CW-(COLS-1)*20)/2,y=Y0+row*(CH+80);
+ o+=`<rect x="${x}" y="${y}" width="${CW}" height="${CH+40}" rx="26" fill="#fffaf0" stroke="#2b1a12" stroke-width="4"/>`;
+ o+=`<rect x="${x+120}" y="${y+14}" width="${CW-240}" height="58" rx="29" fill="#f6dfae"/><text x="${x+CW/2}" y="${y+56}" font-size="34" font-weight="700" text-anchor="middle" fill="#2b1a12">${k.n}</text>`;
+ const c=Object.assign({},base,k.c);const hy0=0;
+ // draw at local origin scaled so tallest fits: shift so floor sits near card bottom
+ const sc=0.74;
+ const g=character(Object.assign(c,{x:0,eye:[120,(880-250*c.s-190*c.s)-28*c.s-74*c.s*(c.headK||1)],handL:[-66*c.s,(880-250*c.s-190*c.s)+14*c.s+212*c.s],handR:[66*c.s,(880-250*c.s-190*c.s)+14*c.s+212*c.s]}));
+ o+=`<g transform="translate(${x+CW/2},${y+CH-20-(880*sc)}) scale(${sc})">${g}</g>`;
+ o+=`<text x="${x+CW/2}" y="${y+CH+22}" font-size="26" text-anchor="middle" fill="#6a4a38">${k.e}</text>`;
+});
+// bottom row: expressions
+const exprs=[['স্বাভাবিক',{smile:.2,open:0,brow:0}],['হাসি',{smile:1,open:0,brow:1}],['কষ্ট',{smile:-1,open:0,brow:-1,sad:1}],['অবাক',{smile:0,open:.8,brow:2}]];
+const by=Y0+2*(CH+80)+10;
+function exprBlock(bx,title,k){
+ o+=`<rect x="${bx}" y="${by}" width="1100" height="300" rx="26" fill="#fde9e3" stroke="#2b1a12" stroke-width="4"/><text x="${bx+550}" y="${by+46}" font-size="32" font-weight="700" text-anchor="middle" fill="#2b1a12">${title}</text>`;
+ exprs.forEach((e,i)=>{
+  const c=Object.assign({},base,k.c,e[1]);const s=c.s;const shY=880-250*s-190*s;const hy=shY-28*s-74*s*(c.headK||1);
+  c.eye=[200,hy];c.handL=[-66*s,(shY)+14*s+212*s];c.handR=[66*s,(shY)+14*s+212*s];
+  const ch=character(Object.assign(c,{x:0}));
+  const R=74*s*(c.headK||1)*1.6;
+  o+=`<svg x="${bx+30+i*265}" y="${by+62}" width="220" height="190" viewBox="${-R} ${hy-R*0.95} ${2*R} ${2*R*0.86}" overflow="hidden">${ch}</svg><text x="${bx+30+i*265+110}" y="${by+282}" font-size="26" text-anchor="middle" fill="#2b1a12">${e[0]}</text>`;
+ });
+}
+exprBlock(80,'বুবু – অভিব্যক্তি',cast[1]);
+exprBlock(1220,'ভাই (বড়) – অভিব্যক্তি',cast[3]);
+// props row
+const py=by+330;
+o+=`<rect x="80" y="${py}" width="2240" height="250" rx="26" fill="#eef3e8" stroke="#2b1a12" stroke-width="4"/><text x="1200" y="${py+44}" font-size="32" font-weight="700" text-anchor="middle" fill="#2b1a12">দরকারি জিনিস (প্রতি দৃশ্যে একই ডিজাইন)</text>`;
+const ST='stroke="#2b1a12" stroke-width="5" stroke-linejoin="round"';
+const props=[
+ ['স্কুলব্যাগ',x=>`<g transform="translate(${x},${py+80})"><rect x="-55" y="20" width="110" height="95" rx="14" fill="#2f5d9b" ${ST}/><rect x="-40" y="62" width="80" height="40" rx="8" fill="#244a7e" ${ST}/><path d="M-30,20 Q0,-30 30,20" fill="none" ${ST}/></g>`],
+ ['শিক্ষক হমু খাতা',x=>`<g transform="translate(${x},${py+80})"><rect x="-50" y="8" width="100" height="116" rx="6" fill="#b3402f" ${ST}/><rect x="-40" y="22" width="80" height="48" fill="#fbf8ef" ${ST}/><text x="0" y="52" font-size="13" text-anchor="middle" fill="#2b1a12">আমি শিক্ষক হমু</text></g>`],
+ ['সাদা খাম',x=>`<g transform="translate(${x},${py+110})"><rect x="-62" y="0" width="124" height="80" rx="4" fill="#fbf8ef" ${ST}/><path d="M-62,0 L0,42 L62,0" fill="#efe9d8" ${ST}/></g>`],
+ ['টাকার নোট',x=>`<g transform="translate(${x},${py+130})"><rect x="-55" y="-8" width="100" height="46" rx="4" fill="#c8b6d6" ${ST} transform="rotate(4)"/><rect x="-60" y="-14" width="100" height="46" rx="4" fill="#9ec2a2" ${ST}/><circle cx="-10" cy="9" r="11" fill="none" ${ST}/></g>`],
+ ['বিয়ার কার্ড',x=>`<g transform="translate(${x},${py+80})"><rect x="-58" y="6" width="116" height="124" rx="6" fill="#a8342f" ${ST}/><rect x="-48" y="16" width="96" height="104" rx="4" fill="none" stroke="#e6c15a" stroke-width="4"/><text x="0" y="66" font-size="21" font-weight="700" text-anchor="middle" fill="#f4dd8a">শুভ বিবাহ</text><circle cx="0" cy="94" r="9" fill="#e6c15a"/></g>`],
+ ['ঘড়ি',x=>`<g transform="translate(${x},${py+130})"><rect x="-14" y="-40" width="28" height="30" fill="#6a3f23" ${ST}/><rect x="-14" y="46" width="28" height="30" fill="#6a3f23" ${ST}/><circle cx="0" cy="18" r="40" fill="#f3efe2" ${ST}/><line x1="0" y1="18" x2="0" y2="-6" stroke="#2b1a12" stroke-width="5"/><line x1="0" y1="18" x2="16" y2="26" stroke="#2b1a12" stroke-width="5"/></g>`],
+ ['মিষ্টির প্যাকেট',x=>`<g transform="translate(${x},${py+110})"><rect x="-58" y="0" width="116" height="84" rx="8" fill="#e7c98e" ${ST}/><path d="M-58,30 H58" stroke="#2b1a12" stroke-width="5"/><path d="M0,0 V84" stroke="#b3402f" stroke-width="8"/></g>`]
+];
+props.forEach((p,i)=>{const x=250+i*300;o+=p[1](x);o+=`<text x="${x}" y="${py+230}" font-size="26" text-anchor="middle" fill="#2b1a12">${p[0]}</text>`;});
+// palette
+const pal=[['#f6dfae'],[SK.a],[SK.b],[SK.c],['#1b1210'],['#3f8f86'],['#d9432f'],['#3b63b8'],['#d6a73a'],['#8a3b4d']];
+pal.forEach((p,i)=>{o+=`<rect x="${100+i*70}" y="${py+262-40}" width="0" height="0"/>`});
+document.getElementById('s').innerHTML=o;
+</script></body></html>

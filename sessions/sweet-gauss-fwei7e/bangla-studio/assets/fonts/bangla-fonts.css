@@ -1,0 +1,8 @@
+/* HyperFrames / Remotion / HTML-এ বাংলা ফন্ট ব্যবহারের জন্য: <link rel="stylesheet" href="bangla-fonts.css"> */
+@font-face { font-family: "Hind Siliguri"; font-weight: 400; src: url(hind-siliguri-bengali-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Hind Siliguri"; font-weight: 700; src: url(hind-siliguri-bengali-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Anek Bangla"; font-weight: 400; src: url(anek-bangla-bengali-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Anek Bangla"; font-weight: 700; src: url(anek-bangla-bengali-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Noto Sans Bengali"; font-weight: 400; src: url(noto-sans-bengali-bengali-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Noto Sans Bengali"; font-weight: 700; src: url(noto-sans-bengali-bengali-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Tiro Bangla"; font-weight: 400; src: url(tiro-bangla-bengali-400-normal.woff2) format("woff2"); }

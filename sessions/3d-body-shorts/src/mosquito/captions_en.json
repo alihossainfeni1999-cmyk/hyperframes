@@ -1,0 +1,610 @@
+[
+ {
+  "text": "Why",
+  "startMs": 340,
+  "endMs": 533,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "do",
+  "startMs": 533,
+  "endMs": 687,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "mosquitoes",
+  "startMs": 687,
+  "endMs": 1150,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "bite",
+  "startMs": 1150,
+  "endMs": 1382,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "you,",
+  "startMs": 1382,
+  "endMs": 1729,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "but",
+  "startMs": 1729,
+  "endMs": 1922,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "ignore",
+  "startMs": 1922,
+  "endMs": 2231,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "your",
+  "startMs": 2231,
+  "endMs": 2463,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "friend?",
+  "startMs": 2463,
+  "endMs": 2926,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "First,",
+  "startMs": 4790,
+  "endMs": 5268,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "they",
+  "startMs": 5268,
+  "endMs": 5529,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "follow",
+  "startMs": 5529,
+  "endMs": 5877,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "the",
+  "startMs": 5877,
+  "endMs": 6094,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "carbon",
+  "startMs": 6094,
+  "endMs": 6442,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "dioxide",
+  "startMs": 6442,
+  "endMs": 6833,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "you",
+  "startMs": 6833,
+  "endMs": 7050,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "breathe",
+  "startMs": 7050,
+  "endMs": 7441,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "out,",
+  "startMs": 7441,
+  "endMs": 7832,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "from",
+  "startMs": 7832,
+  "endMs": 8093,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "meters",
+  "startMs": 8093,
+  "endMs": 8441,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "away.",
+  "startMs": 8441,
+  "endMs": 8876,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "Up",
+  "startMs": 9790,
+  "endMs": 9929,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "close,",
+  "startMs": 9929,
+  "endMs": 10310,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "they",
+  "startMs": 10310,
+  "endMs": 10518,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "sense",
+  "startMs": 10518,
+  "endMs": 10760,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "your",
+  "startMs": 10760,
+  "endMs": 10968,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "body",
+  "startMs": 10968,
+  "endMs": 11176,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "heat",
+  "startMs": 11176,
+  "endMs": 11384,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "and",
+  "startMs": 11384,
+  "endMs": 11557,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "skin",
+  "startMs": 11557,
+  "endMs": 11765,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "odor.",
+  "startMs": 11765,
+  "endMs": 12111,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "A",
+  "startMs": 13590,
+  "endMs": 13782,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "2022",
+  "startMs": 13782,
+  "endMs": 14167,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "study",
+  "startMs": 14167,
+  "endMs": 14617,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "found",
+  "startMs": 14617,
+  "endMs": 15066,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "mosquito",
+  "startMs": 15066,
+  "endMs": 15707,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "magnets",
+  "startMs": 15707,
+  "endMs": 16285,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "had",
+  "startMs": 16285,
+  "endMs": 16606,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "more",
+  "startMs": 16606,
+  "endMs": 16990,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "skin",
+  "startMs": 16990,
+  "endMs": 17375,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "carboxylic",
+  "startMs": 17375,
+  "endMs": 18145,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "acids.",
+  "startMs": 18145,
+  "endMs": 18851,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "These",
+  "startMs": 19590,
+  "endMs": 19916,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "acids",
+  "startMs": 19916,
+  "endMs": 20242,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "come",
+  "startMs": 20242,
+  "endMs": 20522,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "from",
+  "startMs": 20522,
+  "endMs": 20801,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "skin",
+  "startMs": 20801,
+  "endMs": 21081,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "oils,",
+  "startMs": 21081,
+  "endMs": 21546,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "likely",
+  "startMs": 21546,
+  "endMs": 21919,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "shaped",
+  "startMs": 21919,
+  "endMs": 22292,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "by",
+  "startMs": 22292,
+  "endMs": 22478,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "your",
+  "startMs": 22478,
+  "endMs": 22757,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "skin",
+  "startMs": 22757,
+  "endMs": 23037,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "bacteria.",
+  "startMs": 23037,
+  "endMs": 23689,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "Magnets",
+  "startMs": 24590,
+  "endMs": 25000,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "stayed",
+  "startMs": 25000,
+  "endMs": 25364,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "magnets",
+  "startMs": 25364,
+  "endMs": 25773,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "for",
+  "startMs": 25773,
+  "endMs": 26001,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "months.",
+  "startMs": 26001,
+  "endMs": 26547,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "Blood",
+  "startMs": 26547,
+  "endMs": 26866,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "type?",
+  "startMs": 26866,
+  "endMs": 27321,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "The",
+  "startMs": 27321,
+  "endMs": 27548,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "evidence",
+  "startMs": 27548,
+  "endMs": 28003,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "is",
+  "startMs": 28003,
+  "endMs": 28185,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "mixed.",
+  "startMs": 28185,
+  "endMs": 28686,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "So",
+  "startMs": 29590,
+  "endMs": 29750,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "if",
+  "startMs": 29750,
+  "endMs": 29909,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "you",
+  "startMs": 29909,
+  "endMs": 30109,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "always",
+  "startMs": 30109,
+  "endMs": 30428,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "get",
+  "startMs": 30428,
+  "endMs": 30628,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "bitten,",
+  "startMs": 30628,
+  "endMs": 31106,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "blame",
+  "startMs": 31106,
+  "endMs": 31386,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "your",
+  "startMs": 31386,
+  "endMs": 31625,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "unique",
+  "startMs": 31625,
+  "endMs": 31944,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "skin",
+  "startMs": 31944,
+  "endMs": 32184,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "scent.",
+  "startMs": 32184,
+  "endMs": 32623,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ }
+]

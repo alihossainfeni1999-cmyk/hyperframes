@@ -1,0 +1,12 @@
+import { SceneFn } from '../scenes/u';
+import { S1 } from './k1';
+import { S2 } from './k2';
+import { S3 } from './k3';
+import { S4 } from './k4';
+import { S5 } from './k5';
+import { S6 } from './k6';
+import { S7 } from './k7';
+import { S8 } from './k8';
+import { S9 } from './k9';
+import { S10 } from './k10';
+export const FNS: Record<number, SceneFn> = { 1: S1, 2: S2, 3: S3, 4: S4, 5: S5, 6: S6, 7: S7, 8: S8, 9: S9, 10: S10 };

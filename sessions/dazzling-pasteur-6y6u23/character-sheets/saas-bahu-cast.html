@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>শাশুড়ি-বউমা চরিত্র শিট</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a production bible page for a Bengali family-drama channel
+   IDEA the casting lineup wall: actors in full costume against a height chart, then the wardrobe continuity cards
+   PICTURE the five characters drawn in costume, standing on a red-oxide floor before a shutter-green wall
+   COLOUR shutter green #2f6f62 wall, red-oxide floor #8e3424, alta red #c8102e accent, white ground
+   TYPE Galada display + Hind Siliguri text
+   LAYOUT title over a full-width lineup; cards two-up on a laptop, stacked on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111513);--ink:light-dark(#1b1a18,#ecebe6);--soft:light-dark(#5d5a55,#a9a69f);--line:light-dark(#e4e1db,#2b302d);--card:light-dark(#ffffff,#181d1a);--code:light-dark(#f5f6f4,#0c0f0d);--alta:#c8102e;--green:#2f6f62}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Galada,"Hind Siliguri",serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:6px}
+h3{font-size:32px}
+.lede{color:var(--soft);max-width:62ch;margin:8px 0 0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
+.style{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.stage{background:var(--green);color:#fff;padding-top:8px}
+.stage svg{display:block;width:100%;height:auto;max-width:1240px;margin:0 auto}
+.names{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:1240px;margin:0 auto;background:#8e3424;text-align:center;padding:4px 0 14px}
+.names b{display:block;font-weight:700;font-size:clamp(13px,1.8vw,18px)}
+.names span{font-size:clamp(12px,1.4vw,14px);opacity:.85}
+.floorband{background:#8e3424;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 20px;padding:20px}
+.card .who{grid-column:2}
+.card .por{grid-row:1 / span 2;background:color-mix(in srgb,var(--c) 14%,var(--bg));border-radius:10px;display:flex;align-items:end;justify-content:center;padding-top:8px}
+.card .por svg{width:100%;height:250px}
+.role{color:var(--soft);font-size:15px}
+.nature{margin:8px 0 0}
+dl{grid-column:1 / -1;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+dt{font-weight:700;white-space:nowrap}
+dd{margin:0}
+.sw{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sw span{display:inline-flex;align-items:center;gap:6px;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 4px}
+.sw i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+.lock{grid-column:1 / -1;margin-top:14px}
+.lockhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;font-weight:700}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+button{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--alta);background:transparent;color:var(--alta);cursor:pointer;white-space:nowrap}
+button:hover{background:var(--alta);color:#fff}
+button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.prompts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:16px}
+.tips{margin:20px 0 0;padding-left:1.2em;max-width:75ch}
+.tips li{margin-bottom:6px}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+@media(max-width:960px){.grid,.prompts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.card{grid-template-columns:minmax(0,1fr)}.card .who{grid-column:1}.card .por{grid-row:auto}.card .por svg{height:220px}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1>চরিত্রের রেফারেন্স শিট</h1>
+    <p class="lede">শাশুড়ি-বউমা সিরিজের পাঁচটি চরিত্র। প্রতিটি সিনে পোশাক, চুল, গয়না আর রং ঠিক এমনই থাকবে। প্রম্পট লেখার সময় নিচের Character Lock লাইনটা হুবহু কপি করে বসান।</p>
+  </div>
+  <span class="style">স্টাইল: 2D semi-realistic Indian cartoon animation</span>
+</div></header>
+
+<section class="stage" aria-label="পাঁচ চরিত্রের লাইনআপ"><svg id="lineup" viewBox="0 0 1000 590" role="img" aria-label="মালতী দেবী, রিয়া, অয়ন, কমলা পিসি ও মিনু বৌদি পাশাপাশি দাঁড়িয়ে"></svg></section>
+<div class="floorband"><div class="names" id="names"></div></div>
+
+<section class="band"><div class="wrap">
+  <h2>চরিত্র অনুযায়ী বিবরণ</h2>
+  <p class="lede">প্রতিটি কার্ডের ছবিটা শুধু রং আর পোশাক মনে রাখার জন্য আঁকা নকশা। আসল অ্যানিমেশনের চেহারা ঠিক করবে ইংরেজি প্রম্পট।</p>
+  <div class="grid" id="cards" style="margin-top:20px"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>রেফারেন্স ছবি বানানোর প্রম্পট</h2>
+  <p class="lede">Gemini, Bing Image Creator বা Leonardo.ai-এর মতো কোনো ইমেজ টুলে এগুলো দিন। প্রথম প্রম্পটে <b>[CHARACTER LOCK]</b>-এর জায়গায় ওপরের কোনো একটা চরিত্রের লাইন বসান।</p>
+  <div class="prompts">
+    <div class="lock"><div class="lockhead">প্রতিটি চরিত্রের আলাদা শিট <button data-copy="p1">কপি</button></div><pre id="p1">2D semi-realistic Indian cartoon animation character reference sheet. [CHARACTER LOCK].
+Full-body turnaround: front view, three-quarter view, side view and back view, standing in a neutral pose,
+plus a row of 4 facial expressions (happy, angry, shocked, crying).
+Plain light-grey background, even soft studio lighting, clean line art, consistent colours, no text.</pre></div>
+    <div class="lock"><div class="lockhead">সবাই একসঙ্গে (গ্রুপ লাইনআপ) <button data-copy="p2">কপি</button></div><pre id="p2">2D semi-realistic Indian cartoon animation cast lineup, five characters standing side by side in full body, front view, plain light-grey background, even lighting, consistent proportions, no text:
+(1) Malati Devi, 60, off-white cotton saree with thin maroon border, grey bun, round gold glasses, keys at waist;
+(2) Riya, 26, pastel peach kurti, white palazzo, yellow dupatta, open shoulder-length hair, holding a smartphone;
+(3) Ayan, 30, light blue office shirt with rolled sleeves, grey trousers, black glasses, trimmed beard;
+(4) Kamala Pishi, 55, magenta silk saree with gold zari border, heavy gold jewellery;
+(5) Minu Boudi, 40, green-yellow printed cotton saree, single braid, nose stud.</pre></div>
+  </div>
+  <ul class="tips">
+    <li>রেফারেন্স ছবি তৈরি হলে প্রতিটি সিন বানানোর সময় সেটা reference image হিসেবে দিন। তাহলে চেহারা সবচেয়ে বেশি এক থাকে।</li>
+    <li>বিয়েবাড়ি বা অন্য দিনের দৃশ্যে পোশাক বদলাতে চাইলে নতুন পোশাকের জন্য আলাদা Character Lock বানান, তারপর সেটাই ব্যবহার করে যান।</li>
+    <li>সিন প্রম্পটে টাকা দেখাতে হলে নোটের বান্ডিল নয়, পাসবই বা খাম দেখান। অসুস্থতার দৃশ্যে হাসপাতালের করিডোর বা প্রেসক্রিপশন দেখান।</li>
+  </ul>
+  <p class="note">চরিত্রের নাম ও বিবরণ একটা সাধারণ কাস্টের নমুনা। গল্পের টপিক ঠিক হলে এগুলো বদলানো যাবে।</p>
+</div></section>
+
+<script>
+{
+const C=[
+{id:'malati',name:'মালতী দেবী',role:'শাশুড়ি, বয়স ~৬০',
+ nature:'কড়া, কিপটে, পুরোনো ধ্যানধারণার মানুষ। কম কথা বলেন, কিন্তু যা বলেন ধারালো। ভেতরে খুব নরম মনের।',
+ rows:[['চেহারা','ফর্সা-শ্যামলা রং, গোল মুখ, সামান্য ভারী গড়ন, সোনালি ফ্রেমের গোল চশমা'],['চুল','পাকা চুলের টাইট খোঁপা, সিঁথিতে হালকা সিঁদুর'],['পোশাক','অফ-হোয়াইট সুতির শাড়ি, সরু মেরুন পাড়, সাদা ব্লাউজ'],['গয়না','ছোট লাল টিপ, শাঁখা-পলা, একটা সরু সোনার চুড়ি, কোমরে চাবির গোছা'],['হাবভাব','ভুরু কোঁচকানো, হাত কোমরে, চাবির গোছায় হাত']],
+ sw:[['#f4f0e6','অফ-হোয়াইট'],['#7a1f2b','মেরুন'],['#c9a227','সোনালি']],
+ lock:'Malati Devi, a 60-year-old Bengali mother-in-law, wheat-brown skin, round face, slightly plump build, round gold-rimmed glasses, grey hair in a tight low bun with a thin line of sindoor in the parting, small red bindi, wearing an off-white cotton saree with a thin maroon border and a white blouse, white shankha and red pola bangles with one thin gold bangle, a bunch of keys tucked at her waist',
+ f:{skin:'#c98d63',w:1.1,h:.95,outfit:'saree',sa:'#f4f0e6',bd:'#7a1f2b',bw:9,bl:'#ffffff',sleeve:'#ffffff',hair:'bun',hc:'#bdb9b2',glasses:'round',bindi:3,sindoor:1,mouth:-2,bangles:['#ffffff','#c8102e','#d4a72c'],keys:1,stud:1}},
+{id:'riya',name:'রিয়া',role:'বউমা, বয়স ~২৬',
+ nature:'প্রাণবন্ত, হাসিখুশি, আধুনিক, একটু খরুচে। অনলাইনে কেনাকাটা পছন্দ করে। মন পরিষ্কার, সহজে রাগে না।',
+ rows:[['চেহারা','উজ্জ্বল শ্যামলা রং, বড় উজ্জ্বল চোখ, ছিপছিপে গড়ন, মুখে সবসময় হাসি'],['চুল','কাঁধের নিচ পর্যন্ত খোলা কালো চুল, একপাশে সরানো'],['পোশাক','প্যাস্টেল পিচ কুর্তি, সাদা পালাজো, হালকা হলুদ ওড়না'],['গয়না','সরু সিঁদুর, ছোট লাল টিপ, সোনার ছোট কানের দুল, শাঁখা-পলা, স্মার্টওয়াচ'],['হাবভাব','হাতে মোবাইল, অবাক হয়ে চোখ বড় করা, ঠোঁট টিপে হাসি']],
+ sw:[['#f7b99a','পিচ'],['#f4d35e','হলুদ'],['#ffffff','সাদা']],
+ lock:'Riya, a 26-year-old Bengali daughter-in-law, warm medium-brown skin, big bright expressive eyes, slim build, cheerful face, shoulder-length open black hair swept to one side, thin sindoor in the parting, small red bindi, small gold stud earrings, wearing a pastel peach kurti with white palazzo pants and a light yellow dupatta, shankha-pola bangles on one wrist and a smartwatch on the other, often holding a smartphone',
+ f:{skin:'#b97a52',w:.92,h:.97,outfit:'kurti',top:'#f7b99a',pants:'#ffffff',dup:'#f4d35e',sleeve:'#f7b99a',hair:'open',hc:'#1b1512',bindi:3,sindoor:1,mouth:4,eye:1.25,bangles:['#ffffff','#c8102e'],watch:1,phone:1,stud:1}},
+{id:'ayan',name:'অয়ন',role:'ছেলে ও স্বামী, বয়স ~৩০',
+ nature:'শান্ত, ভদ্র, ঝামেলা এড়িয়ে চলে। মা আর বউয়ের মাঝে আটকে থাকে, একটু মজারও।',
+ rows:[['চেহারা','শ্যামলা রং, ছোট করে ছাঁটা দাড়ি, মাঝারি গড়ন, কালো আয়তাকার চশমা'],['চুল','ছোট, পরিপাটি, পাশে সিঁথি'],['পোশাক','হালকা নীল ফর্মাল শার্ট (হাতা গোটানো), গাঢ় ধূসর প্যান্ট, কালো বেল্ট'],['অনুষঙ্গ','কাঁধে অফিস ব্যাগ, হাতে ঘড়ি'],['হাবভাব','মাথা চুলকানো, দুই হাত তুলে মিটমাট করার ভঙ্গি']],
+ sw:[['#a9c9ea','হালকা নীল'],['#4a4e55','গাঢ় ধূসর'],['#111111','কালো']],
+ lock:'Ayan, a 30-year-old Bengali man, medium-brown skin, neatly trimmed short beard, average build, black rectangular glasses, short neat side-parted hair, wearing a light blue formal office shirt with rolled-up sleeves, dark grey trousers and a black belt, wristwatch, office bag on one shoulder',
+ f:{skin:'#a96f4b',w:1,h:1.05,outfit:'shirt',top:'#a9c9ea',pants:'#4a4e55',sleeve:'#a9c9ea',hair:'short',hc:'#1b1512',glasses:'rect',beard:1,mouth:1,watch:1,bag:1}},
+{id:'kamala',name:'কমলা পিসি',role:'দাম্ভিক পিসি, বয়স ~৫৫',
+ nature:'দেখনদারি করেন, খোঁচা দিয়ে কথা বলেন, দুই পক্ষের মধ্যে ঝগড়া বাধান।',
+ rows:[['চেহারা','ফর্সা রং, ভারী গড়ন, গাঢ় লাল লিপস্টিক, থুতনি একটু উঁচু'],['চুল','কালো রং করা চুলে বড় খোঁপা, খোঁপায় সোনার কাঁটা'],['পোশাক','গাঢ় ম্যাজেন্টা সিল্কের শাড়ি, চওড়া সোনালি জরির পাড়'],['গয়না','মোটা সোনার হার, ঝুমকো দুল, দুই হাতে অনেক সোনার চুড়ি, বড় লাল টিপ'],['হাবভাব','নাক উঁচু করে তাকানো, গয়না নাড়িয়ে দেখানো']],
+ sw:[['#b0126e','ম্যাজেন্টা'],['#d4a72c','সোনালি জরি'],['#9e1b2a','লাল লিপস্টিক']],
+ lock:'Kamala Pishi, a 55-year-old showy Bengali aunt, fair skin, heavy build, dark red lipstick, chin slightly raised, dyed black hair in a big bun with a gold hairpin, large red bindi, wearing a deep magenta silk saree with a wide gold zari border, heavy gold necklace, jhumka earrings, many gold bangles on both wrists',
+ f:{skin:'#e0b08c',w:1.22,h:.96,outfit:'saree',sa:'#b0126e',bd:'#d4a72c',bw:18,bl:'#b0126e',sleeve:'#b0126e',hair:'bigbun',hc:'#121010',bindi:4.5,sindoor:1,lips:'#9e1b2a',mouth:-1,necklace:1,jhumka:1,bangles:['#d4a72c','#d4a72c','#e6c15a','#d4a72c'],both:1}},
+{id:'minu',name:'মিনু বৌদি',role:'কৌতূহলী প্রতিবেশী, বয়স ~৪০',
+ nature:'সব খবর রাখেন, জানালা দিয়ে উঁকি দেন, কথা ছড়িয়ে বেড়ান। মজার চরিত্র।',
+ rows:[['চেহারা','শ্যামলা রং, গোলগাল মুখ, পান খাওয়া লাল ঠোঁট'],['চুল','বিনুনি করে কাঁধের সামনে রাখা'],['পোশাক','সবুজ-হলুদ ছাপা সুতির শাড়ি, আঁচল কোমরে গোঁজা'],['গয়না','মাঝারি লাল টিপ, শাঁখা-পলা, নাকে ছোট নাকফুল'],['হাবভাব','গলা নামিয়ে ফিসফিস, চোখ সরু করে সন্দেহ']],
+ sw:[['#3f8f4a','সবুজ'],['#f2c94c','হলুদ ছাপ'],['#a2283a','পানের লাল']],
+ lock:'Minu Boudi, a 40-year-old nosy Bengali neighbour, dusky skin, round chubby face, lips red from chewing paan, single braid over her shoulder, small nose stud, medium red bindi, shankha-pola bangles, wearing a green and yellow printed cotton saree with the pallu tucked at the waist',
+ f:{skin:'#9a6141',w:1.04,h:.95,outfit:'saree',sa:'url(#pr)',bd:'#f2c94c',bw:9,bl:'#3f8f4a',sleeve:'#3f8f4a',hair:'braid',hc:'#1b1512',bindi:3.6,sindoor:1,lips:'#a2283a',mouth:3,nose:1,bangles:['#ffffff','#c8102e']}}
+];
+
+const defs='<defs><pattern id="pr" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#3f8f4a"/><circle cx="4" cy="4" r="2.2" fill="#f2c94c"/><circle cx="11" cy="11" r="1.6" fill="#f2c94c"/></pattern></defs>';
+
+function fig(c){
+  const w=c.w,X=n=>(n*w).toFixed(1),g=[];
+  const sh='rgba(0,0,0,.14)';
+  g.push(`<ellipse cx="0" cy="0" rx="${58*w}" ry="8" fill="rgba(0,0,0,.28)"/>`);
+  if(c.hair==='open')g.push(`<path d="M-33,-405 Q-46,-340 -40,-300 L40,-300 Q46,-340 33,-405 Z" fill="${c.hc}"/>`);
+  if(c.hair==='bun')g.push(`<circle cx="27" cy="-398" r="13" fill="${c.hc}"/>`);
+  if(c.hair==='bigbun')g.push(`<circle cx="22" cy="-447" r="22" fill="${c.hc}"/><line x1="8" y1="-462" x2="42" y2="-440" stroke="#d4a72c" stroke-width="3" stroke-linecap="round"/>`);
+  if(c.outfit==='saree'){
+    g.push(`<path d="M${X(-30)},-252 L${X(30)},-252 L${X(47)},-8 Q0,0 ${X(-47)},-8 Z" fill="${c.sa}"/>`);
+    for(let i=-2;i<=2;i++)g.push(`<line x1="${X(i*8)}" y1="-190" x2="${X(i*13)}" y2="-12" stroke="${sh}" stroke-width="2"/>`);
+    g.push(`<path d="M${X(-47)},-8 Q0,0 ${X(47)},-8 L${X(46)},${-8-c.bw} Q0,${-c.bw} ${X(-46)},${-8-c.bw} Z" fill="${c.bd}"/>`);
+    g.push(`<ellipse cx="-12" cy="-3" rx="9" ry="4" fill="${c.skin}"/><ellipse cx="12" cy="-3" rx="9" ry="4" fill="${c.skin}"/>`);
+    g.push(`<path d="M${X(-30)},-338 L${X(30)},-338 L${X(29)},-264 L${X(-29)},-264 Z" fill="${c.bl}"/><rect x="${X(-29)}" y="-264" width="${58*w}" height="14" fill="${c.skin}"/>`);
+    g.push(`<path d="M${X(-33)},-340 L${X(-8)},-341 L${X(33)},-270 L${X(33)},-238 L${X(16)},-238 Z" fill="${c.sa}" stroke="${c.bd}" stroke-width="${Math.max(3,c.bw/3)}" stroke-linejoin="round"/>`);
+  }else if(c.outfit==='kurti'){
+    g.push(`<path d="M${X(-26)},-252 L${X(26)},-252 L${X(38)},-6 L4,-6 L0,-120 L-4,-6 L${X(-38)},-6 Z" fill="${c.pants}" stroke="rgba(0,0,0,.12)"/>`);
+    g.push(`<ellipse cx="-14" cy="-3" rx="9" ry="4" fill="${c.skin}"/><ellipse cx="14" cy="-3" rx="9" ry="4" fill="${c.skin}"/>`);
+    g.push(`<path d="M${X(-30)},-338 L${X(30)},-338 L${X(33)},-255 L${X(43)},-150 L${X(-43)},-150 L${X(-33)},-255 Z" fill="${c.top}"/><path d="M-9,-338 L0,-318 L9,-338 Z" fill="${c.skin}"/>`);
+    g.push(`<path d="M${X(-43)},-158 L${X(43)},-158 L${X(43)},-150 L${X(-43)},-150 Z" fill="#e88f6c"/>`);
+  }else{
+    g.push(`<path d="M${X(-28)},-262 L${X(28)},-262 L${X(27)},-12 L4,-12 L2,-200 L-2,-200 L-4,-12 L${X(-27)},-12 Z" fill="${c.pants}"/>`);
+    g.push(`<rect x="${X(-29)}" y="-14" width="${25*w}" height="12" rx="5" fill="#111"/><rect x="${X(4)}" y="-14" width="${25*w}" height="12" rx="5" fill="#111"/>`);
+    g.push(`<path d="M${X(-32)},-340 L${X(32)},-340 L${X(30)},-258 L${X(-30)},-258 Z" fill="${c.top}"/><rect x="${X(-30)}" y="-266" width="${60*w}" height="8" fill="#111"/>`);
+    g.push(`<line x1="0" y1="-334" x2="0" y2="-268" stroke="${sh}" stroke-width="2"/>`+[-320,-300,-280].map(y=>`<circle cx="0" cy="${y}" r="1.6" fill="#fff"/>`).join(''));
+    g.push(`<path d="M-12,-342 L0,-326 L-3,-342 Z M12,-342 L0,-326 L3,-342 Z" fill="#cfe1f4"/>`);
+  }
+  const sl={saree:20,kurti:58,shirt:44}[c.outfit];
+  for(const s of [-1,1]){
+    const ax=s>0?(30*w):(-30*w-14),hx=s*(30*w+7);
+    g.push(`<rect x="${ax.toFixed(1)}" y="-336" width="14" height="86" rx="7" fill="${c.skin}"/><rect x="${ax.toFixed(1)}" y="-336" width="14" height="${sl}" rx="6" fill="${c.sleeve}"/>`);
+    if(c.outfit==='shirt')g.push(`<rect x="${ax.toFixed(1)}" y="${-336+sl-6}" width="14" height="7" rx="3" fill="#8fb3d9"/>`);
+    g.push(`<circle cx="${hx.toFixed(1)}" cy="-246" r="8" fill="${c.skin}"/>`);
+    if(c.bangles&&(s<0||c.both))c.bangles.forEach((b,i)=>g.push(`<rect x="${(hx-8).toFixed(1)}" y="${-262+i*3.4}" width="16" height="3" rx="1.5" fill="${b}" stroke="rgba(0,0,0,.15)" stroke-width=".5"/>`));
+    if(c.watch&&s>0&&!c.phone||c.watch&&s>0&&c.outfit!=='kurti')g.push(`<rect x="${(hx-8).toFixed(1)}" y="-262" width="16" height="6" rx="2" fill="#222"/>`);
+    if(c.watch&&c.outfit==='kurti'&&s<0)g.push(`<rect x="${(hx-8).toFixed(1)}" y="-252" width="16" height="6" rx="2" fill="#222"/>`);
+  }
+  if(c.dup||c.outfit==='kurti'){
+    g.push(`<path d="M${X(-34)},-342 L${X(-18)},-340 L${X(-22)},-195 L${X(-36)},-200 Z" fill="${c.dup}" opacity=".95"/><path d="M${X(34)},-342 L${X(18)},-340 L${X(22)},-195 L${X(36)},-200 Z" fill="${c.dup}" opacity=".95"/>`);
+  }
+  if(c.keys)g.push(`<g fill="none" stroke="#c9a227" stroke-width="2"><circle cx="${X(22)}" cy="-247" r="4"/><line x1="${X(22)}" y1="-243" x2="${X(20)}" y2="-230"/><line x1="${X(23)}" y1="-243" x2="${X(26)}" y2="-231"/></g>`);
+  if(c.phone)g.push(`<rect x="${(30*w+2).toFixed(1)}" y="-262" width="11" height="19" rx="2" fill="#222" stroke="#666"/>`);
+  if(c.bag)g.push(`<line x1="-22" y1="-338" x2="${X(34)}" y2="-270" stroke="#3b2a20" stroke-width="4"/><rect x="${X(32)}" y="-276" width="30" height="24" rx="4" fill="#4a3426"/>`);
+  g.push(`<rect x="-8" y="-366" width="16" height="30" fill="${c.skin}"/>`);
+  if(c.necklace)g.push(`<path d="M-15,-340 Q0,-318 15,-340" fill="none" stroke="#d4a72c" stroke-width="6"/><circle cx="0" cy="-325" r="5" fill="#d4a72c"/>`);
+  g.push(`<ellipse cx="-28" cy="-403" rx="5" ry="8" fill="${c.skin}"/><ellipse cx="28" cy="-403" rx="5" ry="8" fill="${c.skin}"/>`);
+  if(c.stud)g.push(`<circle cx="-28" cy="-394" r="2.4" fill="#d4a72c"/><circle cx="28" cy="-394" r="2.4" fill="#d4a72c"/>`);
+  if(c.jhumka)for(const s of[-1,1])g.push(`<circle cx="${s*28}" cy="-393" r="2.5" fill="#d4a72c"/><path d="M${s*28-5},-382 Q${s*28},-394 ${s*28+5},-382 Z" fill="#d4a72c"/>`);
+  g.push(`<ellipse cx="0" cy="-405" rx="${28+(w-1)*12}" ry="33" fill="${c.skin}"/>`);
+  if(c.hair==='short')g.push(`<path d="M-29,-410 Q-31,-447 2,-447 Q31,-445 29,-410 Q26,-429 10,-433 L-4,-431 Q-20,-431 -29,-410 Z" fill="${c.hc}"/>`);
+  else{
+    g.push(`<path d="M-30,-408 Q-31,-443 0,-443 Q31,-443 30,-408 Q21,-429 0,-431 Q-21,-429 -30,-408 Z" fill="${c.hc}"/>`);
+    if(c.sindoor)g.push(`<line x1="0" y1="-442" x2="0" y2="-431" stroke="#c8102e" stroke-width="2.6" stroke-linecap="round"/>`);
+  }
+  if(c.hair==='open')g.push(`<path d="M-30,-410 Q-27,-441 6,-443 Q-12,-430 -20,-398 Z" fill="${c.hc}"/><path d="M-30,-410 Q-37,-370 -35,-332 L-27,-332 Q-29,-370 -25,-402 Z M30,-410 Q37,-370 35,-332 L27,-332 Q29,-370 25,-402 Z" fill="${c.hc}"/>`);
+  if(c.hair==='braid')for(let i=0;i<8;i++)g.push(`<ellipse cx="${22+i*1.3}" cy="${-380+i*14}" rx="6.5" ry="8.5" fill="${c.hc}" stroke="#3a2a22" stroke-width="1"/>`);
+  if(c.beard)g.push(`<path d="M-27,-404 Q-25,-372 0,-370 Q25,-372 27,-404 Q21,-384 0,-381 Q-21,-384 -27,-404 Z" fill="${c.hc}" opacity=".85"/><path d="M-9,-389 Q0,-394 9,-389 Q0,-387 -9,-389 Z" fill="${c.hc}"/>`);
+  const e=c.eye||1;
+  g.push(`<path d="M-17,-419 Q-11,-423 -5,-419 M5,-419 Q11,-423 17,-419" fill="none" stroke="#2a1d18" stroke-width="2" stroke-linecap="round"/>`);
+  for(const s of[-1,1])g.push(`<ellipse cx="${s*11}" cy="-407" rx="${3.2*e}" ry="${3.8*e}" fill="#1d1412"/><circle cx="${s*11+1}" cy="-408.5" r="${1*e}" fill="#fff"/>`);
+  g.push(`<path d="M0,-404 L-2.5,-393 L2,-392" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1.5" stroke-linecap="round"/>`);
+  g.push(`<ellipse cx="-17" cy="-394" rx="5" ry="3" fill="rgba(220,80,80,.18)"/><ellipse cx="17" cy="-394" rx="5" ry="3" fill="rgba(220,80,80,.18)"/>`);
+  g.push(`<path d="M-8,-383 Q0,${-383+c.mouth} 8,-383" fill="${c.lips?c.lips:'none'}" stroke="${c.lips||'#7a3b2e'}" stroke-width="2.2" stroke-linecap="round"/>`);
+  if(c.nose)g.push(`<circle cx="-3.5" cy="-394" r="1.6" fill="#d4a72c"/>`);
+  if(c.bindi)g.push(`<circle cx="0" cy="-424" r="${c.bindi}" fill="#c8102e"/>`);
+  if(c.glasses==='round')g.push(`<g fill="rgba(255,255,255,.12)" stroke="#c9a227" stroke-width="1.8"><circle cx="-11" cy="-407" r="8"/><circle cx="11" cy="-407" r="8"/><line x1="-3" y1="-408" x2="3" y2="-408"/></g>`);
+  if(c.glasses==='rect')g.push(`<g fill="rgba(255,255,255,.1)" stroke="#111" stroke-width="2.2"><rect x="-20" y="-413" width="16" height="11" rx="2"/><rect x="4" y="-413" width="16" height="11" rx="2"/><line x1="-4" y1="-409" x2="4" y2="-409"/></g>`);
+  return `<g transform="scale(${c.h})">${g.join('')}</g>`;
+}
+
+const L=document.getElementById('lineup');
+let s=defs+'<rect width="1000" height="560" fill="#2f6f62"/>';
+for(let i=0;i<10;i++)s+=`<rect x="${i*100+40}" y="30" width="40" height="300" rx="4" fill="#28645a" opacity=".55"/>`;
+[[4,'৪ ফুট'],[5,'৫ ফুট'],[6,'৬ ফুট']].forEach(([f,t])=>{const y=572-f*83;s+=`<line x1="0" y1="${y}" x2="1000" y2="${y}" stroke="rgba(255,255,255,.35)" stroke-dasharray="6 6"/><text x="12" y="${y-6}" fill="rgba(255,255,255,.8)" font-size="15" font-family="Hind Siliguri, sans-serif">${t}</text>`});
+s+='<rect y="560" width="1000" height="30" fill="#8e3424"/>';
+C.forEach((c,i)=>{s+=`<g transform="translate(${100+i*200},572)">${fig(c.f)}</g>`});
+L.innerHTML=s;
+
+document.getElementById('names').innerHTML=C.map(c=>`<div><b>${c.name}</b><span>${c.role.split(',')[0]}</span></div>`).join('');
+
+document.getElementById('cards').innerHTML=C.map(c=>`<article class="card" style="--c:${c.sw[0][0]==='#ffffff'||c.sw[0][0]==='#f4f0e6'?c.sw[1][0]:c.sw[0][0]}">
+<div class="por"><svg viewBox="-85 -500 170 510" aria-hidden="true">${defs}${fig(c.f)}</svg></div>
+<div class="who"><h3>${c.name}</h3><div class="role">${c.role}</div><p class="nature">${c.nature}</p></div>
+<dl>${c.rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>
+<div class="sw">${c.sw.map(x=>`<span><i style="background:${x[0]}"></i>${x[1]}</span>`).join('')}</div>
+<div class="lock"><div class="lockhead">Character Lock (English) <button data-copy="l-${c.id}">কপি</button></div><pre id="l-${c.id}">${c.lock}</pre></div>
+</article>`).join('');
+
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button[data-copy]');if(!b)return;
+  const el=document.getElementById(b.dataset.copy),t=el.textContent;
+  const done=()=>{b.textContent='কপি হয়েছে';setTimeout(()=>b.textContent='কপি',1600)};
+  const sel=()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='সিলেক্ট করা হয়েছে, Ctrl+C চাপুন'};
+  try{navigator.clipboard.writeText(t).then(done,sel)}catch(e){sel()}
+});
+}
+</script>
+</body>
+</html>

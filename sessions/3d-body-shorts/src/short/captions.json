@@ -1,0 +1,970 @@
+[
+ {
+  "text": "Your",
+  "startMs": 380,
+  "endMs": 641,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "body",
+  "startMs": 641,
+  "endMs": 903,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "has",
+  "startMs": 903,
+  "endMs": 1121,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "parts",
+  "startMs": 1121,
+  "endMs": 1425,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "you",
+  "startMs": 1425,
+  "endMs": 1643,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "could",
+  "startMs": 1643,
+  "endMs": 1948,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "lose,",
+  "startMs": 1948,
+  "endMs": 2384,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "and",
+  "startMs": 2384,
+  "endMs": 2602,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "still",
+  "startMs": 2602,
+  "endMs": 2907,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "survive.",
+  "startMs": 2907,
+  "endMs": 3473,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "Here",
+  "startMs": 3473,
+  "endMs": 3734,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "are",
+  "startMs": 3734,
+  "endMs": 3952,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "five",
+  "startMs": 3952,
+  "endMs": 4213,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "of",
+  "startMs": 4213,
+  "endMs": 4388,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "them.",
+  "startMs": 4388,
+  "endMs": 4823,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "Number",
+  "startMs": 6080,
+  "endMs": 6497,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "five.",
+  "startMs": 6497,
+  "endMs": 7019,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "Your",
+  "startMs": 7019,
+  "endMs": 7332,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "appendix.",
+  "startMs": 7332,
+  "endMs": 8063,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "When",
+  "startMs": 8063,
+  "endMs": 8376,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "it",
+  "startMs": 8376,
+  "endMs": 8584,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "gets",
+  "startMs": 8584,
+  "endMs": 8897,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "inflamed,",
+  "startMs": 8897,
+  "endMs": 9628,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "doctors",
+  "startMs": 9628,
+  "endMs": 10097,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "simply",
+  "startMs": 10097,
+  "endMs": 10515,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "remove",
+  "startMs": 10515,
+  "endMs": 10932,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "it,",
+  "startMs": 10932,
+  "endMs": 11349,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "and",
+  "startMs": 11349,
+  "endMs": 11610,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "people",
+  "startMs": 11610,
+  "endMs": 12028,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "live",
+  "startMs": 12028,
+  "endMs": 12341,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "completely",
+  "startMs": 12341,
+  "endMs": 12967,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "normal",
+  "startMs": 12967,
+  "endMs": 13384,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "lives.",
+  "startMs": 13384,
+  "endMs": 13958,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "Number",
+  "startMs": 15080,
+  "endMs": 15476,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "four.",
+  "startMs": 15476,
+  "endMs": 15971,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "Your",
+  "startMs": 15971,
+  "endMs": 16268,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "gallbladder.",
+  "startMs": 16268,
+  "endMs": 17109,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "It",
+  "startMs": 17109,
+  "endMs": 17307,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "stores",
+  "startMs": 17307,
+  "endMs": 17703,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "bile",
+  "startMs": 17703,
+  "endMs": 18000,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "to",
+  "startMs": 18000,
+  "endMs": 18198,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "digest",
+  "startMs": 18198,
+  "endMs": 18594,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "fat.",
+  "startMs": 18594,
+  "endMs": 19039,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "Without",
+  "startMs": 19039,
+  "endMs": 19485,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "it,",
+  "startMs": 19485,
+  "endMs": 19881,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "your",
+  "startMs": 19881,
+  "endMs": 20178,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "liver",
+  "startMs": 20178,
+  "endMs": 20524,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "sends",
+  "startMs": 20524,
+  "endMs": 20871,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "bile",
+  "startMs": 20871,
+  "endMs": 21168,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "straight",
+  "startMs": 21168,
+  "endMs": 21663,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "into",
+  "startMs": 21663,
+  "endMs": 21960,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "your",
+  "startMs": 21960,
+  "endMs": 22257,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "gut.",
+  "startMs": 22257,
+  "endMs": 22702,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "Number",
+  "startMs": 24080,
+  "endMs": 24437,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "three.",
+  "startMs": 24437,
+  "endMs": 24927,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "Your",
+  "startMs": 24927,
+  "endMs": 25194,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "spleen.",
+  "startMs": 25194,
+  "endMs": 25729,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "It",
+  "startMs": 25729,
+  "endMs": 25908,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "filters",
+  "startMs": 25908,
+  "endMs": 26309,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "your",
+  "startMs": 26309,
+  "endMs": 26576,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "blood.",
+  "startMs": 26576,
+  "endMs": 27067,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "Lose",
+  "startMs": 27067,
+  "endMs": 27334,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "it,",
+  "startMs": 27334,
+  "endMs": 27691,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "and",
+  "startMs": 27691,
+  "endMs": 27914,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "your",
+  "startMs": 27914,
+  "endMs": 28181,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "liver",
+  "startMs": 28181,
+  "endMs": 28493,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "takes",
+  "startMs": 28493,
+  "endMs": 28805,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "over",
+  "startMs": 28805,
+  "endMs": 29073,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "some",
+  "startMs": 29073,
+  "endMs": 29340,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "of",
+  "startMs": 29340,
+  "endMs": 29519,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "its",
+  "startMs": 29519,
+  "endMs": 29742,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "work.",
+  "startMs": 29742,
+  "endMs": 30187,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "Number",
+  "startMs": 32080,
+  "endMs": 32481,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "two.",
+  "startMs": 32481,
+  "endMs": 32932,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "One",
+  "startMs": 32932,
+  "endMs": 33183,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "of",
+  "startMs": 33183,
+  "endMs": 33383,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "your",
+  "startMs": 33383,
+  "endMs": 33684,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "kidneys.",
+  "startMs": 33684,
+  "endMs": 34335,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "The",
+  "startMs": 34335,
+  "endMs": 34586,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "other",
+  "startMs": 34586,
+  "endMs": 34937,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "one",
+  "startMs": 34937,
+  "endMs": 35188,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "actually",
+  "startMs": 35188,
+  "endMs": 35689,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "grows",
+  "startMs": 35689,
+  "endMs": 36040,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "larger",
+  "startMs": 36040,
+  "endMs": 36441,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "to",
+  "startMs": 36441,
+  "endMs": 36641,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "handle",
+  "startMs": 36641,
+  "endMs": 37042,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "the",
+  "startMs": 37042,
+  "endMs": 37293,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "extra",
+  "startMs": 37293,
+  "endMs": 37643,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "work.",
+  "startMs": 37643,
+  "endMs": 38145,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "And",
+  "startMs": 40080,
+  "endMs": 40308,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "number",
+  "startMs": 40308,
+  "endMs": 40673,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "one.",
+  "startMs": 40673,
+  "endMs": 41083,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "A",
+  "startMs": 41083,
+  "endMs": 41220,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "whole",
+  "startMs": 41220,
+  "endMs": 41540,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "lung.",
+  "startMs": 41540,
+  "endMs": 41996,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "People",
+  "startMs": 41996,
+  "endMs": 42360,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "can",
+  "startMs": 42360,
+  "endMs": 42589,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "still",
+  "startMs": 42589,
+  "endMs": 42908,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "breathe,",
+  "startMs": 42908,
+  "endMs": 43501,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "walk,",
+  "startMs": 43501,
+  "endMs": 43957,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "and",
+  "startMs": 43957,
+  "endMs": 44185,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "live,",
+  "startMs": 44185,
+  "endMs": 44641,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "with",
+  "startMs": 44641,
+  "endMs": 44915,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "one",
+  "startMs": 44915,
+  "endMs": 45143,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "lung",
+  "startMs": 45143,
+  "endMs": 45416,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "doing",
+  "startMs": 45416,
+  "endMs": 45736,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "the",
+  "startMs": 45736,
+  "endMs": 45964,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "job",
+  "startMs": 45964,
+  "endMs": 46192,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "of",
+  "startMs": 46192,
+  "endMs": 46374,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "two.",
+  "startMs": 46374,
+  "endMs": 46785,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "Your",
+  "startMs": 50080,
+  "endMs": 50330,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "body",
+  "startMs": 50330,
+  "endMs": 50580,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "is",
+  "startMs": 50580,
+  "endMs": 50747,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "built",
+  "startMs": 50747,
+  "endMs": 51039,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "with",
+  "startMs": 51039,
+  "endMs": 51289,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "backups.",
+  "startMs": 51289,
+  "endMs": 51831,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "But",
+  "startMs": 51831,
+  "endMs": 52039,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "please,",
+  "startMs": 52039,
+  "endMs": 52540,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "don't",
+  "startMs": 52540,
+  "endMs": 52790,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "test",
+  "startMs": 52790,
+  "endMs": 53040,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "them.",
+  "startMs": 53040,
+  "endMs": 53457,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ }
+]

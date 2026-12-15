@@ -1,0 +1,2586 @@
+{
+ "scenes": [
+  {
+   "id": "s01",
+   "visual": "title",
+   "label": "THE ENTIRE HUMAN BODY",
+   "sub": "How every system works together",
+   "start": 0.8,
+   "dur": 40.343,
+   "lead": 0.0,
+   "caps": [
+    [
+     0.8,
+     1.414,
+     "Right now,"
+    ],
+    [
+     1.414,
+     6.073,
+     "you are living inside the most complex machine in the known universe."
+    ],
+    [
+     6.073,
+     9.581,
+     "It is running thousands of processes at the same time,"
+    ],
+    [
+     9.581,
+     12.702,
+     "it is repairing itself while you watch this,"
+    ],
+    [
+     12.702,
+     16.428,
+     "and almost all of it is happening without you noticing."
+    ],
+    [
+     16.428,
+     21.047,
+     "Most videos about the human body treat it like a box of separate parts."
+    ],
+    [
+     21.047,
+     22.429,
+     "A heart here."
+    ],
+    [
+     22.429,
+     23.684,
+     "A brain there."
+    ],
+    [
+     23.684,
+     26.908,
+     "But that is not how your body actually works."
+    ],
+    [
+     26.908,
+     28.871,
+     "In the next twenty minutes,"
+    ],
+    [
+     28.871,
+     31.781,
+     "we are going to take the whole thing apart,"
+    ],
+    [
+     31.781,
+     33.312,
+     "system by system,"
+    ],
+    [
+     33.312,
+     35.445,
+     "and then put it back together,"
+    ],
+    [
+     35.445,
+     39.914,
+     "so you can see how every piece talks to every other piece,"
+    ],
+    [
+     39.914,
+     41.143,
+     "every single second."
+    ]
+   ]
+  },
+  {
+   "id": "s02",
+   "visual": "body",
+   "label": "ONE MOMENT",
+   "sub": "A car horn. Half a second.",
+   "start": 41.843,
+   "dur": 31.555,
+   "lead": 0.0,
+   "caps": [
+    [
+     41.843,
+     43.976,
+     "Let's start with a single moment."
+    ],
+    [
+     43.976,
+     46.083,
+     "You are crossing a street."
+    ],
+    [
+     46.083,
+     48.862,
+     "A car horn blasts right next to you."
+    ],
+    [
+     48.862,
+     52.44,
+     "Before you have even had a conscious thought,"
+    ],
+    [
+     52.44,
+     54.832,
+     "your heart is already beating faster,"
+    ],
+    [
+     54.832,
+     56.769,
+     "your pupils have widened,"
+    ],
+    [
+     56.769,
+     58.901,
+     "your breathing has changed,"
+    ],
+    [
+     58.901,
+     61.655,
+     "sugar is pouring into your blood,"
+    ],
+    [
+     61.655,
+     64.382,
+     "and your muscles are ready to jump."
+    ],
+    [
+     64.382,
+     67.832,
+     "All of that happens in well under a second."
+    ],
+    [
+     67.832,
+     70.784,
+     "To understand how that is even possible,"
+    ],
+    [
+     70.784,
+     72.622,
+     "we need to freeze time,"
+    ],
+    [
+     72.622,
+     73.398,
+     "and zoom in."
+    ]
+   ]
+  },
+  {
+   "id": "s03",
+   "visual": "cells",
+   "label": "30 TRILLION CELLS",
+   "sub": "Plus roughly as many bacteria",
+   "start": 74.098,
+   "dur": 32.148,
+   "lead": 0.0,
+   "caps": [
+    [
+     74.098,
+     75.537,
+     "You are made of cells."
+    ],
+    [
+     75.537,
+     78.647,
+     "Roughly thirty trillion human cells,"
+    ],
+    [
+     78.647,
+     82.199,
+     "according to one of the most careful estimates."
+    ],
+    [
+     82.199,
+     87.054,
+     "And living in and on you are about the same number of bacterial cells,"
+    ],
+    [
+     87.054,
+     89.186,
+     "most of them in your gut."
+    ],
+    [
+     89.186,
+     92.527,
+     "Every one of your cells is a tiny factory,"
+    ],
+    [
+     92.527,
+     93.979,
+     "burning fuel,"
+    ],
+    [
+     93.979,
+     95.551,
+     "building proteins,"
+    ],
+    [
+     95.551,
+     98.265,
+     "and sending out chemical messages."
+    ],
+    [
+     98.265,
+     100.097,
+     "A single cell is impressive."
+    ],
+    [
+     100.097,
+     106.246,
+     "But the real magic is that thirty trillion of them manage to act like one person."
+    ]
+   ]
+  },
+  {
+   "id": "s04",
+   "visual": "dna",
+   "label": "THE INSTRUCTION MANUAL",
+   "sub": "About 2 metres of DNA per cell",
+   "start": 106.946,
+   "dur": 39.794,
+   "lead": 0.0,
+   "caps": [
+    [
+     106.946,
+     113.029,
+     "Inside almost every one of those cells is a full copy of your instruction manual,"
+    ],
+    [
+     113.029,
+     114.234,
+     "your DNA."
+    ],
+    [
+     114.234,
+     119.135,
+     "If you uncoiled the DNA from a single cell and stretched it out,"
+    ],
+    [
+     119.135,
+     122.401,
+     "it would be about two metres long,"
+    ],
+    [
+     122.401,
+     126.312,
+     "packed into a nucleus far too small to see."
+    ],
+    [
+     126.312,
+     129.433,
+     "Now multiply that by trillions of cells."
+    ],
+    [
+     129.433,
+     130.523,
+     "Laid end to end,"
+    ],
+    [
+     130.523,
+     135.022,
+     "the DNA in your body would stretch tens of billions of kilometres,"
+    ],
+    [
+     135.022,
+     140.16,
+     "enough for hundreds of round trips between the Earth and the Sun."
+    ],
+    [
+     140.16,
+     142.631,
+     "And every time a cell divides,"
+    ],
+    [
+     142.631,
+     144.559,
+     "all of it gets copied,"
+    ],
+    [
+     144.559,
+     146.741,
+     "with astonishingly few mistakes."
+    ]
+   ]
+  },
+  {
+   "id": "s05",
+   "visual": "chapter",
+   "label": "CHAPTER 1",
+   "sub": "The Pump",
+   "start": 148.041,
+   "dur": 4.86,
+   "lead": 0.0,
+   "caps": [
+    [
+     148.041,
+     148.725,
+     "Chapter one."
+    ],
+    [
+     148.725,
+     149.237,
+     "The pump."
+    ],
+    [
+     149.237,
+     152.90099999999998,
+     "Because nothing in your body works for long without it."
+    ]
+   ]
+  },
+  {
+   "id": "s06",
+   "visual": "heart",
+   "label": "THE HEART",
+   "sub": "About 100,000 beats a day",
+   "start": 154.201,
+   "dur": 36.445,
+   "lead": 0.0,
+   "caps": [
+    [
+     154.201,
+     157.878,
+     "Your heart is a muscle roughly the size of your fist,"
+    ],
+    [
+     157.878,
+     160.182,
+     "and it never takes a day off."
+    ],
+    [
+     160.182,
+     163.577,
+     "It beats around one hundred thousand times a day,"
+    ],
+    [
+     163.577,
+     165.599,
+     "and over an average lifetime,"
+    ],
+    [
+     165.599,
+     168.059,
+     "more than two and a half billion times."
+    ],
+    [
+     168.059,
+     173.939,
+     "Each day it pushes something like seven thousand litres of blood around your body."
+    ],
+    [
+     173.939,
+     176.151,
+     "And here is the strange part."
+    ],
+    [
+     176.151,
+     180.164,
+     "Your heart does not need your brain to start each beat."
+    ],
+    [
+     180.164,
+     182.692,
+     "It has its own built-in pacemaker,"
+    ],
+    [
+     182.692,
+     188.068,
+     "a small cluster of cells that fires an electrical pulse all by itself,"
+    ],
+    [
+     188.068,
+     189.322,
+     "over and over,"
+    ],
+    [
+     189.322,
+     190.646,
+     "for your entire life."
+    ]
+   ]
+  },
+  {
+   "id": "s07",
+   "visual": "heartbeat",
+   "label": "THE ELECTRIC BEAT",
+   "sub": "SA node \u2192 AV node \u2192 ventricles",
+   "start": 191.346,
+   "dur": 37.114,
+   "lead": 0.0,
+   "caps": [
+    [
+     191.346,
+     194.124,
+     "That pulse starts in the upper right chamber,"
+    ],
+    [
+     194.124,
+     196.935,
+     "at a spot called the sinoatrial node."
+    ],
+    [
+     196.935,
+     199.851,
+     "It spreads across the top of the heart,"
+    ],
+    [
+     199.851,
+     202.303,
+     "squeezing the two upper chambers."
+    ],
+    [
+     202.303,
+     208.539,
+     "Then it hits a kind of electrical checkpoint that delays it for a fraction of a second,"
+    ],
+    [
+     208.539,
+     212.7,
+     "just long enough for blood to drop into the lower chambers."
+    ],
+    [
+     212.7,
+     217.799,
+     "Then the signal races down and the powerful lower chambers squeeze,"
+    ],
+    [
+     217.799,
+     222.214,
+     "sending blood out to the lungs and to the rest of the body."
+    ],
+    [
+     222.214,
+     223.025,
+     "Lub."
+    ],
+    [
+     223.025,
+     223.272,
+     "Dub."
+    ],
+    [
+     223.272,
+     228.46,
+     "That sound you hear through a stethoscope is the valves slamming shut."
+    ]
+   ]
+  },
+  {
+   "id": "s08",
+   "visual": "vessels",
+   "label": "THE PIPES",
+   "sub": "Tens of thousands of kilometres",
+   "start": 229.16,
+   "dur": 33.832,
+   "lead": 0.0,
+   "caps": [
+    [
+     229.16,
+     233.77,
+     "The blood leaves the heart through a network of vessels so long that,"
+    ],
+    [
+     233.77,
+     235.052,
+     "by common estimates,"
+    ],
+    [
+     235.052,
+     239.025,
+     "it would wrap around the Earth more than twice."
+    ],
+    [
+     239.025,
+     242.241,
+     "Most of that length is made of capillaries,"
+    ],
+    [
+     242.241,
+     248.681,
+     "vessels so narrow that red blood cells have to line up and squeeze through one at a time."
+    ],
+    [
+     248.681,
+     251.438,
+     "That is where the real work happens."
+    ],
+    [
+     251.438,
+     255.494,
+     "Oxygen and nutrients pass out through the capillary walls,"
+    ],
+    [
+     255.494,
+     257.033,
+     "and waste comes back in."
+    ],
+    [
+     257.033,
+     262.993,
+     "A single blood cell can make the full trip around your body in about a minute."
+    ]
+   ]
+  },
+  {
+   "id": "s09",
+   "visual": "blood",
+   "label": "THE DELIVERY FLEET",
+   "sub": "~2 million new red cells per second",
+   "start": 263.693,
+   "dur": 31.751,
+   "lead": 0.0,
+   "caps": [
+    [
+     263.693,
+     267.594,
+     "And the cells doing that trip are constantly being replaced."
+    ],
+    [
+     267.594,
+     273.479,
+     "Your bone marrow makes roughly two million new red blood cells every second."
+    ],
+    [
+     273.479,
+     275.885,
+     "Each one lives for about four months,"
+    ],
+    [
+     275.885,
+     281.487,
+     "travelling hundreds of kilometres before it wears out and gets recycled."
+    ],
+    [
+     281.487,
+     282.983,
+     "Red cells carry oxygen."
+    ],
+    [
+     282.983,
+     285.428,
+     "White cells patrol for invaders."
+    ],
+    [
+     285.428,
+     288.94,
+     "And tiny fragments called platelets wait for any leak,"
+    ],
+    [
+     288.94,
+     291.729,
+     "ready to plug it within seconds."
+    ],
+    [
+     291.729,
+     294.143,
+     "Your blood is not just a liquid."
+    ],
+    [
+     294.143,
+     295.443,
+     "It is a moving city."
+    ]
+   ]
+  },
+  {
+   "id": "s10",
+   "visual": "chapter",
+   "label": "CHAPTER 2",
+   "sub": "The Air Exchange",
+   "start": 296.743,
+   "dur": 5.543,
+   "lead": 0.0,
+   "caps": [
+    [
+     296.743,
+     297.52000000000004,
+     "Chapter two."
+    ],
+    [
+     297.52000000000004,
+     298.887,
+     "The air exchange."
+    ],
+    [
+     298.887,
+     302.286,
+     "Because all that blood is useless without oxygen."
+    ]
+   ]
+  },
+  {
+   "id": "s11",
+   "visual": "lungs",
+   "label": "THE LUNGS",
+   "sub": "Around 20,000 breaths a day",
+   "start": 303.586,
+   "dur": 26.646,
+   "lead": 0.0,
+   "caps": [
+    [
+     303.586,
+     307.202,
+     "You breathe something like twenty thousand times a day,"
+    ],
+    [
+     307.202,
+     309.372,
+     "mostly without thinking about it."
+    ],
+    [
+     309.372,
+     312.425,
+     "Each breath travels down your windpipe,"
+    ],
+    [
+     312.425,
+     314.201,
+     "which splits into two,"
+    ],
+    [
+     314.201,
+     315.732,
+     "then splits again,"
+    ],
+    [
+     315.732,
+     316.881,
+     "and again,"
+    ],
+    [
+     316.881,
+     318.672,
+     "more than twenty times,"
+    ],
+    [
+     318.672,
+     321.619,
+     "like the branches of an upside down tree."
+    ],
+    [
+     321.619,
+     327.174,
+     "At the very ends of the smallest branches are tiny air sacs called alveoli."
+    ],
+    [
+     327.174,
+     330.232,
+     "You have hundreds of millions of them."
+    ]
+   ]
+  },
+  {
+   "id": "s12",
+   "visual": "alveoli",
+   "label": "ALVEOLI",
+   "sub": "A surface the size of a small apartment",
+   "start": 330.932,
+   "dur": 42.032,
+   "lead": 0.0,
+   "caps": [
+    [
+     330.932,
+     335.012,
+     "If you could unfold all those air sacs and lay them flat,"
+    ],
+    [
+     335.012,
+     338.968,
+     "they would cover something like seventy square metres,"
+    ],
+    [
+     338.968,
+     342.158,
+     "roughly the floor area of a small apartment,"
+    ],
+    [
+     342.158,
+     344.256,
+     "packed inside your chest."
+    ],
+    [
+     344.256,
+     346.978,
+     "Each sac is wrapped in capillaries,"
+    ],
+    [
+     346.978,
+     351.709,
+     "and the wall between air and blood is thinner than a soap bubble."
+    ],
+    [
+     351.709,
+     354.506,
+     "Oxygen slips across into the blood."
+    ],
+    [
+     354.506,
+     356.114,
+     "Carbon dioxide slips out,"
+    ],
+    [
+     356.114,
+     358.455,
+     "and you breathe it away."
+    ],
+    [
+     358.455,
+     361.429,
+     "And here is a connection most people miss."
+    ],
+    [
+     361.429,
+     365.761,
+     "The urge to breathe is not mainly triggered by low oxygen."
+    ],
+    [
+     365.761,
+     369.866,
+     "It is triggered by rising carbon dioxide in your blood,"
+    ],
+    [
+     369.866,
+     372.965,
+     "which your brainstem measures constantly."
+    ]
+   ]
+  },
+  {
+   "id": "s13",
+   "visual": "chapter",
+   "label": "CHAPTER 3",
+   "sub": "The Control Centre",
+   "start": 374.265,
+   "dur": 7.153,
+   "lead": 0.0,
+   "caps": [
+    [
+     374.26500000000004,
+     375.72700000000003,
+     "Chapter three."
+    ],
+    [
+     375.72700000000003,
+     377.596,
+     "The control centre."
+    ],
+    [
+     377.596,
+     378.824,
+     "The organ that is,"
+    ],
+    [
+     378.824,
+     379.507,
+     "right now,"
+    ],
+    [
+     379.507,
+     381.418,
+     "trying to understand itself."
+    ]
+   ]
+  },
+  {
+   "id": "s14",
+   "visual": "brain",
+   "label": "THE BRAIN",
+   "sub": "2% of your weight, ~20% of your energy",
+   "start": 382.718,
+   "dur": 33.73,
+   "lead": 0.0,
+   "caps": [
+    [
+     382.718,
+     386.153,
+     "Your brain weighs roughly one and a half kilograms,"
+    ],
+    [
+     386.153,
+     389.036,
+     "about two percent of your body weight."
+    ],
+    [
+     389.036,
+     392.619,
+     "But it uses around twenty percent of your energy,"
+    ],
+    [
+     392.619,
+     394.987,
+     "even when you are resting."
+    ],
+    [
+     394.987,
+     398.4,
+     "Inside it are around eighty six billion neurons,"
+    ],
+    [
+     398.4,
+     401.198,
+     "each connected to thousands of others."
+    ],
+    [
+     401.198,
+     403.711,
+     "Different regions specialise."
+    ],
+    [
+     403.711,
+     406.726,
+     "The back of the brain handles vision."
+    ],
+    [
+     406.726,
+     411.106,
+     "A strip across the top maps your body for touch and movement."
+    ],
+    [
+     411.106,
+     412.788,
+     "The front plans,"
+    ],
+    [
+     412.788,
+     413.293,
+     "decides,"
+    ],
+    [
+     413.293,
+     416.448,
+     "and stops you from saying things you would regret."
+    ]
+   ]
+  },
+  {
+   "id": "s15",
+   "visual": "neurons",
+   "label": "THE WIRING",
+   "sub": "Signals up to ~120 m/s",
+   "start": 417.148,
+   "dur": 30.279,
+   "lead": 0.0,
+   "caps": [
+    [
+     417.148,
+     419.991,
+     "Neurons talk with electricity and chemistry."
+    ],
+    [
+     419.991,
+     424.568,
+     "A signal races along a nerve fibre as an electrical wave,"
+    ],
+    [
+     424.568,
+     425.796,
+     "and in the fastest,"
+    ],
+    [
+     425.796,
+     430.969,
+     "insulated fibres it can travel at more than one hundred metres per second."
+    ],
+    [
+     430.969,
+     433.199,
+     "When it reaches the end,"
+    ],
+    [
+     433.199,
+     438.289,
+     "it releases chemical messengers that jump a tiny gap to the next cell."
+    ],
+    [
+     438.289,
+     440.766,
+     "Every thought you have,"
+    ],
+    [
+     440.766,
+     441.966,
+     "every memory,"
+    ],
+    [
+     441.966,
+     443.268,
+     "every movement,"
+    ],
+    [
+     443.268,
+     445.553,
+     "is a pattern of these signals,"
+    ],
+    [
+     445.553,
+     447.427,
+     "firing in a particular order."
+    ]
+   ]
+  },
+  {
+   "id": "s16",
+   "visual": "brainsleep",
+   "label": "THE NIGHT SHIFT",
+   "sub": "Cleaning the brain while you sleep",
+   "start": 448.127,
+   "dur": 29.437,
+   "lead": 0.0,
+   "caps": [
+    [
+     448.127,
+     452.701,
+     "And your brain has a cleaning crew that mostly works the night shift."
+    ],
+    [
+     452.701,
+     453.967,
+     "During deep sleep,"
+    ],
+    [
+     453.967,
+     456.913,
+     "fluid flows through the brain more freely,"
+    ],
+    [
+     456.913,
+     461.348,
+     "helping to wash away waste products that build up during the day."
+    ],
+    [
+     461.348,
+     466.225,
+     "Researchers think this is one of the reasons sleep matters so much,"
+    ],
+    [
+     466.225,
+     472.114,
+     "and recent studies suggest this cleaning system becomes less efficient as we get older."
+    ],
+    [
+     472.114,
+     473.865,
+     "So when you skip sleep,"
+    ],
+    [
+     473.865,
+     475.23,
+     "you are not just tired."
+    ],
+    [
+     475.23,
+     477.564,
+     "You are skipping maintenance."
+    ]
+   ]
+  },
+  {
+   "id": "s17",
+   "visual": "chapter",
+   "label": "CHAPTER 4",
+   "sub": "The Fuel Line",
+   "start": 478.864,
+   "dur": 5.214,
+   "lead": 0.0,
+   "caps": [
+    [
+     478.86400000000003,
+     479.725,
+     "Chapter four."
+    ],
+    [
+     479.725,
+     481.29400000000004,
+     "The fuel line."
+    ],
+    [
+     481.29400000000004,
+     484.07800000000003,
+     "Where your body turns a sandwich into you."
+    ]
+   ]
+  },
+  {
+   "id": "s18",
+   "visual": "gut",
+   "label": "THE GUT",
+   "sub": "Several metres of intestine",
+   "start": 485.378,
+   "dur": 37.571,
+   "lead": 0.0,
+   "caps": [
+    [
+     485.378,
+     488.565,
+     "Digestion starts before you even swallow."
+    ],
+    [
+     488.565,
+     492.717,
+     "Saliva already contains enzymes that begin breaking down starch."
+    ],
+    [
+     492.717,
+     494.148,
+     "In the stomach,"
+    ],
+    [
+     494.148,
+     498.717,
+     "acid strong enough to eat through some metals goes to work,"
+    ],
+    [
+     498.717,
+     507.353,
+     "and the only reason it does not digest you is a thick layer of mucus that your stomach lining keeps renewing."
+    ],
+    [
+     507.353,
+     510.513,
+     "Then food moves into the small intestine,"
+    ],
+    [
+     510.513,
+     512.993,
+     "which is around six metres long."
+    ],
+    [
+     512.993,
+     517.665,
+     "Its inner wall is covered in millions of finger like folds,"
+    ],
+    [
+     517.665,
+     522.949,
+     "which give it an enormous surface for absorbing nutrients into the blood."
+    ]
+   ]
+  },
+  {
+   "id": "s19",
+   "visual": "gutbrain",
+   "label": "THE SECOND BRAIN",
+   "sub": "Hundreds of millions of neurons",
+   "start": 523.649,
+   "dur": 42.939,
+   "lead": 0.0,
+   "caps": [
+    [
+     523.649,
+     526.298,
+     "Your gut also has its own nervous system,"
+    ],
+    [
+     526.298,
+     529.084,
+     "with hundreds of millions of neurons,"
+    ],
+    [
+     529.084,
+     531.521,
+     "sometimes called the second brain."
+    ],
+    [
+     531.521,
+     534.699,
+     "It can run digestion largely on its own."
+    ],
+    [
+     534.699,
+     539.844,
+     "It talks to the real brain through a major nerve called the vagus nerve."
+    ],
+    [
+     539.844,
+     542.616,
+     "And most of your body's serotonin,"
+    ],
+    [
+     542.616,
+     545.124,
+     "a chemical messenger linked to mood,"
+    ],
+    [
+     545.124,
+     547.246,
+     "is actually made in the gut,"
+    ],
+    [
+     547.246,
+     548.15,
+     "not the brain."
+    ],
+    [
+     548.15,
+     552.859,
+     "The trillions of bacteria living there join the conversation too."
+    ],
+    [
+     552.859,
+     558.388,
+     "Scientists are still mapping exactly how much they affect your health,"
+    ],
+    [
+     558.388,
+     566.588,
+     "and a recent large study even found that medicines taken years ago can leave lasting changes in that bacterial community."
+    ]
+   ]
+  },
+  {
+   "id": "s19a",
+   "visual": "chapter",
+   "label": "CHAPTER 5",
+   "sub": "The Filters",
+   "start": 567.888,
+   "dur": 4.738,
+   "lead": 0.0,
+   "caps": [
+    [
+     567.888,
+     568.7090000000001,
+     "Chapter five."
+    ],
+    [
+     568.7090000000001,
+     569.4680000000001,
+     "The filters."
+    ],
+    [
+     569.4680000000001,
+     572.626,
+     "The quiet organs that keep your blood clean."
+    ]
+   ]
+  },
+  {
+   "id": "s19b",
+   "visual": "liver",
+   "label": "THE LIVER",
+   "sub": "Hundreds of jobs, and it regrows",
+   "start": 573.926,
+   "dur": 37.147,
+   "lead": 0.0,
+   "caps": [
+    [
+     573.926,
+     577.93,
+     "Most of what is absorbed from your gut goes first to one place,"
+    ],
+    [
+     577.93,
+     579.211,
+     "the liver."
+    ],
+    [
+     579.211,
+     581.701,
+     "It is your largest internal organ,"
+    ],
+    [
+     581.701,
+     583.993,
+     "and it does hundreds of jobs."
+    ],
+    [
+     583.993,
+     587.93,
+     "It stores sugar and releases it when you need energy."
+    ],
+    [
+     587.93,
+     589.664,
+     "It breaks down alcohol,"
+    ],
+    [
+     589.664,
+     590.586,
+     "medicines,"
+    ],
+    [
+     590.586,
+     591.286,
+     "and toxins."
+    ],
+    [
+     591.286,
+     593.739,
+     "It makes bile to help digest fat,"
+    ],
+    [
+     593.739,
+     597.527,
+     "and it builds many of the proteins in your blood,"
+    ],
+    [
+     597.527,
+     600.334,
+     "including the ones that make it clot."
+    ],
+    [
+     600.334,
+     603.956,
+     "And the liver has a superpower almost no other organ has."
+    ],
+    [
+     603.956,
+     606.052,
+     "If part of it is removed,"
+    ],
+    [
+     606.052,
+     609.42,
+     "the rest can grow back to close to its original size,"
+    ],
+    [
+     609.42,
+     611.073,
+     "often within a few months."
+    ]
+   ]
+  },
+  {
+   "id": "s19c",
+   "visual": "kidneys",
+   "label": "THE KIDNEYS",
+   "sub": "Filtering ~180 litres a day",
+   "start": 611.773,
+   "dur": 41.649,
+   "lead": 0.0,
+   "caps": [
+    [
+     611.773,
+     612.899,
+     "Your two kidneys,"
+    ],
+    [
+     612.899,
+     615.084,
+     "each about the size of your fist,"
+    ],
+    [
+     615.084,
+     619.403,
+     "filter your entire blood supply many times every day."
+    ],
+    [
+     619.403,
+     624.565,
+     "In total they process around one hundred and eighty litres of fluid daily,"
+    ],
+    [
+     624.565,
+     627.215,
+     "and then reabsorb almost all of it,"
+    ],
+    [
+     627.215,
+     630.591,
+     "keeping only about one or two litres as urine."
+    ],
+    [
+     630.591,
+     635.323,
+     "Each kidney contains around a million tiny filtering units."
+    ],
+    [
+     635.323,
+     637.405,
+     "They balance your salt,"
+    ],
+    [
+     637.405,
+     638.498,
+     "your water,"
+    ],
+    [
+     638.498,
+     640.806,
+     "and the acidity of your blood,"
+    ],
+    [
+     640.806,
+     649.798,
+     "and they even release a hormone that tells your bone marrow to make more red blood cells when oxygen runs low."
+    ],
+    [
+     649.798,
+     650.526,
+     "Once again,"
+    ],
+    [
+     650.526,
+     653.422,
+     "one system quietly controlling another."
+    ]
+   ]
+  },
+  {
+   "id": "s20",
+   "visual": "chapter",
+   "label": "CHAPTER 6",
+   "sub": "The Frame",
+   "start": 654.722,
+   "dur": 5.288,
+   "lead": 0.0,
+   "caps": [
+    [
+     654.722,
+     655.495,
+     "Chapter six."
+    ],
+    [
+     655.495,
+     656.139,
+     "The frame."
+    ],
+    [
+     656.139,
+     658.2,
+     "The part of you that looks dead,"
+    ],
+    [
+     658.2,
+     660.009,
+     "but is very much alive."
+    ]
+   ]
+  },
+  {
+   "id": "s21",
+   "visual": "skeleton",
+   "label": "THE SKELETON",
+   "sub": "206 bones in an adult",
+   "start": 661.309,
+   "dur": 28.118,
+   "lead": 0.0,
+   "caps": [
+    [
+     661.309,
+     663.871,
+     "An adult has two hundred and six bones."
+    ],
+    [
+     663.871,
+     667.402,
+     "But you were born with closer to three hundred."
+    ],
+    [
+     667.402,
+     669.964,
+     "Many of them fuse together as you grow,"
+    ],
+    [
+     669.964,
+     672.788,
+     "like the plates of your skull."
+    ],
+    [
+     672.788,
+     674.238,
+     "Bone is not a dead,"
+    ],
+    [
+     674.238,
+     675.092,
+     "dry material."
+    ],
+    [
+     675.092,
+     676.977,
+     "It is living tissue,"
+    ],
+    [
+     676.977,
+     679.334,
+     "full of blood vessels and cells."
+    ],
+    [
+     679.334,
+     681.023,
+     "And pound for pound,"
+    ],
+    [
+     681.023,
+     682.6,
+     "it is remarkably strong."
+    ],
+    [
+     682.6,
+     689.427,
+     "Your thigh bone can handle forces many times your body weight every time you run or jump."
+    ]
+   ]
+  },
+  {
+   "id": "s22",
+   "visual": "bone",
+   "label": "CONSTANT REBUILDING",
+   "sub": "A new skeleton roughly every decade",
+   "start": 690.127,
+   "dur": 31.22,
+   "lead": 0.0,
+   "caps": [
+    [
+     690.127,
+     691.254,
+     "Inside your bones,"
+    ],
+    [
+     691.254,
+     694.639,
+     "two teams work against each other all the time."
+    ],
+    [
+     694.639,
+     696.329,
+     "One team digs out old bone."
+    ],
+    [
+     696.329,
+     699.591,
+     "The other team lays down new bone."
+    ],
+    [
+     699.591,
+     701.907,
+     "Because of this constant remodelling,"
+    ],
+    [
+     701.907,
+     706.38,
+     "a large part of your skeleton gets replaced over roughly a decade."
+    ],
+    [
+     706.38,
+     709.225,
+     "That is also how a broken bone heals."
+    ],
+    [
+     709.225,
+     717.234,
+     "And the marrow in the middle of many bones is the factory that produces those millions of new blood cells every second."
+    ],
+    [
+     717.234,
+     721.346,
+     "The frame and the delivery fleet are directly connected."
+    ]
+   ]
+  },
+  {
+   "id": "s22a",
+   "visual": "muscle",
+   "label": "THE MUSCLES",
+   "sub": "600+ muscles that pull, never push",
+   "start": 722.046,
+   "dur": 36.385,
+   "lead": 0.0,
+   "caps": [
+    [
+     722.046,
+     725.804,
+     "Wrapped around that frame are more than six hundred muscles."
+    ],
+    [
+     725.804,
+     728.224,
+     "Every one of them can only pull,"
+    ],
+    [
+     728.224,
+     729.229,
+     "never push,"
+    ],
+    [
+     729.229,
+     731.621,
+     "which is why they work in pairs."
+    ],
+    [
+     731.621,
+     734.133,
+     "When your biceps pulls your arm up,"
+    ],
+    [
+     734.133,
+     736.949,
+     "your triceps on the other side relaxes,"
+    ],
+    [
+     736.949,
+     739.955,
+     "and then they swap roles to straighten it again."
+    ],
+    [
+     739.955,
+     742.025,
+     "Inside each muscle fibre,"
+    ],
+    [
+     742.025,
+     745.469,
+     "millions of tiny protein strands slide past each other,"
+    ],
+    [
+     745.469,
+     748.462,
+     "powered by the fuel your blood delivers."
+    ],
+    [
+     748.462,
+     751.33,
+     "Muscles also make most of your body heat."
+    ],
+    [
+     751.33,
+     754.26,
+     "That is why you shiver when you are cold."
+    ],
+    [
+     754.26,
+     757.493,
+     "Your muscles are twitching on purpose,"
+    ],
+    [
+     757.493,
+     758.432,
+     "to warm you up."
+    ]
+   ]
+  },
+  {
+   "id": "s23",
+   "visual": "chapter",
+   "label": "CHAPTER 7",
+   "sub": "The Defence Force",
+   "start": 759.732,
+   "dur": 4.527,
+   "lead": 0.0,
+   "caps": [
+    [
+     759.732,
+     760.904,
+     "Chapter seven."
+    ],
+    [
+     760.904,
+     762.268,
+     "The defence force."
+    ],
+    [
+     762.268,
+     763.325,
+     "Your body's army,"
+    ],
+    [
+     763.325,
+     764.259,
+     "and its memory."
+    ]
+   ]
+  },
+  {
+   "id": "s24",
+   "visual": "immune",
+   "label": "THE IMMUNE SYSTEM",
+   "sub": "Fast responders and specialists",
+   "start": 765.559,
+   "dur": 33.807,
+   "lead": 0.0,
+   "caps": [
+    [
+     765.559,
+     767.407,
+     "Every day you breathe,"
+    ],
+    [
+     767.407,
+     767.666,
+     "eat,"
+    ],
+    [
+     767.666,
+     769.671,
+     "and touch millions of microbes."
+    ],
+    [
+     769.671,
+     771.611,
+     "Most never get a chance."
+    ],
+    [
+     771.611,
+     776.532,
+     "The first line of defence is your skin and the mucus in your airways."
+    ],
+    [
+     776.532,
+     779.127,
+     "If something gets through,"
+    ],
+    [
+     779.127,
+     781.908,
+     "fast responder cells arrive within minutes,"
+    ],
+    [
+     781.908,
+     785.744,
+     "swallowing invaders whole and calling for backup."
+    ],
+    [
+     785.744,
+     790.435,
+     "That call for backup is part of why an infected cut gets red,"
+    ],
+    [
+     790.435,
+     791.014,
+     "hot,"
+    ],
+    [
+     791.014,
+     791.79,
+     "and swollen."
+    ],
+    [
+     791.79,
+     793.728,
+     "Blood flow increases,"
+    ],
+    [
+     793.728,
+     795.885,
+     "and the vessels become leaky,"
+    ],
+    [
+     795.885,
+     799.366,
+     "so more defenders can get out to the battlefield."
+    ]
+   ]
+  },
+  {
+   "id": "s25",
+   "visual": "memory",
+   "label": "CELLULAR MEMORY",
+   "sub": "Remembering invaders for decades",
+   "start": 800.066,
+   "dur": 33.674,
+   "lead": 0.0,
+   "caps": [
+    [
+     800.066,
+     802.638,
+     "Then the specialists arrive."
+    ],
+    [
+     802.638,
+     809.054,
+     "These cells learn the exact shape of an invader and build weapons designed only for it,"
+    ],
+    [
+     809.054,
+     810.941,
+     "called antibodies."
+    ],
+    [
+     810.941,
+     811.94,
+     "This takes days,"
+    ],
+    [
+     811.94,
+     815.614,
+     "which is why the first time you catch something,"
+    ],
+    [
+     815.614,
+     817.772,
+     "you feel sick for a while."
+    ],
+    [
+     817.772,
+     818.983,
+     "But afterwards,"
+    ],
+    [
+     818.983,
+     822.342,
+     "some of these cells stay behind as memory cells,"
+    ],
+    [
+     822.342,
+     824.148,
+     "sometimes for decades."
+    ],
+    [
+     824.148,
+     826.53,
+     "If the same invader ever returns,"
+    ],
+    [
+     826.53,
+     828.508,
+     "they recognise it instantly,"
+    ],
+    [
+     828.508,
+     831.056,
+     "and wipe it out before you notice."
+    ],
+    [
+     831.056,
+     833.74,
+     "That is exactly the principle vaccines use."
+    ]
+   ]
+  },
+  {
+   "id": "s26",
+   "visual": "chapter",
+   "label": "CHAPTER 8",
+   "sub": "The Interface",
+   "start": 835.04,
+   "dur": 4.185,
+   "lead": 0.0,
+   "caps": [
+    [
+     835.0400000000001,
+     836.0500000000001,
+     "Chapter eight."
+    ],
+    [
+     836.0500000000001,
+     837.061,
+     "The interface."
+    ],
+    [
+     837.061,
+     839.225,
+     "How the outside world gets in."
+    ]
+   ]
+  },
+  {
+   "id": "s27",
+   "visual": "skin",
+   "label": "THE SKIN",
+   "sub": "Your largest organ",
+   "start": 840.525,
+   "dur": 36.22,
+   "lead": 0.0,
+   "caps": [
+    [
+     840.525,
+     842.911,
+     "Your skin is your largest organ,"
+    ],
+    [
+     842.911,
+     845.666,
+     "and you are constantly shedding it."
+    ],
+    [
+     845.666,
+     850.049,
+     "Tens of thousands of dead skin cells fall off you every minute,"
+    ],
+    [
+     850.049,
+     853.588,
+     "and your outer layer is replaced every few weeks."
+    ],
+    [
+     853.588,
+     854.852,
+     "Skin keeps water in,"
+    ],
+    [
+     854.852,
+     855.863,
+     "keeps germs out,"
+    ],
+    [
+     855.863,
+     862.324,
+     "and controls your temperature by sweating or by narrowing the blood vessels near the surface."
+    ],
+    [
+     862.324,
+     865.166,
+     "It is also home to microscopic residents."
+    ],
+    [
+     865.166,
+     872.651,
+     "Almost everyone has tiny mites called Demodex living in the hair follicles around their nose and eyelashes,"
+    ],
+    [
+     872.651,
+     874.535,
+     "which come out at night."
+    ],
+    [
+     874.535,
+     875.291,
+     "Sorry."
+    ],
+    [
+     875.291,
+     876.745,
+     "You did want the truth."
+    ]
+   ]
+  },
+  {
+   "id": "s28",
+   "visual": "eye",
+   "label": "THE EYE",
+   "sub": "Light \u2192 electricity \u2192 image",
+   "start": 877.445,
+   "dur": 33.14,
+   "lead": 0.0,
+   "caps": [
+    [
+     877.445,
+     879.674,
+     "Your eye is a living camera,"
+    ],
+    [
+     879.674,
+     883.164,
+     "but the picture you see is built by your brain."
+    ],
+    [
+     883.164,
+     887.248,
+     "Light enters through the pupil and lands on the retina,"
+    ],
+    [
+     887.248,
+     892.027,
+     "a thin layer of light sensitive cells at the back of the eye."
+    ],
+    [
+     892.027,
+     895.497,
+     "Those cells turn light into electrical signals,"
+    ],
+    [
+     895.497,
+     900.369,
+     "which travel down the optic nerve to the very back of your brain."
+    ],
+    [
+     900.369,
+     903.915,
+     "Each eye even has a blind spot where the nerve leaves,"
+    ],
+    [
+     903.915,
+     905.426,
+     "with no sensors at all."
+    ],
+    [
+     905.426,
+     907.335,
+     "You never notice it,"
+    ],
+    [
+     907.335,
+     910.585,
+     "because your brain quietly fills in the gap."
+    ]
+   ]
+  },
+  {
+   "id": "s29",
+   "visual": "chapter",
+   "label": "CHAPTER 9",
+   "sub": "The Messengers",
+   "start": 911.885,
+   "dur": 6.401,
+   "lead": 0.0,
+   "caps": [
+    [
+     911.885,
+     912.761,
+     "Chapter nine."
+    ],
+    [
+     912.761,
+     914.342,
+     "The messengers."
+    ],
+    [
+     914.342,
+     915.1890000000001,
+     "The slow,"
+    ],
+    [
+     915.1890000000001,
+     918.2860000000001,
+     "powerful signals that tie everything together."
+    ]
+   ]
+  },
+  {
+   "id": "s30",
+   "visual": "hormones",
+   "label": "HORMONES",
+   "sub": "Chemical messages through the blood",
+   "start": 919.586,
+   "dur": 35.489,
+   "lead": 0.0,
+   "caps": [
+    [
+     919.586,
+     920.625,
+     "Nerves are fast,"
+    ],
+    [
+     920.625,
+     921.728,
+     "like phone calls."
+    ],
+    [
+     921.728,
+     923.495,
+     "Hormones are slower,"
+    ],
+    [
+     923.495,
+     926.665,
+     "like letters sent through the blood,"
+    ],
+    [
+     926.665,
+     930.298,
+     "but they can reach every cell in the body at once."
+    ],
+    [
+     930.298,
+     933.687,
+     "Small glands release them in tiny amounts."
+    ],
+    [
+     933.687,
+     938.964,
+     "Insulin from the pancreas tells cells to take up sugar after a meal."
+    ],
+    [
+     938.964,
+     943.001,
+     "Thyroid hormones set how fast your cells burn energy."
+    ],
+    [
+     943.001,
+     948.421,
+     "Melatonin rises at night and helps tell your body it is time to sleep."
+    ],
+    [
+     948.421,
+     952.349,
+     "Cortisol rises in the morning to help you wake up,"
+    ],
+    [
+     952.349,
+     955.075,
+     "and also surges when you are under stress."
+    ]
+   ]
+  },
+  {
+   "id": "s31",
+   "visual": "clock",
+   "label": "THE BODY CLOCK",
+   "sub": "A 24-hour rhythm in almost every cell",
+   "start": 955.775,
+   "dur": 34.311,
+   "lead": 0.0,
+   "caps": [
+    [
+     955.775,
+     959.733,
+     "Almost every cell in your body also runs on a clock."
+    ],
+    [
+     959.733,
+     961.585,
+     "A master clock in the brain,"
+    ],
+    [
+     961.585,
+     964.76,
+     "sitting just above where the optic nerves cross,"
+    ],
+    [
+     964.76,
+     968.401,
+     "is reset every morning by light hitting your eyes."
+    ],
+    [
+     968.401,
+     971.674,
+     "It then keeps the clocks in your liver,"
+    ],
+    [
+     971.674,
+     972.522,
+     "your gut,"
+    ],
+    [
+     972.522,
+     973.382,
+     "your muscles,"
+    ],
+    [
+     973.382,
+     975.709,
+     "and your fat cells in time."
+    ],
+    [
+     975.709,
+     977.123,
+     "Body temperature,"
+    ],
+    [
+     977.123,
+     978.115,
+     "hormone levels,"
+    ],
+    [
+     978.115,
+     982.906,
+     "and even how well you digest food all rise and fall across the day."
+    ],
+    [
+     982.906,
+     986.25,
+     "That is why jet lag feels so awful."
+    ],
+    [
+     986.25,
+     990.087,
+     "Your organs are literally running on different time zones."
+    ]
+   ]
+  },
+  {
+   "id": "s32",
+   "visual": "chapter",
+   "label": "CHAPTER 10",
+   "sub": "Back To The Moment",
+   "start": 991.387,
+   "dur": 6.358,
+   "lead": 0.0,
+   "caps": [
+    [
+     991.3870000000001,
+     992.21,
+     "Chapter ten."
+    ],
+    [
+     992.21,
+     994.018,
+     "Back to the moment."
+    ],
+    [
+     994.018,
+     996.3720000000001,
+     "Now that you know the parts,"
+    ],
+    [
+     996.3720000000001,
+     997.745,
+     "let's unfreeze time."
+    ]
+   ]
+  },
+  {
+   "id": "s33",
+   "visual": "body",
+   "label": "THE HORN, REPLAYED",
+   "sub": "0 to 100 ms",
+   "start": 999.045,
+   "dur": 29.816,
+   "lead": 0.0,
+   "caps": [
+    [
+     999.045,
+     1000.327,
+     "The car horn blasts."
+    ],
+    [
+     1000.327,
+     1006.651,
+     "Sound waves hit your eardrum and are turned into electrical signals in the inner ear."
+    ],
+    [
+     1006.651,
+     1013.276,
+     "Those signals reach a small almond shaped region deep in your brain called the amygdala,"
+    ],
+    [
+     1013.276,
+     1015.784,
+     "one of the brain's alarm systems,"
+    ],
+    [
+     1015.784,
+     1019.623,
+     "often before you have consciously identified the sound."
+    ],
+    [
+     1019.623,
+     1023.987,
+     "The alarm goes out along two routes at the same time."
+    ],
+    [
+     1023.987,
+     1025.398,
+     "One is the fast route,"
+    ],
+    [
+     1025.398,
+     1026.103,
+     "the nerves."
+    ],
+    [
+     1026.103,
+     1028.027,
+     "The other is the slower route,"
+    ],
+    [
+     1028.027,
+     1028.861,
+     "the hormones."
+    ]
+   ]
+  },
+  {
+   "id": "s34",
+   "visual": "stress",
+   "label": "FIGHT OR FLIGHT",
+   "sub": "100 ms to 1 second",
+   "start": 1029.561,
+   "dur": 36.404,
+   "lead": 0.0,
+   "caps": [
+    [
+     1029.561,
+     1030.714,
+     "On the fast route,"
+    ],
+    [
+     1030.714,
+     1033.394,
+     "nerves fire straight to your heart,"
+    ],
+    [
+     1033.394,
+     1034.419,
+     "which speeds up."
+    ],
+    [
+     1034.419,
+     1036.493,
+     "They reach your pupils,"
+    ],
+    [
+     1036.493,
+     1038.898,
+     "which widen to let in more light."
+    ],
+    [
+     1038.898,
+     1040.8,
+     "They reach your airways,"
+    ],
+    [
+     1040.8,
+     1044.227,
+     "which relax so you can pull in more air."
+    ],
+    [
+     1044.227,
+     1047.903,
+     "And they reach the inner part of your adrenal glands,"
+    ],
+    [
+     1047.903,
+     1050.25,
+     "sitting on top of your kidneys,"
+    ],
+    [
+     1050.25,
+     1053.223,
+     "which release adrenaline into the blood."
+    ],
+    [
+     1053.223,
+     1054.518,
+     "Within seconds,"
+    ],
+    [
+     1054.518,
+     1056.537,
+     "adrenaline is everywhere."
+    ],
+    [
+     1056.537,
+     1060.204,
+     "It tells your liver to release stored sugar."
+    ],
+    [
+     1060.204,
+     1064.235,
+     "It sends more blood to your muscles and less to your gut,"
+    ],
+    [
+     1064.235,
+     1065.964,
+     "because digestion can wait."
+    ]
+   ]
+  },
+  {
+   "id": "s35",
+   "visual": "integration",
+   "label": "EVERY SYSTEM AT ONCE",
+   "sub": "Synchronised in real time",
+   "start": 1066.664,
+   "dur": 36.345,
+   "lead": 0.0,
+   "caps": [
+    [
+     1066.664,
+     1068.921,
+     "Look at what just happened."
+    ],
+    [
+     1068.921,
+     1069.553,
+     "Your ears,"
+    ],
+    [
+     1069.553,
+     1070.248,
+     "your brain,"
+    ],
+    [
+     1070.248,
+     1071.285,
+     "your nerves,"
+    ],
+    [
+     1071.285,
+     1071.98,
+     "your heart,"
+    ],
+    [
+     1071.98,
+     1072.675,
+     "your lungs,"
+    ],
+    [
+     1072.675,
+     1073.853,
+     "your hormones,"
+    ],
+    [
+     1073.853,
+     1074.842,
+     "your liver,"
+    ],
+    [
+     1074.842,
+     1075.663,
+     "your muscles,"
+    ],
+    [
+     1075.663,
+     1079.606,
+     "and your gut all changed what they were doing,"
+    ],
+    [
+     1079.606,
+     1080.175,
+     "together,"
+    ],
+    [
+     1080.175,
+     1081.634,
+     "in perfect order,"
+    ],
+    [
+     1081.634,
+     1084.492,
+     "in about the time it takes to blink."
+    ],
+    [
+     1084.492,
+     1087.008,
+     "Your immune system shifts too,"
+    ],
+    [
+     1087.008,
+     1089.327,
+     "preparing for possible injury."
+    ],
+    [
+     1089.327,
+     1090.814,
+     "And a little later,"
+    ],
+    [
+     1090.814,
+     1096.756,
+     "cortisol rises from the adrenal glands to keep fuel available if the danger lasts."
+    ],
+    [
+     1096.756,
+     1099.444,
+     "No single organ is in charge of this."
+    ],
+    [
+     1099.444,
+     1101.177,
+     "It is a conversation,"
+    ],
+    [
+     1101.177,
+     1103.009,
+     "and every system has a voice."
+    ]
+   ]
+  },
+  {
+   "id": "s36",
+   "visual": "calm",
+   "label": "THE RESET",
+   "sub": "Back to balance",
+   "start": 1103.709,
+   "dur": 33.251,
+   "lead": 0.0,
+   "caps": [
+    [
+     1103.709,
+     1104.298,
+     "And then,"
+    ],
+    [
+     1104.298,
+     1105.476,
+     "just as important,"
+    ],
+    [
+     1105.476,
+     1106.36,
+     "it stops."
+    ],
+    [
+     1106.36,
+     1108.99,
+     "You step back onto the pavement,"
+    ],
+    [
+     1108.99,
+     1112.106,
+     "and a different set of nerves takes over,"
+    ],
+    [
+     1112.106,
+     1114.998,
+     "the ones that handle rest and digest."
+    ],
+    [
+     1114.998,
+     1117.291,
+     "Your heart rate drifts down."
+    ],
+    [
+     1117.291,
+     1118.926,
+     "Your breathing slows."
+    ],
+    [
+     1118.926,
+     1121.236,
+     "Blood flows back to your gut."
+    ],
+    [
+     1121.236,
+     1124.28,
+     "Your body returns to its balance point,"
+    ],
+    [
+     1124.28,
+     1126.636,
+     "a state scientists call homeostasis."
+    ],
+    [
+     1126.636,
+     1128.566,
+     "Keeping that balance,"
+    ],
+    [
+     1128.566,
+     1129.417,
+     "every second,"
+    ],
+    [
+     1129.417,
+     1130.267,
+     "against heat,"
+    ],
+    [
+     1130.267,
+     1130.915,
+     "cold,"
+    ],
+    [
+     1130.915,
+     1131.698,
+     "hunger,"
+    ],
+    [
+     1131.698,
+     1132.377,
+     "germs,"
+    ],
+    [
+     1132.377,
+     1133.294,
+     "and car horns,"
+    ],
+    [
+     1133.294,
+     1136.96,
+     "is the real job of everything you have seen today."
+    ]
+   ]
+  },
+  {
+   "id": "s37",
+   "visual": "finale",
+   "label": "YOU",
+   "sub": "Thirty trillion cells, one person",
+   "start": 1137.66,
+   "dur": 47.076,
+   "lead": 0.0,
+   "caps": [
+    [
+     1137.66,
+     1141.197,
+     "So the next time you think of your body as a heart,"
+    ],
+    [
+     1141.197,
+     1141.721,
+     "a brain,"
+    ],
+    [
+     1141.721,
+     1142.706,
+     "and some bones,"
+    ],
+    [
+     1142.706,
+     1145.46,
+     "remember what is really going on."
+    ],
+    [
+     1145.46,
+     1147.298,
+     "Thirty trillion cells,"
+    ],
+    [
+     1147.298,
+     1148.873,
+     "a pump that never rests,"
+    ],
+    [
+     1148.873,
+     1152.002,
+     "an air exchange the size of an apartment,"
+    ],
+    [
+     1152.002,
+     1154.899,
+     "a brain that cleans itself at night,"
+    ],
+    [
+     1154.899,
+     1157.487,
+     "a gut with its own nervous system,"
+    ],
+    [
+     1157.487,
+     1160.033,
+     "a skeleton that rebuilds itself,"
+    ],
+    [
+     1160.033,
+     1161.476,
+     "an army with a memory,"
+    ],
+    [
+     1161.476,
+     1165.414,
+     "and a set of clocks and messengers that keep it all in time."
+    ],
+    [
+     1165.414,
+     1167.511,
+     "All of it working together,"
+    ],
+    [
+     1167.511,
+     1168.555,
+     "right now,"
+    ],
+    [
+     1168.555,
+     1171.64,
+     "so that you can sit there and watch this."
+    ],
+    [
+     1171.64,
+     1174.159,
+     "If you learned something new,"
+    ],
+    [
+     1174.159,
+     1177.274,
+     "share this with someone who has a body."
+    ],
+    [
+     1177.274,
+     1177.667,
+     "Which,"
+    ],
+    [
+     1177.667,
+     1179.022,
+     "as it turns out,"
+    ],
+    [
+     1179.022,
+     1180.39,
+     "is everyone."
+    ],
+    [
+     1180.39,
+     1183.03,
+     "And for more journeys like this one,"
+    ],
+    [
+     1183.03,
+     1184.736,
+     "subscribe to Factomind 3D."
+    ]
+   ]
+  }
+ ],
+ "total": 1190.44
+}

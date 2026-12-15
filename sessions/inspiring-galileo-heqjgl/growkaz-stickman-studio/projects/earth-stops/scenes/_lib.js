@@ -1,0 +1,150 @@
+// _lib.js — Bangladeshi props and the globe for "পৃথিবী থেমে গেলে?" (skipped by the loader: leading _).
+import { E, V, S, clamp, lerp, ease, prog, rng, seg, circle, ring, rr, poly, glow, alpha, shade, mix, text, FONTS, linGrad, radGrad } from '/engine/core.js';
+
+export const bn = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+export const push = (t, dur, a = 1, b = 1.08) => lerp(a, b, ease.inOut(clamp(t / dur)));
+export const fadeOut = (t, dur, d = 0.3) => clamp((dur - t) / d);
+// time (s, shot-relative) of a script word; fallback fb
+export function wt(info, word, fb = 0.4, after = 0) { const w = E.words.find((w) => w.start >= info.shot.start + after - 0.05 && w.word.replace(/[,।?!]/g, '').startsWith(word)); return w ? w.start - info.shot.start : fb; }
+export function label(g, t, str, x, y, o = {}) { const a = ease.out(prog(t, o.start ?? 0, (o.start ?? 0) + 0.35)) * (o.a ?? 1); if (a <= 0) return; text(g, str, x, y, { size: o.size || 52, color: o.color || S().ui.cream, font: FONTS.ui, weight: 900, align: o.align || 'center', alpha: a, glow: o.glow ?? 12, glowColor: alpha(o.color || S().ui.cream, 0.45), stroke: o.stroke ?? 8, strokeColor: 'rgba(0,0,0,.55)' }); }
+
+// ---------- village props ----------
+// coconut / supari palm: curved trunk + fronds; sway with t
+export function palm(g, x, y, s = 1, color = '#1a2a20', t = 0, bend = 0.25) {
+  const h = 420 * s, sw = Math.sin(t * 1.1 + x * 0.01) * 10 * s, tx = x + bend * 120 * s + sw, ty = y - h;
+  g.strokeStyle = color; g.lineWidth = 16 * s; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + bend * 20 * s, y - h * 0.6, tx, ty); g.stroke();
+  for (let i = 0; i < 8; i++) { const a = -Math.PI / 2 + (i - 3.5) * 0.42 + Math.sin(t * 1.4 + i) * 0.05, L = (150 + (i % 3) * 25) * s;
+    g.lineWidth = 16 * s; g.beginPath(); g.moveTo(tx, ty); g.quadraticCurveTo(tx + Math.cos(a) * L * 0.6, ty + Math.sin(a) * L * 0.6 - 30 * s, tx + Math.cos(a) * L, ty + Math.sin(a) * L * 0.4 + 60 * s); g.stroke(); }
+  for (const [dx, dy] of [[-10, 14], [10, 16], [0, 26]]) circle(g, tx + dx * s, ty + dy * s, 9 * s, shade(color, 0.1));
+}
+export function banana(g, x, y, s = 1, color = '#1c2c22', t = 0) {
+  seg(g, [[x, y], [x, y - 200 * s]], 14 * s, color);
+  for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + (i - 2.5) * 0.55 + Math.sin(t * 1.2 + i) * 0.04; g.save(); g.translate(x, y - 200 * s); g.rotate(a + Math.PI / 2); g.fillStyle = color; g.beginPath(); g.ellipse(0, -90 * s, 28 * s, 95 * s, 0, 0, 7); g.fill(); g.restore(); }
+}
+// village hut (kureghor): bamboo-weave walls, tin roof, door; o.roofLift for storm
+export function hut(g, x, y, s = 1, M, o = {}) {
+  const w = 360 * s, h = 190 * s, wall = o.wall || mix('#a8844f', M.wall, 0.55), roof = o.roof || mix('#8a8f99', M.wall, 0.45);
+  rr(g, x - w / 2, y - h, w, h, 4); g.fillStyle = wall; g.fill();
+  g.strokeStyle = alpha(shade(wall, -0.35), 0.6); g.lineWidth = 2;
+  for (let yy = y - h + 18 * s; yy < y; yy += 22 * s) { g.beginPath(); g.moveTo(x - w / 2, yy); g.lineTo(x + w / 2, yy); g.stroke(); }
+  for (const dx of [-0.5, -0.17, 0.17, 0.5]) seg(g, [[x + dx * w, y - h], [x + dx * w, y]], 8 * s, shade(wall, -0.3));
+  rr(g, x - 40 * s, y - 140 * s, 80 * s, 140 * s, 3); g.fillStyle = o.lit ? alpha(M.practical, 0.85) : shade(wall, -0.6); g.fill();
+  if (o.lit) glow(g, x, y - 70 * s, 160 * s, M.practical, 0.35);
+  rr(g, x + 80 * s, y - 135 * s, 60 * s, 50 * s, 3); g.fillStyle = o.lit ? alpha(M.practical, 0.7) : shade(wall, -0.55); g.fill();
+  for (let i = 1; i < 4; i++) seg(g, [[x + 80 * s + i * 15 * s, y - 135 * s], [x + 80 * s + i * 15 * s, y - 85 * s]], 2.5 * s, shade(wall, -0.5));
+  const lift = o.roofLift || 0;
+  g.save(); g.translate(x, y - h - lift * 300 * s); g.rotate(lift * 0.6);
+  poly(g, [[-w / 2 - 40 * s, 10 * s], [w / 2 + 40 * s, 10 * s], [w / 2 - 20 * s, -110 * s], [-w / 2 + 20 * s, -110 * s]], roof);
+  g.strokeStyle = alpha(shade(roof, 0.25), 0.6); g.lineWidth = 2; for (let i = -9; i <= 9; i++) { g.beginPath(); g.moveTo(i * 22 * s, 10 * s); g.lineTo(i * 19 * s, -110 * s); g.stroke(); }
+  seg(g, [[-w / 2 + 20 * s, -110 * s], [w / 2 - 20 * s, -110 * s]], 6 * s, shade(roof, -0.3));
+  g.restore();
+}
+// paddy field: rows of rice clumps receding from y0 (horizon) to y1; o.dry, o.frozen
+export function paddy(g, t, y0, y1, M, o = {}) {
+  const base = o.dry ? '#6a5236' : o.frozen ? '#4a5a70' : mix('#3f7a3c', M.grass, 0.4), tip = o.dry ? '#a8864e' : o.frozen ? '#d8e6f4' : mix('#8ac25a', M.key, 0.25);
+  g.fillStyle = linGrad(g, 0, y0, 0, y1, [shade(base, -0.15), shade(base, -0.35)]); g.fillRect(-E.W, y0, E.W * 3, y1 - y0 + 600);
+  if (o.dry) { g.strokeStyle = alpha('#2a1a10', 0.5); g.lineWidth = 2; const R = rng(5); for (let i = 0; i < 60; i++) { const x = R() * E.W * 1.4 - E.W * 0.2, y = lerp(y0, y1 + 300, R()); g.beginPath(); g.moveTo(x, y); g.lineTo(x + 30, y + 8); g.lineTo(x + 46, y - 6); g.stroke(); } return; }
+  for (let r = 0; r < 14; r++) { const u = r / 13, y = lerp(y0, y1 + 300, u * u), sc = lerp(0.25, 1.6, u * u), gap = 60 * sc;
+    for (let x = -E.W * 0.3 + (r % 2) * gap * 0.5; x < E.W * 1.3; x += gap) { const sw = Math.sin(t * 1.6 + x * 0.01 + r) * 4 * sc;
+      for (const d of [-1, 0, 1]) seg(g, [[x + d * 5 * sc, y], [x + d * 14 * sc + sw, y - 34 * sc]], 3.2 * sc, d ? base : tip); } }
+}
+// cycle rickshaw (side view, faces +x); hood colour, decorated back panel
+export function rickshaw(g, x, y, s = 1, t = 0, o = {}) {
+  const ink = S().ink, hood = o.hood || '#c8302a', spin = t * (o.spin ?? 6);
+  g.save(); g.translate(x, y); g.scale((o.facing || 1) * s, s); if (o.rot) g.rotate(o.rot);
+  const wheel = (wx, r) => { ring(g, wx, -r, r, 6, ink); for (let i = 0; i < 6; i++) { const a = spin + i * Math.PI / 3; seg(g, [[wx, -r], [wx + Math.cos(a) * r, -r + Math.sin(a) * r]], 1.5, alpha(ink, 0.8)); } };
+  wheel(-70, 44); wheel(150, 40);
+  seg(g, [[-70, -44], [40, -60], [150, -40]], 7, ink); seg(g, [[40, -60], [60, -120]], 6, ink); seg(g, [[60, -120], [100, -120]], 5, ink);
+  rr(g, -130, -150, 120, 60, 10); g.fillStyle = shade(hood, -0.35); g.fill();                     // seat box
+  g.fillStyle = hood; g.beginPath(); g.moveTo(-140, -150); g.quadraticCurveTo(-150, -270, -60, -280); g.lineTo(-10, -270); g.lineTo(-10, -150); g.closePath(); g.fill();
+  g.strokeStyle = alpha('#f2c21a', 0.8); g.lineWidth = 4; for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(-138 + i * 6, -170 - i * 30); g.quadraticCurveTo(-90, -200 - i * 26, -12, -190 - i * 26); g.stroke(); }
+  rr(g, -150, -110, 40, 40, 6); g.fillStyle = '#2f8a4a'; g.fill(); circle(g, -130, -90, 9, '#f2c21a');           // painted back panel
+  g.restore();
+}
+// CNG auto-rickshaw (green), side view
+export function cng(g, x, y, s = 1, t = 0, o = {}) {
+  const ink = S().ink, body = o.color || '#2f8a4a';
+  g.save(); g.translate(x, y); g.scale((o.facing || 1) * s, s); if (o.rot) g.rotate(o.rot);
+  g.fillStyle = body; g.beginPath(); g.moveTo(-120, -40); g.lineTo(-120, -170); g.quadraticCurveTo(-110, -220, -40, -222); g.lineTo(60, -222); g.quadraticCurveTo(120, -200, 130, -120); g.lineTo(130, -40); g.closePath(); g.fill();
+  rr(g, -100, -200, 90, 80, 8); g.fillStyle = alpha('#1a2a30', 0.85); g.fill(); rr(g, 0, -200, 100, 80, 8); g.fill();
+  g.strokeStyle = shade(body, -0.35); g.lineWidth = 3; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-100 + i * 30, -200); g.lineTo(-100 + i * 30, -120); g.stroke(); }
+  rr(g, -125, -58, 260, 26, 6); g.fillStyle = '#f2c21a'; g.fill();
+  for (const wx of [-80, 95]) { circle(g, wx, -28, 30, ink); circle(g, wx, -28, 11, '#6a6a74'); }
+  circle(g, 128, -80, 9, '#fff2c0'); glow(g, 128, -80, 50, '#fff2c0', 0.4);
+  g.restore();
+}
+// wooden country boat (nouka) with a bamboo canopy
+export function boat(g, x, y, s = 1, t = 0, o = {}) {
+  const wood = o.wood || '#5a3a24', bob = Math.sin(t * 1.5 + x * 0.01) * 6 * s;
+  g.save(); g.translate(x, y + bob); g.scale(s, s); g.rotate((o.rot || 0) + Math.sin(t * 1.2) * 0.02);
+  g.fillStyle = wood; g.beginPath(); g.moveTo(-220, -40); g.quadraticCurveTo(-160, 30, 0, 30); g.quadraticCurveTo(160, 30, 230, -50); g.lineTo(200, -20); g.lineTo(-190, -14); g.closePath(); g.fill();
+  seg(g, [[-200, -24], [210, -30]], 5, shade(wood, 0.3));
+  g.fillStyle = shade('#8a6a3a', -0.1); g.beginPath(); g.moveTo(-90, -16); g.quadraticCurveTo(0, -150, 90, -16); g.closePath(); g.fill();
+  g.strokeStyle = alpha('#3a2a18', 0.6); g.lineWidth = 2; for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(i * 26, -16); g.lineTo(i * 18, -110 + Math.abs(i) * 18); g.stroke(); }
+  g.restore();
+}
+// water surface with waves between y and bottom
+export function water(g, t, y, M, o = {}) {
+  const c = o.color || mix('#3a6a8a', M.ambient, 0.4), amp = o.amp ?? 8;
+  g.fillStyle = linGrad(g, 0, y, 0, y + 700, [shade(c, 0.15), shade(c, -0.45)]);
+  g.beginPath(); g.moveTo(-E.W, y + 1200); for (let x = -E.W; x <= E.W * 2; x += 30) g.lineTo(x, y + Math.sin(x * 0.012 + t * 2) * amp); g.lineTo(E.W * 2, y + 1200); g.closePath(); g.fill();
+  g.strokeStyle = alpha(M.key, 0.22); g.lineWidth = 3; const R = rng(9); for (let i = 0; i < 26; i++) { const xx = R() * E.W * 1.2 - E.W * 0.1, yy = y + 20 + R() * 500, L = 40 + R() * 80; g.beginPath(); g.moveTo(xx + Math.sin(t + i) * 10, yy); g.lineTo(xx + L + Math.sin(t + i) * 10, yy); g.stroke(); }
+}
+// giant curling wave rising from the left; p = 0..1 height
+export function bigWave(g, t, baseY, p, M, o = {}) {
+  const c = o.color || mix('#2e5e7e', M.ambient, 0.3), H = (o.h || 1300) * p, x0 = o.x ?? -200, W = o.w || E.W + 600;
+  if (p <= 0) return;
+  g.fillStyle = linGrad(g, 0, baseY - H, 0, baseY, [shade(c, 0.35), shade(c, -0.4)]);
+  g.beginPath(); g.moveTo(x0 - 400, baseY + 600); g.lineTo(x0 - 400, baseY - H * 0.85);
+  for (let i = 0; i <= 40; i++) { const u = i / 40, x = x0 + u * W, y = baseY - H * (1 - u * u * 0.9) + Math.sin(u * 14 + t * 3) * 14; g.lineTo(x, y); }
+  g.lineTo(x0 + W, baseY + 600); g.closePath(); g.fill();
+  // curl lip + foam
+  const lx = x0 + W * 0.05, ly = baseY - H; g.strokeStyle = alpha('#e8f4ff', 0.85); g.lineWidth = 18; g.lineCap = 'round'; g.beginPath(); g.arc(lx + 120, ly + 60, 110, Math.PI * 1.05, Math.PI * 1.9); g.stroke();
+  const R = rng(3); for (let i = 0; i < 40; i++) circle(g, lx + R() * W * 0.7, ly + R() * 80 - 30 + (R() * W * 0.7) * 0.02 * p, 4 + R() * 10, alpha('#f0f8ff', 0.5 + R() * 0.4));
+}
+export function lantern(g, x, y, s = 1, M, t = 0) {
+  const fl = 0.85 + 0.15 * Math.sin(t * 9) * Math.sin(t * 5.3);
+  glow(g, x, y - 30 * s, 260 * s, M.practical, 0.45 * fl);
+  seg(g, [[x - 18 * s, y - 70 * s], [x, y - 90 * s], [x + 18 * s, y - 70 * s]], 3 * s, S().ink);
+  rr(g, x - 24 * s, y - 70 * s, 48 * s, 12 * s, 3); g.fillStyle = S().ink; g.fill();
+  g.fillStyle = alpha('#fff0c0', 0.85 * fl); g.beginPath(); g.ellipse(x, y - 36 * s, 20 * s, 26 * s, 0, 0, 7); g.fill();
+  rr(g, x - 26 * s, y - 10 * s, 52 * s, 12 * s, 3); g.fillStyle = S().ink; g.fill();
+}
+export function fireflies(g, t, o = {}) { const { seed = 21, count = 30, area = [0, E.H * 0.4, E.W, E.H * 0.4], color = '#d8ff7a' } = o; const R = rng(seed); for (let i = 0; i < count; i++) { const ph = R() * 6.28, x = area[0] + R() * area[2] + Math.sin(t * 0.7 + ph) * 30, y = area[1] + R() * area[3] + Math.cos(t * 0.9 + ph) * 20, a = 0.5 + 0.5 * Math.sin(t * 3 + ph * 3); glow(g, x, y, 18, color, 0.6 * a); circle(g, x, y, 2.5, alpha(color, a)); } }
+// chouki (low wooden bed / bench)
+export function chouki(g, x, y, w, M) { const c = shade('#5a3a24', -0.2); rr(g, x - w / 2, y - 70, w, 16, 4); g.fillStyle = c; g.fill(); for (const dx of [-w / 2 + 14, w / 2 - 22]) { g.fillStyle = shade(c, -0.3); g.fillRect(x + dx, y - 56, 10, 56); } }
+// tea stall (cha-er dokan): counter, kettle, jars, tin awning
+export function teaStall(g, x, y, s, M, t) {
+  const wood = mix('#6a4a2e', M.wall, 0.4);
+  poly(g, [[x - 260 * s, y - 330 * s], [x + 260 * s, y - 330 * s], [x + 300 * s, y - 270 * s], [x - 300 * s, y - 270 * s]], mix('#8a8f99', M.wall, 0.5));
+  for (const dx of [-250, 250]) seg(g, [[x + dx * s, y - 280 * s], [x + dx * s, y]], 10 * s, shade(wood, -0.3));
+  rr(g, x - 250 * s, y - 120 * s, 500 * s, 120 * s, 4); g.fillStyle = wood; g.fill();
+  for (let i = 0; i < 4; i++) { rr(g, x - 200 * s + i * 60 * s, y - 175 * s, 40 * s, 55 * s, 8); g.fillStyle = alpha(mix(M.practical, '#d8b070', 0.5), 0.7); g.fill(); }
+  circle(g, x + 150 * s, y - 145 * s, 28 * s, '#6a6a74'); seg(g, [[x + 172 * s, y - 150 * s], [x + 200 * s, y - 165 * s]], 6 * s, '#6a6a74');
+  for (let i = 0; i < 3; i++) { const ph = t * 0.8 + i * 0.33, u = ph % 1; circle(g, x + 150 * s + Math.sin(ph * 6) * 8, y - 190 * s - u * 120 * s, (8 + u * 14) * s, alpha('#ffffff', 0.18 * (1 - u))); }
+  glow(g, x, y - 200 * s, 300 * s, M.practical, 0.25);
+}
+
+// ---------- the globe ----------
+// land blobs: [lon(deg), lat(deg), rx(deg), ry(deg)] — stylised continents, Bangladesh marked separately
+const LAND = [[20, 8, 28, 30], [15, 48, 22, 10], [80, 48, 55, 16], [100, 30, 25, 14], [78, 20, 12, 12], [135, -25, 20, 12], [-100, 45, 32, 16], [-90, 20, 10, 10], [-60, -15, 18, 26], [-40, 72, 14, 8]];
+export function globe(g, t, cx, cy, R, o = {}) {
+  const rot = o.rot ?? t * 40, ui = S().ui, ocean = o.ocean || '#2a6a9a', land = o.land || '#4f9a55';
+  glow(g, cx, cy, R * 1.5, o.atmos || '#7fc8ff', 0.25);
+  g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.clip();
+  g.fillStyle = radGrad(g, cx - R * 0.3, cy - R * 0.3, R * 0.1, R * 1.2, [shade(ocean, 0.3), ocean, shade(ocean, -0.5)]); g.fillRect(cx - R, cy - R, R * 2, R * 2);
+  const P = (lon, lat) => { const l = ((lon - rot + 540) % 360 - 180) * Math.PI / 180, la = lat * Math.PI / 180; return { x: cx + R * Math.cos(la) * Math.sin(l), y: cy - R * Math.sin(la), z: Math.cos(la) * Math.cos(l) }; };
+  if (o.migrate != null) { // oceans move to poles, land band appears at the equator
+    const m = o.migrate; g.fillStyle = shade('#9a7a4a', -0.1); g.fillRect(cx - R, cy - R * 0.75 * m, R * 2, R * 1.5 * m);
+    g.fillStyle = alpha('#c8a060', 0.5); for (let i = 0; i < 12; i++) { const p = P(i * 30 + 10, (i % 3 - 1) * 15 * m); if (p.z > 0) { g.beginPath(); g.ellipse(p.x, p.y, R * 0.12 * p.z, R * 0.06 * m, 0, 0, 7); g.fill(); } }
+  }
+  if (!o.noLand) for (const [lon, lat, rx, ry] of LAND) { const p = P(lon, lat); if (p.z <= 0.02) continue; g.fillStyle = shade(land, -0.25 * (1 - p.z)); g.beginPath(); g.ellipse(p.x, p.y, R * Math.sin(rx * Math.PI / 180) * p.z, R * Math.sin(ry * Math.PI / 180) * Math.cos(lat * Math.PI / 180) * 1.0, 0, 0, 7); g.fill(); }
+  if (o.ice != null) { g.fillStyle = alpha('#eef6ff', 0.9); g.fillRect(cx - R, cy - R, R * 2, R * (0.18 + o.ice * 0.1)); g.fillRect(cx - R, cy + R * (0.82 - o.ice * 0.1), R * 2, R); }
+  if (o.night) { g.fillStyle = linGrad(g, cx - R, 0, cx + R, 0, [alpha('#050818', 0), alpha('#050818', 0.2), alpha('#050818', o.night)]); g.fillRect(cx - R, cy - R, R * 2, R * 2); }
+  g.fillStyle = radGrad(g, cx + R * 0.4, cy + R * 0.4, R * 0.2, R * 1.3, [alpha('#000', 0), alpha('#000', 0.55)]); g.fillRect(cx - R, cy - R, R * 2, R * 2);
+  if (o.equator) { const a = o.equator; g.strokeStyle = alpha(ui.gold, 0.9 * a); g.lineWidth = 5; g.setLineDash([18, 12]); g.beginPath(); g.ellipse(cx, cy, R, R * 0.12, 0, 0, Math.PI); g.stroke(); g.setLineDash([]); }
+  g.restore();
+  ring(g, cx, cy, R, 3, alpha('#bfe6ff', 0.5));
+  const bd = P(90, 23.7); if (o.bd !== false && bd.z > 0.1) { glow(g, bd.x, bd.y, 40, '#ff4a3a', 0.6); circle(g, bd.x, bd.y, 9, '#ff4a3a'); circle(g, bd.x, bd.y, 4, '#2f8a4a'); }
+  return { bd };
+}

@@ -1,0 +1,730 @@
+[
+ {
+  "text": "এই",
+  "startMs": 350,
+  "endMs": 570,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "পাঁচটি",
+  "startMs": 570,
+  "endMs": 1010,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "অঙ্গ",
+  "startMs": 1010,
+  "endMs": 1340,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "ছাড়াও",
+  "startMs": 1340,
+  "endMs": 1781,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "আপনি",
+  "startMs": 1781,
+  "endMs": 2111,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "বেঁচে",
+  "startMs": 2111,
+  "endMs": 2496,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "থাকতে",
+  "startMs": 2496,
+  "endMs": 2881,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "পারেন!",
+  "startMs": 2881,
+  "endMs": 3487,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 0
+ },
+ {
+  "text": "পাঁচ",
+  "startMs": 6050,
+  "endMs": 6406,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "নম্বরে,",
+  "startMs": 6406,
+  "endMs": 7119,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "অ্যাপেনডিক্স।",
+  "startMs": 7119,
+  "endMs": 8188,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "এটা",
+  "startMs": 8188,
+  "endMs": 8485,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "ফুলে",
+  "startMs": 8485,
+  "endMs": 8841,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "গেলে",
+  "startMs": 8841,
+  "endMs": 9197,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "ডাক্তাররা",
+  "startMs": 9197,
+  "endMs": 9850,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "কেটে",
+  "startMs": 9850,
+  "endMs": 10207,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "ফেলেন,",
+  "startMs": 10207,
+  "endMs": 10860,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "আর",
+  "startMs": 10860,
+  "endMs": 11097,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "মানুষ",
+  "startMs": 11097,
+  "endMs": 11513,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "স্বাভাবিক",
+  "startMs": 11513,
+  "endMs": 12166,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "জীবন",
+  "startMs": 12166,
+  "endMs": 12522,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "কাটায়।",
+  "startMs": 12522,
+  "endMs": 13235,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 1
+ },
+ {
+  "text": "চার",
+  "startMs": 15050,
+  "endMs": 15361,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "নম্বরে,",
+  "startMs": 15361,
+  "endMs": 16107,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "পিত্তথলি।",
+  "startMs": 16107,
+  "endMs": 16977,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "এটা",
+  "startMs": 16977,
+  "endMs": 17288,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "না",
+  "startMs": 17288,
+  "endMs": 17537,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "থাকলে,",
+  "startMs": 17537,
+  "endMs": 18221,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "লিভার",
+  "startMs": 18221,
+  "endMs": 18656,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "সরাসরি",
+  "startMs": 18656,
+  "endMs": 19154,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "অন্ত্রে",
+  "startMs": 19154,
+  "endMs": 19713,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "পিত্ত",
+  "startMs": 19713,
+  "endMs": 20148,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "পাঠিয়ে",
+  "startMs": 20148,
+  "endMs": 20708,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "দেয়।",
+  "startMs": 20708,
+  "endMs": 21330,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 2
+ },
+ {
+  "text": "তিন",
+  "startMs": 24050,
+  "endMs": 24364,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "নম্বরে,",
+  "startMs": 24364,
+  "endMs": 25117,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "প্লীহা।",
+  "startMs": 25117,
+  "endMs": 25870,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "এটা",
+  "startMs": 25870,
+  "endMs": 26183,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "রক্ত",
+  "startMs": 26183,
+  "endMs": 26560,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "পরিষ্কার",
+  "startMs": 26560,
+  "endMs": 27187,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "করে।",
+  "startMs": 27187,
+  "endMs": 27752,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "এটা",
+  "startMs": 27752,
+  "endMs": 28065,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "হারালে,",
+  "startMs": 28065,
+  "endMs": 28818,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "লিভার",
+  "startMs": 28818,
+  "endMs": 29258,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "এর",
+  "startMs": 29258,
+  "endMs": 29509,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "কিছু",
+  "startMs": 29509,
+  "endMs": 29885,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "কাজ",
+  "startMs": 29885,
+  "endMs": 30199,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "করে",
+  "startMs": 30199,
+  "endMs": 30512,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "নেয়।",
+  "startMs": 30512,
+  "endMs": 31140,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 3
+ },
+ {
+  "text": "দুই",
+  "startMs": 32050,
+  "endMs": 32369,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "নম্বরে,",
+  "startMs": 32369,
+  "endMs": 33134,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "একটি",
+  "startMs": 33134,
+  "endMs": 33517,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "কিডনি।",
+  "startMs": 33517,
+  "endMs": 34218,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "বাকি",
+  "startMs": 34218,
+  "endMs": 34601,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "কিডনিটা",
+  "startMs": 34601,
+  "endMs": 35175,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "আকারে",
+  "startMs": 35175,
+  "endMs": 35622,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "বড়",
+  "startMs": 35622,
+  "endMs": 35940,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "হয়ে",
+  "startMs": 35940,
+  "endMs": 36323,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "বাড়তি",
+  "startMs": 36323,
+  "endMs": 36833,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "কাজ",
+  "startMs": 36833,
+  "endMs": 37152,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "সামলে",
+  "startMs": 37152,
+  "endMs": 37599,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "নেয়।",
+  "startMs": 37599,
+  "endMs": 38236,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 4
+ },
+ {
+  "text": "আর",
+  "startMs": 40050,
+  "endMs": 40299,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "এক",
+  "startMs": 40299,
+  "endMs": 40547,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "নম্বরে,",
+  "startMs": 40547,
+  "endMs": 41293,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "একটি",
+  "startMs": 41293,
+  "endMs": 41666,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "পুরো",
+  "startMs": 41666,
+  "endMs": 42039,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "ফুসফুস।",
+  "startMs": 42039,
+  "endMs": 42785,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "শুধু",
+  "startMs": 42785,
+  "endMs": 43158,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "একটি",
+  "startMs": 43158,
+  "endMs": 43531,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "ফুসফুস",
+  "startMs": 43531,
+  "endMs": 44028,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "দিয়েও",
+  "startMs": 44028,
+  "endMs": 44526,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "মানুষ",
+  "startMs": 44526,
+  "endMs": 44961,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "শ্বাস",
+  "startMs": 44961,
+  "endMs": 45396,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "নিতে,",
+  "startMs": 45396,
+  "endMs": 46018,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "হাঁটতে",
+  "startMs": 46018,
+  "endMs": 46515,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "আর",
+  "startMs": 46515,
+  "endMs": 46764,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "বেঁচে",
+  "startMs": 46764,
+  "endMs": 47199,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "থাকতে",
+  "startMs": 47199,
+  "endMs": 47634,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "পারে।",
+  "startMs": 47634,
+  "endMs": 48256,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 5
+ },
+ {
+  "text": "আপনার",
+  "startMs": 50050,
+  "endMs": 50454,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "শরীরে",
+  "startMs": 50454,
+  "endMs": 50858,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "আছে",
+  "startMs": 50858,
+  "endMs": 51147,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "ব্যাকআপ।",
+  "startMs": 51147,
+  "endMs": 51897,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "কিন্তু",
+  "startMs": 51897,
+  "endMs": 52358,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "দয়া",
+  "startMs": 52358,
+  "endMs": 52705,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "করে,",
+  "startMs": 52705,
+  "endMs": 53224,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "পরীক্ষা",
+  "startMs": 53224,
+  "endMs": 53744,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "করতে",
+  "startMs": 53744,
+  "endMs": 54090,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "যাবেন",
+  "startMs": 54090,
+  "endMs": 54494,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ },
+ {
+  "text": "না!",
+  "startMs": 54494,
+  "endMs": 54956,
+  "timestampMs": null,
+  "confidence": null,
+  "line": 6
+ }
+]

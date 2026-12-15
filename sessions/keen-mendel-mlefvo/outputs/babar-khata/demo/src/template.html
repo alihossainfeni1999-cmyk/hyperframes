@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&family=Galada&family=Tiro+Bangla&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1280px;height:720px;overflow:hidden;background:#000;font-family:'Hind Siliguri',sans-serif}
+.sc{position:absolute;left:0;top:0}
+#sub{position:absolute;left:60px;right:60px;bottom:34px;text-align:center;font-weight:700;font-size:40px;line-height:1.25;color:#fff;
+ text-shadow:0 0 3px #000,0 0 3px #000,2px 2px 0 #000,-2px 2px 0 #000,2px -2px 0 #000,-2px -2px 0 #000;opacity:0}
+#note{position:absolute;right:70px;top:90px;width:420px;padding:26px 30px;background:#F3EAD3;border:3px solid #3A2E26;border-radius:4px;
+ box-shadow:8px 8px 0 rgba(0,0,0,.35);transform:rotate(2deg);font-family:'Galada',cursive;font-size:34px;line-height:1.5;color:#2D3A6B;opacity:0;
+ background-image:repeating-linear-gradient(#F3EAD3 0 50px,#B9AE95 50px 51.5px);background-position:0 20px}
+#title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;opacity:0;color:#F3EAD3}
+#title h1{margin:0;font-family:'Tiro Bangla',serif;font-weight:400;font-size:120px;line-height:1}
+#title p{margin:0;font-size:30px;font-weight:600;letter-spacing:.04em;color:#D8B24E}
+#title .bk{width:150px;height:100px;background:#8A5E37;border:4px solid #3A2E26;position:relative;transform:rotate(-6deg)}
+#title .bk:after{content:"";position:absolute;inset:8px;background:repeating-linear-gradient(#F3EAD3 0 14px,#9A8C74 14px 16px);border:2px solid #3A2E26}
+</style></head><body>
+<div id="stage"><!--LAYERS--><div id="note"></div><div id="title"><div class="bk"></div><h1>বাবার খাতা</h1><p>পুরা গল্প আসছে · Bangla Clip</p></div><div id="sub"></div></div>
+<script>
+const TL=/*TL*/;
+const FOCUS={pillow:[760,360,1.0,1.12],field:[640,380,1.0,1.08],tea:[560,360,1.02,1.1],night:[640,380,1.0,1.06],dinner:[640,380,1.0,1.1],night2:[560,340,1.08,1.22],title:[640,360,1,1]};
+const NOTE="কামাল আইজ কইলো চুপ থাকতে। পোলাটা অনেক ক্লান্ত। আল্লাহ, ওর ক্লান্তিটা আমারে দাও।";
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+function render(t){
+  const F=0.45;
+  document.querySelectorAll('.sc').forEach(e=>e.style.opacity=0);
+  $('title').style.opacity=0;
+  for(const b of TL.blocks){
+    if(t<b.from-F||t>b.to+F) continue;
+    let o=Math.min(clamp((t-(b.from-F))/(2*F)),clamp(((b.to+F)-t)/(2*F)));
+    if(b.from===0) o=Math.min(clamp(t/0.6),o);
+    const svg=$('S_'+b.scene); svg.style.opacity=Math.max(+svg.style.opacity,o);
+    const [fx,fy,z0,z1]=FOCUS[b.scene]; const p=ease(clamp((t-b.from)/(b.to-b.from)));
+    const z=z0+(z1-z0)*p; $('cam_'+b.scene).setAttribute('transform',`translate(${fx} ${fy}) scale(${z}) translate(${-fx} ${-fy})`);
+    if(b.scene==='title') $('title').style.opacity=o;
+  }
+  // figure breathing
+  document.querySelectorAll('.fig').forEach((g,i)=>g.setAttribute('transform',`translate(0 ${(Math.sin(t*2.2+i*1.7)*1.6).toFixed(2)})`));
+  // pendulum, book glow
+  const pd=$('pillow_pend'); if(pd) pd.setAttribute('transform',`rotate(${(Math.sin(t*Math.PI)*14).toFixed(2)} 380 205)`);
+  const bk=$('pillow_book'); if(bk){const k=clamp((t-TL.cues.book)/1.2); bk.setAttribute('transform',`translate(${-40*ease(k)} ${-10*ease(k)})`);}
+  const sr=$('field_sunrays'); if(sr) sr.setAttribute('transform',`rotate(${t*8} 1050 140)`);
+  // bubbles
+  for(const [id,ct,dur] of [['tea_b_tea',TL.cues.tea,3.2],['dinner_b_din',TL.cues.dinner,3.4]]){
+    const e=$(id); const k=t-ct; const on=k>0&&k<dur;
+    e.style.opacity=on?clamp(k/0.15):0;
+    const s=on?(k<0.25?0.6+0.4*Math.sin(k/0.25*Math.PI/2)*1.05:1):1;
+    e.querySelector('.bubi').setAttribute('transform',`scale(${s})`);
+  }
+  const k1=t>=TL.cues.dinner&&t<TL.cues.dinner+3.6; $('dinner_d_k0').style.opacity=k1?0:1; $('dinner_d_k1').style.opacity=k1?1:0;
+  if(k1){const sh=Math.sin(t*60)*2*clamp(1-(t-TL.cues.dinner)/0.5);$('dinner_d_k1').setAttribute('transform',`translate(${sh.toFixed(2)} 0)`);}
+  // notebook note typing
+  const s6=TL.segs[6]; const nk=clamp((t-TL.cues.note)/(s6.end-TL.cues.note-0.3));
+  const non=t>TL.cues.note-0.3&&t<s6.end+0.1;
+  $('note').style.opacity=non?Math.min(clamp((t-TL.cues.note+0.3)/0.4),clamp((s6.end+0.1-t)/0.4)):0;
+  $('note').textContent=NOTE.slice(0,Math.ceil(NOTE.length*nk));
+  // subtitles
+  const s=TL.subs.find(x=>t>=x.a&&t<x.b+0.15); const sub=$('sub');
+  if(s){sub.textContent=s.t;sub.style.opacity=1}else sub.style.opacity=0;
+}
+window.render=render; render(0);
+</script></body></html>

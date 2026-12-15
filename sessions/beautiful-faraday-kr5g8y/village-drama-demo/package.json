@@ -1,0 +1,10 @@
+{
+  "name": "village-drama-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render VillageDemo out/village-demo-9x16.mp4",
+    "still": "remotion still VillageDemo out/frame.png --frame=60"
+  }
+}

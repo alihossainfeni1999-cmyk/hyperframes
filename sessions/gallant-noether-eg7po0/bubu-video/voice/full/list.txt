@@ -1,0 +1,5 @@
+file 'p1.wav'
+file 'gap.wav'
+file 'p2.wav'
+file 'gap.wav'
+file 'p3.wav'

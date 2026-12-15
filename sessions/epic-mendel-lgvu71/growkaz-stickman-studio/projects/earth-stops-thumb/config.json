@@ -1,0 +1,23 @@
+{
+ "title": "থাম্বনেল",
+ "aspect": "9:16",
+ "resolution": "1080p",
+ "fps": 24,
+ "style": "arctic",
+ "voiceover": "../earth-stops/input/voiceover.mp3",
+ "script": "../earth-stops/input/script.txt",
+ "duration": 3,
+ "captions": false,
+ "bars": null,
+ "fadeIn": 0,
+ "fadeOut": 0,
+ "music": {
+  "enabled": true,
+  "gainDb": -17
+ },
+ "sfx": {
+  "enabled": false,
+  "gainDb": -6
+ },
+ "loudness": -14
+}

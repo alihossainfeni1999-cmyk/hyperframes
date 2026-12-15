@@ -1,0 +1,35 @@
+{
+ "fps": 30,
+ "duration": {
+  "en": 35
+ },
+ "sections": {
+  "en": [
+   0,
+   4.6,
+   9.6,
+   13.4,
+   19.4,
+   24.4,
+   29.4,
+   35
+  ]
+ },
+ "cues": {
+  "s1_slap": 3.3,
+  "s4_swarm": 1.2,
+  "s6_vials": 2.6,
+  "s7_auras": 1.0
+ },
+ "lines": {
+  "en": [
+   "Why do mosquitoes bite you, but ignore your friend?",
+   "First, they follow the carbon dioxide you breathe out, from meters away.",
+   "Up close, they sense your body heat and skin odor.",
+   "A 2022 study found mosquito magnets had more skin carboxylic acids.",
+   "These acids come from skin oils, likely shaped by your skin bacteria.",
+   "Magnets stayed magnets for months. Blood type? The evidence is mixed.",
+   "So if you always get bitten, blame your unique skin scent."
+  ]
+ }
+}

@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "historyId": "700fdf5d-7cc6-4bab-a3d2-0468f3ec82f1",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "268ff46777938da818baa92a718571785e9acf2cef2d3ffbacbb93483dcba37a",
+      "content": "/root/.cache/hyperframes/history/700fdf5d-7cc6-4bab-a3d2-0468f3ec82f1/blobs/26/268ff46777938da818baa92a718571785e9acf2cef2d3ffbacbb93483dcba37a"
+    },
+    "CLAUDE.md": {
+      "hash": "268ff46777938da818baa92a718571785e9acf2cef2d3ffbacbb93483dcba37a",
+      "content": "/root/.cache/hyperframes/history/700fdf5d-7cc6-4bab-a3d2-0468f3ec82f1/blobs/26/268ff46777938da818baa92a718571785e9acf2cef2d3ffbacbb93483dcba37a"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/root/.cache/hyperframes/history/700fdf5d-7cc6-4bab-a3d2-0468f3ec82f1/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "bb26a8f483c4b8ed34f95e1a3fd8bd97e06440351dcb1c24c71d2abdbb1a1d15",
+      "content": "/root/.cache/hyperframes/history/700fdf5d-7cc6-4bab-a3d2-0468f3ec82f1/blobs/bb/bb26a8f483c4b8ed34f95e1a3fd8bd97e06440351dcb1c24c71d2abdbb1a1d15"
+    },
+    "meta.json": {
+      "hash": "abb5027840994b754331209a5a47fa182e396177166c5d9086062d86fc0a0312",
+      "content": "/root/.cache/hyperframes/history/700fdf5d-7cc6-4bab-a3d2-0468f3ec82f1/blobs/ab/abb5027840994b754331209a5a47fa182e396177166c5d9086062d86fc0a0312"
+    },
+    "package.json": {
+      "hash": "8482a46e0e4a9dc9aa703d3b12e34f986269111afa38ec9e580f7cec988494da",
+      "content": "/root/.cache/hyperframes/history/700fdf5d-7cc6-4bab-a3d2-0468f3ec82f1/blobs/84/8482a46e0e4a9dc9aa703d3b12e34f986269111afa38ec9e580f7cec988494da"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "2c71a87f-b5a2-4e15-a980-5e3f5bde1885"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "2c71a87f-b5a2-4e15-a980-5e3f5bde1885",
+        "scope": "project",
+        "report": "/home/user/hyperframes/my-video/.hyperframes/artifacts/checks/2c71a87f-b5a2-4e15-a980-5e3f5bde1885.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1797037539446,
+        "contentHash": "b519d8eeb9db8cfc3469d26082451a075e109f3a5888c09590f2d38bcafcdcb4",
+        "revision": null,
+        "inputFingerprint": "48cd94841453147e1fc57ca7fd8a3b0484ca7052f7163eade7ce5b5be86882ce",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  }
+}
